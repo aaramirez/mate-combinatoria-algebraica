@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matroides · Combinatoria algebraica · Combinatoria algebraica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Contar con álgebra: el anillo de series formales, el método simbólico, particiones y q-análogos, la enumeración de Pólya, funciones simétricas y de Schur, tablas de Young, RSK y la fórmula del gancho, la función de Möbius de un orden parcial, matroides y polinomios de grafos, con las demostraciones completas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="matroides">
+<header class="topbar"><a class="brand" href="index.html">Combinatoria <b>algebraica</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 12</span><h1>Matroides</h1><p class="lede">Unos vectores son linealmente independientes; unas aristas forman un bosque. Parecen dos mundos, pero obedecen las mismas tres reglas, y esas tres reglas bastan para probar que el algoritmo voraz acierta, para hablar de un dual que convierte árboles en coárboles y para borrar y contraer como se hace en un grafo. Esa estructura común es un matroide. Este capítulo la presenta con sus axiomas equivalentes, el teorema del algoritmo voraz con demostración, la dualidad de los grafos planos, los menores y el plano de Fano, el matroide que solo se deja dibujar con vectores cuando 1 + 1 = 0.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Lo que tienen en común los vectores independientes y los bosques de un grafo</h2><div class="prose"><p>Toma el grafo <b>diamante</b>: cuatro vértices <span class="math">1,2,3,4</span> y cinco aristas, <span class="math">a=12</span>, <span class="math">b=13</span>, <span class="math">c=23</span>, <span class="math">d=24</span> y <span class="math">e=34</span>. Un conjunto de aristas es un <b>bosque</b> si no contiene ciclos: <span class="math">\{a,b,d\}</span> lo es, <span class="math">\{a,b,c\}</span> no, porque cierra el triángulo <span class="math">1,2,3</span>. Ahora toma cinco vectores de <span class="math">\mathbb R^4</span>, uno por arista: a la arista <span class="math">ij</span> le toca <span class="math">e_i-e_j</span>, la columna de la <b>matriz de incidencia orientada</b> (<i>oriented incidence matrix</i>) del grafo. Las columnas de <span class="math">a</span>, <span class="math">b</span> y <span class="math">c</span> son dependientes, porque <span class="math">(e_1-e_2)+(e_2-e_3)-(e_1-e_3)=0</span>; las de <span class="math">a</span>, <span class="math">b</span> y <span class="math">d</span> son independientes.</p><p>No es casualidad: en el diamante, un conjunto de aristas es un bosque <b>exactamente</b> cuando sus columnas son linealmente independientes. Los dos mundos tienen los mismos conjuntos «buenos», los mismos conjuntos buenos máximos (los árboles generadores, ocho en total, o las bases del espacio de columnas) y los mismos conjuntos «malos» mínimos (los tres ciclos <span class="math">\{a,b,c\}</span>, <span class="math">\{c,d,e\}</span> y <span class="math">\{a,b,d,e\}</span>, o las dependencias mínimas entre columnas).</p></div><div class="analogia"><b>Imagínalo así</b><p>Un matroide es como un juego de construcción del que solo se conoce el reglamento: qué combinaciones de piezas «se sostienen». No importa si las piezas son vectores, aristas o puntos de un plano; lo que importa es que, cuando un montaje que se sostiene es más chico que otro, siempre se le puede agregar una pieza del grande sin que se caiga.</p></div><figure class="fig fig-esquema" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Dos mundos con la misma independencia. A la izquierda, el grafo diamante con vértices uno a cuatro y aristas a igual uno dos, b igual uno tres, c igual dos tres, d igual dos cuatro y e igual tres cuatro, dibujado dos veces: arriba el bosque a, b, d en verde y abajo el ciclo a, b, c en rojo. A la derecha, la matriz de incidencia orientada de cuatro filas y cinco columnas, una por arista; las columnas a, b, d son linealmente independientes y las columnas a, b, c cumplen a más c menos b igual a cero. Un conjunto de aristas es un bosque exactamente cuando sus columnas son independientes.">
+
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">DOS MUNDOS, UNA INDEPENDENCIA</text>
+<rect x="20.0" y="40.0" width="300.0" height="415.0" rx="10" class="caja"/>
+<text x="170.0" y="64.0" class="t t-b" text-anchor="middle">El grafo diamante</text>
+<line x1="90.0" y1="170.0" x2="170.0" y2="100.0" style="stroke:var(--good);stroke-width:4;fill:none;"/>
+<text x="121.4" y="129.2" class="t t-b t-mono" text-anchor="middle" style="fill:var(--good)">a</text>
+<line x1="90.0" y1="170.0" x2="170.0" y2="240.0" style="stroke:var(--good);stroke-width:4;fill:none;"/>
+<text x="138.6" y="199.2" class="t t-b t-mono" text-anchor="middle" style="fill:var(--good)">b</text>
+<line x1="170.0" y1="100.0" x2="170.0" y2="240.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<text x="158.0" y="174.0" class="t t-b t-mono" text-anchor="middle">c</text>
+<line x1="170.0" y1="100.0" x2="250.0" y2="170.0" style="stroke:var(--good);stroke-width:4;fill:none;"/>
+<text x="218.6" y="129.2" class="t t-b t-mono" text-anchor="middle" style="fill:var(--good)">d</text>
+<line x1="170.0" y1="240.0" x2="250.0" y2="170.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<text x="201.4" y="199.2" class="t t-b t-mono" text-anchor="middle">e</text>
+<circle cx="90.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="90.0" y="174.5" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="170.0" cy="100.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="170.0" y="104.5" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="170.0" cy="240.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="170.0" y="244.5" class="t t-b t-mono" text-anchor="middle">3</text>
+<circle cx="250.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="250.0" y="174.5" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="170.0" y="266.0" class="t t-s k-enl" text-anchor="middle">bosque {a, b, d}: sin ciclos</text>
+<line x1="90.0" y1="350.0" x2="170.0" y2="280.0" style="stroke:var(--warm);stroke-width:4;fill:none;"/>
+<text x="121.4" y="309.2" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">a</text>
+<line x1="90.0" y1="350.0" x2="170.0" y2="420.0" style="stroke:var(--warm);stroke-width:4;fill:none;"/>
+<text x="138.6" y="379.2" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">b</text>
+<line x1="170.0" y1="280.0" x2="170.0" y2="420.0" style="stroke:var(--warm);stroke-width:4;fill:none;"/>
+<text x="158.0" y="354.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">c</text>
+<line x1="170.0" y1="280.0" x2="250.0" y2="350.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<text x="218.6" y="309.2" class="t t-b t-mono" text-anchor="middle">d</text>
+<line x1="170.0" y1="420.0" x2="250.0" y2="350.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<text x="201.4" y="379.2" class="t t-b t-mono" text-anchor="middle">e</text>
+<circle cx="90.0" cy="350.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="90.0" y="354.5" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="170.0" cy="280.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="170.0" y="284.5" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="170.0" cy="420.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="170.0" y="424.5" class="t t-b t-mono" text-anchor="middle">3</text>
+<circle cx="250.0" cy="350.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="250.0" y="354.5" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="170.0" y="444.0" class="t t-s" text-anchor="middle" style="fill:var(--warm)">ciclo {a, b, c}</text>
+<text x="345.0" y="250.0" class="t t-b" text-anchor="middle" style="font-size:30px">≡</text>
+<rect x="370.0" y="40.0" width="370.0" height="415.0" rx="10" class="caja"/>
+<text x="555.0" y="64.0" class="t t-b" text-anchor="middle">Columnas eᵢ − eⱼ de la arista ij</text>
+<text x="430.0" y="150.0" class="t t-s t-m" text-anchor="end">vértice 1</text>
+<text x="430.0" y="180.0" class="t t-s t-m" text-anchor="end">vértice 2</text>
+<text x="430.0" y="210.0" class="t t-s t-m" text-anchor="end">vértice 3</text>
+<text x="430.0" y="240.0" class="t t-s t-m" text-anchor="end">vértice 4</text>
+<text x="470.0" y="120.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--good)">a</text>
+<rect x="450.0" y="130.0" width="40.0" height="122.0" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="470.0" y="150.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="470.0" y="180.0" class="t t-mono" text-anchor="middle">−1</text>
+<text x="470.0" y="210.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="470.0" y="240.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="522.0" y="120.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--good)">b</text>
+<rect x="502.0" y="130.0" width="40.0" height="122.0" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="522.0" y="150.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="522.0" y="180.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="522.0" y="210.0" class="t t-mono" text-anchor="middle">−1</text>
+<text x="522.0" y="240.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="574.0" y="120.0" class="t t-b t-mono" text-anchor="middle">c</text>
+<text x="574.0" y="150.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="574.0" y="180.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="574.0" y="210.0" class="t t-mono" text-anchor="middle">−1</text>
+<text x="574.0" y="240.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="626.0" y="120.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--good)">d</text>
+<rect x="606.0" y="130.0" width="40.0" height="122.0" rx="6" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="626.0" y="150.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="626.0" y="180.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="626.0" y="210.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="626.0" y="240.0" class="t t-mono" text-anchor="middle">−1</text>
+<text x="678.0" y="120.0" class="t t-b t-mono" text-anchor="middle">e</text>
+<text x="678.0" y="150.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="678.0" y="180.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="678.0" y="210.0" class="t t-mono" text-anchor="middle">1</text>
+<text x="678.0" y="240.0" class="t t-mono" text-anchor="middle">−1</text>
+<text x="555.0" y="290.0" class="t t-s k-enl" text-anchor="middle">a, b, d: columnas independientes</text>
+<text x="555.0" y="336.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">a + c − b = 0</text>
+<text x="555.0" y="360.0" class="t t-s t-mono t-m" text-anchor="middle">(1,−1,0,0) + (0,1,−1,0) − (1,0,−1,0)</text>
+<rect x="390.0" y="390.0" width="330.0" height="44.0" rx="10" class="caja c-enl"/>
+<text x="555.0" y="417.0" class="t t-b" text-anchor="middle">bosque  ⟺  columnas independientes</text>
+</svg></div><figcaption><b>Dos mundos, una independencia.</b> A la izquierda, el diamante con sus cinco aristas; a la derecha, las cinco columnas de su matriz de incidencia orientada. Los bosques <span class="math">\{a,b,d\}</span> y las columnas independientes coinciden, y el ciclo <span class="math">\{a,b,c\}</span> es la dependencia <span class="math">a+c-b=0</span>.</figcaption></figure><div class="prose"><p>Hassler Whitney notó esta coincidencia en 1935, en el artículo «On the abstract properties of linear dependence», y llamó <b>matroide</b> (<i>matroid</i>) a la estructura que queda cuando se olvida de dónde salieron las piezas. Takeo Nakasawa llegó por su cuenta a la misma idea en esos años. Desde entonces el matroide es la manera de hablar de independencia sin vectores: en grafos, en códigos, en optimización y, como se verá en el <a href="12-polinomios-de-grafos.html">capítulo 12</a>, en los polinomios que se calculan borrando y contrayendo aristas.</p></div></section>
+<section><h2>Los axiomas: independientes, bases, circuitos y rango</h2><div class="enunciado enunciado-definicion" id="c11-matroide"><p class="enunciado-t"><b>Definición 11.1</b> <span class="nombre">(matroide)</span></p><p>Un <b>matroide</b> <span class="math">M</span> es un par <span class="math">(E,\mathcal I)</span> formado por un conjunto finito <span class="math">E</span>, el <b>conjunto base</b> (<i>ground set</i>), y una familia <span class="math">\mathcal I</span> de subconjuntos de <span class="math">E</span>, los <b>independientes</b> (<i>independent sets</i>), que cumple:</p><ol class="steps"><li><span>(I1) <span class="math">\varnothing\in\mathcal I</span>.</span></li><li><span>(I2) Si <span class="math">J\in\mathcal I</span> e <span class="math">I\subseteq J</span>, entonces <span class="math">I\in\mathcal I</span> (la familia es <b>hereditaria</b>, <i>hereditary</i>).</span></li><li><span>(I3) Si <span class="math">I,J\in\mathcal I</span> y <span class="math">|I|&lt;|J|</span>, existe <span class="math">x\in J\setminus I</span> tal que <span class="math">I\cup\{x\}\in\mathcal I</span> (el <b>axioma de aumento</b>, <i>augmentation axiom</i>).</span></li></ol><p>Un subconjunto de <span class="math">E</span> que no es independiente es <b>dependiente</b> (<i>dependent</i>).</p></div><div class="prose"><p>El ejemplo más simple es el <b>matroide uniforme</b> (<i>uniform matroid</i>) <span class="math">U_{k,n}</span>: <span class="math">E=\{1,\dots,n\}</span> y los independientes son los subconjuntos de a lo sumo <span class="math">k</span> elementos. (I1) e (I2) son inmediatos, y si <span class="math">|I|&lt;|J|\le k</span>, cualquier <span class="math">x\in J\setminus I</span> sirve. El contraejemplo clásico viene de los <b>emparejamientos</b> (<i>matchings</i>), los conjuntos de aristas sin vértices en común. En el camino <span class="math">p</span>–<span class="math">q</span>–<span class="math">r</span>–<span class="math">s</span> con aristas <span class="math">pq</span>, <span class="math">qr</span> y <span class="math">rs</span>, los emparejamientos son hereditarios, pero <span class="math">I=\{qr\}</span> y <span class="math">J=\{pq,rs\}</span> violan (I3): las dos aristas de <span class="math">J</span> tocan a <span class="math">qr</span>. Ese mismo camino reaparece en la sección del algoritmo voraz.</p></div><figure class="fig fig-esquema" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="El axioma de aumento en dos ejemplos. Izquierda: en el diamante, el bosque I con las aristas a y e, en rojo, y el árbol J con las aristas b, c y d, en azul. Cualquiera de b, c o d se puede agregar a I sin cerrar un ciclo, así que el aumento se cumple. Derecha: en el camino p, q, r, s, el emparejamiento I con la arista central q r, en rojo, y el emparejamiento J con las aristas p q y r s, en azul. Las dos aristas de J tocan a q r, ninguna se puede agregar, y los emparejamientos no forman un matroide.">
+
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">EL AXIOMA DE AUMENTO: SE CUMPLE Y FALLA</text>
+<rect x="20.0" y="40.0" width="350.0" height="305.0" rx="10" class="caja"/>
+<text x="195.0" y="64.0" class="t t-b" text-anchor="middle">Bosques del diamante (matroide)</text>
+<line x1="115.0" y1="170.0" x2="195.0" y2="100.0" style="stroke:var(--warm);stroke-width:4;fill:none;"/>
+<text x="146.4" y="129.2" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">a</text>
+<line x1="115.0" y1="170.0" x2="195.0" y2="240.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<text x="163.6" y="199.2" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">b</text>
+<line x1="195.0" y1="100.0" x2="195.0" y2="240.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<text x="183.0" y="174.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">c</text>
+<line x1="195.0" y1="100.0" x2="275.0" y2="170.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<text x="243.6" y="129.2" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">d</text>
+<line x1="195.0" y1="240.0" x2="275.0" y2="170.0" style="stroke:var(--warm);stroke-width:4;fill:none;"/>
+<text x="226.4" y="199.2" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">e</text>
+<circle cx="115.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="115.0" y="174.5" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="195.0" cy="100.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="195.0" y="104.5" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="195.0" cy="240.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="195.0" y="244.5" class="t t-b t-mono" text-anchor="middle">3</text>
+<circle cx="275.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="275.0" y="174.5" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="195.0" y="272.0" class="t t-s t-mono" text-anchor="middle">I = {a, e}  (2)   J = {b, c, d}  (3)</text>
+<text x="195.0" y="296.0" class="t t-s" text-anchor="middle">I + b, I + c, I + d: bosques</text>
+<rect x="55.0" y="310.0" width="280.0" height="28.0" rx="8" class="caja c-enl"/>
+<text x="195.0" y="329.0" class="t t-s t-b" text-anchor="middle">el aumento se cumple ✓</text>
+<rect x="390.0" y="40.0" width="350.0" height="305.0" rx="10" class="caja"/>
+<text x="565.0" y="64.0" class="t t-b" text-anchor="middle">Emparejamientos del camino</text>
+<line x1="430.0" y1="170.0" x2="510.0" y2="170.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<text x="470.0" y="158.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">pq</text>
+<line x1="510.0" y1="170.0" x2="620.0" y2="170.0" style="stroke:var(--warm);stroke-width:4;fill:none;"/>
+<text x="565.0" y="158.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">qr</text>
+<line x1="620.0" y1="170.0" x2="700.0" y2="170.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<text x="660.0" y="158.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">rs</text>
+<circle cx="430.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="430.0" y="174.5" class="t t-b t-mono" text-anchor="middle">p</text>
+<circle cx="510.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="510.0" y="174.5" class="t t-b t-mono" text-anchor="middle">q</text>
+<circle cx="620.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="620.0" y="174.5" class="t t-b t-mono" text-anchor="middle">r</text>
+<circle cx="700.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="700.0" y="174.5" class="t t-b t-mono" text-anchor="middle">s</text>
+<text x="565.0" y="232.0" class="t t-s t-mono" text-anchor="middle">I = {qr}  (1)   J = {pq, rs}  (2)</text>
+<text x="565.0" y="256.0" class="t t-s" text-anchor="middle">I + pq: dos aristas tocan q ✗</text>
+<text x="565.0" y="278.0" class="t t-s" text-anchor="middle">I + rs: dos aristas tocan r ✗</text>
+<rect x="425.0" y="310.0" width="280.0" height="28.0" rx="8" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="565.0" y="329.0" class="t t-s t-b" text-anchor="middle">no es un matroide ✗</text>
+</svg></div><figcaption><b>El axioma de aumento en el diamante.</b> El bosque <span class="math">I=\{a,e\}</span> tiene dos aristas y el árbol <span class="math">J=\{b,c,d\}</span> tiene tres. Las aristas de <span class="math">J</span> que se pueden agregar a <span class="math">I</span> sin cerrar un ciclo son <span class="math">b</span>, <span class="math">c</span> y <span class="math">d</span>. En el camino de emparejamientos, en cambio, ninguna arista de <span class="math">J=\{pq,rs\}</span> se puede agregar a <span class="math">I=\{qr\}</span>.</figcaption></figure><div class="prose"><p>De los independientes salen tres nociones más.</p></div><div class="enunciado enunciado-definicion" id="c11-bases-circuitos-rango"><p class="enunciado-t"><b>Definición 11.2</b> <span class="nombre">(bases, circuitos y rango)</span></p><p>Sea <span class="math">M=(E,\mathcal I)</span> un matroide. Una <b>base</b> (<i>basis</i>) es un independiente maximal. Un <b>circuito</b> (<i>circuit</i>) es un dependiente minimal: todos sus subconjuntos propios son independientes. El <b>rango</b> (<i>rank</i>) de <span class="math">A\subseteq E</span> es <span class="math">r(A)=\max\{|I|: I\in\mathcal I,\ I\subseteq A\}</span>, y el rango del matroide es <span class="math">r(E)</span>. Un elemento <span class="math">x</span> con <span class="math">\{x\}</span> dependiente es un <b>lazo</b> (<i>loop</i>); uno que está en todas las bases es un <b>colazo</b> (<i>coloop</i>).</p></div><div class="prose"><p>En el diamante, las bases son los ocho árboles generadores, los circuitos son los tres ciclos y <span class="math">r(A)=4-c(A)</span>, donde <span class="math">c(A)</span> es el número de componentes del grafo con los cuatro vértices y las aristas de <span class="math">A</span>. En <span class="math">U_{k,n}</span>, las bases son los <span class="math">\binom nk</span> subconjuntos de tamaño <span class="math">k</span> y los circuitos, los <span class="math">\binom n{k+1}</span> de tamaño <span class="math">k+1</span>.</p></div><div class="enunciado enunciado-proposicion" id="c11-maximales"><p class="enunciado-t"><b>Proposición 11.3</b> <span class="nombre">(los independientes maximales de un conjunto tienen el mismo tamaño)</span></p><p>Para todo <span class="math">A\subseteq E</span>, todos los independientes maximales contenidos en <span class="math">A</span> tienen <span class="math">r(A)</span> elementos. En particular, todas las bases tienen el mismo tamaño <span class="math">r(E)</span>.</p></div><div class="prose"><p>La idea: si uno fuera más chico, el axioma de aumento le agregaría un elemento del otro, y dejaría de ser maximal.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-maximales">Proposición 11.3</a></summary><p>Sean <span class="math">J_1,J_2\subseteq A</span> independientes maximales dentro de <span class="math">A</span> con <span class="math">|J_1|&lt;|J_2|</span>. Por (I3) hay <span class="math">x\in J_2\setminus J_1</span> con <span class="math">J_1\cup\{x\}</span> independiente, y <span class="math">J_1\cup\{x\}\subseteq A</span>. Eso contradice que <span class="math">J_1</span> sea maximal en <span class="math">A</span>. Así, todos los maximales de <span class="math">A</span> tienen el mismo tamaño, que es el máximo, <span class="math">r(A)</span>. Con <span class="math">A=E</span> se obtiene el caso de las bases. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Los circuitos tienen una propiedad que en un grafo es evidente: dos ciclos que comparten una arista, unidos y sin esa arista, contienen otro ciclo.</p></div><div class="enunciado enunciado-lema" id="c11-eliminacion"><p class="enunciado-t"><b>Lema 11.4</b> <span class="nombre">(eliminación de circuitos)</span></p><p>Si <span class="math">C_1\neq C_2</span> son circuitos y <span class="math">e\in C_1\cap C_2</span>, existe un circuito <span class="math">C_3\subseteq(C_1\cup C_2)\setminus\{e\}</span>.</p></div><div class="prose"><p>La idea: si <span class="math">(C_1\cup C_2)\setminus\{e\}</span> fuera independiente, tendría un elemento más que cualquier independiente maximal de <span class="math">C_1\cup C_2</span> que se arme alrededor de <span class="math">C_1</span> menos un punto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-eliminacion">Lema 11.4</a></summary><p>Ningún circuito contiene a otro distinto (por minimalidad), así que existe <span class="math">f\in C_1\setminus C_2</span>. Sea <span class="math">U=C_1\cup C_2</span> y supón que <span class="math">U\setminus\{e\}</span> es independiente. El conjunto <span class="math">C_1\setminus\{f\}</span> es independiente; extiéndelo, agregando elementos de <span class="math">U</span> mientras se pueda, a un independiente <span class="math">J\subseteq U</span> maximal en <span class="math">U</span>. Como <span class="math">C_1</span> es dependiente, <span class="math">f\notin J</span>. Como <span class="math">C_2</span> es dependiente, <span class="math">C_2\not\subseteq J</span>: falta algún <span class="math">g\in C_2</span>, y <span class="math">g\neq f</span> porque <span class="math">f\notin C_2</span>. Entonces <span class="math">|J|\le|U|-2</span>. Pero <span class="math">U\setminus\{e\}</span> es un independiente de tamaño <span class="math">|U|-1</span> dentro de <span class="math">U</span>, y por <a class="ref" href="#c11-maximales">Proposición 11.3</a> todos los maximales de <span class="math">U</span> tienen el mismo tamaño <span class="math">r(U)\ge|U|-1</span>. Contradicción: <span class="math">U\setminus\{e\}</span> es dependiente y contiene un circuito <span class="math">C_3</span>, que no contiene a <span class="math">e</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c11-circuito-fundamental"><p class="enunciado-t"><b>Corolario 11.5</b> <span class="nombre">(circuito fundamental)</span></p><p>Si <span class="math">I</span> es independiente e <span class="math">I\cup\{e\}</span> es dependiente, entonces <span class="math">I\cup\{e\}</span> contiene un único circuito, <span class="math">C(e,I)</span>, y este contiene a <span class="math">e</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-circuito-fundamental">Corolario 11.5</a></summary><p>Un conjunto dependiente contiene un dependiente minimal, es decir, un circuito. Todo circuito dentro de <span class="math">I\cup\{e\}</span> contiene a <span class="math">e</span>, porque <span class="math">I</span> es independiente. Si hubiera dos distintos, <span class="math">C_1</span> y <span class="math">C_2</span>, <a class="ref" href="#c11-eliminacion">Lema 11.4</a> daría un circuito dentro de <span class="math">(C_1\cup C_2)\setminus\{e\}\subseteq I</span>, imposible. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En un grafo, <span class="math">C(e,T)</span> es el ciclo que se cierra al agregar la arista <span class="math">e</span> a un árbol generador <span class="math">T</span>: el <b>ciclo fundamental</b> que usa la fórmula de Kirchhoff. Con estas piezas se puede describir un matroide de cuatro maneras.</p></div><div class="enunciado enunciado-teorema" id="c11-criptomorfismo"><p class="enunciado-t"><b>Teorema 11.6</b> <span class="nombre">(los axiomas equivalentes)</span></p><p>Un matroide sobre <span class="math">E</span> queda determinado por cualquiera de estas familias, y cada una se caracteriza por sus axiomas:</p><ul><li><b>Bases</b> <span class="math">\mathcal B</span>: (B1) <span class="math">\mathcal B\ne\varnothing</span>; (B2) si <span class="math">B_1,B_2\in\mathcal B</span> y <span class="math">x\in B_1\setminus B_2</span>, existe <span class="math">y\in B_2\setminus B_1</span> con <span class="math">(B_1\setminus\{x\})\cup\{y\}\in\mathcal B</span>.</li><li><b>Circuitos</b> <span class="math">\mathcal C</span>: (C1) <span class="math">\varnothing\notin\mathcal C</span>; (C2) ningún circuito contiene a otro; (C3) la eliminación de <a class="ref" href="#c11-eliminacion">Lema 11.4</a>.</li><li><b>Rango</b> <span class="math">r\colon 2^E\to\mathbb Z</span>: (R1) <span class="math">0\le r(A)\le|A|</span>; (R2) si <span class="math">A\subseteq B</span>, <span class="math">r(A)\le r(B)</span>; (R3) <span class="math">r(A\cup B)+r(A\cap B)\le r(A)+r(B)</span> (<b>submodularidad</b>, <i>submodularity</i>).</li></ul><p>Las traducciones son: los independientes son los subconjuntos de las bases, los conjuntos que no contienen circuitos y los <span class="math">A</span> con <span class="math">r(A)=|A|</span>.</p></div><div class="prose"><p>Arriba se demostraron las piezas que se usan en el capítulo: que las bases tienen un mismo tamaño, la eliminación de circuitos y el circuito fundamental. Las demás implicaciones son del mismo estilo y están completas en el libro <i>Matroid Theory</i> de James Oxley. Que una estructura admita axiomas tan distintos se llama <b>criptomorfismo</b> (<i>cryptomorphism</i>): cada área encuentra los matroides por una puerta distinta.</p></div><figure class="fig fig-mapa" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Mapa de los axiomas equivalentes de un matroide. Arriba, los independientes con los axiomas I1 vacío, I2 hereditaria, I3 aumento. A la izquierda, las bases con B1 y B2 intercambio. A la derecha, los circuitos con C1, C2 y C3 eliminación. Abajo, el rango con R1, R2 monótono y R3 submodular. Flechas dobles con las traducciones: las bases son los independientes maximales y los independientes son los subconjuntos de bases; los circuitos son los dependientes minimales y los independientes son los conjuntos sin circuitos; el rango de A es el tamaño del mayor independiente dentro de A y los independientes son los A con rango igual a su tamaño. Abajo a la derecha, una quinta puerta: los cerrados forman un retículo geométrico.">
+<defs><marker id="m11-d2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">CUATRO PUERTAS AL MISMO MATROIDE</text>
+<rect x="270.0" y="44.0" width="220.0" height="78.0" rx="10" class="caja c-red"/>
+<text x="380.0" y="74.0" class="t t-b" text-anchor="middle">Independientes 𝓘</text>
+<text x="380.0" y="100.0" class="t t-s" text-anchor="middle">(I1) ∅ · (I2) hereditaria · (I3) aumento</text>
+<rect x="20.0" y="180.0" width="220.0" height="78.0" rx="10" class="caja c-enl"/>
+<text x="130.0" y="210.0" class="t t-b" text-anchor="middle">Bases 𝓑</text>
+<text x="130.0" y="236.0" class="t t-s" text-anchor="middle">(B1) no vacía · (B2) intercambio</text>
+<rect x="520.0" y="180.0" width="220.0" height="78.0" rx="10" class="caja c-apl"/>
+<text x="630.0" y="210.0" class="t t-b" text-anchor="middle">Circuitos 𝓒</text>
+<text x="630.0" y="236.0" class="t t-s" text-anchor="middle">(C1) (C2) · (C3) eliminación</text>
+<rect x="270.0" y="316.0" width="220.0" height="78.0" rx="10" class="caja c-tra"/>
+<text x="380.0" y="346.0" class="t t-b" text-anchor="middle">Rango r</text>
+<text x="380.0" y="372.0" class="t t-s" text-anchor="middle">(R1) (R2) · (R3) submodular</text>
+<path d="M268 92 C200 100 150 130 132 176" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-start="url(#m11-d2-accent)" marker-end="url(#m11-d2-accent)"/>
+<path d="M492 92 C560 100 610 130 628 176" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-start="url(#m11-d2-accent)" marker-end="url(#m11-d2-accent)"/>
+<path d="M380 128 L380 310" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-start="url(#m11-d2-accent)" marker-end="url(#m11-d2-accent)"/>
+<text x="24.0" y="112.0" class="t t-s" text-anchor="start">𝓑 = los maximales de 𝓘</text>
+<text x="24.0" y="132.0" class="t t-s t-m" text-anchor="start">𝓘 = subconjuntos de bases</text>
+<text x="736.0" y="112.0" class="t t-s" text-anchor="end">𝓒 = dependientes minimales</text>
+<text x="736.0" y="132.0" class="t t-s t-m" text-anchor="end">𝓘 = sin circuitos dentro</text>
+<text x="370.0" y="214.0" class="t t-s" text-anchor="end">r(A) = máx |I|, I ⊆ A</text>
+<text x="390.0" y="214.0" class="t t-s t-m" text-anchor="start">𝓘 = {A : r(A) = |A|}</text>
+<rect x="520.0" y="330.0" width="220.0" height="92.0" rx="10" class="caja"/>
+<text x="630.0" y="354.0" class="t t-b" text-anchor="middle">Quinta puerta</text>
+<text x="630.0" y="376.0" class="t t-s" text-anchor="middle">los cerrados, ordenados</text>
+<text x="630.0" y="396.0" class="t t-s" text-anchor="middle">por inclusión: un retículo</text>
+<text x="630.0" y="414.0" class="t t-s" text-anchor="middle">geométrico (capítulo 10)</text>
+<rect x="20.0" y="330.0" width="220.0" height="92.0" rx="10" class="caja"/>
+<text x="130.0" y="354.0" class="t t-b" text-anchor="middle">En un grafo</text>
+<text x="130.0" y="376.0" class="t t-s" text-anchor="middle">bosques · árboles</text>
+<text x="130.0" y="396.0" class="t t-s" text-anchor="middle">ciclos · n − c(A)</text>
+<text x="130.0" y="414.0" class="t t-s t-m" text-anchor="middle">(mismo orden de las cajas)</text>
+</svg></div><figcaption><b>Cuatro puertas al mismo matroide.</b> Independientes, bases, circuitos y rango, con la fórmula que lleva de cada uno a los otros: las bases son los independientes maximales, los circuitos los dependientes minimales y el rango el tamaño del mayor independiente dentro de un conjunto.</figcaption></figure><div class="prose"><p>Una quinta puerta conecta con el <a href="10-posets-y-moebius.html">capítulo 10</a>. Un <b>plano</b> o <b>cerrado</b> (<i>flat</i>) es un <span class="math">F\subseteq E</span> al que no se le puede agregar ningún elemento sin subir el rango. Ordenados por inclusión, los cerrados forman un retículo geométrico, y todo retículo geométrico finito sale así. En un grafo, los cerrados corresponden a las particiones de los vértices en bloques conexos; ese retículo es el que usa el teorema de Whitney del capítulo siguiente.</p></div></section>
+<section><h2>Matroides vectoriales y gráficos</h2><div class="prose"><p>Los dos ejemplos de la primera sección son las dos familias más importantes.</p></div><div class="enunciado enunciado-definicion" id="c11-vectorial"><p class="enunciado-t"><b>Definición 11.7</b> <span class="nombre">(matroide vectorial)</span></p><p>Sea <span class="math">A</span> una matriz con entradas en un cuerpo <span class="math">K</span> y columnas indexadas por <span class="math">E</span>. El <b>matroide vectorial</b> (<i>vector matroid</i>) <span class="math">M[A]</span> tiene por independientes los conjuntos de columnas linealmente independientes sobre <span class="math">K</span>. Su rango es <span class="math">r(X)=\operatorname{rango}</span> de las columnas de <span class="math">X</span>.</p></div><div class="enunciado enunciado-proposicion" id="c11-vectorial-es-matroide"><p class="enunciado-t"><b>Proposición 11.8</b> <span class="nombre">(las columnas forman un matroide)</span></p><p><span class="math">M[A]</span> es un matroide.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-vectorial-es-matroide">Proposición 11.8</a></summary><p>(I1) e (I2) son inmediatos: el vacío es independiente y un subconjunto de columnas independientes es independiente. Para (I3), sean <span class="math">I,J</span> independientes con <span class="math">|I|&lt;|J|</span>. Si toda columna de <span class="math">J</span> estuviera en el subespacio generado por <span class="math">I</span>, de dimensión <span class="math">|I|</span>, ese subespacio contendría <span class="math">|J|&gt;|I|</span> vectores independientes, imposible (<a href="https://aaramirez.github.io/mate-algebra-lineal/temario.html" target="_blank" rel="noopener">Álgebra lineal</a>). Entonces alguna <span class="math">x\in J</span> no está en el generado de <span class="math">I</span>; en particular <span class="math">x\notin I</span>, e <span class="math">I\cup\{x\}</span> es independiente. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un ejemplo con dependencias de varios tamaños: sobre <span class="math">\mathbb R</span>, las columnas <span class="math">a=(1,0)</span>, <span class="math">b=(0,1)</span>, <span class="math">c=(1,1)</span> y <span class="math">d=(2,2)</span>. Como <span class="math">c</span> y <span class="math">d</span> son paralelas, <span class="math">\{c,d\}</span> es un circuito de dos elementos; los otros circuitos son <span class="math">\{a,b,c\}</span> y <span class="math">\{a,b,d\}</span>, y hay cinco bases (todos los pares salvo <span class="math">\{c,d\}</span>).</p></div><div class="enunciado enunciado-definicion" id="c11-grafico"><p class="enunciado-t"><b>Definición 11.9</b> <span class="nombre">(matroide gráfico)</span></p><p>Sea <span class="math">G</span> un grafo (se permiten aristas múltiples y lazos) con conjunto de aristas <span class="math">E</span>. El <b>matroide gráfico</b> (<i>graphic matroid</i> o <i>cycle matroid</i>) <span class="math">M(G)</span> tiene por independientes los conjuntos de aristas que no contienen ciclos, es decir, los <b>bosques</b> (<i>forests</i>).</p></div><div class="prose"><p>Los árboles y los árboles generadores están en <a href="https://aaramirez.github.io/matematicas-discretas/10-arboles.html" target="_blank" rel="noopener">Matemáticas discretas</a>; aquí solo hace falta un hecho: un bosque con <span class="math">k</span> aristas sobre <span class="math">n</span> vértices tiene <span class="math">n-k</span> componentes, porque cada arista sin ciclo une dos componentes en una.</p></div><div class="enunciado enunciado-proposicion" id="c11-grafico-es-matroide"><p class="enunciado-t"><b>Proposición 11.10</b> <span class="nombre">(los bosques forman un matroide)</span></p><p><span class="math">M(G)</span> es un matroide. Su rango es <span class="math">r(A)=n-c(A)</span>, donde <span class="math">n</span> es el número de vértices y <span class="math">c(A)</span> el de componentes del subgrafo generador con aristas <span class="math">A</span>. Sus circuitos son los ciclos de <span class="math">G</span> (un lazo es un ciclo de una arista) y, si <span class="math">G</span> es conexo, sus bases son los árboles generadores.</p></div><div class="prose"><p>La idea: un bosque más grande tiene menos componentes, así que alguna de sus aristas une dos componentes del bosque chico.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-grafico-es-matroide">Proposición 11.10</a></summary><p>(I1) e (I2): el vacío no tiene ciclos y quitar aristas no crea ciclos. Para (I3), sean <span class="math">I,J</span> bosques con <span class="math">|I|&lt;|J|</span>. Por el hecho anterior, <span class="math">I</span> tiene <span class="math">n-|I|</span> componentes y <span class="math">J</span> tiene <span class="math">n-|J|&lt;n-|I|</span>. Si cada arista de <span class="math">J</span> tuviera sus dos extremos en una misma componente de <span class="math">I</span>, cada componente de <span class="math">J</span> estaría contenida en una de <span class="math">I</span>, y <span class="math">J</span> tendría al menos tantas componentes como <span class="math">I</span>. Luego hay <span class="math">x\in J</span> cuyos extremos están en componentes distintas de <span class="math">I</span>; esa arista no está en <span class="math">I</span> y no cierra ciclo, así que <span class="math">I\cup\{x\}</span> es un bosque. Un bosque maximal dentro de <span class="math">A</span> es un bosque generador de cada componente de <span class="math">A</span>, con <span class="math">n-c(A)</span> aristas: ese es <span class="math">r(A)</span>. Un dependiente minimal es un conjunto con un ciclo cuyos subconjuntos propios no tienen ciclos: un ciclo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c11-ej-k4"><p class="enunciado-t"><b>Ejemplo 11.11</b> <span class="nombre">(el matroide de K₄)</span></p><p><span class="math">M(K_4)</span> tiene seis elementos y rango <span class="math">3</span>. Sus bases son los <span class="math">4^{4-2}=16</span> árboles generadores de <span class="math">K_4</span> (la fórmula de Cayley del <a href="01-series-formales.html">capítulo 1</a>). Sus circuitos son siete: los cuatro triángulos y los tres ciclos de cuatro aristas. Tiene <span class="math">38</span> independientes: <span class="math">1+6+15+16</span>, el vacío, las seis aristas sueltas, los quince pares (dos aristas nunca forman ciclo) y los dieciséis árboles.</p></div><div class="prose"><p>Todo matroide gráfico es vectorial, y sobre cualquier cuerpo: es lo que mostró el diamante.</p></div><div class="enunciado enunciado-proposicion" id="c11-grafico-es-vectorial"><p class="enunciado-t"><b>Proposición 11.12</b> <span class="nombre">(los grafos son vectoriales)</span></p><p>Sea <span class="math">D</span> la matriz de incidencia orientada de <span class="math">G</span> (cada arista <span class="math">ij</span> que no es lazo da la columna <span class="math">e_i-e_j</span> para una orientación cualquiera, y cada lazo, la columna cero) sobre un cuerpo <span class="math">K</span>. Entonces <span class="math">M(G)=M[D]</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-grafico-es-vectorial">Proposición 11.12</a></summary><p>Si un conjunto de aristas contiene un ciclo, recorriéndolo y sumando cada columna con signo <span class="math">+</span> o <span class="math">-</span> según si la arista se recorre a favor o en contra de su orientación, se obtiene <span class="math">0</span>: las columnas son dependientes. Si es un bosque no vacío, tiene una hoja <span class="math">v</span>, un vértice tocado por una sola arista <span class="math">x</span> del bosque. En una combinación lineal nula, la coordenada <span class="math">v</span> solo recibe aporte de la columna de <span class="math">x</span>, así que su coeficiente es <span class="math">0</span>; se quita <span class="math">x</span> y se repite con el bosque más chico. Todos los coeficientes son cero. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Matroide vectorial: elige vectores en el plano o el espacio y mira los independientes, las bases y los circuitos</h3></div><p class="hint">Elige una configuración o escribe las coordenadas enteras de sus vectores (hasta siete). Toca los vectores para armar un subconjunto: el laboratorio dice si es independiente, base, circuito o dependiente, y lista todas las bases y todos los circuitos del matroide.</p><style>
+[id="11-lab-1"] canvas{max-width:100%;touch-action:manipulation}
+[id="11-lab-1"] .cb11a-vs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 10px}
+[id="11-lab-1"] .cb11a-vs label{display:flex;align-items:center;gap:6px;white-space:nowrap;font:600 .85rem var(--f-mono);color:var(--muted)}
+[id="11-lab-1"] .cb11a-vs input{width:100%;min-width:0;font:500 .9rem var(--f-mono);padding:5px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="11-lab-1"] .cb11a-vs input.mal{border-color:var(--warm)}
+[id="11-lab-1"] .cb11a-sel button{min-width:2.6em;font-family:var(--f-mono)}
+[id="11-lab-1"] .cb11a-t{font:700 .82rem var(--f-display);color:var(--muted);margin:6px 0 3px}
+[id="11-lab-1"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Configuración
+    <select id="cb11a-pre">
+      <option value="par" selected>Plano: a, b, c, d con c y d paralelos</option>
+      <option value="u24">Plano: cuatro vectores en general (U₂,₄)</option>
+      <option value="dia">Espacio: las columnas del diamante</option>
+      <option value="cop">Espacio: tres vectores en un mismo plano</option>
+      <option value="nof">Espacio: el no-Fano sobre ℝ (7 vectores)</option>
+    </select></label>
+</div>
+<div class="cb11a-t">Coordenadas enteras de cada vector (separadas por coma; todos en el plano o todos en el espacio)</div>
+<div class="cb11a-vs" id="cb11a-vs"></div>
+<canvas id="cb11a-cv" role="img" aria-label="Los vectores dibujados desde el origen; los elegidos en color y los demás en gris. En el espacio se usa una perspectiva oblicua con los tres ejes."></canvas>
+<div class="cb11a-t">Toca vectores para armar un subconjunto</div>
+<div class="btns cb11a-sel" id="cb11a-sel" role="group" aria-label="Elegir vectores del subconjunto"></div>
+<div class="btns" role="group" aria-label="Atajos">
+  <button type="button" id="cb11a-nada">Vaciar</button>
+  <button type="button" id="cb11a-base">Siguiente base</button>
+  <button type="button" id="cb11a-circ">Siguiente circuito</button>
+</div>
+<p class="hint">Un subconjunto es independiente si su rango es igual a su tamaño; una base es un independiente con r(E) vectores; un circuito es dependiente pero deja de serlo al quitarle cualquier vector.</p>
+<div class="readout texto" id="cb11a-out" aria-live="polite"></div></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Matroide gráfico: dibuja un grafo y mira cómo los bosques son los independientes y los ciclos los circuitos</h3></div><p class="hint">Toca dos vértices para poner o quitar una arista. Después, en el modo «elegir aristas», toca aristas para armar un subconjunto: el laboratorio dice si es un bosque, su rango <span class="math">n-c(A)</span> y, si es un ciclo, que es un circuito. Abajo, el número de bosques, de árboles generadores y de ciclos.</p><style>
+[id="11-lab-2"] canvas{max-width:100%;touch-action:manipulation;cursor:pointer}
+[id="11-lab-2"] .cb11b-t{font:700 .82rem var(--f-display);color:var(--muted);margin:6px 0 3px}
+[id="11-lab-2"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Grafo de partida
+    <select id="cb11b-pre">
+      <option value="dia" selected>Diamante (4 vértices, 5 aristas)</option>
+      <option value="k4">K₄ (4 vértices, 6 aristas)</option>
+      <option value="c5">Ciclo C₅</option>
+      <option value="casa">Casa (5 vértices, 6 aristas)</option>
+      <option value="k5">K₅ (5 vértices, 10 aristas)</option>
+      <option value="vac">Seis vértices sin aristas</option>
+    </select></label>
+</div>
+<div class="btns" role="group" aria-label="Modo">
+  <button type="button" id="cb11b-m-ed" aria-pressed="false">Editar el grafo</button>
+  <button type="button" id="cb11b-m-el" aria-pressed="true">Elegir aristas</button>
+  <button type="button" id="cb11b-nada">Vaciar la elección</button>
+  <button type="button" id="cb11b-arbol">Siguiente árbol (base)</button>
+  <button type="button" id="cb11b-ciclo">Siguiente ciclo (circuito)</button>
+</div>
+<canvas id="cb11b-cv" role="img" aria-label="Un grafo con vértices numerados en círculo. Las aristas elegidas se dibujan gruesas en azul si forman un bosque y en rojo la parte que forma un ciclo."></canvas>
+<p class="hint" id="cb11b-h">Modo «elegir aristas»: toca una arista para agregarla o quitarla del subconjunto A.</p>
+<div class="readout texto" id="cb11b-out" aria-live="polite"></div></div><figure class="fig fig-comparacion" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="Tabla comparativa de cinco matroides. Columnas: nombre con un dibujo, número de elementos, rango, bases, circuitos y cuerpos sobre los que es representable. U dos cuatro: 4 elementos, rango 2, 6 bases, 4 circuitos, representable sobre cuerpos con al menos 3 elementos. Diamante: 5, rango 3, 8 bases, 3 circuitos, todo cuerpo. M de K cuatro: 6, rango 3, 16 bases, 7 circuitos, todo cuerpo. Plano de Fano: 7, rango 3, 28 bases, 14 circuitos, solo característica 2. No-Fano: 7, rango 3, 29 bases, 17 circuitos, característica distinta de 2.">
+
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">UN PEQUEÑO ZOOLÓGICO DE MATROIDES</text>
+<rect x="20.0" y="40.0" width="720.0" height="36.0" rx="8" class="caja c-red"/>
+<text x="150.0" y="63.0" class="t t-b t-s" text-anchor="middle">matroide</text>
+<text x="300.0" y="63.0" class="t t-b t-s" text-anchor="middle">|E|</text>
+<text x="370.0" y="63.0" class="t t-b t-s" text-anchor="middle">rango</text>
+<text x="450.0" y="63.0" class="t t-b t-s" text-anchor="middle">bases</text>
+<text x="540.0" y="63.0" class="t t-b t-s" text-anchor="middle">circuitos</text>
+<text x="660.0" y="63.0" class="t t-b t-s" text-anchor="middle">representable sobre</text>
+<rect x="20.0" y="84.0" width="720.0" height="62.0" rx="8" class="caja"/>
+<text x="185.0" y="120.0" class="t t-b" text-anchor="middle">U₂,₄</text>
+<text x="300.0" y="120.0" class="t t-mono" text-anchor="middle">4</text>
+<text x="370.0" y="120.0" class="t t-mono" text-anchor="middle">2</text>
+<text x="450.0" y="120.0" class="t t-mono" text-anchor="middle">6</text>
+<text x="540.0" y="120.0" class="t t-mono" text-anchor="middle">4</text>
+<text x="660.0" y="120.0" class="t t-s" text-anchor="middle">|K| ≥ 3</text>
+<line x1="36.0" y1="115.0" x2="104.0" y2="115.0" style="stroke:var(--muted);stroke-width:1.5;fill:none;"/>
+<circle cx="42.0" cy="115.0" r="5" style="fill:var(--accent);"/>
+<circle cx="61.0" cy="115.0" r="5" style="fill:var(--accent);"/>
+<circle cx="80.0" cy="115.0" r="5" style="fill:var(--accent);"/>
+<circle cx="99.0" cy="115.0" r="5" style="fill:var(--accent);"/>
+<rect x="20.0" y="152.0" width="720.0" height="62.0" rx="8" class="caja"/>
+<text x="185.0" y="188.0" class="t t-b" text-anchor="middle">diamante</text>
+<text x="300.0" y="188.0" class="t t-mono" text-anchor="middle">5</text>
+<text x="370.0" y="188.0" class="t t-mono" text-anchor="middle">3</text>
+<text x="450.0" y="188.0" class="t t-mono" text-anchor="middle">8</text>
+<text x="540.0" y="188.0" class="t t-mono" text-anchor="middle">3</text>
+<text x="660.0" y="188.0" class="t t-s" text-anchor="middle">todo cuerpo</text>
+<line x1="40.0" y1="183.0" x2="70.0" y2="161.0" style="stroke:var(--accent);stroke-width:1.6;fill:none;"/>
+<line x1="40.0" y1="183.0" x2="70.0" y2="205.0" style="stroke:var(--accent);stroke-width:1.6;fill:none;"/>
+<line x1="70.0" y1="161.0" x2="70.0" y2="205.0" style="stroke:var(--accent);stroke-width:1.6;fill:none;"/>
+<line x1="70.0" y1="161.0" x2="100.0" y2="183.0" style="stroke:var(--accent);stroke-width:1.6;fill:none;"/>
+<line x1="70.0" y1="205.0" x2="100.0" y2="183.0" style="stroke:var(--accent);stroke-width:1.6;fill:none;"/>
+<circle cx="40.0" cy="183.0" r="4" style="fill:var(--ink);"/>
+<circle cx="70.0" cy="161.0" r="4" style="fill:var(--ink);"/>
+<circle cx="70.0" cy="205.0" r="4" style="fill:var(--ink);"/>
+<circle cx="100.0" cy="183.0" r="4" style="fill:var(--ink);"/>
+<rect x="20.0" y="220.0" width="720.0" height="62.0" rx="8" class="caja"/>
+<text x="185.0" y="256.0" class="t t-b" text-anchor="middle">M(K₄)</text>
+<text x="300.0" y="256.0" class="t t-mono" text-anchor="middle">6</text>
+<text x="370.0" y="256.0" class="t t-mono" text-anchor="middle">3</text>
+<text x="450.0" y="256.0" class="t t-mono" text-anchor="middle">16</text>
+<text x="540.0" y="256.0" class="t t-mono" text-anchor="middle">7</text>
+<text x="660.0" y="256.0" class="t t-s" text-anchor="middle">todo cuerpo</text>
+<line x1="45.0" y1="273.0" x2="95.0" y2="273.0" style="stroke:var(--accent);stroke-width:1.6;fill:none;"/>
+<line x1="45.0" y1="273.0" x2="70.0" y2="227.0" style="stroke:var(--accent);stroke-width:1.6;fill:none;"/>
+<line x1="95.0" y1="273.0" x2="70.0" y2="227.0" style="stroke:var(--accent);stroke-width:1.6;fill:none;"/>
+<line x1="45.0" y1="273.0" x2="70.0" y2="257.0" style="stroke:var(--accent);stroke-width:1.6;fill:none;"/>
+<line x1="95.0" y1="273.0" x2="70.0" y2="257.0" style="stroke:var(--accent);stroke-width:1.6;fill:none;"/>
+<line x1="70.0" y1="227.0" x2="70.0" y2="257.0" style="stroke:var(--accent);stroke-width:1.6;fill:none;"/>
+<circle cx="45.0" cy="273.0" r="4" style="fill:var(--ink);"/>
+<circle cx="95.0" cy="273.0" r="4" style="fill:var(--ink);"/>
+<circle cx="70.0" cy="227.0" r="4" style="fill:var(--ink);"/>
+<circle cx="70.0" cy="257.0" r="4" style="fill:var(--ink);"/>
+<rect x="20.0" y="288.0" width="720.0" height="62.0" rx="8" class="caja"/>
+<text x="185.0" y="324.0" class="t t-b" text-anchor="middle">Fano F₇</text>
+<text x="300.0" y="324.0" class="t t-mono" text-anchor="middle">7</text>
+<text x="370.0" y="324.0" class="t t-mono" text-anchor="middle">3</text>
+<text x="450.0" y="324.0" class="t t-mono" text-anchor="middle">28</text>
+<text x="540.0" y="324.0" class="t t-mono" text-anchor="middle">14</text>
+<text x="660.0" y="324.0" class="t t-s" text-anchor="middle">solo car. 2</text>
+<line x1="70.0" y1="294.0" x2="42.0" y2="343.0" style="stroke:var(--accent);stroke-width:1.4;fill:none;"/>
+<line x1="70.0" y1="294.0" x2="98.0" y2="343.0" style="stroke:var(--accent);stroke-width:1.4;fill:none;"/>
+<line x1="42.0" y1="343.0" x2="98.0" y2="343.0" style="stroke:var(--accent);stroke-width:1.4;fill:none;"/>
+<circle cx="70" cy="327" r="12" style="fill:none;stroke:var(--accent);stroke-width:1.4;"/>
+<circle cx="70.0" cy="294.0" r="3.5" style="fill:var(--ink);"/>
+<circle cx="42.0" cy="343.0" r="3.5" style="fill:var(--ink);"/>
+<circle cx="98.0" cy="343.0" r="3.5" style="fill:var(--ink);"/>
+<circle cx="56.0" cy="318.5" r="3.5" style="fill:var(--ink);"/>
+<circle cx="84.0" cy="318.5" r="3.5" style="fill:var(--ink);"/>
+<circle cx="70.0" cy="343.0" r="3.5" style="fill:var(--ink);"/>
+<circle cx="70.0" cy="327.0" r="3.5" style="fill:var(--ink);"/>
+<rect x="20.0" y="356.0" width="720.0" height="62.0" rx="8" class="caja"/>
+<text x="185.0" y="392.0" class="t t-b" text-anchor="middle">no-Fano F₇⁻</text>
+<text x="300.0" y="392.0" class="t t-mono" text-anchor="middle">7</text>
+<text x="370.0" y="392.0" class="t t-mono" text-anchor="middle">3</text>
+<text x="450.0" y="392.0" class="t t-mono" text-anchor="middle">29</text>
+<text x="540.0" y="392.0" class="t t-mono" text-anchor="middle">17</text>
+<text x="660.0" y="392.0" class="t t-s" text-anchor="middle">car. ≠ 2</text>
+<line x1="70.0" y1="362.0" x2="42.0" y2="411.0" style="stroke:var(--accent);stroke-width:1.4;fill:none;"/>
+<line x1="70.0" y1="362.0" x2="98.0" y2="411.0" style="stroke:var(--accent);stroke-width:1.4;fill:none;"/>
+<line x1="42.0" y1="411.0" x2="98.0" y2="411.0" style="stroke:var(--accent);stroke-width:1.4;fill:none;"/>
+<circle cx="70" cy="395" r="12" style="fill:none;stroke:var(--warm);stroke-width:1.4;stroke-dasharray:3 3;"/>
+<circle cx="70.0" cy="362.0" r="3.5" style="fill:var(--ink);"/>
+<circle cx="42.0" cy="411.0" r="3.5" style="fill:var(--ink);"/>
+<circle cx="98.0" cy="411.0" r="3.5" style="fill:var(--ink);"/>
+<circle cx="56.0" cy="386.5" r="3.5" style="fill:var(--ink);"/>
+<circle cx="84.0" cy="386.5" r="3.5" style="fill:var(--ink);"/>
+<circle cx="70.0" cy="411.0" r="3.5" style="fill:var(--ink);"/>
+<circle cx="70.0" cy="395.0" r="3.5" style="fill:var(--ink);"/>
+</svg></div><figcaption><b>Un pequeño zoológico de matroides.</b> Para <span class="math">U_{2,4}</span>, el diamante, <span class="math">M(K_4)</span>, el plano de Fano y el no-Fano: cuántos elementos tienen, su rango, cuántas bases y cuántos circuitos, y sobre qué cuerpos se dejan representar con vectores.</figcaption></figure><div class="enunciado enunciado-observacion" id="c11-young"><p class="enunciado-t"><b>Observación 11.13</b> <span class="nombre">(matroides y diagramas de Young)</span></p><p>Las bases de <span class="math">U_{k,n}</span> son los subconjuntos <span class="math">S=\{s_1&lt;\dots&lt;s_k\}</span> de <span class="math">\{1,\dots,n\}</span>, y cada uno es un camino en la caja <span class="math">k\times(n-k)</span> del <a href="05-q-analogos.html">capítulo 5</a>: el diagrama de Young con filas <span class="math">\lambda_i=s_{k+1-i}-(k+1-i)</span>. Si se fija <span class="math">T</span> y se toman como bases solo los <span class="math">S</span> que dominan a <span class="math">T</span> coordenada a coordenada (<span class="math">s_i\ge t_i</span>), se obtiene otro matroide, el <b>matroide de Schubert</b> (<i>Schubert matroid</i>): sus bases son los diagramas de la caja que contienen al diagrama de <span class="math">T</span>. Con <span class="math">n=5</span>, <span class="math">k=2</span> y <span class="math">T=\{2,4\}</span> hay cinco bases, <span class="math">\{2,4\},\{2,5\},\{3,4\},\{3,5\},\{4,5\}</span>, y el axioma de intercambio se cumple en todos los pares.</p></div></section>
+<section><h2>El algoritmo voraz es óptimo exactamente en los matroides</h2><div class="prose"><p>Para conectar los <span class="math">n</span> nodos de una red al menor costo, Joseph Kruskal (1956) propuso la receta más ingenua: ordenar los enlaces del más barato al más caro y tomar cada uno salvo que cierre un ciclo. Funciona siempre, y la razón caracteriza a los matroides.</p></div><div class="enunciado enunciado-definicion" id="c11-voraz-def"><p class="enunciado-t"><b>Definición 11.14</b> <span class="nombre">(algoritmo voraz)</span></p><p>Sea <span class="math">(E,\mathcal I)</span> un <b>sistema de independencia</b> (<i>independence system</i>), una familia que cumple (I1) e (I2), y <span class="math">w\colon E\to\mathbb R_{\ge0}</span> un peso. El <b>algoritmo voraz</b> (<i>greedy algorithm</i>) ordena <span class="math">E</span> de mayor a menor peso, empieza con <span class="math">X=\varnothing</span> y recorre los elementos en ese orden: agrega <span class="math">x</span> a <span class="math">X</span> si <span class="math">X\cup\{x\}\in\mathcal I</span>. Devuelve <span class="math">X</span>.</p></div><div class="prose"><p>Para un árbol generador de costo mínimo, se toma <span class="math">w(x)=W-\text{costo}(x)</span> con <span class="math">W</span> mayor que todos los costos: maximizar el peso de una base es minimizar su costo, porque todas las bases tienen el mismo tamaño.</p></div><figure class="fig fig-flujo" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Diagrama de flujo del algoritmo de Kruskal en un grafo de cinco vértices A, B, C, D y E con siete aristas: A C cuesta 2, C E 3, A B 4, B C 5, D E 7, C D 8 y B D 10. A la izquierda, el grafo con el árbol final en azul y las aristas descartadas punteadas. A la derecha, los siete pasos en orden de costo: toma 2, toma 3, toma 4, descarta 5 porque cierra el triángulo A B C, toma 7, descarta 8 porque cierra C D E y descarta 10 porque cierra un ciclo por B, A, C, E, D. El árbol cuesta 2 más 3 más 4 más 7, igual a 16.">
+
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">KRUSKAL: EL VORAZ EN EL MATROIDE GRÁFICO</text>
+<rect x="20.0" y="40.0" width="350.0" height="385.0" rx="10" class="caja"/>
+<line x1="70.0" y1="150.0" x2="170.0" y2="260.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<rect x="107.0" y="194.0" width="26.0" height="20.0" rx="5" class="caja"/>
+<text x="120.0" y="209.0" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<line x1="170.0" y1="260.0" x2="290.0" y2="350.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<rect x="217.0" y="294.0" width="26.0" height="20.0" rx="5" class="caja"/>
+<text x="230.0" y="309.0" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<line x1="70.0" y1="150.0" x2="220.0" y2="80.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<rect x="132.0" y="104.0" width="26.0" height="20.0" rx="5" class="caja"/>
+<text x="145.0" y="119.0" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<line x1="220.0" y1="80.0" x2="170.0" y2="260.0" style="stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 4;"/>
+<rect x="182.0" y="159.0" width="26.0" height="20.0" rx="5" class="caja"/>
+<text x="195.0" y="174.0" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<line x1="330.0" y1="200.0" x2="290.0" y2="350.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<rect x="297.0" y="264.0" width="26.0" height="20.0" rx="5" class="caja"/>
+<text x="310.0" y="279.0" class="t t-s t-b t-mono" text-anchor="middle">7</text>
+<line x1="170.0" y1="260.0" x2="330.0" y2="200.0" style="stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 4;"/>
+<rect x="237.0" y="219.0" width="26.0" height="20.0" rx="5" class="caja"/>
+<text x="250.0" y="234.0" class="t t-s t-b t-mono" text-anchor="middle">8</text>
+<line x1="220.0" y1="80.0" x2="330.0" y2="200.0" style="stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 4;"/>
+<rect x="262.0" y="129.0" width="26.0" height="20.0" rx="5" class="caja"/>
+<text x="275.0" y="144.0" class="t t-s t-b t-mono" text-anchor="middle">10</text>
+<circle cx="70.0" cy="150.0" r="14" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="70.0" y="154.5" class="t t-b t-mono" text-anchor="middle">A</text>
+<circle cx="220.0" cy="80.0" r="14" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="220.0" y="84.5" class="t t-b t-mono" text-anchor="middle">B</text>
+<circle cx="170.0" cy="260.0" r="14" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="170.0" y="264.5" class="t t-b t-mono" text-anchor="middle">C</text>
+<circle cx="330.0" cy="200.0" r="14" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="330.0" y="204.5" class="t t-b t-mono" text-anchor="middle">D</text>
+<circle cx="290.0" cy="350.0" r="14" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="290.0" y="354.5" class="t t-b t-mono" text-anchor="middle">E</text>
+<rect x="390.0" y="48.0" width="350.0" height="38.0" rx="8" class="caja c-enl"/>
+<circle cx="410.0" cy="67.0" r="12" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="410.0" y="71.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<text x="432.0" y="72.0" class="t t-s t-b t-mono" text-anchor="start">costo 2  A–C</text>
+<text x="728.0" y="72.0" class="t t-s" text-anchor="end">toma</text>
+<line x1="410.0" y1="86.0" x2="410.0" y2="94.0" style="stroke:var(--accent);stroke-width:1.4;fill:none;"/>
+<rect x="390.0" y="94.0" width="350.0" height="38.0" rx="8" class="caja c-enl"/>
+<circle cx="410.0" cy="113.0" r="12" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="410.0" y="117.5" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<text x="432.0" y="118.0" class="t t-s t-b t-mono" text-anchor="start">costo 3  C–E</text>
+<text x="728.0" y="118.0" class="t t-s" text-anchor="end">toma</text>
+<line x1="410.0" y1="132.0" x2="410.0" y2="140.0" style="stroke:var(--accent);stroke-width:1.4;fill:none;"/>
+<rect x="390.0" y="140.0" width="350.0" height="38.0" rx="8" class="caja c-enl"/>
+<circle cx="410.0" cy="159.0" r="12" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="410.0" y="163.5" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<text x="432.0" y="164.0" class="t t-s t-b t-mono" text-anchor="start">costo 4  A–B</text>
+<text x="728.0" y="164.0" class="t t-s" text-anchor="end">toma</text>
+<line x1="410.0" y1="178.0" x2="410.0" y2="186.0" style="stroke:var(--accent);stroke-width:1.4;fill:none;"/>
+<rect x="390.0" y="186.0" width="350.0" height="38.0" rx="8" class="caja"/>
+<circle cx="410.0" cy="205.0" r="12" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="410.0" y="209.5" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<text x="432.0" y="210.0" class="t t-s t-b t-mono" text-anchor="start">costo 5  B–C</text>
+<text x="728.0" y="210.0" class="t t-s" text-anchor="end">descarta: cierra A, B, C</text>
+<line x1="410.0" y1="224.0" x2="410.0" y2="232.0" style="stroke:var(--accent);stroke-width:1.4;fill:none;"/>
+<rect x="390.0" y="232.0" width="350.0" height="38.0" rx="8" class="caja c-enl"/>
+<circle cx="410.0" cy="251.0" r="12" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="410.0" y="255.5" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<text x="432.0" y="256.0" class="t t-s t-b t-mono" text-anchor="start">costo 7  D–E</text>
+<text x="728.0" y="256.0" class="t t-s" text-anchor="end">toma</text>
+<line x1="410.0" y1="270.0" x2="410.0" y2="278.0" style="stroke:var(--accent);stroke-width:1.4;fill:none;"/>
+<rect x="390.0" y="278.0" width="350.0" height="38.0" rx="8" class="caja"/>
+<circle cx="410.0" cy="297.0" r="12" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="410.0" y="301.5" class="t t-s t-b t-mono" text-anchor="middle">6</text>
+<text x="432.0" y="302.0" class="t t-s t-b t-mono" text-anchor="start">costo 8  C–D</text>
+<text x="728.0" y="302.0" class="t t-s" text-anchor="end">descarta: cierra C, D, E</text>
+<line x1="410.0" y1="316.0" x2="410.0" y2="324.0" style="stroke:var(--accent);stroke-width:1.4;fill:none;"/>
+<rect x="390.0" y="324.0" width="350.0" height="38.0" rx="8" class="caja"/>
+<circle cx="410.0" cy="343.0" r="12" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="410.0" y="347.5" class="t t-s t-b t-mono" text-anchor="middle">7</text>
+<text x="432.0" y="348.0" class="t t-s t-b t-mono" text-anchor="start">costo 10  B–D</text>
+<text x="728.0" y="348.0" class="t t-s" text-anchor="end">descarta: cierra un ciclo</text>
+<rect x="390.0" y="374.0" width="350.0" height="50.0" rx="8" class="caja c-red"/>
+<text x="565.0" y="404.0" class="t t-b" text-anchor="middle">árbol: 2 + 3 + 4 + 7 = 16</text>
+</svg></div><figcaption><b>Kruskal paso a paso.</b> Un grafo de cinco vértices con siete aristas de costos <span class="math">2,3,4,5,7,8,10</span>. El voraz toma <span class="math">2</span>, <span class="math">3</span> y <span class="math">4</span>, descarta <span class="math">5</span> porque cierra el triángulo <span class="math">A,B,C</span>, toma <span class="math">7</span> y descarta <span class="math">8</span> y <span class="math">10</span>. El árbol cuesta <span class="math">16</span>.</figcaption></figure><div class="enunciado enunciado-teorema" id="c11-voraz"><p class="enunciado-t"><b>Teorema 11.15</b> <span class="nombre">(Rado-Edmonds)</span></p><p>Sea <span class="math">(E,\mathcal I)</span> un sistema de independencia. El algoritmo voraz devuelve un independiente de peso máximo para <b>todo</b> peso <span class="math">w\colon E\to\mathbb R_{\ge0}</span> si y solo si <span class="math">(E,\mathcal I)</span> cumple el axioma de aumento (I3), es decir, si y solo si es un matroide.</p></div><div class="prose"><p>La idea de la ida: se comparan, posición a posición, los elementos que eligió el voraz con los de una solución óptima; si el voraz se quedara atrás en alguna posición, el aumento le daría un elemento mejor que él mismo habría tomado. La idea de la vuelta: si el aumento falla en <span class="math">I</span> y <span class="math">J</span>, un peso que premia un poco más a <span class="math">I</span> engaña al voraz.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-voraz">Teorema 11.15</a></summary><p><b>Si es un matroide, el voraz acierta.</b> El voraz devuelve un independiente maximal, una base <span class="math">G=\{g_1,\dots,g_r\}</span>, numerada en el orden en que la eligió, de modo que <span class="math">w(g_1)\ge\cdots\ge w(g_r)</span>. Sea <span class="math">J</span> un independiente de peso máximo; como los pesos son no negativos, se puede extender a una base sin perder peso, y todas las bases tienen <span class="math">r</span> elementos (<a class="ref" href="#c11-maximales">Proposición 11.3</a>). Escribe <span class="math">J=\{j_1,\dots,j_r\}</span> con <span class="math">w(j_1)\ge\cdots\ge w(j_r)</span>. Basta ver que <span class="math">w(g_i)\ge w(j_i)</span> para cada <span class="math">i</span>. Si no, sea <span class="math">i</span> el primer índice con <span class="math">w(g_i)&lt;w(j_i)</span>. Aplica (I3) a <span class="math">I=\{g_1,\dots,g_{i-1}\}</span> y <span class="math">J_i=\{j_1,\dots,j_i\}</span>: hay <span class="math">j_t\in J_i\setminus I</span> con <span class="math">I\cup\{j_t\}</span> independiente, y <span class="math">w(j_t)\ge w(j_i)&gt;w(g_i)</span>. El voraz examinó <span class="math">j_t</span> antes que <span class="math">g_i</span>. En ese momento su conjunto era un subconjunto <span class="math">I'\subseteq I</span>, e <span class="math">I'\cup\{j_t\}\subseteq I\cup\{j_t\}</span> era independiente por (I2), así que lo habría tomado: <span class="math">j_t\in I</span>, contradicción. Por tanto <span class="math">w(G)\ge w(J)</span>.</p><p><b>Si falla el aumento, hay un peso que engaña al voraz.</b> Sean <span class="math">I,J\in\mathcal I</span> con <span class="math">|I|&lt;|J|</span> tales que <span class="math">I\cup\{x\}\notin\mathcal I</span> para todo <span class="math">x\in J\setminus I</span>. Sea <span class="math">p=|I|</span> y define <span class="math">w(x)=p+2</span> si <span class="math">x\in I</span>, <span class="math">w(x)=p+1</span> si <span class="math">x\in J\setminus I</span> y <span class="math">w(x)=0</span> en otro caso. El voraz toma primero todo <span class="math">I</span> (cada subconjunto de <span class="math">I</span> es independiente), después no puede agregar ningún elemento de <span class="math">J\setminus I</span>, porque ya contiene a <span class="math">I</span>, y lo demás pesa <span class="math">0</span>: su resultado pesa <span class="math">p(p+2)=p^2+2p</span>. Pero <span class="math">J</span> pesa al menos <span class="math">(p+1)|J|\ge(p+1)^2=p^2+2p+1</span>. El voraz no encontró el óptimo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El teorema se atribuye a Richard Rado (1957), David Gale (1968) y Jack Edmonds (1971), que lo usó para fundar la optimización combinatoria sobre matroides. Leído al revés, es una definición: <b>un matroide es una familia hereditaria donde la codicia nunca se arrepiente</b>.</p></div><div class="enunciado enunciado-ejemplo" id="c11-ej-emparejamientos"><p class="enunciado-t"><b>Ejemplo 11.16</b> <span class="nombre">(el voraz que falla)</span></p><p>En el camino <span class="math">p</span>–<span class="math">q</span>–<span class="math">r</span>–<span class="math">s</span>, pon pesos <span class="math">w(qr)=3</span> y <span class="math">w(pq)=w(rs)=2</span>, y busca el emparejamiento más pesado. El voraz toma <span class="math">qr</span> (el más pesado) y ya no puede agregar nada: obtiene <span class="math">3</span>. El emparejamiento <span class="math">\{pq,rs\}</span> pesa <span class="math">4</span>. Es el peso de la demostración con <span class="math">I=\{qr\}</span>, <span class="math">J=\{pq,rs\}</span> y <span class="math">p=1</span>, salvo una escala.</p></div><figure class="fig fig-comparacion" id="11-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Comparación del algoritmo voraz en dos sistemas. Arriba, el matroide gráfico de un triángulo x, y, z con una arista colgante z w, con pesos x y 3, y z 2, x z 2 y z w 1: el voraz toma 3, 2, descarta x z porque cierra el triángulo y toma 1; obtiene 6, igual al óptimo. Abajo, los emparejamientos del camino p, q, r, s con pesos 2, 3 y 2: el voraz toma la arista central de peso 3 y ya no puede agregar nada; obtiene 3, mientras que el óptimo, las dos aristas de los extremos, pesa 4.">
+
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">EL VORAZ QUE ACIERTA Y EL QUE FALLA</text>
+<rect x="20.0" y="40.0" width="720.0" height="168.0" rx="10" class="caja"/>
+<text x="40.0" y="64.0" class="t t-b" text-anchor="start">Bosques (un matroide)</text>
+<line x1="80.0" y1="170.0" x2="170.0" y2="90.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<rect x="114.0" y="119.0" width="22.0" height="20.0" rx="5" class="caja"/>
+<text x="125.0" y="134.0" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<line x1="170.0" y1="90.0" x2="260.0" y2="170.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<rect x="204.0" y="119.0" width="22.0" height="20.0" rx="5" class="caja"/>
+<text x="215.0" y="134.0" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<line x1="80.0" y1="170.0" x2="260.0" y2="170.0" style="stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 4;"/>
+<rect x="159.0" y="159.0" width="22.0" height="20.0" rx="5" class="caja"/>
+<text x="170.0" y="174.0" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<line x1="260.0" y1="170.0" x2="370.0" y2="170.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<rect x="304.0" y="159.0" width="22.0" height="20.0" rx="5" class="caja"/>
+<text x="315.0" y="174.0" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="80.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="80.0" y="174.5" class="t t-b t-mono" text-anchor="middle">x</text>
+<circle cx="170.0" cy="90.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="170.0" y="94.5" class="t t-b t-mono" text-anchor="middle">y</text>
+<circle cx="260.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="260.0" y="174.5" class="t t-b t-mono" text-anchor="middle">z</text>
+<circle cx="370.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="370.0" y="174.5" class="t t-b t-mono" text-anchor="middle">w</text>
+<text x="560.0" y="100.0" class="t t-s t-mono" text-anchor="middle">voraz: 3, 2, (2 cierra ciclo), 1</text>
+<text x="560.0" y="130.0" class="t t-b" text-anchor="middle">voraz = 6</text>
+<text x="560.0" y="156.0" class="t t-b k-enl" text-anchor="middle">óptimo = 6 ✓</text>
+<rect x="20.0" y="220.0" width="720.0" height="168.0" rx="10" class="caja"/>
+<text x="40.0" y="244.0" class="t t-b" text-anchor="start">Emparejamientos (no es matroide)</text>
+<line x1="80.0" y1="320.0" x2="180.0" y2="320.0" style="stroke:var(--muted);stroke-width:1.8;fill:none;stroke-dasharray:5 4;"/>
+<rect x="119.0" y="290.0" width="22.0" height="20.0" rx="5" class="caja"/>
+<text x="130.0" y="304.0" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<line x1="180.0" y1="320.0" x2="280.0" y2="320.0" style="stroke:var(--warm);stroke-width:4;fill:none;"/>
+<rect x="219.0" y="290.0" width="22.0" height="20.0" rx="5" class="caja"/>
+<text x="230.0" y="304.0" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<line x1="280.0" y1="320.0" x2="380.0" y2="320.0" style="stroke:var(--muted);stroke-width:1.8;fill:none;stroke-dasharray:5 4;"/>
+<rect x="319.0" y="290.0" width="22.0" height="20.0" rx="5" class="caja"/>
+<text x="330.0" y="304.0" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="80.0" cy="320.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="80.0" y="324.5" class="t t-b t-mono" text-anchor="middle">p</text>
+<circle cx="180.0" cy="320.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="180.0" y="324.5" class="t t-b t-mono" text-anchor="middle">q</text>
+<circle cx="280.0" cy="320.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="280.0" y="324.5" class="t t-b t-mono" text-anchor="middle">r</text>
+<circle cx="380.0" cy="320.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="380.0" y="324.5" class="t t-b t-mono" text-anchor="middle">s</text>
+<text x="560.0" y="286.0" class="t t-s" text-anchor="middle">voraz: toma 3 y se bloquea</text>
+<text x="560.0" y="314.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">voraz = 3</text>
+<text x="560.0" y="340.0" class="t t-b" text-anchor="middle">óptimo = 2 + 2 = 4</text>
+<text x="560.0" y="364.0" class="t t-s t-mono t-m" text-anchor="middle">{pq, rs}</text>
+</svg></div><figcaption><b>El voraz que acierta y el que falla.</b> Arriba, en el matroide gráfico, el voraz llega al bosque de peso máximo. Abajo, en los emparejamientos del camino, toma la arista central de peso <span class="math">3</span> y se queda sin opciones, mientras que las dos de los extremos suman <span class="math">4</span>.</figcaption></figure><div class="lab" id="11-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El voraz que acierta y el que falla: compara el algoritmo voraz en un matroide y en un sistema que no lo es, con el contraejemplo</h3></div><p class="hint">Elige los pesos (al azar, con una semilla, o el contraejemplo) y avanza el voraz paso a paso sobre el mismo grafo con dos reglas: bosques (un matroide) y emparejamientos (no lo es). El laboratorio compara cada resultado con el óptimo calculado por fuerza bruta.</p><style>
+[id="11-lab-3"] canvas{max-width:100%}
+[id="11-lab-3"] .cb11c-sem{display:flex;align-items:center;gap:8px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="11-lab-3"] .readout .big{display:block}
+</style>
+<div class="btns" role="group" aria-label="Pesos">
+  <button type="button" id="cb11c-azar">Pesos al azar</button>
+  <span class="cb11c-sem">semilla <b id="cb11c-s">1</b></span>
+  <button type="button" id="cb11c-contra">El contraejemplo</button>
+</div>
+<div class="btns" role="group" aria-label="Avance del algoritmo">
+  <button type="button" id="cb11c-ini">Reiniciar</button>
+  <button type="button" class="primary" id="cb11c-paso">Paso</button>
+  <button type="button" id="cb11c-todo">Hasta el final</button>
+</div>
+<canvas id="cb11c-cv" role="img" aria-label="El mismo grafo de seis vértices dos veces, con el peso de cada arista. En el de la izquierda (o de arriba) el voraz arma un bosque; en el otro, un emparejamiento. Las aristas tomadas van gruesas en azul, las descartadas punteadas en rojo y la arista que se está considerando, marcada."></canvas>
+<p class="hint">Las dos reglas recorren las aristas en el mismo orden, de mayor a menor peso. Los bosques forman un matroide; los emparejamientos, no.</p>
+<div class="readout texto" id="cb11c-out" aria-live="polite"></div></div></section>
+<section><h2>El matroide dual y la dualidad de grafos planos</h2><div class="prose"><p>Si <span class="math">B</span> es una base de un matroide, ¿qué estructura tienen los complementos <span class="math">E\setminus B</span>? En un grafo plano la respuesta es visible: el complemento de un árbol generador es un árbol del grafo dual.</p></div><div class="enunciado enunciado-teorema" id="c11-dual"><p class="enunciado-t"><b>Teorema 11.17</b> <span class="nombre">(el matroide dual)</span></p><p>Si <span class="math">\mathcal B</span> es la familia de bases de un matroide <span class="math">M</span> sobre <span class="math">E</span>, la familia <span class="math">\mathcal B^*=\{E\setminus B: B\in\mathcal B\}</span> es la familia de bases de un matroide <span class="math">M^*</span>, el <b>dual</b> (<i>dual matroid</i>) de <span class="math">M</span>. Su rango es</p><div class="math-display" id="eq:c11-rango-dual">r^*(A)=|A|-r(E)+r(E\setminus A),\tag{11.1}</div><p>y <span class="math">(M^*)^*=M</span>.</p></div><div class="prose"><p>La idea: el intercambio entre complementos es el intercambio entre bases leído al revés, y el circuito fundamental dice qué elemento sale.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-dual">Teorema 11.17</a></summary><p>Por <a class="ref" href="#c11-criptomorfismo">Teorema 11.6</a> basta comprobar (B1) y (B2) para <span class="math">\mathcal B^*</span>. (B1) es claro. Para (B2), sean <span class="math">B_1^*=E\setminus B_1</span>, <span class="math">B_2^*=E\setminus B_2</span> y <span class="math">x\in B_1^*\setminus B_2^*</span>, es decir, <span class="math">x\in B_2\setminus B_1</span>. Hay que hallar <span class="math">y\in B_2^*\setminus B_1^*=B_1\setminus B_2</span> tal que <span class="math">(B_1^*\setminus\{x\})\cup\{y\}</span> sea complemento de una base, o sea, tal que <span class="math">(B_1\cup\{x\})\setminus\{y\}</span> sea base. Como <span class="math">B_1</span> es base, <span class="math">B_1\cup\{x\}</span> es dependiente y contiene el circuito fundamental <span class="math">C=C(x,B_1)</span> (<a class="ref" href="#c11-circuito-fundamental">Corolario 11.5</a>). <span class="math">C</span> no cabe en la base <span class="math">B_2</span>, así que tiene un elemento <span class="math">y\notin B_2</span>; como <span class="math">x\in B_2</span>, <span class="math">y\neq x</span>, e <span class="math">y\in B_1\setminus B_2</span>. Al quitar <span class="math">y</span> se rompe el único circuito de <span class="math">B_1\cup\{x\}</span>, así que <span class="math">(B_1\cup\{x\})\setminus\{y\}</span> es independiente y tiene <span class="math">r(E)</span> elementos: es base.</p><p>Para el rango, <span class="math">r^*(A)</span> es el máximo de <span class="math">|A\cap(E\setminus B)|=|A|-|A\cap B|</span> sobre las bases <span class="math">B</span>, así que hay que minimizar <span class="math">|A\cap B|</span>. Un independiente maximal <span class="math">I</span> de <span class="math">E\setminus A</span> tiene <span class="math">r(E\setminus A)</span> elementos y se extiende a una base <span class="math">B</span> agregando solo elementos de <span class="math">A</span>, porque ningún elemento de <span class="math">E\setminus A</span> se le puede agregar. Esa base tiene <span class="math">|A\cap B|=r(E)-r(E\setminus A)</span>, y ninguna base tiene menos, porque <span class="math">B\cap(E\setminus A)</span> es independiente y tiene a lo sumo <span class="math">r(E\setminus A)</span> elementos. Finalmente, <span class="math">E\setminus(E\setminus B)=B</span> da <span class="math">(M^*)^*=M</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Los circuitos de <span class="math">M^*</span> se llaman <b>cocircuitos</b> (<i>cocircuits</i>) de <span class="math">M</span>: son los conjuntos minimales que cortan a todas las bases. En un grafo conexo, son los <b>cortes minimales</b> (<i>bonds</i>), los conjuntos minimales de aristas cuya eliminación desconecta el grafo. Los lazos de <span class="math">M^*</span> son los colazos de <span class="math">M</span>: en un grafo, los puentes. El dual de <span class="math">U_{k,n}</span> es <span class="math">U_{n-k,n}</span>, porque los complementos de los <span class="math">k</span>-subconjuntos son los <span class="math">(n-k)</span>-subconjuntos.</p><p>Un grafo <b>plano</b> (<i>plane graph</i>) es un grafo dibujado en el plano sin cruces; la planaridad está en <a href="https://aaramirez.github.io/matematicas-discretas/11-coloracion-y-planaridad.html" target="_blank" rel="noopener">Matemáticas discretas</a>. Su <b>dual geométrico</b> <span class="math">G^*</span> tiene un vértice por cada cara de <span class="math">G</span> (incluida la exterior) y, por cada arista <span class="math">x</span> de <span class="math">G</span>, una arista <span class="math">x^*</span> que une las dos caras que <span class="math">x</span> separa.</p></div><div class="enunciado enunciado-teorema" id="c11-whitney-plano"><p class="enunciado-t"><b>Teorema 11.18</b> <span class="nombre">(el dual de un grafo plano)</span></p><p>Si <span class="math">G</span> es un grafo plano conexo y <span class="math">G^*</span> su dual geométrico, entonces <span class="math">M(G^*)=M(G)^*</span>: un conjunto <span class="math">T</span> de aristas es un árbol generador de <span class="math">G</span> si y solo si <span class="math">\{x^*: x\notin T\}</span> es un árbol generador de <span class="math">G^*</span>. Los ciclos de <span class="math">G</span> corresponden a los cortes minimales de <span class="math">G^*</span>.</p></div><div class="prose"><p>La razón geométrica es el teorema de la curva de Jordan: un ciclo de <span class="math">G</span> es una curva cerrada que separa las caras de adentro de las de afuera, y las aristas duales que lo cruzan son exactamente las que hay que cortar para separar esas dos regiones de <span class="math">G^*</span>. Whitney probó en esos mismos años el recíproco: un grafo es plano si y solo si el dual de su matroide es también gráfico. Por ejemplo, <span class="math">K_4</span> es su propio dual: sus cuatro caras forman otro <span class="math">K_4</span>, y sus <span class="math">16</span> árboles se corresponden uno a uno con los <span class="math">16</span> del dual.</p></div><figure class="fig fig-esquema" id="11-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="El diamante y su dual geométrico. El diamante tiene vértices 1 a la izquierda, 2 arriba, 3 abajo y 4 a la derecha, y aristas a, b, c, d, e en trazo continuo. Su dual, en trazo punteado, tiene un vértice por cara: f uno dentro del triángulo 1 2 3, f dos dentro del triángulo 2 3 4 y f cero, la cara exterior, a la izquierda. Cada arista dual cruza su arista. El árbol T igual a a, c, d está en azul; las aristas duales de las que no están en T, b estrella y e estrella, están en rojo y forman un árbol del dual que une f cero, f uno y f dos.">
+
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">ÁRBOLES Y COÁRBOLES EN UN GRAFO PLANO</text>
+<line x1="170.0" y1="210.0" x2="300.0" y2="90.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<line x1="170.0" y1="210.0" x2="300.0" y2="330.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="300.0" y1="90.0" x2="300.0" y2="330.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<line x1="300.0" y1="90.0" x2="430.0" y2="210.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<line x1="300.0" y1="330.0" x2="430.0" y2="210.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<text x="194.0" y="166.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">a</text>
+<text x="194.0" y="262.0" class="t t-b t-mono" text-anchor="middle">b</text>
+<text x="312.0" y="262.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">c</text>
+<text x="406.0" y="166.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">d</text>
+<text x="406.0" y="262.0" class="t t-b t-mono" text-anchor="middle">e</text>
+<path d="M255 210 Q 200 120 233.0 142.0 Q 160 60 60 210" style="stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 5;"/>
+<path d="M255 210 Q 200 300 233.0 278.0 Q 160 360 60 210" style="stroke:var(--warm);stroke-width:3;fill:none;stroke-dasharray:7 4;"/>
+<path d="M255 210 L 350 210" style="stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 5;"/>
+<path d="M350 210 Q 380 160 375.0 140.0 Q 420 40 300 36 Q 120 30 60 210" style="stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:5 5;"/>
+<path d="M350 210 Q 380 260 375.0 280.0 Q 420 380 300 386 Q 120 392 60 210" style="stroke:var(--warm);stroke-width:3;fill:none;stroke-dasharray:7 4;"/>
+<circle cx="170.0" cy="210.0" r="13" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="170.0" y="214.5" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="300.0" cy="90.0" r="13" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="300.0" y="94.5" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="300.0" cy="330.0" r="13" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="300.0" y="334.5" class="t t-b t-mono" text-anchor="middle">3</text>
+<circle cx="430.0" cy="210.0" r="13" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="430.0" y="214.5" class="t t-b t-mono" text-anchor="middle">4</text>
+<circle cx="255.0" cy="210.0" r="13" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2;"/>
+<text x="255.0" y="214.5" class="t t-s t-b t-mono" text-anchor="middle">f1</text>
+<circle cx="350.0" cy="210.0" r="13" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2;"/>
+<text x="350.0" y="214.5" class="t t-s t-b t-mono" text-anchor="middle">f2</text>
+<circle cx="60.0" cy="210.0" r="13" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2;"/>
+<text x="60.0" y="214.5" class="t t-s t-b t-mono" text-anchor="middle">f0</text>
+<text x="136.0" y="108.0" class="t t-s t-mono t-m" text-anchor="middle">a*</text>
+<text x="136.0" y="322.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">b*</text>
+<text x="404.0" y="58.0" class="t t-s t-mono t-m" text-anchor="middle">d*</text>
+<text x="404.0" y="372.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">e*</text>
+<text x="326.0" y="203.0" class="t t-s t-mono t-m" text-anchor="middle">c*</text>
+<rect x="500.0" y="90.0" width="240.0" height="250.0" rx="10" class="caja"/>
+<text x="620.0" y="118.0" class="t t-b k-red" text-anchor="middle">T = {a, c, d}</text>
+<text x="620.0" y="140.0" class="t t-s" text-anchor="middle">árbol generador de G</text>
+<text x="620.0" y="182.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">E ∖ T = {b, e}</text>
+<text x="620.0" y="204.0" class="t t-s" text-anchor="middle">{b*, e*}: árbol del dual</text>
+<text x="620.0" y="224.0" class="t t-s t-m" text-anchor="middle">(une f0, f1 y f2)</text>
+<line x1="520.0" y1="248.0" x2="720.0" y2="248.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="620.0" y="274.0" class="t t-s" text-anchor="middle">8 árboles en G</text>
+<text x="620.0" y="296.0" class="t t-s" text-anchor="middle">8 árboles en G*</text>
+<text x="620.0" y="320.0" class="t t-b t-mono" text-anchor="middle">M(G*) = M(G)*</text>
+</svg></div><figcaption><b>Árboles y coárboles.</b> El diamante (trazo continuo) y su dual (trazo punteado, con un vértice por cada cara: dos triángulos interiores y la cara exterior). Las aristas de un árbol generador del diamante, en color; las aristas duales de las que <b>no</b> están en el árbol forman un árbol generador del dual.</figcaption></figure><div class="lab" id="11-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El dual de un grafo plano: dibuja un grafo plano y su dual, y mira cómo los árboles de uno son complementos de los del otro</h3></div><p class="hint">Elige un grafo plano y toca sus aristas para armar un conjunto <span class="math">T</span>. El laboratorio dibuja el dual y resalta las aristas duales de <span class="math">E\setminus T</span>, y comprueba si <span class="math">T</span> es árbol de <span class="math">G</span> y si su complemento es árbol de <span class="math">G^*</span>. Con «siguiente árbol» recorres todos los árboles generadores.</p><style>
+[id="11-lab-4"] canvas{max-width:100%;touch-action:manipulation;cursor:pointer}
+[id="11-lab-4"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Grafo plano
+    <select id="cb11d-pre">
+      <option value="dia" selected>Diamante (5 aristas, 3 caras)</option>
+      <option value="k4">K₄ (6 aristas, 4 caras): es su propio dual</option>
+      <option value="casa">Casa (6 aristas, 3 caras)</option>
+    </select></label>
+</div>
+<div class="btns" role="group" aria-label="Acciones">
+  <button type="button" class="primary" id="cb11d-sig">Siguiente árbol</button>
+  <button type="button" id="cb11d-nada">Vaciar T</button>
+  <label style="display:flex;align-items:center;gap:6px;font:600 .85rem var(--f-display)"><input type="checkbox" id="cb11d-dual" checked> Mostrar el dual</label>
+</div>
+<canvas id="cb11d-cv" role="img" aria-label="Un grafo plano con vértices numerados y aristas con letra; encima, su dual con un vértice por cara (f0 es la cara exterior) y una arista punteada que cruza cada arista. Las aristas de T van en azul y las aristas duales del complemento de T, en rojo."></canvas>
+<p class="hint">Toca una arista del grafo (trazo continuo) para agregarla o quitarla de T. Las aristas duales en rojo son las que cruzan las aristas que no están en T.</p>
+<div class="readout texto" id="cb11d-out" aria-live="polite"></div></div></section>
+<section><h2>Menores: borrar y contraer</h2><div class="prose"><p>En un grafo se puede <b>borrar</b> una arista (quitarla) o <b>contraerla</b> (pegar sus extremos en un solo vértice). Las dos operaciones existen en todo matroide.</p></div><div class="enunciado enunciado-definicion" id="c11-menores"><p class="enunciado-t"><b>Definición 11.19</b> <span class="nombre">(borrado, contracción y menores)</span></p><p>Sea <span class="math">M=(E,\mathcal I)</span> y <span class="math">e\in E</span>. El <b>borrado</b> (<i>deletion</i>) <span class="math">M\setminus e</span> es el matroide sobre <span class="math">E\setminus\{e\}</span> cuyos independientes son los de <span class="math">M</span> que no contienen a <span class="math">e</span>. Si <span class="math">e</span> no es un lazo, la <b>contracción</b> (<i>contraction</i>) <span class="math">M/e</span> es el matroide sobre <span class="math">E\setminus\{e\}</span> cuyos independientes son los <span class="math">I</span> con <span class="math">I\cup\{e\}\in\mathcal I</span>; si <span class="math">e</span> es un lazo, <span class="math">M/e=M\setminus e</span>. Un <b>menor</b> (<i>minor</i>) de <span class="math">M</span> es un matroide que se obtiene con una sucesión de borrados y contracciones.</p></div><div class="prose"><p>Los rangos son <span class="math">r_{M\setminus e}(A)=r(A)</span> y <span class="math">r_{M/e}(A)=r(A\cup\{e\})-r(\{e\})</span>. Para un grafo, <span class="math">M(G)\setminus e=M(G\setminus e)</span> y <span class="math">M(G)/e=M(G/e)</span>: un bosque de <span class="math">G/e</span> es, al despegar el vértice, un bosque de <span class="math">G</span> que sigue siéndolo con <span class="math">e</span>. Contraer una arista paralela a otra convierte a la otra en lazo, igual que en el matroide. Además, el orden no importa: borrar <span class="math">e</span> y contraer <span class="math">f</span> da lo mismo en cualquier orden, así que un menor se escribe <span class="math">M\setminus X/Y</span>.</p></div><div class="enunciado enunciado-proposicion" id="c11-menores-duales"><p class="enunciado-t"><b>Proposición 11.20</b> <span class="nombre">(borrar y contraer son duales)</span></p><p><span class="math">(M\setminus e)^*=M^*/e</span> y <span class="math">(M/e)^*=M^*\setminus e</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-menores-duales">Proposición 11.20</a></summary><p>Supón primero que <span class="math">e</span> no es un colazo de <span class="math">M</span>. Las bases de <span class="math">M\setminus e</span> son las bases de <span class="math">M</span> que no contienen a <span class="math">e</span>, y sus complementos en <span class="math">E\setminus\{e\}</span> son los conjuntos <span class="math">(E\setminus B)\setminus\{e\}</span> con <span class="math">e\in E\setminus B</span>, es decir, las bases de <span class="math">M^*</span> que contienen a <span class="math">e</span>, sin <span class="math">e</span>. Como <span class="math">e</span> no es un lazo de <span class="math">M^*</span>, esas son exactamente las bases de <span class="math">M^*/e</span>. Si <span class="math">e</span> es colazo de <span class="math">M</span>, es lazo de <span class="math">M^*</span>, y las dos familias son las bases de <span class="math">M</span> sin <span class="math">e</span>, complementadas. La segunda igualdad sale de aplicar la primera a <span class="math">M^*</span> y dualizar, usando <span class="math">(M^*)^*=M</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="11-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Borrar y contraer la arista c del diamante. Al centro, el diamante con la arista c igual a dos tres marcada en rojo: rango 3 y 8 bases. A la izquierda, G menos c, el ciclo de cuatro aristas a, b, d, e: rango 3 y 4 bases. A la derecha, G contraída por c: los vértices 2 y 3 se funden en uno, y quedan dos pares de aristas paralelas, a con b y d con e: rango 2 y 4 bases. Abajo: 8 igual a 4 más 4, las bases que no contienen a c más las que la contienen.">
+<defs><marker id="m11-d8-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">BORRAR Y CONTRAER UNA ARISTA</text>
+<rect x="270.0" y="40.0" width="220.0" height="270.0" rx="10" class="caja c-red"/>
+<text x="380.0" y="64.0" class="t t-b" text-anchor="middle">G (diamante)</text>
+<line x1="300.0" y1="170.0" x2="380.0" y2="100.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<text x="331.4" y="129.2" class="t t-b t-mono" text-anchor="middle">a</text>
+<line x1="300.0" y1="170.0" x2="380.0" y2="240.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<text x="348.6" y="199.2" class="t t-b t-mono" text-anchor="middle">b</text>
+<line x1="380.0" y1="100.0" x2="380.0" y2="240.0" style="stroke:var(--warm);stroke-width:4;fill:none;"/>
+<text x="368.0" y="174.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">c</text>
+<line x1="380.0" y1="100.0" x2="460.0" y2="170.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<text x="428.6" y="129.2" class="t t-b t-mono" text-anchor="middle">d</text>
+<line x1="380.0" y1="240.0" x2="460.0" y2="170.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<text x="411.4" y="199.2" class="t t-b t-mono" text-anchor="middle">e</text>
+<circle cx="300.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="300.0" y="174.5" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="380.0" cy="100.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="380.0" y="104.5" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="380.0" cy="240.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="380.0" y="244.5" class="t t-b t-mono" text-anchor="middle">3</text>
+<circle cx="460.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="460.0" y="174.5" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="380.0" y="272.0" class="t t-s t-b" text-anchor="middle">rango 3 · 8 bases</text>
+<rect x="20.0" y="40.0" width="220.0" height="270.0" rx="10" class="caja"/>
+<text x="130.0" y="64.0" class="t t-b" text-anchor="middle">G ∖ c (borrar)</text>
+<line x1="50.0" y1="170.0" x2="130.0" y2="100.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="50.0" y1="170.0" x2="130.0" y2="240.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="130.0" y1="100.0" x2="210.0" y2="170.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="130.0" y1="240.0" x2="210.0" y2="170.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<circle cx="50.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="50.0" y="174.5" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="130.0" cy="100.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="130.0" y="104.5" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="130.0" cy="240.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="130.0" y="244.5" class="t t-b t-mono" text-anchor="middle">3</text>
+<circle cx="210.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="210.0" y="174.5" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="130.0" y="272.0" class="t t-s t-b" text-anchor="middle">rango 3 · 4 bases</text>
+<text x="130.0" y="294.0" class="t t-s t-m" text-anchor="middle">un ciclo de 4 aristas</text>
+<rect x="520.0" y="40.0" width="220.0" height="270.0" rx="10" class="caja"/>
+<text x="630.0" y="64.0" class="t t-b" text-anchor="middle">G / c (contraer)</text>
+<path d="M560 170 Q 595 130 630 170" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<path d="M560 170 Q 595 210 630 170" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<path d="M630 170 Q 665 130 700 170" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<path d="M630 170 Q 665 210 700 170" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<text x="595.0" y="140.0" class="t t-b t-mono" text-anchor="middle">a</text>
+<text x="595.0" y="212.0" class="t t-b t-mono" text-anchor="middle">b</text>
+<text x="665.0" y="140.0" class="t t-b t-mono" text-anchor="middle">d</text>
+<text x="665.0" y="212.0" class="t t-b t-mono" text-anchor="middle">e</text>
+<circle cx="560.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="560.0" y="174.5" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="630.0" cy="170.0" r="15" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2;"/>
+<text x="630.0" y="174.0" class="t t-s t-b t-mono" text-anchor="middle">23</text>
+<circle cx="700.0" cy="170.0" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="700.0" y="174.5" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="630.0" y="272.0" class="t t-s t-b" text-anchor="middle">rango 2 · 4 bases</text>
+<text x="630.0" y="294.0" class="t t-s t-m" text-anchor="middle">2 · 2 = 4</text>
+<line x1="268.0" y1="170.0" x2="244.0" y2="170.0" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m11-d8-accent)"/>
+<line x1="492.0" y1="170.0" x2="516.0" y2="170.0" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m11-d8-accent)"/>
+<rect x="20.0" y="326.0" width="720.0" height="56.0" rx="10" class="caja c-enl"/>
+<text x="380.0" y="350.0" class="t t-b" text-anchor="middle">b(G) = b(G ∖ c) + b(G / c):   8 = 4 + 4</text>
+<text x="380.0" y="370.0" class="t t-s" text-anchor="middle">bases sin c  +  bases con c</text>
+</svg></div><figcaption><b>Borrar y contraer en el diamante.</b> Al centro, el diamante con la arista <span class="math">c=23</span> marcada. A la izquierda, <span class="math">G\setminus c</span>, el ciclo de cuatro aristas. A la derecha, <span class="math">G/c</span>, donde los vértices <span class="math">2</span> y <span class="math">3</span> se funden y las aristas <span class="math">a,b</span> (y también <span class="math">d,e</span>) quedan paralelas. Debajo, el rango y el número de bases de cada uno: <span class="math">8=4+4</span>.</figcaption></figure><div class="prose"><p>El número de bases cumple la recurrencia que se ve en la figura: si <span class="math">e</span> no es lazo ni colazo, <span class="math">b(M)=b(M\setminus e)+b(M/e)</span>, porque cada base contiene a <span class="math">e</span> o no la contiene. Esa recurrencia, y todas las que se le parecen, son el tema del <a href="12-polinomios-de-grafos.html">capítulo 12</a>: el polinomio de Tutte las reúne a todas.</p><p>Los menores también clasifican. Así como un grafo es plano si y solo si no tiene a <span class="math">K_5</span> ni a <span class="math">K_{3,3}</span> como menores (el teorema de Wagner), muchas clases de matroides cerradas por menores se describen por sus <b>menores excluidos</b> (<i>excluded minors</i>).</p></div><div class="enunciado enunciado-teorema" id="c11-tutte-menores"><p class="enunciado-t"><b>Teorema 11.21</b> <span class="nombre">(menores excluidos de Tutte)</span></p><p>Un matroide es <b>binario</b> (representable sobre <span class="math">\mathbb F_2</span>) si y solo si no tiene a <span class="math">U_{2,4}</span> como menor. Es <b>regular</b> (representable sobre todo cuerpo) si y solo si no tiene como menores a <span class="math">U_{2,4}</span>, al plano de Fano <span class="math">F_7</span> ni a su dual <span class="math">F_7^*</span>. Es gráfico si y solo si no tiene como menores a <span class="math">U_{2,4}</span>, <span class="math">F_7</span>, <span class="math">F_7^*</span>, <span class="math">M(K_5)^*</span> ni <span class="math">M(K_{3,3})^*</span>.</p></div><div class="prose"><p>Los tres resultados son de W. T. Tutte (1958 y 1959) y se enuncian sin demostración: sus pruebas ocupan artículos enteros.</p></div><figure class="fig fig-mapa" id="11-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Mapa de las clases de matroides como rectángulos anidados. El más grande son todos los matroides, con el de Vámos como ejemplo no representable. Dentro, los representables sobre algún cuerpo, con U dos cuatro y el no-Fano. Dentro, los binarios, que son los que no tienen el menor U dos cuatro, con Fano y su dual. Dentro, los regulares, sin U dos cuatro, F siete ni F siete estrella, con los duales de M de K cinco y de M de K tres tres. Y dentro de todos, los gráficos, sin además esos dos duales, con el diamante, M de K cuatro y M de K cinco.">
+
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">LAS CLASES DE MATROIDES Y SUS MENORES EXCLUIDOS</text>
+<rect x="20.0" y="40.0" width="720.0" height="390.0" rx="12" class="caja"/>
+<rect x="150.0" y="80.0" width="580.0" height="340.0" rx="12" class="caja c-red"/>
+<rect x="280.0" y="120.0" width="440.0" height="290.0" rx="12" class="caja c-enl"/>
+<rect x="410.0" y="170.0" width="300.0" height="230.0" rx="12" class="caja c-tra"/>
+<rect x="540.0" y="230.0" width="160.0" height="160.0" rx="12" class="caja c-apl"/>
+<text x="28.0" y="62.0" class="t t-b t-s" text-anchor="start">Todos los matroides</text>
+<text x="28.0" y="104.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--accent)">Vámos</text>
+<text x="28.0" y="122.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--accent)">(8 elementos)</text>
+<text x="158.0" y="102.0" class="t t-b t-s" text-anchor="start">Representables</text>
+<text x="158.0" y="120.0" class="t t-xs t-m" text-anchor="start">(sobre algún cuerpo)</text>
+<text x="158.0" y="144.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--accent)">U₂,₄</text>
+<text x="158.0" y="162.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--accent)">no-Fano F₇⁻</text>
+<text x="288.0" y="142.0" class="t t-b t-s" text-anchor="start">Binarios</text>
+<text x="288.0" y="160.0" class="t t-xs t-m" text-anchor="start">(sobre F₂)</text>
+<text x="288.0" y="178.0" class="t t-xs" text-anchor="start">sin menor U₂,₄</text>
+<text x="288.0" y="202.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--accent)">F₇</text>
+<text x="288.0" y="220.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--accent)">F₇*</text>
+<text x="418.0" y="192.0" class="t t-b t-s" text-anchor="start">Regulares</text>
+<text x="418.0" y="210.0" class="t t-xs t-m" text-anchor="start">(todo cuerpo)</text>
+<text x="418.0" y="228.0" class="t t-xs" text-anchor="start">sin U₂,₄, F₇, F₇*</text>
+<text x="418.0" y="252.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--accent)">M(K₅)*</text>
+<text x="418.0" y="270.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--accent)">M(K₃,₃)*</text>
+<text x="548.0" y="252.0" class="t t-b t-s" text-anchor="start">Gráficos</text>
+<text x="548.0" y="288.0" class="t t-xs" text-anchor="start">+ sin M(K₅)*, M(K₃,₃)*</text>
+<text x="548.0" y="312.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--accent)">diamante</text>
+<text x="548.0" y="330.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--accent)">M(K₄)</text>
+<text x="548.0" y="348.0" class="t t-s t-mono" text-anchor="start" style="fill:var(--accent)">M(K₅)</text>
+</svg></div><figcaption><b>Las clases de matroides, una dentro de otra.</b> Gráficos dentro de regulares, regulares dentro de binarios y de representables, con los menores excluidos que marcan cada frontera: <span class="math">U_{2,4}</span> separa los binarios, <span class="math">F_7</span> y <span class="math">F_7^*</span> los regulares, <span class="math">M(K_5)^*</span> y <span class="math">M(K_{3,3})^*</span> los gráficos.</figcaption></figure></section>
+<section><h2>Matroides representables y el de Fano</h2><div class="enunciado enunciado-definicion" id="c11-representable"><p class="enunciado-t"><b>Definición 11.22</b> <span class="nombre">(matroide representable)</span></p><p>Un matroide <span class="math">M</span> es <b>representable</b> (<i>representable</i>) sobre un cuerpo <span class="math">K</span> si existe una matriz <span class="math">A</span> sobre <span class="math">K</span> con <span class="math">M\cong M[A]</span>. Si <span class="math">K=\mathbb F_2</span> se dice <b>binario</b> (<i>binary</i>); si <span class="math">K=\mathbb F_3</span>, <b>ternario</b> (<i>ternary</i>).</p></div><div class="prose"><p>Cambiar de base el espacio, o multiplicar una columna por un escalar no nulo, no cambia el matroide. Por eso una representación se puede normalizar, y esa libertad tiene un límite que el siguiente resultado muestra.</p></div><div class="enunciado enunciado-proposicion" id="c11-u24"><p class="enunciado-t"><b>Proposición 11.23</b> <span class="nombre">(U₂,₄ no es binario)</span></p><p><span class="math">U_{2,4}</span> es representable sobre todo cuerpo con al menos tres elementos, pero no sobre <span class="math">\mathbb F_2</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-u24">Proposición 11.23</a></summary><p>En <span class="math">U_{2,4}</span> todo par es independiente y el rango es <span class="math">2</span>, así que una representación consiste en cuatro vectores no nulos de un plano <span class="math">K^2</span>, dos a dos no paralelos. Sobre <span class="math">\mathbb F_q</span> hay <span class="math">q+1</span> rectas por el origen en el plano, de modo que hacen falta <span class="math">q+1\ge4</span>. En <span class="math">\mathbb F_2</span> solo hay tres vectores no nulos, <span class="math">(1,0)</span>, <span class="math">(0,1)</span> y <span class="math">(1,1)</span>: no alcanza. Sobre <span class="math">\mathbb F_3</span> sirven <span class="math">(1,0),(0,1),(1,1),(1,2)</span>, y sobre un cuerpo infinito, <span class="math">(1,0),(0,1),(1,1),(1,t)</span> con <span class="math">t\ne0,1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El <b>plano de Fano</b> (<i>Fano plane</i>) es el plano proyectivo sobre <span class="math">\mathbb F_2</span>: siete puntos, siete rectas, tres puntos por recta y tres rectas por punto. Como matroide, <span class="math">F_7</span> tiene rango <span class="math">3</span> sobre los puntos <span class="math">1,\dots,7</span>, y sus circuitos de tres elementos son las siete rectas</p><div class="math-display">\{1,2,4\},\ \{1,3,5\},\ \{1,6,7\},\ \{2,3,6\},\ \{2,5,7\},\ \{3,4,7\},\ \{4,5,6\}.</div><p>Una representación binaria es la matriz cuyas columnas son los siete vectores no nulos de <span class="math">\mathbb F_2^3</span>:</p><div class="math-display" id="eq:c11-fano">A=\begin{pmatrix}1&amp;0&amp;0&amp;1&amp;1&amp;0&amp;1\\0&amp;1&amp;0&amp;1&amp;0&amp;1&amp;1\\0&amp;0&amp;1&amp;0&amp;1&amp;1&amp;1\end{pmatrix}.\tag{11.2}</div><p>Tres columnas son dependientes sobre <span class="math">\mathbb F_2</span> exactamente cuando suman cero, y eso pasa en las siete rectas. <span class="math">F_7</span> tiene <span class="math">\binom73-7=28</span> bases y <span class="math">14</span> circuitos: las siete rectas y sus siete complementos.</p></div><figure class="fig fig-mapa" id="11-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="El plano de Fano con coordenadas en F dos al cubo. Un triángulo con vértices 1 igual a 1 0 0 arriba, 2 igual a 0 1 0 abajo a la izquierda y 3 igual a 0 0 1 abajo a la derecha; los puntos medios 4 igual a 1 1 0 sobre el lado 1 2, 5 igual a 1 0 1 sobre el lado 1 3 y 6 igual a 0 1 1 sobre el lado 2 3; y el centro 7 igual a 1 1 1. Seis rectas son los tres lados y las tres medianas. La séptima recta, 4 5 6, es el círculo, en rojo. A la derecha: sobre F dos el determinante de 4, 5 y 6 es menos 2, que es 0, y la recta cierra; sobre los reales es menos 2 distinto de 0 y la recta no cierra: es el matroide no-Fano.">
+
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">EL PLANO DE FANO Y LA RECTA QUE EXIGE 1 + 1 = 0</text>
+<line x1="230.0" y1="62.0" x2="70.0" y2="340.0" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="230.0" y1="62.0" x2="390.0" y2="340.0" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="70.0" y1="340.0" x2="390.0" y2="340.0" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="230.0" y1="62.0" x2="230.0" y2="340.0" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="70.0" y1="340.0" x2="310.0" y2="201.0" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<line x1="390.0" y1="340.0" x2="150.0" y2="201.0" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<circle cx="230.0" cy="247.5" r="92.5" style="fill:none;stroke:var(--warm);stroke-width:3;"/>
+<circle cx="230.0" cy="62.0" r="13" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="230.0" y="66.5" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="230.0" y="44.0" class="t t-s t-mono t-m" text-anchor="middle">100</text>
+<circle cx="70.0" cy="340.0" r="13" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="70.0" y="344.5" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="62.0" y="374.0" class="t t-s t-mono t-m" text-anchor="middle">010</text>
+<circle cx="390.0" cy="340.0" r="13" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="390.0" y="344.5" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="398.0" y="374.0" class="t t-s t-mono t-m" text-anchor="middle">001</text>
+<circle cx="150.0" cy="201.0" r="13" style="fill:var(--card);stroke:var(--warm);stroke-width:2;"/>
+<text x="150.0" y="205.5" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="106.0" y="205.0" class="t t-s t-mono t-m" text-anchor="middle">110</text>
+<circle cx="310.0" cy="201.0" r="13" style="fill:var(--card);stroke:var(--warm);stroke-width:2;"/>
+<text x="310.0" y="205.5" class="t t-b t-mono" text-anchor="middle">5</text>
+<text x="354.0" y="205.0" class="t t-s t-mono t-m" text-anchor="middle">101</text>
+<circle cx="230.0" cy="340.0" r="13" style="fill:var(--card);stroke:var(--warm);stroke-width:2;"/>
+<text x="230.0" y="344.5" class="t t-b t-mono" text-anchor="middle">6</text>
+<text x="230.0" y="376.0" class="t t-s t-mono t-m" text-anchor="middle">011</text>
+<circle cx="230.0" cy="247.3" r="13" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="230.0" y="251.8" class="t t-b t-mono" text-anchor="middle">7</text>
+<text x="270.0" y="251.3" class="t t-s t-mono t-m" text-anchor="middle">111</text>
+<rect x="470.0" y="50.0" width="270.0" height="110.0" rx="10" class="caja"/>
+<text x="605.0" y="76.0" class="t t-b" text-anchor="middle">Seis rectas de segmento</text>
+<text x="605.0" y="100.0" class="t t-s t-mono" text-anchor="middle">{1,2,4} {1,3,5} {2,3,6}</text>
+<text x="605.0" y="122.0" class="t t-s t-mono" text-anchor="middle">{1,6,7} {2,5,7} {3,4,7}</text>
+<text x="605.0" y="146.0" class="t t-s t-m" text-anchor="middle">cerradas sobre todo cuerpo</text>
+<rect x="470.0" y="176.0" width="270.0" height="64.0" rx="10" class="caja c-enl"/>
+<text x="605.0" y="202.0" class="t t-b t-s" text-anchor="middle">Sobre F₂: det(4,5,6) = −2 = 0</text>
+<text x="605.0" y="224.0" class="t t-s" text-anchor="middle">el círculo es una recta: F₇</text>
+<rect x="470.0" y="254.0" width="270.0" height="64.0" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="605.0" y="280.0" class="t t-b t-s" text-anchor="middle">Sobre ℝ: det(4,5,6) = −2 ≠ 0</text>
+<text x="605.0" y="302.0" class="t t-s" text-anchor="middle">no cierra: el no-Fano F₇⁻</text>
+<rect x="470.0" y="334.0" width="270.0" height="64.0" rx="10" class="caja c-red"/>
+<text x="605.0" y="360.0" class="t t-s t-b" text-anchor="middle">28 bases y 14 circuitos</text>
+<text x="605.0" y="382.0" class="t t-s" text-anchor="middle">(7 rectas y sus 7 complementos)</text>
+</svg></div><figcaption><b>El plano de Fano con coordenadas.</b> Los siete puntos con su vector de <span class="math">\mathbb F_2^3</span>; seis rectas son segmentos y la séptima, <span class="math">\{4,5,6\}</span>, es el círculo. Sobre <span class="math">\mathbb R</span>, ese círculo no cierra: <span class="math">(1,1,0)</span>, <span class="math">(1,0,1)</span> y <span class="math">(0,1,1)</span> tienen determinante <span class="math">-2</span>.</figcaption></figure><div class="enunciado enunciado-teorema" id="c11-fano"><p class="enunciado-t"><b>Teorema 11.24</b> <span class="nombre">(Fano solo en característica 2)</span></p><p>El matroide de Fano <span class="math">F_7</span> es representable sobre un cuerpo <span class="math">K</span> si y solo si <span class="math">K</span> tiene característica <span class="math">2</span>.</p></div><div class="prose"><p>La idea: tres puntos fijan una base y el punto <span class="math">7</span> fija la escala; desde ahí, las rectas obligan a los puntos <span class="math">4,5,6</span> a ser <span class="math">(1,1,0),(1,0,1),(0,1,1)</span>, y la recta que falta pide que <span class="math">2=0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c11-fano">Teorema 11.24</a></summary><p>Si <span class="math">K</span> tiene característica <span class="math">2</span>, contiene a <span class="math">\mathbb F_2</span>, y la matriz <a class="ref" href="#eq:c11-fano">(11.2)</a> leída en <span class="math">K</span> tiene los mismos menores de <span class="math">3\times3</span> que se anulan: cada uno es un entero (un determinante de ceros y unos) visto en <span class="math">K</span>, y se anula en <span class="math">K</span> si y solo si es par.</p><p>Recíprocamente, sean <span class="math">v_1,\dots,v_7</span> vectores de <span class="math">K^3</span> que representan <span class="math">F_7</span> (el rango es <span class="math">3</span>, así que se puede tomar el espacio generado como <span class="math">K^3</span>). El triple <span class="math">\{1,2,3\}</span> no es una recta, así que es una base; tras un cambio de base, <span class="math">v_1=e_1</span>, <span class="math">v_2=e_2</span>, <span class="math">v_3=e_3</span>. Escribe <span class="math">v_7=(a,b,c)</span>. Si <span class="math">c=0</span>, el triple <span class="math">\{1,2,7\}</span> sería dependiente, y no es una recta; igual con <span class="math">a</span> y <span class="math">b</span>. Así que <span class="math">a,b,c\ne0</span>, y cambiando la base por <span class="math">ae_1,be_2,ce_3</span> (lo que reescala <span class="math">v_1,v_2,v_3</span> sin cambiar el matroide) queda <span class="math">v_7=(1,1,1)</span>. Ahora, <span class="math">v_4</span> está en el plano de <span class="math">\{e_1,e_2\}</span> (recta <span class="math">\{1,2,4\}</span>) y en el de <span class="math">\{e_3,v_7\}</span> (recta <span class="math">\{3,4,7\}</span>). Un vector <span class="math">(s,t,0)=\alpha e_3+\beta(1,1,1)</span> tiene <span class="math">s=t=\beta</span>, así que <span class="math">v_4</span> es múltiplo de <span class="math">(1,1,0)</span>, y reescalándolo, <span class="math">v_4=(1,1,0)</span>. Igual, las rectas <span class="math">\{1,3,5\}</span> y <span class="math">\{2,5,7\}</span> dan <span class="math">v_5=(1,0,1)</span>, y <span class="math">\{2,3,6\}</span> y <span class="math">\{1,6,7\}</span> dan <span class="math">v_6=(0,1,1)</span>. Falta la recta <span class="math">\{4,5,6\}</span>, que exige</p><div class="math-display">\det\begin{pmatrix}1&amp;1&amp;0\\1&amp;0&amp;1\\0&amp;1&amp;1\end{pmatrix}=-2=0\quad\text{en }K.</div><p>Eso es <span class="math">2=0</span>: la característica de <span class="math">K</span> es <span class="math">2</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Sobre <span class="math">\mathbb R</span>, los mismos siete vectores dan otro matroide, el <b>no-Fano</b> <span class="math">F_7^-</span>: las seis primeras rectas siguen siendo circuitos, pero <span class="math">\{4,5,6\}</span> pasa a ser una base. Tiene <span class="math">29</span> bases y es representable justo sobre los cuerpos de característica distinta de <span class="math">2</span>. La independencia abstracta sabe algo de aritmética: hay matroides que «saben» que <span class="math">1+1=0</span>, y otros, como el de Vámos (ocho elementos), que no se representan sobre ningún cuerpo.</p></div><div class="lab" id="11-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El plano de Fano: intenta representarlo con vectores en R³ y mira la recta que no cierra; en F₂ sí cierra</h3></div><p class="hint">Elige el cuerpo (<span class="math">\mathbb R</span>, <span class="math">\mathbb F_2</span> o <span class="math">\mathbb F_3</span>) y cambia las coordenadas de los siete puntos. El laboratorio calcula el determinante de cada recta en ese cuerpo, la dibuja cerrada si se anula y abierta si no, y avisa si aparece una dependencia que no es recta.</p><style>
+[id="11-lab-5"] canvas{max-width:100%}
+[id="11-lab-5"] .cb11e-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px 12px}
+[id="11-lab-5"] .cb11e-g div{display:flex;align-items:center;gap:4px;font:700 .85rem var(--f-mono);color:var(--muted)}
+[id="11-lab-5"] .cb11e-g input{width:3.2em;min-width:0;font:500 .9rem var(--f-mono);padding:4px 3px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="11-lab-5"] .cb11e-t{font:700 .82rem var(--f-display);color:var(--muted);margin:6px 0 3px}
+[id="11-lab-5"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Cuerpo
+    <select id="cb11e-k">
+      <option value="0" selected>ℝ (los reales)</option>
+      <option value="2">F₂ (aritmética módulo 2)</option>
+      <option value="3">F₃ (aritmética módulo 3)</option>
+    </select></label>
+  <label>Coordenadas de partida
+    <select id="cb11e-pre">
+      <option value="std" selected>Las de F₂: e₁, e₂, e₃, 110, 101, 011, 111</option>
+      <option value="arr">Un arreglo: 6 = (0, 1, −1)</option>
+      <option value="otro">Otro intento: 7 = (1, 2, 1)</option>
+    </select></label>
+</div>
+<div class="cb11e-t">Coordenadas de los siete puntos (enteros de −3 a 3; en F₂ y F₃ se leen módulo p)</div>
+<div class="cb11e-g" id="cb11e-g"></div>
+<canvas id="cb11e-cv" role="img" aria-label="El plano de Fano: un triángulo con sus puntos medios, su centro y un círculo. Cada recta se dibuja en verde y continua si sus tres vectores son dependientes en el cuerpo elegido, y en rojo y punteada si no lo son."></canvas>
+<p class="hint">Una recta «cierra» cuando el determinante de sus tres vectores es cero en el cuerpo elegido. Para representar F₇ tienen que cerrar las siete rectas y ningún otro triple.</p>
+<div class="readout texto" id="cb11e-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El matroide de una matriz, sobre los reales y sobre F₂</h3></div><p>Vas a construir el matroide de las columnas de la matriz de Fano con dos aritméticas, verificar el axioma de intercambio en todos los pares de bases y ver qué triple cambia. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una carpeta <code>combinatoria-algebraica</code> con un entorno virtual; si aún no la tienes, créala e instala las bibliotecas:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy networkx numpy</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy networkx numpy</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Si ya la tienes, entra a la carpeta y activa el entorno (<code>.venv\Scripts\activate</code> en Windows, <code>source .venv/bin/activate</code> en macOS y Linux).</p><ol class="steps"><li><span>Guarda este programa como <code>matroide.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""El matroide de las columnas de una matriz, sobre los reales y sobre F2.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python matroide.py</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import combinations</span>
+<span class="ln"></span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def rango_real(M):</span>
+<span class="ln">    return int(np.linalg.matrix_rank(M)) if M.size else 0</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def rango_f2(M):</span>
+<span class="ln">    """Rango con aritmética módulo 2 (eliminación gaussiana sobre F2)."""</span>
+<span class="ln">    A = (np.array(M, dtype=int) % 2).copy()</span>
+<span class="ln">    filas, cols = A.shape</span>
+<span class="ln">    r = 0</span>
+<span class="ln">    for c in range(cols):</span>
+<span class="ln">        piv = next((i for i in range(r, filas) if A[i, c]), None)</span>
+<span class="ln">        if piv is None:</span>
+<span class="ln">            continue</span>
+<span class="ln">        A[[r, piv]] = A[[piv, r]]</span>
+<span class="ln">        for i in range(filas):</span>
+<span class="ln">            if i != r and A[i, c]:</span>
+<span class="ln">                A[i] = (A[i] + A[r]) % 2</span>
+<span class="ln">        r += 1</span>
+<span class="ln">    return r</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def matroide(A, rango):</span>
+<span class="ln">    """Rango, bases y circuitos del matroide de las columnas de A."""</span>
+<span class="ln">    n = A.shape[1]</span>
+<span class="ln">    rk = lambda S: rango(A[:, list(S)]) if S else 0</span>
+<span class="ln">    r = rk(range(n))</span>
+<span class="ln">    bases = [set(S) for S in combinations(range(n), r) if rk(S) == r]</span>
+<span class="ln">    circuitos = [set(S) for k in range(1, n + 1) for S in combinations(range(n), k)</span>
+<span class="ln">                 if rk(S) == k - 1 and all(rk(T) == k - 1 for T in combinations(S, k - 1))]</span>
+<span class="ln">    return r, bases, circuitos</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def intercambio(bases):</span>
+<span class="ln">    """Para B1, B2 y x en B1 - B2 hay y en B2 - B1 con B1 - x + y base."""</span>
+<span class="ln">    for B1 in bases:</span>
+<span class="ln">        for B2 in bases:</span>
+<span class="ln">            for x in B1 - B2:</span>
+<span class="ln">                if not any((B1 - {x}) | {y} in bases for y in B2 - B1):</span>
+<span class="ln">                    return False</span>
+<span class="ln">    return True</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># Las siete columnas son los vectores no nulos de F2^3 (puntos 0 a 6)</span>
+<span class="ln">FANO = np.array([[1, 0, 0, 1, 1, 0, 1],</span>
+<span class="ln">                 [0, 1, 0, 1, 0, 1, 1],</span>
+<span class="ln">                 [0, 0, 1, 0, 1, 1, 1]])</span>
+<span class="ln"></span>
+<span class="ln">for nombre, rango in [("reales", rango_real), ("F2", rango_f2)]:</span>
+<span class="ln">    r, bases, circ = matroide(FANO, rango)</span>
+<span class="ln">    rectas = [sorted(c) for c in circ if len(c) == 3]</span>
+<span class="ln">    print(f"Sobre {nombre}: rango {r}, {len(bases)} bases, {len(circ)} circuitos, "</span>
+<span class="ln">          f"intercambio {'se cumple' if intercambio(bases) else 'FALLA'}")</span>
+<span class="ln">    print(f"  circuitos de 3 elementos (rectas): {rectas}")</span>
+<span class="ln"></span>
+<span class="ln">trio = [3, 4, 5]</span>
+<span class="ln">print("columnas 3, 4, 5:", FANO[:, trio].T.tolist(),</span>
+<span class="ln">      "| det real =", round(np.linalg.det(FANO[:, trio])),</span>
+<span class="ln">      "| rango en F2 =", rango_f2(FANO[:, trio]))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 67 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python matroide.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 matroide.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Sobre reales: rango 3, 29 bases, 17 circuitos, intercambio se cumple</span>
+<span class="ln">  circuitos de 3 elementos (rectas): [[0, 1, 3], [0, 2, 4], [0, 5, 6], [1, 2, 5], [1, 4, 6], [2, 3, 6]]</span>
+<span class="ln">Sobre F2: rango 3, 28 bases, 14 circuitos, intercambio se cumple</span>
+<span class="ln">  circuitos de 3 elementos (rectas): [[0, 1, 3], [0, 2, 4], [0, 5, 6], [1, 2, 5], [1, 4, 6], [2, 3, 6], [3, 4, 5]]</span>
+<span class="ln">columnas 3, 4, 5: [[1, 1, 0], [1, 0, 1], [0, 1, 1]] | det real = -2 | rango en F2 = 2</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> las dos aritméticas dan matroides, porque el intercambio se cumple en todos los pares de bases, pero no el mismo. Sobre <span class="math">\mathbb F_2</span> aparecen las siete rectas de Fano (numeradas desde <span class="math">0</span>) y <span class="math">28</span> bases; sobre los reales falta la recta <span class="math">[3,4,5]</span>, que se vuelve una base más (<span class="math">29</span>) y deja <span class="math">17</span> circuitos: es el no-Fano. La última línea muestra la causa: el determinante real de esas tres columnas es <span class="math">-2</span>, que es cero solo módulo <span class="math">2</span>.</p></div><div class="ml"><b>En la práctica</b><p><b>Matroides en el software y en los códigos.</b> SageMath trae un módulo completo de matroides: <code>Matroid(matrix=A, field=GF(2))</code> construye un matroide vectorial, <code>matroids.catalog.Fano()</code> da el de Fano, y hay métodos para el dual, los menores (<code>has_minor</code>), el isomorfismo, la representabilidad binaria o ternaria y el polinomio de Tutte. En NetworkX, <code>minimum_spanning_tree(G, algorithm="kruskal")</code> es el voraz sobre el matroide gráfico. En teoría de códigos, la matriz <a class="ref" href="#eq:c11-fano">(11.2)</a> es la matriz de control de paridad del código de Hamming <span class="math">[7,4]</span>: sus palabras de código son las dependencias entre las columnas, y un teorema de Curtis Greene (1976) dice que el enumerador de pesos de un código lineal es una evaluación del polinomio de Tutte de su matroide. En aprendizaje automático, el rango submodular es el modelo de las funciones submodulares que se maximizan con algoritmos voraces, por ejemplo para elegir resúmenes o sensores.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c11-ejr-1"><p class="enunciado-t"><b>Ejercicio 11.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Sobre <span class="math">\mathbb R</span>, toma <span class="math">a=(1,0)</span>, <span class="math">b=(0,1)</span>, <span class="math">c=(1,1)</span> y <span class="math">d=(2,2)</span>. Halla todas las bases y todos los circuitos de <span class="math">M[a\,b\,c\,d]</span>.</p></div><details class="pista"><summary>Pista</summary><p>El rango es <span class="math">2</span>. Busca primero los pares dependientes.</p></details><details class="solucion"><summary>Solución</summary><p>El único par dependiente es <span class="math">\{c,d\}</span> (son paralelos), así que es un circuito y las bases son los otros cinco pares: <span class="math">ab</span>, <span class="math">ac</span>, <span class="math">ad</span>, <span class="math">bc</span>, <span class="math">bd</span>. Los triples <span class="math">\{a,b,c\}</span> y <span class="math">\{a,b,d\}</span> son dependientes con todos sus pares independientes: son circuitos. Los triples que contienen a <span class="math">\{c,d\}</span> no son minimales. Hay tres circuitos: <span class="math">\{c,d\}</span>, <span class="math">\{a,b,c\}</span>, <span class="math">\{a,b,d\}</span>.</p></details><div class="ejercicio" id="c11-ejr-2"><p class="enunciado-t"><b>Ejercicio 11.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra que el matroide gráfico del ciclo <span class="math">C_n</span> es el uniforme <span class="math">U_{n-1,n}</span> y que el de un árbol con <span class="math">m</span> aristas es <span class="math">U_{m,m}</span>.</p></div><details class="pista"><summary>Pista</summary><p>En <span class="math">C_n</span>, ¿qué conjuntos de aristas contienen un ciclo?</p></details><details class="solucion"><summary>Solución</summary><p>El único ciclo de <span class="math">C_n</span> son sus <span class="math">n</span> aristas, así que los independientes son todos los conjuntos de a lo sumo <span class="math">n-1</span> aristas: eso es <span class="math">U_{n-1,n}</span>. Un árbol no tiene ciclos, así que todo conjunto de aristas es independiente: <span class="math">U_{m,m}</span>, el matroide libre.</p></details><div class="ejercicio" id="c11-ejr-3"><p class="enunciado-t"><b>Ejercicio 11.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">U_{k,n}^*=U_{n-k,n}</span> y comprueba <a class="ref" href="#eq:c11-rango-dual">(11.1)</a> para <span class="math">U_{2,4}</span> y <span class="math">A=\{1\}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Las bases de <span class="math">U_{k,n}</span> son todos los <span class="math">k</span>-subconjuntos.</p></details><details class="solucion"><summary>Solución</summary><p>Los complementos de los <span class="math">k</span>-subconjuntos de un conjunto de <span class="math">n</span> elementos son todos los <span class="math">(n-k)</span>-subconjuntos, que son las bases de <span class="math">U_{n-k,n}</span>. Para <span class="math">U_{2,4}</span> y <span class="math">A=\{1\}</span>: <span class="math">r^*(A)=1-2+r(\{2,3,4\})=1-2+2=1</span>, y en efecto <span class="math">\{1\}</span> es independiente en <span class="math">U_{2,4}^*=U_{2,4}</span>.</p></details><div class="ejercicio" id="c11-ejr-4"><p class="enunciado-t"><b>Ejercicio 11.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">E=E_1\cup\dots\cup E_m</span> una partición y <span class="math">\mathcal I</span> la familia de conjuntos con a lo sumo un elemento de cada bloque. Demuestra que es un matroide (un <b>matroide de partición</b>, <i>partition matroid</i>) y describe qué hace el voraz con él.</p></div><details class="pista"><summary>Pista</summary><p>Para (I3), un independiente más grande toca más bloques.</p></details><details class="solucion"><summary>Solución</summary><p>(I1) e (I2) son claros. Si <span class="math">|I|&lt;|J|</span>, <span class="math">J</span> toca <span class="math">|J|</span> bloques e <span class="math">I</span> solo <span class="math">|I|</span>, así que hay un bloque tocado por <span class="math">J</span> y no por <span class="math">I</span>; su elemento <span class="math">x\in J</span> se puede agregar a <span class="math">I</span>. El voraz toma, en cada bloque, el elemento más pesado (el primero que encuentra de ese bloque), y por <a class="ref" href="#c11-voraz">Teorema 11.15</a> eso es óptimo, lo que aquí también es evidente.</p></details><div class="ejercicio" id="c11-ejr-5"><p class="enunciado-t"><b>Ejercicio 11.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En un grafo <span class="math">G</span>, ¿qué aristas son lazos de <span class="math">M(G)</span> y cuáles son colazos? Deduce cuáles son los lazos de <span class="math">M(G)^*</span>.</p></div><details class="pista"><summary>Pista</summary><p>Un colazo está en todas las bases: en todo árbol generador (o bosque generador maximal).</p></details><details class="solucion"><summary>Solución</summary><p>Los lazos de <span class="math">M(G)</span> son los lazos del grafo (ciclos de una arista). Los colazos son los <b>puentes</b>, las aristas cuya eliminación aumenta el número de componentes: están en todo bosque generador maximal. Como los lazos de <span class="math">M^*</span> son los colazos de <span class="math">M</span>, los lazos de <span class="math">M(G)^*</span> son los puentes de <span class="math">G</span>. En un grafo plano eso se ve: el dual de un puente es un lazo, porque la arista tiene la misma cara a ambos lados.</p></details><div class="ejercicio" id="c11-ejr-6"><p class="enunciado-t"><b>Ejercicio 11.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En el diamante (<span class="math">a=12</span>, <span class="math">b=13</span>, <span class="math">c=23</span>, <span class="math">d=24</span>, <span class="math">e=34</span>), toma el árbol <span class="math">T=\{a,b,d\}</span>. Halla el circuito fundamental <span class="math">C(x,T)</span> para <span class="math">x=c</span> y para <span class="math">x=e</span>, y comprueba que <span class="math">b(M)=b(M\setminus c)+b(M/c)</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">G\setminus c</span> es un ciclo de cuatro aristas; <span class="math">G/c</span> tiene tres vértices y dos pares de aristas paralelas.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">T\cup\{c\}</span> contiene el triángulo <span class="math">\{a,b,c\}</span>; <span class="math">T\cup\{e\}</span> contiene el ciclo <span class="math">1</span>–<span class="math">3</span>–<span class="math">4</span>–<span class="math">2</span>–<span class="math">1</span>, es decir, <span class="math">\{b,e,d,a\}</span>. El diamante tiene <span class="math">8</span> árboles; <span class="math">G\setminus c=C_4</span> tiene <span class="math">4</span>; en <span class="math">G/c</span> hay que elegir una arista de <span class="math">\{a,b\}</span> y una de <span class="math">\{d,e\}</span>: <span class="math">2\cdot2=4</span>. Y <span class="math">8=4+4</span>.</p></details><div class="ejercicio" id="c11-ejr-7"><p class="enunciado-t"><b>Ejercicio 11.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>El <b>no-Fano</b> <span class="math">F_7^-</span> es el matroide de rango <span class="math">3</span> sobre siete puntos cuyas dependencias de tres elementos son las seis primeras rectas de Fano (todas salvo <span class="math">\{4,5,6\}</span>). Demuestra que no es binario.</p></div><details class="pista"><summary>Pista</summary><p>En <span class="math">F_7^-</span> todo par es independiente. ¿Cuántos vectores no nulos distintos hay en <span class="math">\mathbb F_2^3</span>?</p></details><details class="solucion"><summary>Solución</summary><p>En una representación binaria de rango <span class="math">3</span>, los vectores viven en <span class="math">\mathbb F_2^3</span> (tras cambiar de base). Como no hay lazos, son no nulos, y como todo par es independiente, son distintos (sobre <span class="math">\mathbb F_2</span>, dos vectores no nulos son paralelos solo si son iguales). Hay exactamente siete vectores no nulos, así que la representación usa todos, y entonces tres de ellos suman cero en cada una de las siete rectas de Fano, también en <span class="math">\{4,5,6\}</span>: el matroide sería <span class="math">F_7</span>, no <span class="math">F_7^-</span>.</p></details><div class="ejercicio" id="c11-ejr-8"><p class="enunciado-t"><b>Ejercicio 11.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que el rango de un matroide gráfico es submodular: <span class="math">r(A\cup B)+r(A\cap B)\le r(A)+r(B)</span>, usando <span class="math">r(A)=n-c(A)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Equivale a <span class="math">c(A)+c(B)\le c(A\cup B)+c(A\cap B)</span>. Agrega a <span class="math">A\cap B</span> las aristas de <span class="math">A\setminus(A\cap B)</span> una por una, y luego a <span class="math">B</span>, y compara cuánto baja el número de componentes en cada caso.</p></details><details class="solucion"><summary>Solución</summary><p>Agregar una arista baja el número de componentes en <span class="math">1</span> o en <span class="math">0</span>, y baja en <span class="math">1</span> si y solo si une dos componentes distintas. Agrega las aristas de <span class="math">A\setminus B</span>, en el mismo orden, a <span class="math">A\cap B</span> y a <span class="math">B</span>. Si una arista une dos componentes distintas del grafo con <span class="math">B</span> más las anteriores, también une dos componentes distintas del grafo más chico con <span class="math">A\cap B</span> más las anteriores, porque sus componentes refinan a las del grande. Así, la caída total desde <span class="math">A\cap B</span> hasta <span class="math">A</span>, que es <span class="math">c(A\cap B)-c(A)</span>, es al menos la caída desde <span class="math">B</span> hasta <span class="math">A\cup B</span>, que es <span class="math">c(B)-c(A\cup B)</span>. Reordenando, <span class="math">c(A)+c(B)\le c(A\cup B)+c(A\cap B)</span>, y con <span class="math">r=n-c</span> sale la submodularidad.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Es un matroide?</h3></div><div class="code-copia"><pre><code>Voy a darte familias de conjuntos y quiero decidir si son los independientes de un matroide. No me des la respuesta: pregúntame primero si la familia es hereditaria y después guíame a buscar un par I, J que viole el axioma de aumento. Empieza con estas tres: los emparejamientos de un triángulo, los subconjuntos de aristas de un grafo con a lo sumo un ciclo, y los subconjuntos de un conjunto de vectores que generan un subespacio de dimensión igual a su tamaño. Al final dime cuáles eran matroides.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Mi demostración del voraz</h3></div><div class="code-copia"><pre><code>Te voy a escribir con mis palabras la demostración de que el algoritmo voraz encuentra una base de peso máximo en un matroide. Revísala como un profesor exigente: señala dónde uso el axioma de aumento, dónde uso que la familia es hereditaria, si trato bien los empates de pesos y si mi argumento sirve también para pesos negativos. No la reescribas entera: dime qué paso falta o sobra.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un matroide es la independencia sin vectores: donde vale el axioma de intercambio, el algoritmo voraz siempre acierta.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son los tres axiomas de los independientes de un matroide?</summary><p>El vacío es independiente; un subconjunto de un independiente es independiente; y si <span class="math">|I|&lt;|J|</span>, algún <span class="math">x\in J\setminus I</span> se puede agregar a <span class="math">I</span> (aumento).</p></details><details><summary>¿Qué son las bases, los circuitos y el rango?</summary><p>Las bases son los independientes maximales; los circuitos, los dependientes minimales; el rango de <span class="math">A</span>, el tamaño del mayor independiente dentro de <span class="math">A</span>.</p></details><details><summary>¿Por qué todas las bases tienen el mismo tamaño?</summary><p>Si una fuera más chica que otra, el axioma de aumento le agregaría un elemento y no sería maximal.</p></details><details><summary>En un grafo, ¿qué son los independientes, las bases y los circuitos del matroide gráfico?</summary><p>Los bosques, los árboles generadores (si el grafo es conexo) y los ciclos.</p></details><details><summary>¿Qué dice el teorema de Rado-Edmonds?</summary><p>Que en una familia hereditaria el algoritmo voraz da el óptimo para todo peso no negativo si y solo si la familia es un matroide.</p></details><details><summary>¿Cuáles son las bases del dual?</summary><p>Los complementos de las bases; en un grafo plano conexo, los complementos de los árboles son los árboles del grafo dual.</p></details><details><summary>¿Qué son borrar y contraer en un matroide?</summary><p>Borrar <span class="math">e</span> deja los independientes sin <span class="math">e</span>; contraer <span class="math">e</span> deja los <span class="math">I</span> tales que <span class="math">I\cup\{e\}</span> es independiente. Son duales entre sí.</p></details><details><summary>¿Sobre qué cuerpos es representable el plano de Fano?</summary><p>Solo sobre los de característica <span class="math">2</span>: la séptima recta exige <span class="math">2=0</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué dice la conjetura de Rota sobre los menores excluidos de los matroides representables sobre un cuerpo finito, y en qué estado está su demostración?<small>Pista: busca «Rota's conjecture excluded minors Geelen Gerards Whittle».</small></li><li>¿Qué es la intersección de dos matroides, por qué el emparejamiento máximo en un grafo bipartito es un caso particular y qué dice el teorema minimax de Edmonds?<small>Pista: busca «matroid intersection theorem Edmonds bipartite matching».</small></li><li>¿Por qué el algoritmo voraz garantiza al menos una fracción <span class="math">1-1/e</span> del óptimo al maximizar una función submodular monótona con restricción de cardinalidad?<small>Pista: busca «Nemhauser Wolsey Fisher submodular greedy 1-1/e».</small></li><li>¿Qué es un matroide orientado y cómo describe las configuraciones de vectores reales con signos, por ejemplo en programación lineal?<small>Pista: busca «oriented matroid chirotope linear programming».</small></li><li>¿Qué es el matroide de Vámos y por qué no es representable sobre ningún cuerpo?<small>Pista: busca «Vámos matroid non-representable».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Matroid" target="_blank" rel="noopener">Matroid <small>definiciones equivalentes, ejemplos, dualidad, menores y el algoritmo voraz, en inglés</small></a><a class="vid" href="https://www.math.lsu.edu/~oxley/survey4.pdf" target="_blank" rel="noopener">What is a matroid? <small>el panorama de James Oxley, autor del libro de referencia <i>Matroid Theory</i>, en inglés</small></a><a class="vid" href="https://doc.sagemath.org/html/en/reference/matroids/index.html" target="_blank" rel="noopener">Matroid theory en SageMath <small>construcción de matroides, menores, dualidad y polinomio de Tutte, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Fano_plane" target="_blank" rel="noopener">Fano plane <small>el plano de Fano, sus coordenadas y su relación con el código de Hamming, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Kruskal%27s_algorithm" target="_blank" rel="noopener">Kruskal's algorithm <small>el algoritmo voraz para el árbol generador mínimo, con su complejidad, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const LET='abcdefg';
+  const PRE={par:[[1,0],[0,1],[1,1],[2,2]],u24:[[1,0],[0,1],[1,1],[1,2]],
+    dia:[[1,-1,0],[1,0,-1],[0,1,-1],[0,1,0],[0,0,1]],
+    cop:[[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,1,1]],
+    nof:[[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1],[1,1,1]]};
+  let V=[],dim=2,sel=new Set(),bases=[],circs=[],rE=0,ib=-1,ic=-1;
+  function rango(cols){ // eliminación con fracciones (números pequeños): rango exacto con tolerancia
+    if(!cols.length)return 0;const m=cols[0].length;const A=cols.map(c=>c.slice());let r=0;
+    for(let c=0;c<m&&r<A.length;c++){let p=-1;for(let i=r;i<A.length;i++)if(Math.abs(A[i][c])>1e-9){p=i;break;}
+      if(p<0)continue;[A[r],A[p]]=[A[p],A[r]];for(let i=0;i<A.length;i++)if(i!==r){const f=A[i][c]/A[r][c];if(f)for(let j=0;j<m;j++)A[i][j]-=f*A[r][j];}r++;}
+    return r;}
+  const rk=S=>rango(S.map(i=>V[i]));
+  const nom=S=>S.length?'{'+S.map(i=>LET[i]).join(', ')+'}':'∅';
+  function subconj(n){const out=[];for(let m=0;m<(1<<n);m++){const s=[];for(let i=0;i<n;i++)if(m>>i&1)s.push(i);out.push(s);}return out;}
+  function analizar(){
+    const n=V.length;const todos=subconj(n);const R=new Map();todos.forEach(s=>R.set(s.join(','),rk(s)));
+    rE=R.get(todos[todos.length-1].join(','));
+    bases=todos.filter(s=>s.length===rE&&R.get(s.join(','))===rE);
+    circs=todos.filter(s=>s.length>0&&R.get(s.join(','))===s.length-1&&s.every((_,k)=>{const t=s.filter((_,j)=>j!==k);return R.get(t.join(','))===t.length;}));
+    const nind=todos.filter(s=>R.get(s.join(','))===s.length).length;
+    return nind;}
+  function leerEntradas(){
+    const ins=[...el('cb11a-vs').querySelectorAll('input')];let ok=true;const nv=[];let d=null;
+    ins.forEach(inp=>{const p=inp.value.split(/[,;\s]+/).filter(x=>x!=='').map(Number);
+      const bueno=p.length>=2&&p.length<=3&&p.every(x=>Number.isInteger(x)&&Math.abs(x)<=9)&&(d===null||p.length===d);
+      inp.classList.toggle('mal',!bueno);if(bueno){d=p.length;nv.push(p);}else ok=false;});
+    if(ok){V=nv;dim=d;}return ok;}
+  function crearEntradas(){
+    const c=el('cb11a-vs');c.innerHTML='';
+    V.forEach((v,i)=>{const l=document.createElement('label');l.textContent=LET[i]+' =';const inp=document.createElement('input');inp.type='text';inp.value=v.join(',');inp.setAttribute('aria-label','Coordenadas del vector '+LET[i]);
+      inp.addEventListener('change',()=>{if(leerEntradas()){nind=analizar();pintar();}else el('cb11a-out').innerHTML='<span class="warn">Revisa las coordenadas: enteros entre −9 y 9, todos con la misma cantidad (2 o 3).</span>';});l.appendChild(inp);c.appendChild(l);});
+    const b=el('cb11a-sel');b.innerHTML='';
+    V.forEach((_,i)=>{const x=document.createElement('button');x.type='button';x.textContent=LET[i];x.addEventListener('click',()=>{sel.has(i)?sel.delete(i):sel.add(i);pintar();});b.appendChild(x);});
+  }
+  let nind=0;
+  function pintar(){
+    el('cb11a-sel').querySelectorAll('button').forEach((x,i)=>x.setAttribute('aria-pressed',sel.has(i)?'true':'false'));
+    const S=[...sel].sort((a,b)=>a-b);const r=rk(S);
+    let tipo;
+    if(!S.length)tipo='el vacío: independiente (rango 0).';
+    else if(r===S.length)tipo=(r===rE?'una BASE: independiente y con r(E) = '+rE+' vectores.':'independiente (rango '+r+' = tamaño), pero no es base: le faltan '+(rE-r)+'.');
+    else if(circs.some(c=>c.join(',')===S.join(',')))tipo='un CIRCUITO: dependiente y minimal (quitar cualquier vector lo vuelve independiente).';
+    else tipo='dependiente (rango '+r+' < tamaño '+S.length+') y no minimal: contiene un circuito'+(circs.filter(c=>c.every(i=>sel.has(i))).slice(0,1).map(c=>', por ejemplo '+nom(c)).join(''))+'.';
+    const L=[];
+    L.push('<span class="big">'+nom(S)+' es '+tipo+'</span>');
+    L.push('<span>El matroide: '+V.length+' vectores en '+(dim===2?'ℝ²':'ℝ³')+', rango r(E) = '+rE+', '+nind+' independientes, '+bases.length+' bases y '+circs.length+' circuitos.</span>');
+    L.push('<span>Bases: '+bases.map(nom).join(' ')+'</span>');
+    L.push('<span>Circuitos: '+(circs.length?circs.map(nom).join(' '):'ninguno')+'</span>');
+    el('cb11a-out').innerHTML=L.join('');
+    dib();
+  }
+  const dib=canvasWidget($('#cb11a-cv'),w=>w<520?0.8:0.48,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!V.length)return;
+    const cx=w/2,cy=h/2;let M=1;V.forEach(v=>v.forEach(x=>{M=Math.max(M,Math.abs(x));}));
+    const sc=Math.min(w,h)*0.36/M;
+    const proj=v=>dim===2?[cx+v[0]*sc,cy-v[1]*sc]:[cx+(v[0]-0.55*v[1]*0.7)*sc*0.9,cy-(v[2]-0.45*v[1]*0.7)*sc*0.9];
+    ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');
+    if(dim===2){for(let i=-M;i<=M;i++){ctx.beginPath();ctx.moveTo(cx+i*sc,cy-M*sc);ctx.lineTo(cx+i*sc,cy+M*sc);ctx.stroke();ctx.beginPath();ctx.moveTo(cx-M*sc,cy+i*sc);ctx.lineTo(cx+M*sc,cy+i*sc);ctx.stroke();}}
+    const A=M*1.18;const ejes=dim===2?[[[A,0],'x'],[[0,A],'y']]:[[[A,0,0],'x'],[[0,A,0],'y'],[[0,0,A],'z']];
+    ctx.strokeStyle=tok('--muted');ctx.fillStyle=tok('--muted');ctx.font='600 12px '+tok('--f-mono');
+    ejes.forEach(([v,n])=>{const neg=v.map(x=>-x);const a=proj(neg),b=proj(v);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.fillText(n,b[0]+4,b[1]-4);});
+    V.forEach((v,i)=>{const p=proj(v),on=sel.has(i);const col=tok(on?'--accent':'--muted');
+      ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=on?3.2:1.8;
+      ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(p[0],p[1]);ctx.stroke();
+      const ang=Math.atan2(p[1]-cy,p[0]-cx);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0]-10*Math.cos(ang-0.4),p[1]-10*Math.sin(ang-0.4));ctx.lineTo(p[0]-10*Math.cos(ang+0.4),p[1]-10*Math.sin(ang+0.4));ctx.closePath();ctx.fill();
+      ctx.font='700 14px '+tok('--f-mono');ctx.fillStyle=col;ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(LET[i],p[0]+14*Math.cos(ang)+(i%2?6:-6)*Math.sin(ang),p[1]+14*Math.sin(ang));ctx.textAlign='left';ctx.textBaseline='alphabetic';});
+  });
+  function cargar(){V=PRE[el('cb11a-pre').value].map(v=>v.slice());dim=V[0].length;sel=new Set();ib=ic=-1;crearEntradas();nind=analizar();pintar();}
+  el('cb11a-pre').addEventListener('change',cargar);
+  el('cb11a-nada').addEventListener('click',()=>{sel=new Set();pintar();});
+  el('cb11a-base').addEventListener('click',()=>{if(!bases.length)return;ib=(ib+1)%bases.length;sel=new Set(bases[ib]);pintar();});
+  el('cb11a-circ').addEventListener('click',()=>{if(!circs.length)return;ic=(ic+1)%circs.length;sel=new Set(circs[ic]);pintar();});
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const PRE={dia:[4,[[0,1],[0,2],[1,2],[1,3],[2,3]]],k4:[4,[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]],
+    c5:[5,[[0,1],[1,2],[2,3],[3,4],[4,0]]],casa:[5,[[0,1],[1,2],[2,3],[3,0],[2,4],[3,4]]],
+    k5:[5,[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]]],vac:[6,[]]};
+  const POS={dia:[[0.2,0.5],[0.5,0.12],[0.5,0.88],[0.8,0.5]],k4:[[0.5,0.1],[0.18,0.85],[0.82,0.85],[0.5,0.6]],casa:[[0.3,0.88],[0.7,0.88],[0.7,0.5],[0.3,0.5],[0.5,0.12]]};
+  let XY=null;
+  let n=4,E=[],sel=new Set(),modo='el',pend=-1,arboles=[],ciclos=[],nb=0,ia=-1,ic=-1;
+  const uf=k=>{const p=[...Array(k).keys()];const f=x=>p[x]===x?x:(p[x]=f(p[x]));return {f,u:(a,b)=>{a=f(a);b=f(b);if(a===b)return false;p[a]=b;return true;}};};
+  function comp(S){const U=uf(n);let c=n;S.forEach(i=>{if(U.u(E[i][0],E[i][1]))c--;});return c;}
+  const esBosque=S=>{const U=uf(n);return S.every(i=>U.u(E[i][0],E[i][1]));};
+  function esCiclo(S){if(!S.length)return false;const g=new Array(n).fill(0);S.forEach(i=>{g[E[i][0]]++;g[E[i][1]]++;});
+    if(g.some(x=>x!==0&&x!==2))return false;const U=uf(n);S.forEach(i=>U.u(E[i][0],E[i][1]));const r=new Set();S.forEach(i=>r.add(U.f(E[i][0])));return r.size===1;}
+  function analizar(){
+    const m=E.length;nb=0;arboles=[];ciclos=[];const rE=n-comp([...E.keys()]);
+    for(let s=0;s<(1<<m);s++){const S=[];for(let i=0;i<m;i++)if(s>>i&1)S.push(i);
+      if(esBosque(S)){nb++;if(S.length===rE)arboles.push(S);}else if(esCiclo(S))ciclos.push(S);}
+  }
+  const pos=(i,w,h)=>{if(XY){const sz=Math.min(w,h)*0.92;return [w/2+(XY[i][0]-0.5)*sz,h/2+(XY[i][1]-0.5)*sz];}const R=Math.min(w,h)*0.38,t=-Math.PI/2+2*Math.PI*i/n;return [w/2+R*Math.cos(t),h/2+R*Math.sin(t)];};
+  function cicloEn(S){ // un ciclo contenido en S (para resaltarlo)
+    for(const c of ciclos)if(c.every(i=>S.includes(i)))return c;return [];}
+  function pintar(){
+    el('cb11b-m-ed').setAttribute('aria-pressed',modo==='ed'?'true':'false');el('cb11b-m-el').setAttribute('aria-pressed',modo==='el'?'true':'false');
+    el('cb11b-h').textContent=modo==='ed'?'Modo «editar»: toca un vértice y después otro para poner o quitar la arista entre ellos.':'Modo «elegir aristas»: toca una arista para agregarla o quitarla del subconjunto A.';
+    const S=[...sel].sort((a,b)=>a-b),c=comp(S),r=n-c,rE=n-comp([...E.keys()]);
+    const nm=S.length?'{'+S.map(i=>(E[i][0]+1)+''+(E[i][1]+1)).join(', ')+'}':'∅';
+    let tipo;
+    if(esBosque(S))tipo=S.length===rE?'un bosque maximal: una BASE'+(c===1?' (árbol generador)':' (bosque generador maximal)'):'un bosque: independiente';
+    else if(esCiclo(S))tipo='un ciclo: un CIRCUITO del matroide';
+    else tipo='dependiente: contiene el ciclo {'+cicloEn(S).map(i=>(E[i][0]+1)+''+(E[i][1]+1)).join(', ')+'}';
+    const L=[];
+    L.push('<span class="big">A = '+nm+' es '+tipo+'.</span>');
+    L.push('<span>|A| = '+S.length+', componentes c(A) = '+c+', rango r(A) = n − c(A) = '+n+' − '+c+' = '+r+(r===S.length?' = |A|.':' < |A|.')+'</span>');
+    L.push('<span>El matroide M(G): '+E.length+' aristas, rango '+rE+', '+nb+' bosques (independientes), '+arboles.length+' bases y '+ciclos.length+' ciclos (circuitos).</span>');
+    el('cb11b-out').innerHTML=L.join('');dib();
+  }
+  const dib=canvasWidget($('#cb11b-cv'),w=>w<520?0.85:0.55,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const S=[...sel],ciclo=esBosque(S)?[]:cicloEn(S);
+    E.forEach((e,i)=>{const a=pos(e[0],w,h),b=pos(e[1],w,h),on=sel.has(i);
+      ctx.strokeStyle=tok(on?(ciclo.includes(i)?'--warm':'--accent'):'--line');ctx.lineWidth=on?5:2.5;
+      ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();});
+    for(let i=0;i<n;i++){const p=pos(i,w,h);ctx.beginPath();ctx.arc(p[0],p[1],15,0,7);ctx.fillStyle=tok(i===pend?'--warm-soft':'--card');ctx.fill();
+      ctx.lineWidth=2;ctx.strokeStyle=tok(i===pend?'--warm':'--ink');ctx.stroke();
+      ctx.fillStyle=tok('--ink');ctx.font='700 14px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),p[0],p[1]+1);}
+    ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  });
+  function distSeg(px,py,a,b){const dx=b[0]-a[0],dy=b[1]-a[1];const t=Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(px-a[0]-t*dx,py-a[1]-t*dy);}
+  $('#cb11b-cv').addEventListener('click',ev=>{
+    const bb=ev.currentTarget.getBoundingClientRect(),w=bb.width,h=bb.height,x=ev.clientX-bb.left,y=ev.clientY-bb.top;
+    if(modo==='ed'){let v=-1;for(let i=0;i<n;i++){const p=pos(i,w,h);if(Math.hypot(x-p[0],y-p[1])<22)v=i;}
+      if(v<0)return;if(pend<0){pend=v;pintar();return;}
+      if(v!==pend){const a=Math.min(v,pend),b=Math.max(v,pend);const k=E.findIndex(e=>e[0]===a&&e[1]===b);
+        if(k>=0)E.splice(k,1);else{if(E.length>=12){pend=-1;pintar();return;}E.push([a,b]);}sel=new Set();analizar();}
+      pend=-1;pintar();}
+    else{let best=-1,bd=14;E.forEach((e,i)=>{const d=distSeg(x,y,pos(e[0],w,h),pos(e[1],w,h));if(d<bd){bd=d;best=i;}});
+      if(best>=0){sel.has(best)?sel.delete(best):sel.add(best);pintar();}}
+  });
+  function cargar(){const key=el('cb11b-pre').value,p=PRE[key];XY=POS[key]||null;n=p[0];E=p[1].map(e=>e.slice());sel=new Set();pend=-1;ia=ic=-1;analizar();pintar();}
+  el('cb11b-pre').addEventListener('change',cargar);
+  el('cb11b-m-ed').addEventListener('click',()=>{modo='ed';pend=-1;pintar();});
+  el('cb11b-m-el').addEventListener('click',()=>{modo='el';pend=-1;pintar();});
+  el('cb11b-nada').addEventListener('click',()=>{sel=new Set();pintar();});
+  el('cb11b-arbol').addEventListener('click',()=>{if(!arboles.length)return;ia=(ia+1)%arboles.length;sel=new Set(arboles[ia]);pintar();});
+  el('cb11b-ciclo').addEventListener('click',()=>{if(!ciclos.length)return;ic=(ic+1)%ciclos.length;sel=new Set(ciclos[ic]);pintar();});
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const N=6,VN='ABCDEF';
+  const E=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[0,2],[3,5]];
+  let W=[8,9,8,1,1,1,1,1],sem=1,orden=[],k=0;
+  const est={};
+  const uf=()=>{const p=[...Array(N).keys()];const f=x=>p[x]===x?x:(p[x]=f(p[x]));return {f,u:(a,b)=>{a=f(a);b=f(b);if(a===b)return false;p[a]=b;return true;}};};
+  const esBosque=S=>{const U=uf();return S.every(i=>U.u(E[i][0],E[i][1]));};
+  const esEmp=S=>{const u=new Set();for(const i of S){if(u.has(E[i][0])||u.has(E[i][1]))return false;u.add(E[i][0]);u.add(E[i][1]);}return true;};
+  const peso=S=>S.reduce((s,i)=>s+W[i],0);
+  const nom=i=>VN[E[i][0]]+VN[E[i][1]];
+  function optimo(pred){let best=0,bs=[];for(let m=0;m<(1<<E.length);m++){const S=[];for(let i=0;i<E.length;i++)if(m>>i&1)S.push(i);if(pred(S)){const p=peso(S);if(p>best){best=p;bs=S;}}}return [best,bs];}
+  function correr(pred){const X=[],rech=[];for(let j=0;j<k;j++){const i=orden[j];if(pred(X.concat([i])))X.push(i);else rech.push(i);}return [X,rech];}
+  function nuevoOrden(){orden=[...E.keys()].sort((a,b)=>W[b]-W[a]||a-b);k=0;}
+  function pintar(){
+    const [Fb,Rb]=correr(esBosque),[Fm,Rm]=correr(esEmp);
+    const [ob,obs]=optimo(esBosque),[om,oms]=optimo(esEmp);
+    const L=[];
+    if(k===0)L.push('<span class="big">Orden por peso: '+orden.map(i=>nom(i)+' ('+W[i]+')').join(', ')+'. Pulsa «Paso».</span>');
+    else{const i=orden[k-1];
+      L.push('<span class="big">Paso '+k+' de '+E.length+': arista '+nom(i)+' de peso '+W[i]+'.</span>');
+      L.push('<span>Bosques: '+(Fb.includes(i)?'la toma.':'la descarta: cerraría un ciclo.')+'  Emparejamientos: '+(Fm.includes(i)?'la toma.':'la descarta: toca un vértice ya usado.')+'</span>');}
+    const fin=k===E.length;
+    L.push('<span>Bosques: voraz '+peso(Fb)+(fin?' · óptimo '+ob+(peso(Fb)===ob?' <b class="ok">coinciden</b>':' <b class="warn">no coinciden</b>'):'')+'  ['+Fb.map(nom).join(' ')+']</span>');
+    L.push('<span>Emparejamientos: voraz '+peso(Fm)+(fin?' · óptimo '+om+(peso(Fm)===om?' <b class="ok">coinciden</b>':' <b class="warn">el voraz falla: el óptimo es '+oms.map(nom).join(' ')+'</b>'):'')+'  ['+Fm.map(nom).join(' ')+']</span>');
+    el('cb11c-out').innerHTML=L.join('');el('cb11c-s').textContent=sem;
+    est.Fb=Fb;est.Rb=Rb;est.Fm=Fm;est.Rm=Rm;dib();
+  }
+  const ancho=w=>w<520;
+  const dib=canvasWidget($('#cb11c-cv'),w=>ancho(w)?1.5:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const pila=ancho(w);
+    const paneles=pila?[[0,0,w,h/2],[0,h/2,w,h/2]]:[[0,0,w/2,h],[w/2,0,w/2,h]];
+    const datos=[[est.Fb||[],est.Rb||[],'Bosques (matroide)'],[est.Fm||[],est.Rm||[],'Emparejamientos (no)']];
+    const actual=k>0?orden[k-1]:-1;
+    paneles.forEach(([x0,y0,pw,ph],j)=>{
+      const [F,R,tit]=datos[j];
+      ctx.fillStyle=tok('--muted');ctx.font='700 13px '+tok('--f-display');ctx.textAlign='left';ctx.fillText(tit,x0+10,y0+18);
+      const cx=x0+pw/2,cy=y0+ph/2+8,Rr=Math.min(pw,ph)*0.36;
+      const P=[...Array(N).keys()].map(i=>{const t=-Math.PI/2+2*Math.PI*i/N;return [cx+Rr*Math.cos(t),cy+Rr*Math.sin(t)];});
+      E.forEach((e,i)=>{const a=P[e[0]],b=P[e[1]];
+        if(i===actual){ctx.strokeStyle=tok('--mark');ctx.lineWidth=14;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
+        const tom=F.includes(i),rec=R.includes(i);
+        ctx.strokeStyle=tok(tom?'--accent':rec?'--warm':'--line');ctx.lineWidth=tom?5:rec?2:2.5;ctx.setLineDash(rec?[6,5]:[]);
+        ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.setLineDash([]);
+        const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;ctx.fillStyle=tok('--card');ctx.beginPath();ctx.arc(mx,my,10,0,7);ctx.fill();
+        ctx.fillStyle=tok('--ink');ctx.font='700 12px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(W[i]),mx,my+1);});
+      P.forEach((p,i)=>{ctx.beginPath();ctx.arc(p[0],p[1],12,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--ink');ctx.stroke();
+        ctx.fillStyle=tok('--ink');ctx.font='700 12px '+tok('--f-mono');ctx.fillText(VN[i],p[0],p[1]+1);});
+      ctx.textAlign='left';ctx.textBaseline='alphabetic';
+    });
+  });
+  el('cb11c-azar').addEventListener('click',()=>{sem++;const r=mulberry32(sem*7919);W=E.map(()=>1+Math.floor(r()*9));nuevoOrden();pintar();});
+  el('cb11c-contra').addEventListener('click',()=>{W=[8,9,8,1,1,1,1,1];nuevoOrden();pintar();});
+  el('cb11c-ini').addEventListener('click',()=>{k=0;pintar();});
+  el('cb11c-paso').addEventListener('click',()=>{if(k<E.length)k++;pintar();});
+  el('cb11c-todo').addEventListener('click',()=>{k=E.length;pintar();});
+  nuevoOrden();pintar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  // Coordenadas en una caja virtual de 480 x 380. Cada arista: [u, v, letra, cara1, cara2, puntos de paso de la arista dual]
+  const PRE={
+    dia:{V:[[130,190],[240,90],[240,290],[350,190]],F:[[40,190],[205,190],[275,190]],
+      E:[[0,1,'a',1,0,[[180,135],[100,100]]],[0,2,'b',1,0,[[180,245],[100,280]]],[1,2,'c',1,2,[]],
+         [1,3,'d',2,0,[[300,135],[330,60],[200,32],[80,70]]],[2,3,'e',2,0,[[300,245],[330,320],[200,350],[80,310]]]]},
+    k4:{V:[[240,40],[80,320],[400,320],[240,220]],F:[[455,40],[187,193],[293,193],[240,287]],
+      E:[[0,3,'a',1,2,[]],[1,3,'b',1,3,[[165,262]]],[2,3,'c',2,3,[[315,262]]],
+         [0,2,'d',2,0,[[322,178],[370,140]]],[0,1,'e',1,0,[[158,178],[110,140],[150,20],[350,12]]],[1,2,'f',3,0,[[240,322],[240,352],[440,352],[468,200]]]]},
+    casa:{V:[[140,300],[340,300],[340,170],[140,170],[240,70]],F:[[440,300],[240,235],[240,140]],
+      E:[[0,1,'a',1,0,[[240,300],[260,340],[400,345]]],[1,2,'b',1,0,[[340,235],[400,250]]],[2,3,'c',1,2,[]],
+         [3,0,'d',1,0,[[140,235],[90,240],[70,355],[380,368]]],[2,4,'e',2,0,[[290,120],[340,95],[420,180]]],[3,4,'f',2,0,[[190,120],[150,90],[180,30],[430,40],[468,200]]]]}};
+  let G=PRE.dia,T=new Set(),arboles=[],ia=-1,verDual=true;
+  const uf=k=>{const p=[...Array(k).keys()];const f=x=>p[x]===x?x:(p[x]=f(p[x]));return (a,b)=>{a=f(a);b=f(b);if(a===b)return false;p[a]=b;return true;};};
+  const esArbol=(S,nv,ext)=>{if(S.length!==nv-1)return false;const u=uf(nv);return S.every(i=>u(...ext(i)));};
+  const enG=S=>esArbol(S,G.V.length,i=>[G.E[i][0],G.E[i][1]]);
+  const enD=S=>esArbol(S,G.F.length,i=>[G.E[i][3],G.E[i][4]]);
+  function listar(){arboles=[];const m=G.E.length;for(let s=0;s<(1<<m);s++){const S=[];for(let i=0;i<m;i++)if(s>>i&1)S.push(i);if(enG(S))arboles.push(S);}}
+  function curva(ctx,pts){ // Catmull-Rom por los puntos
+    ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);
+    for(let i=0;i<pts.length-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+      ctx.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]);}
+    ctx.stroke();}
+  let tr=null;
+  const dib=canvasWidget($('#cb11d-cv'),w=>w<520?0.9:0.62,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const s=Math.min(w/480,h/380),ox=(w-480*s)/2,oy=(h-380*s)/2;
+    tr=p=>[ox+p[0]*s,oy+p[1]*s];
+    const comp=G.E.map((_,i)=>i).filter(i=>!T.has(i));
+    if(verDual){G.E.forEach((e,i)=>{const fa=G.F[e[3]],fb=G.F[e[4]];const pts=[fa].concat(e[5]).concat([fb]).map(tr);
+      const en=comp.includes(i);ctx.strokeStyle=tok(en?'--warm':'--muted');ctx.lineWidth=en?3:1.4;ctx.setLineDash(en?[8,4]:[4,5]);
+      if(!e[5].length){const m=[(G.V[e[0]][0]+G.V[e[1]][0])/2,(G.V[e[0]][1]+G.V[e[1]][1])/2];curva(ctx,[fa,m,fb].map(tr));}else curva(ctx,pts);
+      ctx.setLineDash([]);});}
+    G.E.forEach((e,i)=>{const a=tr(G.V[e[0]]),b=tr(G.V[e[1]]),on=T.has(i);
+      ctx.strokeStyle=tok(on?'--accent':'--ink');ctx.lineWidth=on?5:2;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+      const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);
+      ctx.fillStyle=tok(on?'--accent':'--ink');ctx.font='700 14px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+      ctx.fillText(e[2],mx-dy/L*13+dx/L*12,my+dx/L*13+dy/L*12);});
+    G.V.forEach((p,i)=>{const q=tr(p);ctx.beginPath();ctx.arc(q[0],q[1],13,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--ink');ctx.stroke();
+      ctx.fillStyle=tok('--ink');ctx.font='700 13px '+tok('--f-mono');ctx.fillText(String(i+1),q[0],q[1]+1);});
+    if(verDual)G.F.forEach((p,i)=>{const q=tr(p);ctx.beginPath();ctx.arc(q[0],q[1],12,0,7);ctx.fillStyle=tok('--warm-soft');ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--warm');ctx.stroke();
+      ctx.fillStyle=tok('--ink');ctx.font='700 11px '+tok('--f-mono');ctx.fillText('f'+i,q[0],q[1]+1);});
+    ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  });
+  function pintar(){
+    const S=[...T].sort((a,b)=>a-b),C=G.E.map((_,i)=>i).filter(i=>!T.has(i));
+    const a=enG(S),b=enD(C);const L=[];const nm=X=>'{'+X.map(i=>G.E[i][2]).join(', ')+'}';
+    L.push('<span class="big">T = '+nm(S)+(a?' es un árbol generador de G.':' no es un árbol generador de G.')+'</span>');
+    L.push('<span>E ∖ T = '+nm(C)+' → aristas duales {'+C.map(i=>G.E[i][2]+'*').join(', ')+'}'+(b?': un árbol generador de G*.':': no es un árbol de G*.')+(a===b?' <b class="ok">Las dos respuestas coinciden, como dice el teorema.</b>':'')+'</span>');
+    L.push('<span>G tiene '+G.V.length+' vértices, '+G.E.length+' aristas y '+G.F.length+' caras; G* tiene '+G.F.length+' vértices. Árboles generadores de G: '+arboles.length+(ia>=0?' (vas en el '+(ia+1)+')':'')+'. Euler: '+G.V.length+' − '+G.E.length+' + '+G.F.length+' = '+(G.V.length-G.E.length+G.F.length)+'; rango de M(G) = '+(G.V.length-1)+' y de M(G*) = '+(G.F.length-1)+', que suman '+G.E.length+'.</span>');
+    el('cb11d-out').innerHTML=L.join('');dib();
+  }
+  function distSeg(px,py,a,b){const dx=b[0]-a[0],dy=b[1]-a[1];const t=Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(px-a[0]-t*dx,py-a[1]-t*dy);}
+  $('#cb11d-cv').addEventListener('click',ev=>{if(!tr)return;const bb=ev.currentTarget.getBoundingClientRect(),x=ev.clientX-bb.left,y=ev.clientY-bb.top;
+    let best=-1,bd=14;G.E.forEach((e,i)=>{const d=distSeg(x,y,tr(G.V[e[0]]),tr(G.V[e[1]]));if(d<bd){bd=d;best=i;}});
+    if(best>=0){T.has(best)?T.delete(best):T.add(best);ia=-1;pintar();}});
+  function cargar(){G=PRE[el('cb11d-pre').value];listar();ia=0;T=new Set(arboles[0]);pintar();}
+  el('cb11d-pre').addEventListener('change',cargar);
+  el('cb11d-sig').addEventListener('click',()=>{ia=(ia+1)%arboles.length;T=new Set(arboles[ia]);pintar();});
+  el('cb11d-nada').addEventListener('click',()=>{T=new Set();ia=-1;pintar();});
+  el('cb11d-dual').addEventListener('change',ev=>{verDual=ev.target.checked;pintar();});
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const RECTAS=[[1,2,4],[1,3,5],[1,6,7],[2,3,6],[2,5,7],[3,4,7],[4,5,6]];
+  const PRE={std:[[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1],[1,1,1]],
+    arr:[[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,-1],[1,1,1]],
+    otro:[[1,0,0],[0,1,0],[0,0,1],[1,1,0],[1,0,1],[0,1,1],[1,2,1]]};
+  let V=PRE.std.map(v=>v.slice()),p=0,est={};
+  const det=(a,b,c)=>a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]);
+  const red=x=>p?((x%p)+p)%p:x;
+  const cero=x=>red(x)===0;
+  const paral=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]].every(cero);
+  function crear(){const g=el('cb11e-g');g.innerHTML='';
+    V.forEach((v,i)=>{const d=document.createElement('div');d.append(String(i+1)+' =');
+      v.forEach((x,j)=>{const inp=document.createElement('input');inp.type='number';inp.min='-3';inp.max='3';inp.step='1';inp.value=x;inp.setAttribute('aria-label','Coordenada '+(j+1)+' del punto '+(i+1));
+        inp.addEventListener('input',()=>{let y=parseInt(inp.value,10);if(isNaN(y))return;y=Math.max(-3,Math.min(3,y));V[i][j]=y;pintar();});d.appendChild(inp);});
+      g.appendChild(d);});}
+  function pintar(){
+    p=+el('cb11e-k').value;const nk=p===0?'ℝ':'F'+(p===2?'₂':'₃');
+    const cierra=RECTAS.map(r=>cero(det(V[r[0]-1],V[r[1]-1],V[r[2]-1])));
+    const extra=[];for(let a=1;a<=7;a++)for(let b=a+1;b<=7;b++)for(let c=b+1;c<=7;c++){
+      if(RECTAS.some(r=>r[0]===a&&r[1]===b&&r[2]===c))continue;if(cero(det(V[a-1],V[b-1],V[c-1])))extra.push('{'+a+','+b+','+c+'}');}
+    const nulos=V.map((v,i)=>v.every(cero)?i+1:0).filter(Boolean);
+    const par=[];for(let a=0;a<7;a++)for(let b=a+1;b<7;b++)if(!V[a].every(cero)&&!V[b].every(cero)&&paral(V[a],V[b]))par.push('{'+(a+1)+','+(b+1)+'}');
+    est.cierra=cierra;
+    const L=[],nc=cierra.filter(Boolean).length,ok=nc===7&&!extra.length&&!nulos.length&&!par.length;
+    L.push('<span class="big">En '+nk+': cierran '+nc+' de las 7 rectas'+(ok?'. <b class="ok">Estos vectores representan el plano de Fano.</b>':'.')+'</span>');
+    L.push('<span>'+RECTAS.map((r,i)=>'{'+r.join(',')+'}: det = '+det(V[r[0]-1],V[r[1]-1],V[r[2]-1])+(p?' ≡ '+red(det(V[r[0]-1],V[r[1]-1],V[r[2]-1])):'')+(cierra[i]?' ✓':' ✗')).join(' · ')+'</span>');
+    if(nulos.length)L.push('<span class="warn">Vectores nulos (lazos): '+nulos.join(', ')+'.</span>');
+    if(par.length)L.push('<span class="warn">Pares paralelos (no pasa en Fano): '+par.join(' ')+'.</span>');
+    L.push('<span>'+(extra.length?'<b class="warn">Triples dependientes que no son rectas: '+extra.join(' ')+'.</b>':'Ningún triple fuera de las rectas es dependiente.')+(!ok&&p===0&&nc===6&&!extra.length?' Es el no-Fano: el teorema dice que sobre ℝ la recta que falta nunca cierra sin romper otra cosa.':'')+'</span>');
+    el('cb11e-out').innerHTML=L.join('');dib();
+  }
+  const dib=canvasWidget($('#cb11e-cv'),w=>w<520?0.9:0.6,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const cierra=est.cierra||[];
+    const s=Math.min(w/420,h/360),ox=(w-420*s)/2,oy=(h-360*s)/2,T=(x,y)=>[ox+x*s,oy+y*s];
+    const P={1:T(210,30),2:T(40,325),3:T(380,325)};
+    const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];P[4]=m(P[1],P[2]);P[5]=m(P[1],P[3]);P[6]=m(P[2],P[3]);
+    P[7]=[(P[1][0]+P[2][0]+P[3][0])/3,(P[1][1]+P[2][1]+P[3][1])/3];
+    const [ax,ay]=P[4],[bx,by]=P[5],[cx,cy]=P[6];const d=2*(ax*(by-cy)+bx*(cy-ay)+cx*(ay-by));
+    const ux=((ax*ax+ay*ay)*(by-cy)+(bx*bx+by*by)*(cy-ay)+(cx*cx+cy*cy)*(ay-by))/d,uy=((ax*ax+ay*ay)*(cx-bx)+(bx*bx+by*by)*(ax-cx)+(cx*cx+cy*cy)*(bx-ax))/d,R=Math.hypot(ax-ux,ay-uy);
+    RECTAS.forEach((r,i)=>{const ok=cierra[i];ctx.strokeStyle=tok(ok?'--good':'--warm');ctx.lineWidth=ok?3:2.5;ctx.setLineDash(ok?[]:[8,6]);ctx.beginPath();
+      if(i===6){ctx.arc(ux,uy,R,0,7);}else{const pts=r.map(k=>P[k]);
+        const far=[[0,1],[0,2],[1,2]].reduce((bst,[a,b])=>{const dd=Math.hypot(pts[a][0]-pts[b][0],pts[a][1]-pts[b][1]);return dd>bst[0]?[dd,a,b]:bst;},[0,0,1]);
+        ctx.moveTo(pts[far[1]][0],pts[far[1]][1]);ctx.lineTo(pts[far[2]][0],pts[far[2]][1]);}
+      ctx.stroke();ctx.setLineDash([]);});
+    for(let k=1;k<=7;k++){const q=P[k];ctx.beginPath();ctx.arc(q[0],q[1],15,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--ink');ctx.stroke();
+      ctx.fillStyle=tok('--ink');ctx.font='700 14px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(k),q[0],q[1]+1);
+      ctx.fillStyle=tok('--muted');ctx.font='600 11px '+tok('--f-mono');const off={1:[0,-24],2:[0,26],3:[0,26],4:[-40,0],5:[40,0],6:[0,26],7:[46,2]}[k];
+      ctx.fillText('('+V[k-1].join(',')+')',q[0]+off[0],q[1]+off[1]);}
+    ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  });
+  el('cb11e-k').addEventListener('change',pintar);
+  el('cb11e-pre').addEventListener('change',()=>{V=PRE[el('cb11e-pre').value].map(v=>v.slice());crear();pintar();});
+  crear();pintar();
+})();
+</script>
+</body>
+</html>

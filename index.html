@@ -39,12 +39,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section>
   <h2>Cómo usar este curso</h2>
   <div class="prose">
-    <p><b>Estado.</b> El curso está en preparación. La <a href="temario.html">tabla de contenido</a> ya tiene los 12 capítulos con sus secciones y sus laboratorios, y está en revisión.</p>
+    <p><b>Estado.</b> Curso completo: los 12 capítulos tienen sus laboratorios, diagramas y prácticas. Empieza por la <a href="temario.html">tabla de contenido</a> o por el primer capítulo.</p>
     <p><b>Para quién es.</b> Para quien ya hizo Matemáticas discretas (conteo, inclusión-exclusión, recurrencias, funciones generadoras básicas, órdenes parciales y grafos), Álgebra abstracta (grupos, acciones, el lema de Burnside, anillos de polinomios) y Álgebra lineal (matrices, determinantes, espacios vectoriales). Las funciones generadoras como herramienta para recurrencias no se repiten: aquí se estudian como álgebra.</p>
     <p><b>Cómo está hecho.</b> Un objeto recorre el curso: el diagrama de Young, una escalera de cajas. Primero cuenta particiones, después guarda simetrías de polinomios, luego se llena de números en las tablas y al final aparece como un orden parcial. Cada teorema viene con su biyección o su involución dibujada, y los laboratorios dejan arrastrar cajas, deslizar entradas, colorear collares, contraer aristas y ver una identidad volverse una correspondencia uno a uno. Las prácticas usan Python con SymPy y NetworkX, y SageMath en el navegador cuando hace falta. Es un curso de cierre: no habilita otros nodos del grafo.</p>
   </div>
 </section>
-<p class="descargas para-ia">Para leerlo con un asistente de IA: <a href="curso-completo.md" download>el curso completo en Markdown (.md)</a><a href="llms.txt">llms.txt</a></p>
 
 <details class="stage" id="temario" open><summary><h2><span class="pn">Empieza aquí</span> Tabla de contenido</h2></summary>
   <div class="mods">
@@ -54,33 +53,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <details class="stage" id="parte-1" open><summary><h2><span class="pn">Parte 1</span> Series formales y el método simbólico</h2><span class="cuenta" data-etapa-cuenta="1"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="series-formales"><span class="n">01</span><b>El anillo de las series formales de potencias</b><p>K[[x]] como anillo: inversos, composición, derivada, logaritmo y exponencial formales, y la inversión de Lagrange.</p></div>
-    <div class="mod soon" data-id="metodo-simbolico"><span class="n">02</span><b>El método simbólico: clases combinatorias y funciones generatrices</b><p>Traducir construcciones (sumas, productos, sucesiones, conjuntos, ciclos) en operaciones sobre series ordinarias y exponenciales.</p></div>
-    <div class="mod soon" data-id="generatrices-racionales-y-algebraicas"><span class="n">03</span><b>Funciones generatrices racionales, algebraicas y D-finitas</b><p>Las tres familias de funciones generatrices, el método de la matriz de transferencia y una primera mirada a las asintóticas desde las singularidades.</p></div>
+    <a class="mod" data-id="series-formales" href="01-series-formales.html"><span class="n">01</span><b>El anillo de las series formales de potencias</b><p>K[[x]] como anillo: inversos, composición, derivada, logaritmo y exponencial formales, y la inversión de Lagrange.</p></a>
+    <a class="mod" data-id="metodo-simbolico" href="02-metodo-simbolico.html"><span class="n">02</span><b>El método simbólico: clases combinatorias y funciones generatrices</b><p>Traducir construcciones (sumas, productos, sucesiones, conjuntos, ciclos) en operaciones sobre series ordinarias y exponenciales.</p></a>
+    <a class="mod" data-id="generatrices-racionales-y-algebraicas" href="03-generatrices-racionales-y-algebraicas.html"><span class="n">03</span><b>Funciones generatrices racionales, algebraicas y D-finitas</b><p>Las tres familias de funciones generatrices, el método de la matriz de transferencia y una primera mirada a las asintóticas desde las singularidades.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-2" open><summary><h2><span class="pn">Parte 2</span> Particiones</h2><span class="cuenta" data-etapa-cuenta="2"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="particiones"><span class="n">04</span><b>Particiones y diagramas de Young</b><p>Las particiones de un entero, su diagrama, la conjugación y las grandes identidades de Euler, Franklin y Jacobi.</p></div>
-    <div class="mod soon" data-id="q-analogos"><span class="n">05</span><b>q-análogos: coeficientes gaussianos y conteos con peso</b><p>Los coeficientes binomiales con un parámetro q que cuentan subespacios, particiones en una caja e inversiones.</p></div>
+    <a class="mod" data-id="particiones" href="04-particiones.html"><span class="n">04</span><b>Particiones y diagramas de Young</b><p>Las particiones de un entero, su diagrama, la conjugación y las grandes identidades de Euler, Franklin y Jacobi.</p></a>
+    <a class="mod" data-id="q-analogos" href="05-q-analogos.html"><span class="n">05</span><b>q-análogos: coeficientes gaussianos y conteos con peso</b><p>Los coeficientes binomiales con un parámetro q que cuentan subespacios, particiones en una caja e inversiones.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-3" open><summary><h2><span class="pn">Parte 3</span> Simetría</h2><span class="cuenta" data-etapa-cuenta="3"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="enumeracion-de-polya"><span class="n">06</span><b>Acciones de grupos y la enumeración de Pólya</b><p>El índice de ciclos de una acción, el teorema de Pólya y los conteos salvo simetría de collares, grafos y moléculas.</p></div>
-    <div class="mod soon" data-id="funciones-simetricas"><span class="n">07</span><b>Funciones simétricas</b><p>El anillo de las funciones simétricas, sus bases (monomiales, elementales, completas, de potencias), el teorema fundamental y las identidades de Newton.</p></div>
-    <div class="mod soon" data-id="funciones-de-schur"><span class="n">08</span><b>Tablas de Young y funciones de Schur</b><p>Las tablas semiestándar, las funciones de Schur, la regla de Jacobi-Trudi con caminos que no se cruzan y la regla de Littlewood-Richardson.</p></div>
-    <div class="mod soon" data-id="rsk"><span class="n">09</span><b>La correspondencia RSK y la fórmula del gancho</b><p>Una biyección entre permutaciones y pares de tablas, el teorema de Schensted sobre subsucesiones crecientes y la fórmula del gancho.</p></div>
+    <a class="mod" data-id="enumeracion-de-polya" href="06-enumeracion-de-polya.html"><span class="n">06</span><b>Acciones de grupos y la enumeración de Pólya</b><p>El índice de ciclos de una acción, el teorema de Pólya y los conteos salvo simetría de collares, grafos y moléculas.</p></a>
+    <a class="mod" data-id="funciones-simetricas" href="07-funciones-simetricas.html"><span class="n">07</span><b>Funciones simétricas</b><p>El anillo de las funciones simétricas, sus bases (monomiales, elementales, completas, de potencias), el teorema fundamental y las identidades de Newton.</p></a>
+    <a class="mod" data-id="funciones-de-schur" href="08-funciones-de-schur.html"><span class="n">08</span><b>Tablas de Young y funciones de Schur</b><p>Las tablas semiestándar, las funciones de Schur, la regla de Jacobi-Trudi con caminos que no se cruzan y la regla de Littlewood-Richardson.</p></a>
+    <a class="mod" data-id="rsk" href="09-rsk.html"><span class="n">09</span><b>La correspondencia RSK y la fórmula del gancho</b><p>Una biyección entre permutaciones y pares de tablas, el teorema de Schensted sobre subsucesiones crecientes y la fórmula del gancho.</p></a>
   </div>
 </details>
 
 <details class="stage" id="parte-4" open><summary><h2><span class="pn">Parte 4</span> Órdenes, matroides y grafos</h2><span class="cuenta" data-etapa-cuenta="4"></span></summary>
   <div class="mods">
-    <div class="mod soon" data-id="posets-y-moebius"><span class="n">10</span><b>Conjuntos parcialmente ordenados y la función de Möbius</b><p>El álgebra de incidencia de un orden parcial, la función de Möbius, la inversión que generaliza la inclusión-exclusión y los retículos geométricos.</p></div>
-    <div class="mod soon" data-id="matroides"><span class="n">11</span><b>Matroides</b><p>La independencia abstracta: axiomas, rango, circuitos y bases, el teorema del algoritmo voraz, la dualidad y los matroides representables.</p></div>
-    <div class="mod soon" data-id="polinomios-de-grafos"><span class="n">12</span><b>Polinomios de grafos: cromático y de Tutte</b><p>El polinomio cromático, borrar y contraer, el teorema de Stanley sobre orientaciones acíclicas y el polinomio de Tutte como invariante universal.</p></div>
+    <a class="mod" data-id="posets-y-moebius" href="10-posets-y-moebius.html"><span class="n">10</span><b>Conjuntos parcialmente ordenados y la función de Möbius</b><p>El álgebra de incidencia de un orden parcial, la función de Möbius, la inversión que generaliza la inclusión-exclusión y los retículos geométricos.</p></a>
+    <a class="mod" data-id="matroides" href="11-matroides.html"><span class="n">11</span><b>Matroides</b><p>La independencia abstracta: axiomas, rango, circuitos y bases, el teorema del algoritmo voraz, la dualidad y los matroides representables.</p></a>
+    <a class="mod" data-id="polinomios-de-grafos" href="12-polinomios-de-grafos.html"><span class="n">12</span><b>Polinomios de grafos: cromático y de Tutte</b><p>El polinomio cromático, borrar y contraer, el teorema de Stanley sobre orientaciones acíclicas y el polinomio de Tutte como invariante universal.</p></a>
   </div>
 </details>
 

@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Funciones de Schur · Combinatoria algebraica · Combinatoria algebraica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Contar con álgebra: el anillo de series formales, el método simbólico, particiones y q-análogos, la enumeración de Pólya, funciones simétricas y de Schur, tablas de Young, RSK y la fórmula del gancho, la función de Möbius de un orden parcial, matroides y polinomios de grafos, con las demostraciones completas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="funciones-de-schur">
+<header class="topbar"><a class="brand" href="index.html">Combinatoria <b>algebraica</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 12</span><h1>Tablas de Young y funciones de Schur</h1><p class="lede">El diagrama de Young se llena de números: en cada fila no bajan y en cada columna suben. Sumar un monomio por cada forma de llenarlo da la función de Schur, la base más importante del anillo de funciones simétricas. Que sea simétrica no es obvio y lo prueba una involución que intercambia números. Un determinante de funciones completas la calcula, y la razón es un lema sobre caminos en una cuadrícula: el determinante cuenta familias de caminos que no se cruzan, porque las que se cruzan se cancelan de a pares. Al final, las reglas de Pieri y de Littlewood-Richardson multiplican funciones de Schur agregando cajas.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Tablas de Young estándar y semiestándar</h2><div class="prose"><p>En el <a href="07-funciones-simetricas.html">capítulo 7</a> el anillo <span class="math">\Lambda</span> tuvo cuatro bases, cada una con un defecto: las monomiales no se multiplican bien, las elementales y las completas no son ortogonales y las potencias necesitan fracciones. Falta una base que tenga todo a la vez: coeficientes enteros, ortonormal para el producto de Hall, estable por <span class="math">\omega</span> y con productos de coeficientes positivos. Esa base sale de llenar el diagrama de Young con números.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una tabla semiestándar es como acomodar personas por estatura en unas gradas: en cada fila nadie es más bajo que el de su izquierda, y en cada columna el de atrás es estrictamente más alto, para que todos vean.</p></div><div class="prose"><p>Se usa la notación inglesa del <a href="04-particiones.html">capítulo 4</a>: las filas del diagrama de <span class="math">\lambda</span> van de arriba abajo, con <span class="math">\lambda_i</span> cajas la fila <span class="math">i</span>, justificadas a la izquierda. La caja de la fila <span class="math">i</span> y la columna <span class="math">j</span> es <span class="math">(i,j)</span>.</p></div><div class="enunciado enunciado-definicion" id="c08-tabla"><p class="enunciado-t"><b>Definición 8.1</b> <span class="nombre">(tablas de Young)</span></p><p>Una <b>tabla semiestándar</b> (<i>semistandard Young tableau</i>) de forma <span class="math">\lambda</span> es un llenado <span class="math">T</span> de las cajas de <span class="math">\lambda</span> con enteros positivos que <b>no bajan</b> a lo largo de cada fila y <b>suben estrictamente</b> a lo largo de cada columna. Su <b>contenido</b> (<i>content</i> o <i>weight</i>) es <span class="math">\alpha=(\alpha_1,\alpha_2,\dots)</span>, donde <span class="math">\alpha_i</span> es el número de entradas iguales a <span class="math">i</span>, y su monomio es <span class="math">x^T=x_1^{\alpha_1}x_2^{\alpha_2}\cdots</span>. Una <b>tabla estándar</b> (<i>standard Young tableau</i>) de forma <span class="math">\lambda\vdash n</span> usa cada número <span class="math">1,\dots,n</span> una sola vez; <span class="math">f^\lambda</span> es el número de tablas estándar de forma <span class="math">\lambda</span>. El <b>número de Kostka</b> <span class="math">K_{\lambda\alpha}</span> es el número de tablas semiestándar de forma <span class="math">\lambda</span> y contenido <span class="math">\alpha</span>.</p></div><div class="prose"><p>Con <span class="math">\lambda=(3,2)</span>, la tabla de filas <span class="math">1\,1\,2</span> y <span class="math">2\,3</span> es semiestándar con contenido <span class="math">(2,2,1)</span> y monomio <span class="math">x_1^2x_2^2x_3</span>. La de filas <span class="math">1\,2\,4</span> y <span class="math">3\,5</span> es estándar. En cambio, el llenado de filas <span class="math">1\,2\,2</span> y <span class="math">2\,2</span> no es semiestándar: en la segunda columna hay un <span class="math">2</span> sobre otro <span class="math">2</span>, y las columnas deben subir estrictamente.</p><p>Las tablas estándar son un caso particular: con contenido <span class="math">(1,1,\dots,1)</span>, filas y columnas suben estrictamente. Hay <span class="math">f^{(3,2)}=5</span>: sus primeras filas son <span class="math">123</span>, <span class="math">124</span>, <span class="math">125</span>, <span class="math">134</span> y <span class="math">135</span>. En el <a href="09-rsk.html">capítulo 9</a> se cuentan con la fórmula del gancho.</p></div><figure class="fig fig-esquema" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Tres llenados del diagrama de forma 3, 2. El primero, con filas 1 1 2 y 2 3, es una tabla semiestándar de contenido 2, 2, 1: las filas no bajan y las columnas suben. El segundo, con filas 1 2 4 y 3 5, es una tabla estándar: usa los números del 1 al 5 una vez cada uno. El tercero, con filas 1 2 2 y 2 2, no es una tabla: en la segunda columna hay un 2 sobre otro 2, marcado en rojo, con una flecha roja al lado." style="min-width:560px">
+<defs><marker id="m08-d1-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m08-d1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">TRES LLENADOS DE LA FORMA (3, 2)</text>
+<rect x="60" y="70" width="44" height="44" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="82" y="96.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="104" y="70" width="44" height="44" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="126" y="96.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="148" y="70" width="44" height="44" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="170" y="96.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="60" y="114" width="44" height="44" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="82" y="140.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="104" y="114" width="44" height="44" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="126" y="140.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<text x="126" y="190" class="t t-b" text-anchor="middle">semiestándar ✓</text>
+<text x="126" y="210" class="t t-s t-m" text-anchor="middle">contenido (2, 2, 1)</text>
+<rect x="310" y="70" width="44" height="44" style="fill:var(--c-red-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="332" y="96.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="354" y="70" width="44" height="44" style="fill:var(--c-red-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="376" y="96.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="398" y="70" width="44" height="44" style="fill:var(--c-red-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="420" y="96.5" class="t t-mono t-b" text-anchor="middle">4</text>
+<rect x="310" y="114" width="44" height="44" style="fill:var(--c-red-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="332" y="140.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="354" y="114" width="44" height="44" style="fill:var(--c-red-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="376" y="140.5" class="t t-mono t-b" text-anchor="middle">5</text>
+<text x="376" y="190" class="t t-b" text-anchor="middle">estándar ✓</text>
+<text x="376" y="210" class="t t-s t-m" text-anchor="middle">1, …, 5 una vez</text>
+<rect x="560" y="70" width="44" height="44" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="582" y="96.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="604" y="70" width="44" height="44" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="626" y="96.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="648" y="70" width="44" height="44" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="670" y="96.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="560" y="114" width="44" height="44" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="582" y="140.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="604" y="114" width="44" height="44" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="626" y="140.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<text x="626" y="190" class="t t-b k-apl" text-anchor="middle">no es tabla ✗</text>
+<text x="626" y="210" class="t t-s t-m" text-anchor="middle">columna 2: 2 sobre 2</text>
+<path d="M60 62 L192 62" style="stroke:var(--good);stroke-width:1.6;fill:none;" marker-end="url(#m08-d1-g)"/>
+<text x="198" y="66" class="t t-s k-enl" text-anchor="start">no bajan</text>
+<path d="M52 70 L52 158" style="stroke:var(--good);stroke-width:1.6;fill:none;" marker-end="url(#m08-d1-g)"/>
+<text x="46" y="118" class="t t-s k-enl" text-anchor="end">suben</text>
+<path d="M708 74 L708 154" style="stroke:var(--warm);stroke-width:2;fill:none;" marker-end="url(#m08-d1-r)"/>
+<text x="716" y="118" class="t t-s t-b" text-anchor="start">2 ≮ 2</text>
+<rect x="60" y="240" width="640" height="64" rx="10" class="caja"/>
+<text x="380" y="266" class="t t-s" text-anchor="middle">semiestándar: filas que no bajan (≤) y columnas que suben (&lt;)</text>
+<text x="380" y="288" class="t t-s" text-anchor="middle">estándar: además usa 1, 2, …, n una vez; hay f<tspan baseline-shift="super" font-size="75%">(3,2)</tspan> = 5 de forma (3, 2)</text>
+</svg></div><figcaption><b>Qué es y qué no es una tabla.</b> Tres llenados de la forma <span class="math">(3,2)</span>. El primero es semiestándar: las filas no bajan y las columnas suben. El segundo es estándar: usa <span class="math">1,\dots,5</span> una vez. El tercero falla en la segunda columna, donde un <span class="math">2</span> queda sobre otro <span class="math">2</span>: las cajas rojas marcan la columna que no sube.</figcaption></figure><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Llena una tabla: elige la forma y el contenido y el laboratorio comprueba filas que no bajan y columnas que suben</h3></div><p class="hint">Elige la forma y la entrada máxima <span class="math">n</span>, y toca las cajas para cambiar sus números. Las cajas que rompen una regla se marcan en rojo. La lectura da el contenido y el monomio de tu tabla, dice si es estándar y compara el total de tablas de esa forma con la fórmula del contenido y los ganchos.</p><style>
+[id="08-lab-1"] .cb8a-wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start}
+[id="08-lab-1"] .cb8a-t{display:grid;gap:0;margin:4px 0}
+[id="08-lab-1"] .cb8a-t button{width:46px;height:46px;margin:0;border-radius:0;border:1.5px solid var(--ink);margin-left:-1.5px;margin-top:-1.5px;background:var(--card);font:700 1.15rem var(--f-mono);color:var(--ink);padding:0}
+[id="08-lab-1"] .cb8a-t button.mal{background:var(--warm-soft);border-color:var(--warm);position:relative;z-index:1}
+[id="08-lab-1"] .cb8a-t button:focus-visible{outline:3px solid var(--accent);z-index:2;position:relative}
+[id="08-lab-1"] .cb8a-c{font:600 .82rem var(--f-mono);color:var(--muted)}
+[id="08-lab-1"] .readout .big{display:block}
+[id="08-lab-1"] .readout span{display:block}
+</style>
+<div class="opciones">
+  <label>Forma λ
+    <select id="cb8a-l"><option value="2,1">(2, 1)</option><option value="2,2">(2, 2)</option><option value="3,2" selected>(3, 2)</option><option value="3,1,1">(3, 1, 1)</option><option value="3,2,1">(3, 2, 1)</option><option value="4,2,1">(4, 2, 1)</option></select></label>
+  <label>Entrada máxima n
+    <select id="cb8a-n"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+</div>
+<div class="btns">
+  <button type="button" id="cb8a-min">Tabla mínima</button>
+  <button type="button" id="cb8a-rnd" class="primary">Una tabla al azar</button>
+  <button type="button" id="cb8a-std">Una estándar</button>
+</div>
+<p class="hint">Toca una caja para subir su número (después de n vuelve a 1).</p>
+<div class="cb8a-wrap">
+  <div class="cb8a-t" id="cb8a-t" role="group" aria-label="Tabla"></div>
+  <div class="cb8a-c" id="cb8a-c"></div>
+</div>
+<div class="readout texto" id="cb8a-out" aria-live="polite"></div></div></section>
+<section><h2>La función de Schur como suma sobre tablas</h2><div class="enunciado enunciado-definicion" id="c08-schur"><p class="enunciado-t"><b>Definición 8.2</b> <span class="nombre">(función de Schur)</span></p><p>La <b>función de Schur</b> (<i>Schur function</i>) de la partición <span class="math">\lambda</span> es</p><div class="math-display">s_\lambda=\sum_Tx^T,</div><p>donde la suma recorre todas las tablas semiestándar <span class="math">T</span> de forma <span class="math">\lambda</span>. Con <span class="math">n</span> variables, <span class="math">s_\lambda(x_1,\dots,x_n)</span> suma solo las tablas con entradas <span class="math">\le n</span>, y es <span class="math">0</span> si <span class="math">\ell(\lambda)&gt;n</span>, porque una columna de <span class="math">\ell(\lambda)</span> cajas necesita <span class="math">\ell(\lambda)</span> números distintos.</p></div><div class="prose"><p>Los casos extremos ya son conocidos. Una sola fila, <span class="math">\lambda=(k)</span>, es una sucesión que no baja, es decir, un multiconjunto: <span class="math">s_{(k)}=h_k</span>. Una sola columna es una sucesión que sube estrictamente, un subconjunto: <span class="math">s_{(1^k)}=e_k</span>. Las Schur interpolan entre las completas y las elementales.</p></div><div class="enunciado enunciado-ejemplo" id="c08-ej-s21"><p class="enunciado-t"><b>Ejemplo 8.3</b> <span class="nombre">(s₂₁ en tres variables)</span></p><p>Las tablas de forma <span class="math">(2,1)</span> con entradas <span class="math">\le3</span> son ocho. Las de contenido con un número repetido, como <span class="math">1\,1</span> sobre <span class="math">2</span> o <span class="math">1\,2</span> sobre <span class="math">2</span>, dan los seis monomios de <span class="math">m_{21}</span>, una tabla cada uno. Las de contenido <span class="math">(1,1,1)</span> son dos, <span class="math">1\,2</span> sobre <span class="math">3</span> y <span class="math">1\,3</span> sobre <span class="math">2</span>. Por tanto</p><div class="math-display">s_{21}(x_1,x_2,x_3)=m_{21}+2m_{111}=e_1e_2-e_3.</div></div><figure class="fig fig-comparacion" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Las ocho tablas semiestándar de forma 2, 1 con entradas hasta 3. Seis monomios del tipo x i al cuadrado por x j, cada uno con una tabla: 1 1 sobre 2 da x1 al cuadrado x2; 1 1 sobre 3 da x1 al cuadrado x3; 1 2 sobre 2 da x1 x2 al cuadrado; 2 2 sobre 3 da x2 al cuadrado x3; 1 3 sobre 3 da x1 x3 al cuadrado; 2 3 sobre 3 da x2 x3 al cuadrado. El monomio x1 x2 x3 tiene dos tablas: 1 2 sobre 3 y 1 3 sobre 2. La suma es m21 más 2 m111." style="min-width:560px">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LAS OCHO TABLAS DE s₂₁(x₁, x₂, x₃)</text>
+<rect x="20" y="46" width="480" height="200" rx="10" class="caja c-red"/>
+<text x="260" y="68" class="t t-s t-b" text-anchor="middle">m₂₁: seis monomios, una tabla cada uno</text>
+<rect x="50" y="84" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="66" y="104.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="82" y="84" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="98" y="104.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="50" y="116" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="66" y="136.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<text x="128" y="116" class="t t-mono" text-anchor="start">x₁²x₂</text>
+<rect x="205" y="84" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="221" y="104.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="237" y="84" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="253" y="104.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="205" y="116" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="221" y="136.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<text x="283" y="116" class="t t-mono" text-anchor="start">x₁²x₃</text>
+<rect x="360" y="84" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="376" y="104.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="392" y="84" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="408" y="104.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="360" y="116" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="376" y="136.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<text x="438" y="116" class="t t-mono" text-anchor="start">x₁x₂²</text>
+<rect x="50" y="166" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="66" y="186.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="82" y="166" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="98" y="186.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="50" y="198" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="66" y="218.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<text x="128" y="198" class="t t-mono" text-anchor="start">x₂²x₃</text>
+<rect x="205" y="166" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="221" y="186.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="237" y="166" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="253" y="186.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="205" y="198" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="221" y="218.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<text x="283" y="198" class="t t-mono" text-anchor="start">x₁x₃²</text>
+<rect x="360" y="166" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="376" y="186.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="392" y="166" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="408" y="186.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="360" y="198" width="32" height="32" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="376" y="218.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<text x="438" y="198" class="t t-mono" text-anchor="start">x₂x₃²</text>
+<rect x="520" y="46" width="220" height="200" rx="10" class="caja c-enl"/>
+<text x="630" y="68" class="t t-s t-b" text-anchor="middle">x₁x₂x₃: dos tablas</text>
+<rect x="548" y="100" width="32" height="32" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="564" y="120.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="580" y="100" width="32" height="32" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="596" y="120.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="548" y="132" width="32" height="32" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="564" y="152.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="648" y="100" width="32" height="32" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="664" y="120.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="680" y="100" width="32" height="32" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="696" y="120.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="648" y="132" width="32" height="32" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="664" y="152.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<text x="630" y="200" class="t t-s t-m" text-anchor="middle">contenido (1, 1, 1)</text>
+<text x="630" y="220" class="t t-s t-mono" text-anchor="middle">K₂₁,₁₁₁ = 2 = f<tspan baseline-shift="super" font-size="75%">21</tspan></text>
+<rect x="140" y="270" width="480" height="56" rx="10" class="caja"/>
+<text x="380" y="304" class="t t-b t-mono" text-anchor="middle">s₂₁(x₁, x₂, x₃) = m₂₁ + 2 m₁₁₁ = e₁e₂ − e₃</text>
+</svg></div><figcaption><b>Las ocho tablas de <span class="math">s_{21}(x_1,x_2,x_3)</span>.</b> Agrupadas por monomio: seis monomios del tipo <span class="math">x_i^2x_j</span> con una tabla cada uno, y el monomio <span class="math">x_1x_2x_3</span> con dos tablas. Debajo, la suma: <span class="math">m_{21}+2m_{111}</span>.</figcaption></figure><div class="prose"><p>Si <span class="math">\lambda\vdash n</span>, el coeficiente de <span class="math">x_1x_2\cdots x_n</span> en <span class="math">s_\lambda</span> cuenta las tablas con contenido <span class="math">(1,\dots,1)</span>: es <span class="math">f^\lambda</span>. Así las tablas estándar quedan dentro de la función de Schur como un coeficiente.</p></div></section>
+<section><h2>Las Schur son simétricas: la involución de Bender-Knuth</h2><div class="prose"><p>La definición privilegia el orden <span class="math">1&lt;2&lt;3&lt;\cdots</span>: los números chicos van arriba a la izquierda. Por eso sorprende que <span class="math">s_\lambda</span> sea simétrica, es decir, que el número de tablas de contenido <span class="math">(2,1,0)</span> sea igual al de contenido <span class="math">(0,1,2)</span>. Basta poder intercambiar el número de <span class="math">i</span> y de <span class="math">i+1</span>, porque las transposiciones adyacentes generan <span class="math">S_n</span>.</p></div><div class="enunciado enunciado-teorema" id="c08-bk"><p class="enunciado-t"><b>Teorema 8.4</b> <span class="nombre">(Bender-Knuth)</span></p><p>Para todo <span class="math">i\ge1</span> hay una involución <span class="math">\beta_i</span> del conjunto de tablas semiestándar de forma <span class="math">\lambda</span> que conserva la cantidad de cada número distinto de <span class="math">i</span> e <span class="math">i+1</span> e intercambia la cantidad de <span class="math">i</span> con la de <span class="math">i+1</span>. En consecuencia, <span class="math">K_{\lambda\alpha}=K_{\lambda\sigma\alpha}</span> para toda permutación <span class="math">\sigma</span> del contenido, y <span class="math">s_\lambda\in\Lambda</span>.</p></div><div class="prose"><p>La idea: en cada columna, un <span class="math">i</span> con un <span class="math">i+1</span> debajo forman una pareja fija que no se toca. Lo que queda libre en cada fila es un bloque de <span class="math">i</span> seguido de un bloque de <span class="math">i+1</span>, y se invierten sus tamaños.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-bk">Teorema 8.4</a></summary><p>Solo intervienen las cajas con <span class="math">i</span> o <span class="math">i+1</span>. Una columna tiene a lo sumo un <span class="math">i</span> y un <span class="math">i+1</span>, y si tiene los dos están uno sobre otro: a esa pareja se la llama <b>fija</b>. Las demás cajas con <span class="math">i</span> o <span class="math">i+1</span> son <b>libres</b>.</p><p><i>En cada fila, las libres forman un bloque contiguo.</i> Los <span class="math">i</span> de una fila ocupan columnas consecutivas <span class="math">a,\dots,b</span>, y los <span class="math">i+1</span> las siguientes <span class="math">b+1,\dots,d</span>. Debajo de los <span class="math">i</span> hay números <span class="math">&gt;i</span> que no bajan, así que los que valen <span class="math">i+1</span> forman un tramo inicial: los <span class="math">i</span> fijos están a la izquierda. Encima de los <span class="math">i+1</span> hay números <span class="math">&lt;i+1</span> que no bajan, así que los que valen <span class="math">i</span> forman un tramo final: los <span class="math">i+1</span> fijos están a la derecha. Lo libre es un bloque del medio: <span class="math">r</span> cajas con <span class="math">i</span> seguidas de <span class="math">s</span> cajas con <span class="math">i+1</span>.</p><p><i>La regla.</i> <span class="math">\beta_i</span> cambia ese bloque por <span class="math">s</span> cajas con <span class="math">i</span> seguidas de <span class="math">r</span> con <span class="math">i+1</span>, en cada fila. Las filas siguen sin bajar. En las columnas: si una caja libre pasa de <span class="math">i</span> a <span class="math">i+1</span>, debajo no había un <span class="math">i+1</span> (si no, sería fija), así que había algo <span class="math">\ge i+2</span> o nada; arriba había algo <span class="math">&lt;i</span>. Si pasa de <span class="math">i+1</span> a <span class="math">i</span>, arriba no había un <span class="math">i</span>, así que había algo <span class="math">&lt;i</span>, y debajo algo <span class="math">&gt;i+1</span>. Las columnas siguen subiendo.</p><p><i>Es una involución.</i> Las parejas fijas no cambian y las cajas libres siguen libres, porque una libre está sola en su columna entre los valores <span class="math">i</span>, <span class="math">i+1</span>. Aplicar <span class="math">\beta_i</span> dos veces devuelve <span class="math">r</span> y <span class="math">s</span> a su lugar.</p><p><i>El contenido.</i> Cada pareja fija aporta un <span class="math">i</span> y un <span class="math">i+1</span>; cada fila libre cambia <span class="math">r</span> <span class="math">i</span> y <span class="math">s</span> <span class="math">(i+1)</span> por <span class="math">s</span> y <span class="math">r</span>. Así el número total de <span class="math">i</span> y el de <span class="math">i+1</span> se intercambian. Como <span class="math">\beta_i</span> es una biyección, <span class="math">K_{\lambda\alpha}=K_{\lambda s_i\alpha}</span>, con <span class="math">s_i</span> la transposición de <span class="math">i</span> e <span class="math">i+1</span>, y como las transposiciones adyacentes generan <span class="math">S_n</span> (<a href="https://aaramirez.github.io/mate-algebra/04-grupo-simetrico.html" target="_blank" rel="noopener">Álgebra abstracta</a>), <span class="math">K_{\lambda\alpha}</span> solo depende de <span class="math">\alpha</span> ordenada. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 500" role="img" aria-label="Diagrama de flujo de la involución de Bender-Knuth con i igual a 1 sobre una tabla de forma 6, 4, 1. Paso uno, la tabla: primera fila 1 1 1 1 1 2, segunda fila 2 2 3 3, tercera fila 3; contenido 5, 3, 3. Paso dos, se marcan las parejas fijas, un 1 con un 2 debajo, en las columnas 1 y 2, y los bloques libres de la primera fila: tres unos y un dos. Paso tres, se invierten los tamaños del bloque libre: un uno y tres doses. La tabla queda 1 1 1 2 2 2, 2 2 3 3, 3, con contenido 3, 5, 3." style="min-width:600px">
+<defs><marker id="m08-d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA INVOLUCIÓN DE BENDER-KNUTH β₁, PASO A PASO</text>
+<rect x="20" y="52" width="720" height="124" rx="10" class="caja c-red"/>
+<circle cx="46" cy="78" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="46" y="83" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="68" y="83" class="t t-b" text-anchor="start">la tabla</text>
+<rect x="250" y="68" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="265" y="87.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="280" y="68" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="295" y="87.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="310" y="68" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="325" y="87.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="340" y="68" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="355" y="87.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="370" y="68" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="385" y="87.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="400" y="68" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="415" y="87.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="250" y="98" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="265" y="117.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="280" y="98" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="295" y="117.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="310" y="98" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="325" y="117.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="340" y="98" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="355" y="117.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="250" y="128" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="265" y="147.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<text x="560" y="102" class="t t-s t-mono" text-anchor="start">contenido (5, 3, 3)</text>
+<path d="M380 178 L380 190" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m08-d3-a)"/>
+<rect x="20" y="192" width="720" height="124" rx="10" class="caja c-red"/>
+<circle cx="46" cy="218" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="46" y="223" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="68" y="223" class="t t-b" text-anchor="start">fijas y libres</text>
+<rect x="250" y="208" width="30" height="30" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="265" y="227.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="280" y="208" width="30" height="30" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="295" y="227.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="310" y="208" width="30" height="30" style="fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="325" y="227.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="340" y="208" width="30" height="30" style="fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="355" y="227.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="370" y="208" width="30" height="30" style="fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="385" y="227.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="400" y="208" width="30" height="30" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="415" y="227.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="250" y="238" width="30" height="30" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="265" y="257.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="280" y="238" width="30" height="30" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="295" y="257.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="310" y="238" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="325" y="257.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="340" y="238" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="355" y="257.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="250" y="268" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="265" y="287.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<text x="560" y="242" class="t t-s t-mono" text-anchor="start">fijas: columnas 1 y 2</text>
+<text x="560" y="264" class="t t-s" text-anchor="start">libres en la fila 1:</text>
+<text x="560" y="282" class="t t-s t-b" text-anchor="start">r = 3 unos, s = 1 dos</text>
+<path d="M380 318 L380 330" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m08-d3-a)"/>
+<rect x="20" y="332" width="720" height="124" rx="10" class="caja c-enl"/>
+<circle cx="46" cy="358" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="46" y="363" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="68" y="363" class="t t-b" text-anchor="start">invertir el bloque</text>
+<rect x="250" y="348" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="265" y="367.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="280" y="348" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="295" y="367.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="310" y="348" width="30" height="30" style="fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="325" y="367.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="340" y="348" width="30" height="30" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="355" y="367.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="370" y="348" width="30" height="30" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="385" y="367.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="400" y="348" width="30" height="30" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="415" y="367.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="250" y="378" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="265" y="397.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="280" y="378" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="295" y="397.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="310" y="378" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="325" y="397.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="340" y="378" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="355" y="397.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="250" y="408" width="30" height="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="265" y="427.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<text x="560" y="382" class="t t-s t-mono" text-anchor="start">contenido (3, 5, 3)</text>
+<text x="560" y="404" class="t t-s" text-anchor="start">libres ahora:</text>
+<text x="560" y="422" class="t t-s t-b" text-anchor="start">s = 1 uno, r = 3 doses</text>
+<text x="380" y="486" class="t t-s t-m" text-anchor="middle">aplicar β₁ otra vez devuelve la tabla 1: las parejas fijas no cambian y las libres siguen libres</text>
+</svg></div><figcaption><b>La involución de Bender-Knuth con <span class="math">i=1</span>, paso a paso.</b> Una tabla de forma <span class="math">(6,4,1)</span>. Primero se marcan las parejas fijas, un <span class="math">1</span> sobre un <span class="math">2</span>. En la primera fila quedan libres tres <span class="math">1</span> y un <span class="math">2</span>; se invierten los tamaños del bloque y quedan un <span class="math">1</span> y tres <span class="math">2</span>. El contenido pasa de <span class="math">(5,3,3)</span> a <span class="math">(3,5,3)</span>.</figcaption></figure><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Bender-Knuth: aplica la involución a una tabla y mira cómo intercambia el número de 1 y de 2</h3></div><p class="hint">Elige la forma, pide una tabla al azar y elige <span class="math">i</span>. Las parejas fijas se ven en gris y los bloques libres en color. Al aplicar <span class="math">\beta_i</span> cambia cada bloque libre; la lectura compara el contenido antes y después y comprueba que aplicar dos veces devuelve la tabla.</p><style>
+[id="08-lab-2"] .cb8b-row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+[id="08-lab-2"] .cb8b-row figure{margin:0}
+[id="08-lab-2"] .cb8b-row figcaption{font:700 .8rem var(--f-display);color:var(--muted);margin-bottom:4px}
+[id="08-lab-2"] .cb8b-row svg{display:block;max-width:100%;height:auto}
+[id="08-lab-2"] .cb8b-ley{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted);margin:6px 0}
+[id="08-lab-2"] .cb8b-ley i{display:inline-block;width:14px;height:14px;border:1px solid var(--ink);vertical-align:-2px;margin-right:4px}
+[id="08-lab-2"] .readout span{display:block}
+</style>
+<div class="opciones">
+  <label>Forma λ
+    <select id="cb8b-l"><option value="4,2">(4, 2)</option><option value="5,3,1">(5, 3, 1)</option><option value="6,4,1" selected>(6, 4, 1)</option><option value="6,5,3,1">(6, 5, 3, 1)</option></select></label>
+  <label>Entrada máxima n
+    <select id="cb8b-n"><option>3</option><option selected>4</option><option>5</option></select></label>
+  <label>i (intercambia i con i + 1)
+    <select id="cb8b-i"><option selected>1</option><option>2</option><option>3</option></select></label>
+</div>
+<div class="btns">
+  <button type="button" id="cb8b-nueva">Otra tabla</button>
+  <button type="button" id="cb8b-ap" class="primary">Aplicar β</button>
+</div>
+<div class="cb8b-ley"><span><i style="background:var(--line)"></i>pareja fija (i sobre i + 1)</span><span><i style="background:var(--accent-soft)"></i>i libre</span><span><i style="background:var(--warm-soft)"></i>i + 1 libre</span></div>
+<div class="cb8b-row">
+  <figure><figcaption>Tabla inicial</figcaption><div id="cb8b-a"></div></figure>
+  <figure><figcaption id="cb8b-cap">Ahora</figcaption><div id="cb8b-b"></div></figure>
+</div>
+<div class="readout texto" id="cb8b-out" aria-live="polite"></div></div><div class="prose"><p>Ahora que <span class="math">s_\lambda</span> es simétrica, su coeficiente en <span class="math">m_\mu</span> es <span class="math">K_{\lambda\mu}</span>, y la matriz de Kostka tiene la misma forma triangular que la de las elementales en el capítulo 7, con el orden de dominancia.</p></div><div class="enunciado enunciado-proposicion" id="c08-kostka"><p class="enunciado-t"><b>Proposición 8.5</b> <span class="nombre">(la matriz de Kostka es unitriangular)</span></p><div class="math-display">s_\lambda=m_\lambda+\sum_{\mu\triangleleft\lambda}K_{\lambda\mu}m_\mu.</div><p>Es decir, <span class="math">K_{\lambda\lambda}=1</span> y <span class="math">K_{\lambda\mu}\ne0</span> solo si <span class="math">\mu\trianglelefteq\lambda</span>. En consecuencia, las <span class="math">s_\lambda</span> con <span class="math">\lambda\vdash n</span> forman una base de <span class="math">\Lambda^n</span> sobre cualquier anillo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-kostka">Proposición 8.5</a></summary><p>Sea <span class="math">T</span> de forma <span class="math">\lambda</span> y contenido <span class="math">\mu</span>, con <span class="math">\mu</span> una partición. Las entradas <span class="math">\le k</span> forman un diagrama de Young dentro de <span class="math">\lambda</span> (filas que no bajan y columnas que suben), y como cada columna sube estrictamente, ese diagrama tiene a lo sumo <span class="math">k</span> filas. Por tanto <span class="math">\mu_1+\cdots+\mu_k\le\lambda_1+\cdots+\lambda_k</span>, que es <span class="math">\mu\trianglelefteq\lambda</span>. Si <span class="math">\mu=\lambda</span>, las cotas son igualdades para todo <span class="math">k</span>: los <span class="math">1</span> llenan la fila 1, los <span class="math">2</span> la fila 2, y así; hay una sola tabla. Una matriz unitriangular con entradas enteras tiene inversa entera. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="La matriz de Kostka en grado 4: filas s sub lambda y columnas m sub mu para las particiones 4, 31, 22, 211 y 1111. Filas: s4 es 1, 1, 1, 1, 1; s31 es 0, 1, 1, 2, 3; s22 es 0, 0, 1, 1, 2; s211 es 0, 0, 0, 1, 3; s1111 es 0, 0, 0, 0, 1. La diagonal es de unos y debajo de ella todo es cero. A la derecha, las dos tablas de forma 3, 1 y contenido 2, 1, 1: 1 1 2 sobre 3 y 1 1 3 sobre 2. La última columna, 1, 3, 2, 3, 1, es f lambda." style="min-width:600px">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA MATRIZ DE KOSTKA EN GRADO 4</text>
+<text x="116" y="70" class="t t-s t-b t-mono" text-anchor="middle">m₄</text>
+<text x="168" y="70" class="t t-s t-b t-mono" text-anchor="middle">m₃₁</text>
+<text x="220" y="70" class="t t-s t-b t-mono" text-anchor="middle">m₂₂</text>
+<text x="272" y="70" class="t t-s t-b t-mono" text-anchor="middle">m₂₁₁</text>
+<text x="324" y="70" class="t t-s t-b t-mono" text-anchor="middle">m₁₁₁₁</text>
+<text x="80" y="111" class="t t-s t-b t-mono" text-anchor="end">s₄</text>
+<rect x="92" y="82" width="48" height="48" rx="6" class="caja c-enl"/>
+<text x="116" y="111" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="144" y="82" width="48" height="48" rx="6" class="caja c-red"/>
+<text x="168" y="111" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="196" y="82" width="48" height="48" rx="6" class="caja c-red"/>
+<text x="220" y="111" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="248" y="82" width="48" height="48" rx="6" class="caja c-red"/>
+<text x="272" y="111" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="300" y="82" width="48" height="48" rx="6" class="caja c-red"/>
+<text x="324" y="111" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="80" y="163" class="t t-s t-b t-mono" text-anchor="end">s₃₁</text>
+<rect x="92" y="134" width="48" height="48" rx="6" class="caja"/>
+<text x="116" y="163" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="144" y="134" width="48" height="48" rx="6" class="caja c-enl"/>
+<text x="168" y="163" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="196" y="134" width="48" height="48" rx="6" class="caja c-red"/>
+<text x="220" y="163" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="248" y="134" width="48" height="48" rx="6" class="caja c-apl"/>
+<text x="272" y="163" class="t t-b t-mono" text-anchor="middle">2</text>
+<rect x="300" y="134" width="48" height="48" rx="6" class="caja c-red"/>
+<text x="324" y="163" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="80" y="215" class="t t-s t-b t-mono" text-anchor="end">s₂₂</text>
+<rect x="92" y="186" width="48" height="48" rx="6" class="caja"/>
+<text x="116" y="215" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="144" y="186" width="48" height="48" rx="6" class="caja"/>
+<text x="168" y="215" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="196" y="186" width="48" height="48" rx="6" class="caja c-enl"/>
+<text x="220" y="215" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="248" y="186" width="48" height="48" rx="6" class="caja c-red"/>
+<text x="272" y="215" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="300" y="186" width="48" height="48" rx="6" class="caja c-red"/>
+<text x="324" y="215" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="80" y="267" class="t t-s t-b t-mono" text-anchor="end">s₂₁₁</text>
+<rect x="92" y="238" width="48" height="48" rx="6" class="caja"/>
+<text x="116" y="267" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="144" y="238" width="48" height="48" rx="6" class="caja"/>
+<text x="168" y="267" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="196" y="238" width="48" height="48" rx="6" class="caja"/>
+<text x="220" y="267" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="248" y="238" width="48" height="48" rx="6" class="caja c-enl"/>
+<text x="272" y="267" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="300" y="238" width="48" height="48" rx="6" class="caja c-red"/>
+<text x="324" y="267" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="80" y="319" class="t t-s t-b t-mono" text-anchor="end">s₁₁₁₁</text>
+<rect x="92" y="290" width="48" height="48" rx="6" class="caja"/>
+<text x="116" y="319" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="144" y="290" width="48" height="48" rx="6" class="caja"/>
+<text x="168" y="319" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="196" y="290" width="48" height="48" rx="6" class="caja"/>
+<text x="220" y="319" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="248" y="290" width="48" height="48" rx="6" class="caja"/>
+<text x="272" y="319" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="300" y="290" width="48" height="48" rx="6" class="caja c-enl"/>
+<text x="324" y="319" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="324" y="362" class="t t-s" text-anchor="middle">última columna = f<tspan baseline-shift="super" font-size="75%">λ</tspan></text>
+<text x="220" y="384" class="t t-s t-m" text-anchor="middle">unos en la diagonal, ceros debajo: unitriangular</text>
+<text x="590" y="80" class="t t-b t-mono" text-anchor="middle">K₃₁,₂₁₁ = 2</text>
+<text x="590" y="100" class="t t-s" text-anchor="middle">forma (3, 1), contenido (2, 1, 1)</text>
+<rect x="480" y="130" width="40" height="40" style="fill:var(--c-apl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="500" y="154.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="520" y="130" width="40" height="40" style="fill:var(--c-apl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="540" y="154.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="560" y="130" width="40" height="40" style="fill:var(--c-apl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="580" y="154.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="480" y="170" width="40" height="40" style="fill:var(--c-apl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="500" y="194.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="610" y="130" width="40" height="40" style="fill:var(--c-apl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="630" y="154.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="650" y="130" width="40" height="40" style="fill:var(--c-apl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="670" y="154.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="690" y="130" width="40" height="40" style="fill:var(--c-apl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="710" y="154.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="610" y="170" width="40" height="40" style="fill:var(--c-apl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="630" y="194.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<text x="590" y="260" class="t t-s" text-anchor="middle">los dos 1 van en la fila 1;</text>
+<text x="590" y="278" class="t t-s" text-anchor="middle">el 2 y el 3 se reparten</text>
+<text x="590" y="296" class="t t-s" text-anchor="middle">entre el final de la fila 1 y la fila 2</text>
+</svg></div><figcaption><b>La matriz de Kostka en grado 4.</b> Filas <span class="math">s_\lambda</span> y columnas <span class="math">m_\mu</span>, con las particiones de 4 ordenadas de <span class="math">(4)</span> a <span class="math">(1^4)</span>. La diagonal es de unos y los ceros llenan el triángulo de abajo a la izquierda. A la derecha, las dos tablas de forma <span class="math">(3,1)</span> y contenido <span class="math">(2,1,1)</span> que dan <span class="math">K_{31,211}=2</span>. La última columna es <span class="math">f^\lambda</span>: <span class="math">1,3,2,3,1</span>.</figcaption></figure><div class="prose"><p>Hay dos propiedades más que convierten a las Schur en la base central, y conviene conocerlas ya. Con el producto de Hall del capítulo 7 son <b>ortonormales</b>, <span class="math">\langle s_\lambda,s_\mu\rangle=\delta_{\lambda\mu}</span>, y la involución las transpone, <span class="math">\omega(s_\lambda)=s_{\lambda'}</span>. La segunda se prueba en la sección de Jacobi-Trudi; la primera equivale a la identidad de Cauchy <span class="math">\sum_\lambda s_\lambda(x)s_\lambda(y)=\prod_{i,j}(1-x_iy_j)^{-1}</span>, que el <a href="09-rsk.html">capítulo 9</a> demuestra con la correspondencia RSK.</p></div></section>
+<section><h2>El cociente de alternantes de Jacobi</h2><div class="prose"><p>Antes de las tablas, las funciones de Schur se definieron como cocientes de determinantes. Un polinomio es <b>alternante</b> (<i>alternating</i>) si cambia de signo al intercambiar dos variables. El ejemplo básico es un determinante.</p></div><div class="enunciado enunciado-definicion" id="c08-alternante"><p class="enunciado-t"><b>Definición 8.6</b> <span class="nombre">(alternantes)</span></p><p>Para un vector <span class="math">\alpha=(\alpha_1,\dots,\alpha_n)</span> de enteros <span class="math">\ge0</span>, <span class="math">a_\alpha(x_1,\dots,x_n)=\det\bigl(x_i^{\alpha_j}\bigr)_{1\le i,j\le n}</span>. Con <span class="math">\delta=(n-1,n-2,\dots,1,0)</span>, <span class="math">a_\delta=\prod_{i&lt;j}(x_i-x_j)</span> es el <b>determinante de Vandermonde</b> (<i>Vandermonde determinant</i>).</p></div><div class="prose"><p>Intercambiar <span class="math">x_i</span> y <span class="math">x_j</span> intercambia dos filas del determinante, así que <span class="math">a_\alpha</span> cambia de signo; si <span class="math">\alpha</span> tiene dos coordenadas iguales, <span class="math">a_\alpha=0</span>.</p></div><div class="enunciado enunciado-teorema" id="c08-bialternante"><p class="enunciado-t"><b>Teorema 8.7</b> <span class="nombre">(Jacobi)</span></p><p>Si <span class="math">\ell(\lambda)\le n</span>,</p><div class="math-display">s_\lambda(x_1,\dots,x_n)=\frac{a_{\lambda+\delta}}{a_\delta}.</div></div><div class="prose"><p>Que el cociente sea un polinomio simétrico se ve directamente: <span class="math">a_{\lambda+\delta}</span> se anula al poner <span class="math">x_i=x_j</span>, así que es divisible por cada <span class="math">x_i-x_j</span>, que son primos entre sí en <span class="math">K[x_1,\dots,x_n]</span>, y por tanto por <span class="math">a_\delta</span>; el cociente de dos alternantes es simétrico. La igualdad con las tablas es más profunda: se obtiene de Jacobi-Trudi, que se prueba abajo, junto con una identidad de determinantes, o con una involución que cancela signos, como la del lema de la sección siguiente.</p></div><div class="enunciado enunciado-ejemplo" id="c08-ej-jacobi"><p class="enunciado-t"><b>Ejemplo 8.8</b> <span class="nombre">(dos variables)</span></p><p>Con <span class="math">n=2</span>, <span class="math">\delta=(1,0)</span>. Para <span class="math">\lambda=(k)</span>: <span class="math">a_{(k+1,0)}/a_{(1,0)}=(x^{k+1}-y^{k+1})/(x-y)=x^k+x^{k-1}y+\cdots+y^k=h_k(x,y)</span>. Para <span class="math">\lambda=(2,1)</span>: <span class="math">a_{(3,1)}=x^3y-xy^3=xy(x-y)(x+y)</span>, y el cociente es <span class="math">xy(x+y)=x^2y+xy^2</span>, que son las tablas <span class="math">1\,1</span> sobre <span class="math">2</span> y <span class="math">1\,2</span> sobre <span class="math">2</span>.</p></div><figure class="fig fig-esquema" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="Cociente de alternantes con lambda igual a 2, 1 y dos variables x, y. Arriba, lambda más delta es 3, 1 y el determinante de la matriz con filas x al cubo, x y y al cubo, y vale x al cubo y menos x y al cubo. Abajo, el determinante de Vandermonde de la matriz con filas x, 1 y y, 1 vale x menos y. El cociente es x al cuadrado y más x y al cuadrado. A la derecha, las dos tablas de forma 2, 1 con entradas hasta 2: 1 1 sobre 2, de monomio x al cuadrado y, y 1 2 sobre 2, de monomio x y al cuadrado." style="min-width:560px">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL COCIENTE DE ALTERNANTES: λ = (2, 1), DOS VARIABLES</text>
+<path d="M150 56 L150 120" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M270 56 L270 120" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<text x="182" y="82" class="t t-mono t-b" text-anchor="middle">x³</text>
+<text x="238" y="82" class="t t-mono t-b" text-anchor="middle">x¹</text>
+<text x="182" y="108" class="t t-mono t-b" text-anchor="middle">y³</text>
+<text x="238" y="108" class="t t-mono t-b" text-anchor="middle">y¹</text>
+<text x="138" y="94" class="t t-s t-b" text-anchor="end">a₍₃,₁₎ =</text>
+<text x="286" y="94" class="t t-mono" text-anchor="start">= x³y − xy³</text>
+<path d="M60 140 L470 140" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M150 156 L150 220" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M270 156 L270 220" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<text x="182" y="182" class="t t-mono t-b" text-anchor="middle">x¹</text>
+<text x="238" y="182" class="t t-mono t-b" text-anchor="middle">x⁰</text>
+<text x="182" y="208" class="t t-mono t-b" text-anchor="middle">y¹</text>
+<text x="238" y="208" class="t t-mono t-b" text-anchor="middle">y⁰</text>
+<text x="138" y="194" class="t t-s t-b" text-anchor="end">a<tspan baseline-shift="sub" font-size="75%">δ</tspan> =</text>
+<text x="286" y="194" class="t t-mono" text-anchor="start">= x − y   (Vandermonde)</text>
+<text x="60" y="260" class="t t-s t-m" text-anchor="start">λ + δ = (2, 1) + (1, 0) = (3, 1)</text>
+<rect x="60" y="280" width="410" height="44" rx="10" class="caja c-enl"/>
+<text x="265" y="307" class="t t-b t-mono" text-anchor="middle">(x³y − xy³)/(x − y) = x²y + xy²</text>
+<rect x="520" y="56" width="220" height="268" rx="10" class="caja"/>
+<text x="630" y="82" class="t t-s t-b" text-anchor="middle">tablas con entradas ≤ 2</text>
+<rect x="550" y="100" width="38" height="38" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="569" y="123.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="588" y="100" width="38" height="38" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="607" y="123.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="550" y="138" width="38" height="38" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="569" y="161.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<text x="670" y="128" class="t t-mono t-b" text-anchor="start">x²y</text>
+<rect x="550" y="200" width="38" height="38" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="569" y="223.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="588" y="200" width="38" height="38" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="607" y="223.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="550" y="238" width="38" height="38" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="569" y="261.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<text x="670" y="228" class="t t-mono t-b" text-anchor="start">xy²</text>
+<text x="630" y="306" class="t t-s t-mono" text-anchor="middle">s₂₁(x, y) = x²y + xy²</text>
+</svg></div><figcaption><b>El cociente de alternantes con <span class="math">\lambda=(2,1)</span> y dos variables.</b> Arriba, <span class="math">\lambda+\delta=(3,1)</span> y el determinante <span class="math">a_{(3,1)}=x^3y-xy^3</span>; abajo, el de Vandermonde <span class="math">a_{(1,0)}=x-y</span>. Su cociente es <span class="math">x^2y+xy^2</span>, y a la derecha están las dos tablas de forma <span class="math">(2,1)</span> con entradas <span class="math">\le2</span> que dan esos dos monomios.</figcaption></figure><div class="prose"><p>Esta es la forma en que Jacobi escribió estos cocientes en 1841, y la forma en que Issai Schur los usó en 1901 para describir los caracteres de las representaciones irreducibles del grupo <span class="math">GL_n(\mathbb C)</span>: <span class="math">s_\lambda(x_1,\dots,x_n)</span> es la traza de una matriz diagonal con autovalores <span class="math">x_i</span> en la representación de tipo <span class="math">\lambda</span>. Hermann Weyl generalizó la fórmula a todos los grupos de Lie compactos.</p></div></section>
+<section><h2>El lema de Lindström-Gessel-Viennot</h2><div class="prose"><p>El lema de esta sección es una herramienta general: interpreta un determinante como un conteo de caminos que no se tocan. Bernt Lindström lo publicó en 1973 en el contexto de los matroides, e Ira Gessel y Gérard Viennot lo aplicaron en 1985 a tablas y particiones planas.</p></div><div class="enunciado enunciado-definicion" id="c08-red"><p class="enunciado-t"><b>Definición 8.9</b> <span class="nombre">(caminos con peso)</span></p><p>Sea <span class="math">G</span> un grafo dirigido finito y <b>acíclico</b> (<i>acyclic</i>: sin ciclos dirigidos), con un peso <span class="math">w(a)</span> en cada arista <span class="math">a</span>, tomado en un anillo conmutativo. El peso de un camino es el producto de los pesos de sus aristas, y <span class="math">e(A,B)</span> es la suma de los pesos de los caminos de <span class="math">A</span> a <span class="math">B</span> (con <span class="math">e(A,A)=1</span>). Una familia de caminos es <b>sin cruces</b> (<i>non-intersecting</i>) si sus caminos no comparten ningún vértice.</p></div><div class="enunciado enunciado-lema" id="c08-lgv"><p class="enunciado-t"><b>Lema 8.10</b> <span class="nombre">(Lindström-Gessel-Viennot)</span></p><p>Sean <span class="math">A_1,\dots,A_k</span> y <span class="math">B_1,\dots,B_k</span> vértices de <span class="math">G</span>. Entonces</p><div class="math-display">\det\bigl(e(A_i,B_j)\bigr)_{1\le i,j\le k}=\sum_{(\sigma,P)}\operatorname{sgn}(\sigma)\prod_{i=1}^kw(P_i),</div><p>donde la suma recorre las permutaciones <span class="math">\sigma\in S_k</span> y las familias sin cruces <span class="math">P=(P_1,\dots,P_k)</span> con <span class="math">P_i</span> de <span class="math">A_i</span> a <span class="math">B_{\sigma(i)}</span>. En particular, si la única <span class="math">\sigma</span> que admite familias sin cruces es la identidad, el determinante es la suma de los pesos de las familias sin cruces con <span class="math">P_i</span> de <span class="math">A_i</span> a <span class="math">B_i</span>.</p></div><div class="prose"><p>La idea: al expandir el determinante aparecen todas las familias, se crucen o no, cada una con el signo de su permutación. Las que se cruzan se emparejan intercambiando las colas en el primer cruce, que cambia el signo sin cambiar el peso, y se cancelan.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-lgv">Lema 8.10</a></summary><p>Por la fórmula de Leibniz, <span class="math">\det=\sum_\sigma\operatorname{sgn}(\sigma)\prod_ie(A_i,B_{\sigma(i)})</span>, y al expandir cada <span class="math">e(A_i,B_{\sigma(i)})</span> queda la suma de <span class="math">\operatorname{sgn}(\sigma)\prod_iw(P_i)</span> sobre <b>todas</b> las familias <span class="math">(\sigma,P)</span>, con cruces o sin ellos. Hay que ver que las familias con cruces suman <span class="math">0</span>.</p><p>Para una familia con cruces, sea <span class="math">i</span> el menor índice tal que <span class="math">P_i</span> comparte un vértice con otro camino; sea <span class="math">v</span> el primer vértice de <span class="math">P_i</span> que está en otro camino, y sea <span class="math">j</span> el menor índice distinto de <span class="math">i</span> con <span class="math">v\in P_j</span>. Se define la familia nueva cambiando las colas: <span class="math">P_i'</span> es <span class="math">P_i</span> hasta <span class="math">v</span> seguido de <span class="math">P_j</span> desde <span class="math">v</span>, y <span class="math">P_j'</span> es <span class="math">P_j</span> hasta <span class="math">v</span> seguido de <span class="math">P_i</span> desde <span class="math">v</span>. Los demás caminos no cambian.</p><p><i>Mismo peso.</i> Las dos familias usan las mismas aristas, repartidas de otra manera.</p><p><i>Signo opuesto.</i> Ahora <span class="math">P_i'</span> termina en <span class="math">B_{\sigma(j)}</span> y <span class="math">P_j'</span> en <span class="math">B_{\sigma(i)}</span>: la permutación nueva es <span class="math">\sigma\circ(i\ j)</span>, de signo opuesto.</p><p><i>Es una involución.</i> El conjunto de vértices cubiertos por los caminos distintos de los de índice <span class="math">i</span> y <span class="math">j</span> no cambió, y los caminos de índice menor que <span class="math">i</span> siguen sin tocar a nadie. El tramo de <span class="math">P_i'</span> antes de <span class="math">v</span> es el de <span class="math">P_i</span>, cuyos vértices no estaban en otros caminos; tampoco están en la cola nueva, porque en un grafo acíclico un camino no repite vértices. Así, en la familia nueva se eligen los mismos <span class="math">i</span>, <span class="math">v</span> y <span class="math">j</span>, y cambiar las colas otra vez devuelve la familia original.</p><p>Las familias con cruces quedan emparejadas con pesos iguales y signos opuestos, y su suma es <span class="math">0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c08-ej-lgv"><p class="enunciado-t"><b>Ejemplo 8.11</b> <span class="nombre">(dos caminos en la cuadrícula)</span></p><p>En la cuadrícula con pasos al este y al norte, sean <span class="math">A_1=(0,0)</span>, <span class="math">A_2=(2,0)</span>, <span class="math">B_1=(2,3)</span> y <span class="math">B_2=(4,3)</span>. El número de caminos de <span class="math">(a,b)</span> a <span class="math">(c,d)</span> es <span class="math">\binom{(c-a)+(d-b)}{c-a}</span>, así que la matriz es <span class="math">\begin{pmatrix}10&amp;35\\1&amp;10\end{pmatrix}</span> y su determinante, <span class="math">100-35=65</span>. Un par de caminos que no se tocan va siempre de <span class="math">A_1</span> a <span class="math">B_1</span> y de <span class="math">A_2</span> a <span class="math">B_2</span>, porque en el plano dos caminos que se cruzan comparten un vértice. Hay <span class="math">10\cdot10=100</span> pares de esa forma, <span class="math">35</span> de ellos se tocan, y esos <span class="math">35</span> se emparejan con los <span class="math">35\cdot1</span> pares que van de <span class="math">A_1</span> a <span class="math">B_2</span> y de <span class="math">A_2</span> a <span class="math">B_1</span>. Quedan <span class="math">65</span> pares sin cruces.</p></div><figure class="fig fig-mapa" id="08-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Una cuadrícula de 4 por 3 con pasos al este y al norte. Abajo los puntos de partida A1 en 0, 0 y A2 en 2, 0; arriba los de llegada B1 en 2, 3 y B2 en 4, 3. Se dibuja un par de caminos sin vértices comunes: uno de A1 a B1 que sube por la izquierda y otro de A2 a B2 que va por la derecha. A la derecha, la matriz de conteos: de A1 a B1 hay 10 caminos, de A1 a B2 35, de A2 a B1 1 y de A2 a B2 10. Su determinante, 10 por 10 menos 35 por 1, es 65, el número de pares sin cruces." style="min-width:560px">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CONTAR CAMINOS SIN CRUCES CON UN DETERMINANTE</text>
+<path d="M70 300 L70 108" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M134 300 L134 108" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M198 300 L198 108" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M262 300 L262 108" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M326 300 L326 108" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M70 300 L326 300" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M70 236 L326 236" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M70 172 L326 172" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M70 108 L326 108" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M70 300 L70 236 L70 172 L134 172 L198 172 L198 108" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<path d="M198 300 L262 300 L262 236 L262 172 L326 172 L326 108" style="stroke:var(--warm);stroke-width:4;fill:none;"/>
+<circle cx="70" cy="300" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5;"/>
+<text x="70" y="326" class="t t-s t-b t-mono" text-anchor="middle">A₁</text>
+<circle cx="198" cy="300" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.5;"/>
+<text x="198" y="326" class="t t-s t-b t-mono" text-anchor="middle">A₂</text>
+<circle cx="198" cy="108" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5;"/>
+<text x="198" y="94" class="t t-s t-b t-mono" text-anchor="middle">B₁</text>
+<circle cx="326" cy="108" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.5;"/>
+<text x="326" y="94" class="t t-s t-b t-mono" text-anchor="middle">B₂</text>
+<rect x="430" y="60" width="310" height="270" rx="10" class="caja"/>
+<text x="585" y="86" class="t t-s t-b" text-anchor="middle">e(Aᵢ, Bⱼ) = número de caminos</text>
+<text x="585" y="106" class="t t-s t-m" text-anchor="middle">de (a, b) a (c, d): C(c − a + d − b, c − a)</text>
+<path d="M535 124 L535 196" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M645 124 L645 196" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<text x="565" y="152" class="t t-b t-mono" text-anchor="middle">10</text>
+<text x="617" y="152" class="t t-b t-mono" text-anchor="middle">35</text>
+<text x="565" y="182" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="617" y="182" class="t t-b t-mono" text-anchor="middle">10</text>
+<text x="527" y="166" class="t t-s t-b" text-anchor="end">det</text>
+<text x="585" y="232" class="t t-b t-mono" text-anchor="middle">10 · 10 − 35 · 1 = 65</text>
+<text x="585" y="262" class="t t-s" text-anchor="middle">= pares de caminos sin vértices comunes</text>
+<text x="585" y="282" class="t t-s t-m" text-anchor="middle">(siempre de A₁ a B₁ y de A₂ a B₂)</text>
+<text x="585" y="312" class="t t-s t-m" text-anchor="middle">los 35 pares que se tocan se cancelan</text>
+</svg></div><figcaption><b>Contar con un determinante.</b> La cuadrícula de <span class="math">(0,0)</span> a <span class="math">(4,3)</span> con <span class="math">A_1</span>, <span class="math">A_2</span> abajo y <span class="math">B_1</span>, <span class="math">B_2</span> arriba, y un par de caminos sin cruces. A la derecha, la matriz de conteos <span class="math">e(A_i,B_j)</span> y su determinante, <span class="math">10\cdot10-35\cdot1=65</span>, que es el número de pares sin cruces.</figcaption></figure><figure class="fig fig-flujo" id="08-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Dos paneles con la misma cuadrícula. A la izquierda, signo más: un camino de A1 a B1 y otro de A2 a B2 que se tocan en el vértice v igual a 2, 1, marcado. A la derecha, signo menos: el mismo par con las colas intercambiadas desde v; ahora el camino que sale de A1 termina en B2 y el que sale de A2 termina en B1. Las aristas usadas son las mismas, la permutación cambia de la identidad a la transposición y los dos términos se cancelan en el determinante." style="min-width:600px">
+<defs><marker id="m08-d7-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL INTERCAMBIO DE COLAS EN EL PRIMER CRUCE</text>
+<path d="M50 260 L50 104" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M102 260 L102 104" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M154 260 L154 104" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M206 260 L206 104" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M258 260 L258 104" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M50 260 L258 260" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M50 208 L258 208" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M50 156 L258 156" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M50 104 L258 104" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M50 260 L50 208 L102 208 L154 208 L154 156 L154 104" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<path d="M154 260 L154 208 L206 208 L206 156 L258 156 L258 104" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<circle cx="50" cy="260" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5;"/>
+<text x="50" y="284" class="t t-s t-b t-mono" text-anchor="middle">A₁</text>
+<circle cx="154" cy="260" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.5;"/>
+<text x="154" y="284" class="t t-s t-b t-mono" text-anchor="middle">A₂</text>
+<text x="154" y="92" class="t t-s t-b t-mono" text-anchor="middle">B₁</text>
+<text x="258" y="92" class="t t-s t-b t-mono" text-anchor="middle">B₂</text>
+<circle cx="154" cy="208" r="9" style="fill:none;stroke:var(--good);stroke-width:3;"/>
+<text x="168" y="198" class="t t-b k-enl" text-anchor="start">v</text>
+<text x="154" y="312" class="t t-s t-b" text-anchor="middle">A₁ → B₁, A₂ → B₂  (identidad)</text>
+<circle cx="298" cy="114" r="16" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="298" y="120" class="t t-b" text-anchor="middle">+</text>
+<path d="M450 260 L450 104" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M502 260 L502 104" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M554 260 L554 104" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M606 260 L606 104" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M658 260 L658 104" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M450 260 L658 260" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M450 208 L658 208" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M450 156 L658 156" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M450 104 L658 104" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M450 260 L450 208 L502 208 L554 208 L606 208 L606 156 L658 156 L658 104" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<path d="M554 260 L554 208 L554 156 L554 104" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<circle cx="450" cy="260" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5;"/>
+<text x="450" y="284" class="t t-s t-b t-mono" text-anchor="middle">A₁</text>
+<circle cx="554" cy="260" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.5;"/>
+<text x="554" y="284" class="t t-s t-b t-mono" text-anchor="middle">A₂</text>
+<text x="554" y="92" class="t t-s t-b t-mono" text-anchor="middle">B₁</text>
+<text x="658" y="92" class="t t-s t-b t-mono" text-anchor="middle">B₂</text>
+<circle cx="554" cy="208" r="9" style="fill:none;stroke:var(--good);stroke-width:3;"/>
+<text x="568" y="198" class="t t-b k-enl" text-anchor="start">v</text>
+<text x="554" y="312" class="t t-s t-b" text-anchor="middle">A₁ → B₂, A₂ → B₁  (transposición)</text>
+<circle cx="698" cy="114" r="16" style="fill:var(--card);stroke:var(--warm);stroke-width:2;"/>
+<text x="698" y="120" class="t t-b" text-anchor="middle">−</text>
+<path d="M300 180 L438 180" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m08-d7-a)" marker-start="url(#m08-d7-a)"/>
+<text x="369" y="168" class="t t-s t-m" text-anchor="middle">colas desde v</text>
+</svg></div><figcaption><b>El intercambio de colas en el primer cruce.</b> A la izquierda, un par que va de <span class="math">A_1</span> a <span class="math">B_1</span> y de <span class="math">A_2</span> a <span class="math">B_2</span> y se toca en el vértice <span class="math">v=(2,1)</span>. A la derecha, el mismo par con las colas cambiadas desde <span class="math">v</span>: ahora va de <span class="math">A_1</span> a <span class="math">B_2</span> y de <span class="math">A_2</span> a <span class="math">B_1</span>. Las aristas son las mismas, el signo de la permutación cambia y los dos términos se cancelan en el determinante.</figcaption></figure><div class="lab" id="08-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Caminos sin cruces: elige puntos de partida y llegada en la red y mira el determinante contar exactamente las familias que no se tocan</h3></div><p class="hint">Elige el tamaño de la cuadrícula, el número de caminos y dónde empieza y termina cada uno. El laboratorio calcula la matriz de conteos y su determinante, cuenta por fuerza bruta las familias sin cruces y dibuja una; con «Otra familia» las recorres.</p><style>
+[id="08-lab-3"] .cb8c-pts{display:flex;flex-wrap:wrap;gap:8px 16px;margin:6px 0}
+[id="08-lab-3"] .cb8c-pts label{display:flex;align-items:center;gap:4px;font:600 .85rem var(--f-mono);white-space:nowrap}
+[id="08-lab-3"] .cb8c-pts select{width:auto;min-width:3.6em;margin:0}
+[id="08-lab-3"] .cb8c-row{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+[id="08-lab-3"] .cb8c-g svg{display:block;max-width:100%;height:auto}
+[id="08-lab-3"] table.cb8c-m{border-collapse:collapse;font:600 .95rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="08-lab-3"] table.cb8c-m td,[id="08-lab-3"] table.cb8c-m th{padding:4px 10px;text-align:center}
+[id="08-lab-3"] table.cb8c-m th{font:700 .78rem var(--f-mono);color:var(--muted)}
+[id="08-lab-3"] table.cb8c-m td{border-left:2px solid transparent}
+[id="08-lab-3"] table.cb8c-m td.d{background:var(--accent-soft)}
+[id="08-lab-3"] .readout span{display:block}
+</style>
+<div class="opciones">
+  <label>Caminos k
+    <select id="cb8c-k"><option selected>2</option><option>3</option></select></label>
+  <label>Ancho
+    <select id="cb8c-w"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+  <label>Alto
+    <select id="cb8c-h"><option>2</option><option selected>3</option><option>4</option></select></label>
+</div>
+<div class="cb8c-pts" id="cb8c-pts"></div>
+<div class="btns">
+  <button type="button" id="cb8c-otra" class="primary">Otra familia sin cruces</button>
+</div>
+<div class="cb8c-row">
+  <div class="cb8c-g" id="cb8c-g"></div>
+  <div><table class="cb8c-m" id="cb8c-m" aria-label="Matriz de conteos"></table></div>
+</div>
+<div class="readout texto" id="cb8c-out" aria-live="polite"></div></div><div class="lab" id="08-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La cancelación de LGV: toma una familia de caminos que se cruzan y mira cómo el intercambio en el primer cruce la empareja con otra de signo opuesto</h3></div><p class="hint">Pide un par de caminos que se toquen. Se marca el primer vértice compartido del camino 1; al tocar «Intercambiar las colas» los dos caminos cambian de destino y la permutación cambia de signo. La lectura comprueba con los conteos que los pares con cruce de los dos tipos son la misma cantidad.</p><style>
+[id="08-lab-4"] .cb8d-row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+[id="08-lab-4"] .cb8d-row figure{margin:0}
+[id="08-lab-4"] .cb8d-row figcaption{font:700 .8rem var(--f-display);color:var(--muted);margin-bottom:4px}
+[id="08-lab-4"] .cb8d-row svg{display:block;max-width:100%;height:auto}
+[id="08-lab-4"] .cb8d-s{display:inline-block;min-width:1.8em;text-align:center;font:700 1.2rem var(--f-mono);border-radius:50%;border:2px solid var(--accent);color:var(--accent)}
+[id="08-lab-4"] .cb8d-s.neg{border-color:var(--warm);color:var(--warm)}
+[id="08-lab-4"] .readout span{display:block}
+</style>
+<div class="opciones">
+  <label>Configuración
+    <select id="cb8d-c"><option value="0" selected>A = (0,0), (2,0) · B = (2,3), (4,3)</option><option value="1">A = (0,0), (1,0) · B = (3,3), (4,3)</option><option value="2">A = (0,0), (2,0) · B = (3,4), (5,4)</option></select></label>
+</div>
+<div class="btns">
+  <button type="button" id="cb8d-n" class="primary">Un par que se toca</button>
+  <button type="button" id="cb8d-x">Intercambiar las colas</button>
+</div>
+<div class="cb8d-row">
+  <figure><figcaption id="cb8d-cap">El par</figcaption><div id="cb8d-g"></div></figure>
+</div>
+<div class="readout texto" id="cb8d-out" aria-live="polite"></div></div></section>
+<section><h2>La identidad de Jacobi-Trudi como corolario</h2><div class="prose"><p>Ahora el lema se aplica a una red donde los caminos son filas de tablas.</p></div><div class="enunciado enunciado-corolario" id="c08-jt"><p class="enunciado-t"><b>Corolario 8.12</b> <span class="nombre">(Jacobi-Trudi)</span></p><p>Para <span class="math">\lambda</span> con <span class="math">\ell</span> partes, con <span class="math">h_0=1</span> y <span class="math">h_k=0</span> si <span class="math">k&lt;0</span>,</p><div class="math-display" id="eq:c08-jt">s_\lambda=\det\bigl(h_{\lambda_i-i+j}\bigr)_{1\le i,j\le\ell}.\tag{8.1}</div></div><div class="prose"><p>La idea: un camino en la cuadrícula que sube de la altura <span class="math">1</span> a la <span class="math">n</span> y da <span class="math">m</span> pasos al este anota <span class="math">m</span> alturas que no bajan, como una fila de una tabla; varios caminos que no se tocan son filas cuyas columnas suben.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-jt">Corolario 8.12</a></summary><p>Basta probarlo con <span class="math">n</span> variables, para todo <span class="math">n</span>. Sea <span class="math">G</span> la cuadrícula <span class="math">\mathbb Z\times\{1,\dots,n\}</span> con pasos al norte de peso <span class="math">1</span> y pasos al este de peso <span class="math">x_y</span>, donde <span class="math">y</span> es la altura del paso. Un camino de <span class="math">(a,1)</span> a <span class="math">(b,n)</span> da <span class="math">b-a</span> pasos al este a alturas <span class="math">1\le y_1\le\cdots\le y_{b-a}\le n</span>, y cada sucesión así sale de un solo camino; por tanto <span class="math">e\bigl((a,1),(b,n)\bigr)=h_{b-a}(x_1,\dots,x_n)</span>.</p><p>Sean <span class="math">A_i=(-i,1)</span> y <span class="math">B_j=(\lambda_j-j,n)</span> para <span class="math">1\le i,j\le\ell</span>. Entonces <span class="math">e(A_i,B_j)=h_{\lambda_j-j+i}</span>, y la matriz es la traspuesta de la de <a class="ref" href="#eq:c08-jt">(8.1)</a>, con el mismo determinante. Los <span class="math">A_i</span> están en la recta de abajo, de derecha a izquierda, y los <span class="math">B_j</span> en la de arriba en el mismo orden; si <span class="math">\sigma\ne\mathrm{id}</span>, hay <span class="math">i&lt;j</span> con <span class="math">\sigma(i)&gt;\sigma(j)</span> y los caminos de <span class="math">A_i</span> y <span class="math">A_j</span> se cruzan en el plano, así que comparten un vértice. Por <a class="ref" href="#c08-lgv">Lema 8.10</a>, el determinante es la suma de los pesos de las familias sin cruces con <span class="math">P_i</span> de <span class="math">A_i</span> a <span class="math">B_i</span>.</p><p>A una familia así se le asocia el llenado <span class="math">T</span> de <span class="math">\lambda</span> cuya fila <span class="math">i</span> son las alturas de los <span class="math">\lambda_i</span> pasos al este de <span class="math">P_i</span>, de izquierda a derecha. Las filas no bajan. El <span class="math">k</span>-ésimo paso al este de <span class="math">P_i</span> termina en la columna <span class="math">x=k-i</span>, desde donde <span class="math">P_i</span> sube hasta la altura de su paso siguiente; el <span class="math">k</span>-ésimo paso al este de <span class="math">P_{i+1}</span> llega a la columna <span class="math">x=k-i-1</span>, la misma en la que <span class="math">P_i</span> subía desde <span class="math">T(i,k-1)</span> hasta <span class="math">T(i,k)</span>. Comparando columna por columna, de izquierda a derecha, <span class="math">P_i</span> y <span class="math">P_{i+1}</span> no se tocan si y solo si <span class="math">T(i+1,k)&gt;T(i,k)</span> para todo <span class="math">k\le\lambda_{i+1}</span>: el camino de abajo entra en cada columna por encima de donde la deja el de arriba. Los caminos no consecutivos quedan separados por los intermedios. Así las familias sin cruces corresponden a las tablas semiestándar de forma <span class="math">\lambda</span> con entradas <span class="math">\le n</span>, y el peso de la familia es <span class="math">x^T</span>. El determinante es <span class="math">s_\lambda(x_1,\dots,x_n)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="08-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="A la izquierda, la tabla de forma 3, 2 con filas 1 1 3 y 2 3. A la derecha, una cuadrícula con alturas 1, 2 y 3 y columnas de menos 2 a 2. El camino de la fila 1 sale de A1 en menos 1, 1, da dos pasos al este a altura 1, sube hasta la altura 3 y da un paso al este: sus pesos son x1, x1, x3. El camino de la fila 2 sale de A2 en menos 2, 1, sube a altura 2, da un paso al este, sube a altura 3 y da otro paso al este: pesos x2, x3. Los caminos no se tocan." style="min-width:600px">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UNA TABLA SON CAMINOS QUE NO SE CRUZAN</text>
+<rect x="50" y="110" width="46" height="46" style="fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="73" y="137.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="96" y="110" width="46" height="46" style="fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="119" y="137.5" class="t t-mono t-b" text-anchor="middle">1</text>
+<rect x="142" y="110" width="46" height="46" style="fill:var(--accent-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="165" y="137.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<rect x="50" y="156" width="46" height="46" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="73" y="183.5" class="t t-mono t-b" text-anchor="middle">2</text>
+<rect x="96" y="156" width="46" height="46" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="119" y="183.5" class="t t-mono t-b" text-anchor="middle">3</text>
+<text x="119" y="240" class="t t-s k-red" text-anchor="middle">fila 1 → camino 1</text>
+<text x="119" y="260" class="t t-s" text-anchor="middle">fila 2 → camino 2</text>
+<path d="M330 300 L330 140" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="330" y="324" class="t t-s t-m t-mono" text-anchor="middle">-2</text>
+<path d="M410 300 L410 140" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="410" y="324" class="t t-s t-m t-mono" text-anchor="middle">-1</text>
+<path d="M490 300 L490 140" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="490" y="324" class="t t-s t-m t-mono" text-anchor="middle">0</text>
+<path d="M570 300 L570 140" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="570" y="324" class="t t-s t-m t-mono" text-anchor="middle">1</text>
+<path d="M650 300 L650 140" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="650" y="324" class="t t-s t-m t-mono" text-anchor="middle">2</text>
+<path d="M330 300 L650 300" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="316" y="304" class="t t-s t-m" text-anchor="end">altura 1</text>
+<path d="M330 220 L650 220" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="316" y="224" class="t t-s t-m" text-anchor="end">altura 2</text>
+<path d="M330 140 L650 140" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="316" y="144" class="t t-s t-m" text-anchor="end">altura 3</text>
+<path d="M410 300 L490 300 L570 300 L570 220 L570 140 L650 140" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<path d="M330 300 L330 220 L410 220 L410 140 L490 140" style="stroke:var(--warm);stroke-width:4;fill:none;"/>
+<text x="450" y="290" class="t t-s t-b k-red" text-anchor="middle">x₁</text>
+<text x="530" y="290" class="t t-s t-b k-red" text-anchor="middle">x₁</text>
+<text x="610" y="130" class="t t-s t-b k-red" text-anchor="middle">x₃</text>
+<text x="370" y="210" class="t t-s t-b" text-anchor="middle">x₂</text>
+<text x="450" y="130" class="t t-s t-b" text-anchor="middle">x₃</text>
+<circle cx="410" cy="300" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5;"/>
+<text x="424" y="340" class="t t-s t-b t-mono" text-anchor="start">A₁</text>
+<circle cx="330" cy="300" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.5;"/>
+<text x="344" y="340" class="t t-s t-b t-mono" text-anchor="start">A₂</text>
+<circle cx="650" cy="140" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5;"/>
+<text x="650" y="126" class="t t-s t-b t-mono" text-anchor="middle">B₁</text>
+<circle cx="490" cy="140" r="6" style="fill:var(--warm);stroke:var(--warm);stroke-width:1.5;"/>
+<text x="490" y="126" class="t t-s t-b t-mono" text-anchor="middle">B₂</text>
+</svg></div><figcaption><b>Una tabla son caminos que no se cruzan.</b> La tabla de forma <span class="math">(3,2)</span> con filas <span class="math">1\,1\,3</span> y <span class="math">2\,3</span>, con <span class="math">n=3</span>. La fila 1 es el camino de <span class="math">A_1=(-1,1)</span> a <span class="math">B_1=(2,3)</span>, con pasos al este a alturas <span class="math">1,1,3</span>; la fila 2 es el camino de <span class="math">A_2=(-2,1)</span> a <span class="math">B_2=(0,3)</span>, con pasos al este a alturas <span class="math">2,3</span>. Los caminos no se tocan porque cada columna de la tabla sube.</figcaption></figure><div class="prose"><p>Con <span class="math">\lambda=(2,1)</span> la identidad da <span class="math">s_{21}=\det\begin{pmatrix}h_2&amp;h_3\\h_0&amp;h_1\end{pmatrix}=h_2h_1-h_3</span>; en tres variables, <span class="math">h_{21}-h_3=(m_3+2m_{21}+3m_{111})-(m_3+m_{21}+m_{111})=m_{21}+2m_{111}</span>, como en el ejemplo de <span class="math">s_{21}</span>. Con <span class="math">\lambda=(2,2)</span>, <span class="math">s_{22}=h_2^2-h_1h_3</span>.</p><p>La misma red con otra regla de pesos (pasos al este que no pueden repetir altura) da la versión dual, que se enuncia sin demostración: <span class="math">s_{\lambda'}=\det\bigl(e_{\lambda_i-i+j}\bigr)</span>. Aplicando <span class="math">\omega</span> a <a class="ref" href="#eq:c08-jt">(8.1)</a>, que cambia cada <span class="math">h</span> por la <span class="math">e</span> del mismo índice, se obtiene el determinante de la versión dual.</p></div><div class="enunciado enunciado-corolario" id="c08-omega"><p class="enunciado-t"><b>Corolario 8.13</b> <span class="nombre">(ω transpone)</span></p><p><span class="math">\omega(s_\lambda)=s_{\lambda'}</span> para toda partición <span class="math">\lambda</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-omega">Corolario 8.13</a></summary><p><span class="math">\omega(s_\lambda)=\det\bigl(\omega(h_{\lambda_i-i+j})\bigr)=\det\bigl(e_{\lambda_i-i+j}\bigr)=s_{\lambda'}</span>, por <a class="ref" href="#eq:c08-jt">(8.1)</a>, porque <span class="math">\omega</span> es un homomorfismo de anillos con <span class="math">\omega(h_k)=e_k</span>, y por la versión dual. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con una fila y una columna se recupera lo conocido: <span class="math">\omega(h_k)=\omega(s_{(k)})=s_{(1^k)}=e_k</span>.</p></div></section>
+<section><h2>La regla de Pieri y la de Littlewood-Richardson</h2><div class="prose"><p>Como las Schur son una base, el producto de dos de ellas es una combinación de Schur. Lo notable es que los coeficientes son enteros <span class="math">\ge0</span> que cuentan algo. El caso más sencillo es multiplicar por una completa.</p></div><div class="enunciado enunciado-definicion" id="c08-franja"><p class="enunciado-t"><b>Definición 8.14</b> <span class="nombre">(formas sesgadas y franjas)</span></p><p>Si el diagrama de <span class="math">\mu</span> está contenido en el de <span class="math">\lambda</span>, la <b>forma sesgada</b> (<i>skew shape</i>) <span class="math">\lambda/\mu</span> son las cajas de <span class="math">\lambda</span> que no están en <span class="math">\mu</span>. Es una <b>franja horizontal</b> (<i>horizontal strip</i>) si no tiene dos cajas en una misma columna, y una <b>franja vertical</b> si no tiene dos en una misma fila.</p></div><div class="enunciado enunciado-teorema" id="c08-pieri"><p class="enunciado-t"><b>Teorema 8.15</b> <span class="nombre">(regla de Pieri)</span></p><div class="math-display">s_\mu\,h_k=\sum_\lambda s_\lambda,\qquad s_\mu\,e_k=\sum_\nu s_\nu,</div><p>donde <span class="math">\lambda</span> recorre las particiones tales que <span class="math">\lambda/\mu</span> es una franja horizontal de <span class="math">k</span> cajas, y <span class="math">\nu</span> aquellas tales que <span class="math">\nu/\mu</span> es una franja vertical de <span class="math">k</span> cajas.</p></div><div class="prose"><p>La segunda igualdad sale de la primera aplicando <span class="math">\omega</span> y el corolario anterior, porque transponer cambia franjas horizontales por verticales. La primera se prueba con la inserción de Schensted del <a href="09-rsk.html">capítulo 9</a>, o con el lema de las secciones anteriores; aquí se usa.</p></div><div class="enunciado enunciado-ejemplo" id="c08-ej-pieri"><p class="enunciado-t"><b>Ejemplo 8.16</b> <span class="nombre">(s₂₁ por h₂)</span></p><p>A <span class="math">(2,1)</span> se le pueden agregar dos cajas sin poner dos en una misma columna de cuatro maneras: las dos en la fila 1, que da <span class="math">(4,1)</span>; una en la fila 1 y otra en la 2, que da <span class="math">(3,2)</span>; una en la fila 1 y otra en una fila nueva, <span class="math">(3,1,1)</span>; o una en la fila 2 y otra en una fila nueva, <span class="math">(2,2,1)</span>. Agregar las dos en la columna 1, para formar <span class="math">(2,1,1,1)</span>, no vale. Por tanto</p><div class="math-display">s_{21}h_2=s_{41}+s_{32}+s_{311}+s_{221}.</div></div><figure class="fig fig-esquema" id="08-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="La regla de Pieri con s21 por h2. A la izquierda, el diagrama de 2, 1 en gris. Luego cuatro diagramas con las dos cajas nuevas en color: 4, 1 con las dos en la fila 1; 3, 2 con una en la fila 1 y otra en la fila 2; 3, 1, 1 con una en la fila 1 y otra en una fila nueva; 2, 2, 1 con una en la fila 2 y otra en una fila nueva. Abajo, el diagrama 2, 1, 1, 1 tachado: sus dos cajas nuevas están en la misma columna." style="min-width:600px">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA REGLA DE PIERI: s₂₁ · h₂</text>
+<rect x="30" y="70" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="56" y="70" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="30" y="96" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="56" y="170" class="t t-b t-mono" text-anchor="middle">s₂₁</text>
+<text x="100" y="100" class="t t-b t-mono" text-anchor="start">· h₂ =</text>
+<rect x="170" y="70" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="196" y="70" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="222" y="70" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="248" y="70" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="170" y="96" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="210" y="170" class="t t-b t-mono" text-anchor="middle">s₄₁</text>
+<rect x="310" y="70" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="336" y="70" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="362" y="70" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="310" y="96" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="336" y="96" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="350" y="170" class="t t-b t-mono" text-anchor="middle">s₃₂</text>
+<rect x="430" y="70" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="456" y="70" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="482" y="70" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="430" y="96" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="430" y="122" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="470" y="170" class="t t-b t-mono" text-anchor="middle">s₃₁₁</text>
+<rect x="550" y="70" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="576" y="70" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="550" y="96" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="576" y="96" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="550" y="122" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="590" y="170" class="t t-b t-mono" text-anchor="middle">s₂₂₁</text>
+<text x="282" y="100" class="t t-b" text-anchor="middle">+</text>
+<text x="404" y="100" class="t t-b" text-anchor="middle">+</text>
+<text x="524" y="100" class="t t-b" text-anchor="middle">+</text>
+<rect x="170" y="200" width="440" height="110" rx="10" class="caja"/>
+<rect x="200" y="210" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="226" y="210" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="200" y="236" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="200" y="262" width="26" height="26" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="200" y="288" width="26" height="26" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<path d="M196 210 L256 314" style="stroke:var(--warm);stroke-width:2.4;fill:none;"/>
+<text x="300" y="244" class="t t-s t-b" text-anchor="start">(2, 1, 1, 1) no vale:</text>
+<text x="300" y="264" class="t t-s" text-anchor="start">las dos cajas nuevas están</text>
+<text x="300" y="284" class="t t-s" text-anchor="start">en la misma columna</text>
+</svg></div><figcaption><b>La regla de Pieri con <span class="math">s_{21}h_2</span>.</b> El diagrama de <span class="math">(2,1)</span> en gris y, a su lado, las cuatro formas que salen de agregar una franja horizontal de dos cajas, con las cajas nuevas en color. Abajo, la forma <span class="math">(2,1,1,1)</span> tachada: sus dos cajas nuevas están en la misma columna.</figcaption></figure><div class="lab" id="08-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La regla de Pieri: agrega una franja horizontal de cajas a un diagrama y mira todas las formas que salen</h3></div><p class="hint">Elige la forma <span class="math">\mu</span>, el número <span class="math">k</span> de cajas y si la franja es horizontal (producto por <span class="math">h_k</span>) o vertical (producto por <span class="math">e_k</span>). El laboratorio dibuja todas las formas que salen, con las cajas nuevas en color, y comprueba la regla evaluando las dos sumas con la fórmula del contenido y los ganchos.</p><style>
+[id="08-lab-5"] .cb8e-ls{display:flex;flex-wrap:wrap;gap:14px;margin:8px 0}
+[id="08-lab-5"] .cb8e-ls figure{margin:0;text-align:center}
+[id="08-lab-5"] .cb8e-ls figcaption{font:600 .8rem var(--f-mono);color:var(--ink);margin-top:3px}
+[id="08-lab-5"] .cb8e-ls figcaption small{display:block;color:var(--muted);font-weight:400}
+[id="08-lab-5"] .cb8e-ls svg{display:block;margin:0 auto}
+[id="08-lab-5"] .cb8e-mu{display:flex;align-items:center;gap:10px;font:600 .9rem var(--f-mono)}
+[id="08-lab-5"] .readout span{display:block}
+</style>
+<div class="opciones">
+  <label>Forma μ
+    <select id="cb8e-m"><option value="1">(1)</option><option value="2,1" selected>(2, 1)</option><option value="2,2">(2, 2)</option><option value="3,1">(3, 1)</option><option value="3,2,1">(3, 2, 1)</option><option value="4,2,2,1">(4, 2, 2, 1)</option></select></label>
+  <label>Tipo de franja
+    <select id="cb8e-t"><option value="h" selected>horizontal: producto por hₖ</option><option value="e">vertical: producto por eₖ</option></select></label>
+  <label>Variables n para comprobar
+    <select id="cb8e-n"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label>
+</div>
+<div class="ctls">
+  <div class="ctl"><label for="cb8e-k">Cajas que se agregan, k</label><input type="range" id="cb8e-k" min="1" max="4" step="1" value="2"><output id="cb8e-ko">2</output></div>
+</div>
+<div class="cb8e-mu" id="cb8e-mu"></div>
+<div class="cb8e-ls" id="cb8e-ls"></div>
+<div class="readout texto" id="cb8e-out" aria-live="polite"></div></div><div class="prose"><p>Aplicar Pieri una y otra vez explica los números de Kostka desde el otro lado.</p></div><div class="enunciado enunciado-corolario" id="c08-h-en-s"><p class="enunciado-t"><b>Corolario 8.17</b> <span class="nombre">(las completas en las Schur)</span></p><p><span class="math">h_\mu=\sum_\lambda K_{\lambda\mu}\,s_\lambda</span> para toda partición <span class="math">\mu</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-h-en-s">Corolario 8.17</a></summary><p><span class="math">h_\mu=1\cdot h_{\mu_1}h_{\mu_2}\cdots</span>. Por <a class="ref" href="#c08-pieri">Teorema 8.15</a>, multiplicar por <span class="math">h_{\mu_1}</span>, luego por <span class="math">h_{\mu_2}</span>, y así, agrega franjas horizontales de <span class="math">\mu_1</span>, <span class="math">\mu_2</span>, … cajas. Escribir <span class="math">1</span> en las cajas de la primera franja, <span class="math">2</span> en las de la segunda, etc., da una tabla semiestándar de contenido <span class="math">\mu</span>: las filas no bajan porque cada franja se agrega a la derecha, y las columnas suben porque una franja no tiene dos cajas en una columna. Recíprocamente, en una tabla semiestándar las cajas con <span class="math">i</span> forman una franja horizontal sobre las cajas con números menores. Así el coeficiente de <span class="math">s_\lambda</span> cuenta las tablas de forma <span class="math">\lambda</span> y contenido <span class="math">\mu</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Juntando con <span class="math">s_\lambda=\sum_\mu K_{\lambda\mu}m_\mu</span> y con <span class="math">\langle h_\mu,m_\nu\rangle=\delta_{\mu\nu}</span>, se obtiene <span class="math">\langle h_\mu,s_\lambda\rangle=K_{\lambda\mu}</span> de dos maneras, que es lo que se espera de una base ortonormal.</p><p>El producto de dos Schur cualesquiera tiene una regla del mismo tipo, más difícil de enunciar. Una palabra es <b>de retícula</b> (<i>lattice word</i> o <i>Yamanouchi word</i>) si cada uno de sus prefijos tiene al menos tantos <span class="math">1</span> como <span class="math">2</span>, al menos tantos <span class="math">2</span> como <span class="math">3</span>, y así.</p></div><div class="enunciado enunciado-teorema" id="c08-lr"><p class="enunciado-t"><b>Teorema 8.18</b> <span class="nombre">(regla de Littlewood-Richardson)</span></p><p><span class="math">s_\mu\,s_\nu=\sum_\lambda c^\lambda_{\mu\nu}\,s_\lambda</span>, donde el <b>coeficiente de Littlewood-Richardson</b> (<i>Littlewood-Richardson coefficient</i>) <span class="math">c^\lambda_{\mu\nu}</span> es el número de tablas semiestándar de forma sesgada <span class="math">\lambda/\mu</span> y contenido <span class="math">\nu</span> cuya lectura de derecha a izquierda, fila por fila de arriba abajo, es una palabra de retícula.</p></div><div class="prose"><p>La regla la enunciaron Dudley Littlewood y Archibald Richardson en 1934; las primeras demostraciones completas, de Schützenberger y de Thomas, llegaron en los años setenta.</p></div><div class="enunciado enunciado-ejemplo" id="c08-ej-lr"><p class="enunciado-t"><b>Ejemplo 8.19</b> <span class="nombre">(s₂₁ al cuadrado)</span></p><div class="math-display">s_{21}\,s_{21}=s_{42}+s_{411}+s_{33}+2s_{321}+s_{3111}+s_{222}+s_{2211}.</div><p>El coeficiente <span class="math">2</span> de <span class="math">s_{321}</span>: la forma sesgada <span class="math">(3,2,1)/(2,1)</span> tiene tres cajas sueltas, una por fila, y hay que llenarlas con dos <span class="math">1</span> y un <span class="math">2</span>. La lectura es la caja de la fila 1, luego la de la fila 2 y luego la de la fila 3; las lecturas <span class="math">112</span> y <span class="math">121</span> son de retícula y <span class="math">211</span> no. Una comprobación: con <span class="math">\lambda\vdash6</span>, <span class="math">f^{21}\cdot f^{21}\cdot\binom63=2\cdot2\cdot20=80</span> debe ser <span class="math">\sum c^\lambda f^\lambda=9+10+5+2\cdot16+10+5+9=80</span>.</p></div><figure class="fig fig-comparacion" id="08-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 450" role="img" aria-label="Las tablas de Littlewood-Richardson del producto s21 por s21. Ocho diagramas, cada uno con la forma 2, 1 en gris y las tres cajas restantes llenas con dos unos y un dos. 4, 2 con lectura 1 1 2; 4, 1, 1 con lectura 1 1 2; 3, 3 con lectura 1 2 1; 3, 2, 1 dos veces, con lecturas 1 1 2 y 1 2 1, resaltadas; 3, 1, 1, 1 con lectura 1 1 2; 2, 2, 2 con lectura 1 2 1; 2, 2, 1, 1 con lectura 1 1 2. Abajo, el resultado: s42 más s411 más s33 más 2 s321 más s3111 más s222 más s2211." style="min-width:600px">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LITTLEWOOD-RICHARDSON: s₂₁ · s₂₁</text>
+<rect x="40" y="56" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="66" y="56" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="92" y="56" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="105" y="73.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="118" y="56" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="131" y="73.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="40" y="82" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="66" y="82" width="26" height="26" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="79" y="99.5" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<text x="154" y="74" class="t t-b t-mono" text-anchor="start">s₄₂</text>
+<text x="154" y="96" class="t t-s t-mono t-m" text-anchor="start">lee 112</text>
+<rect x="220" y="56" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="246" y="56" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="272" y="56" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="285" y="73.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="298" y="56" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="311" y="73.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="220" y="82" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="220" y="108" width="26" height="26" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="233" y="125.5" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<text x="334" y="74" class="t t-b t-mono" text-anchor="start">s₄₁₁</text>
+<text x="334" y="96" class="t t-s t-mono t-m" text-anchor="start">lee 112</text>
+<rect x="400" y="56" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="426" y="56" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="452" y="56" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="465" y="73.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="400" y="82" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="426" y="82" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="439" y="99.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="452" y="82" width="26" height="26" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="465" y="99.5" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<text x="488" y="74" class="t t-b t-mono" text-anchor="start">s₃₃</text>
+<text x="488" y="96" class="t t-s t-mono t-m" text-anchor="start">lee 121</text>
+<rect x="568" y="48" width="168" height="124" rx="10" class="caja c-apl"/>
+<rect x="580" y="56" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="606" y="56" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="632" y="56" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="645" y="73.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="580" y="82" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="606" y="82" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="619" y="99.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="580" y="108" width="26" height="26" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="593" y="125.5" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<text x="668" y="74" class="t t-b t-mono" text-anchor="start">s₃₂₁</text>
+<text x="668" y="96" class="t t-s t-mono t-m" text-anchor="start">lee 112</text>
+<rect x="28" y="218" width="168" height="124" rx="10" class="caja c-apl"/>
+<rect x="40" y="226" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="66" y="226" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="92" y="226" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="105" y="243.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="40" y="252" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="66" y="252" width="26" height="26" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="79" y="269.5" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<rect x="40" y="278" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="53" y="295.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<text x="128" y="244" class="t t-b t-mono" text-anchor="start">s₃₂₁</text>
+<text x="128" y="266" class="t t-s t-mono t-m" text-anchor="start">lee 121</text>
+<rect x="220" y="226" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="246" y="226" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="272" y="226" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="285" y="243.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="220" y="252" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="220" y="278" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="233" y="295.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="220" y="304" width="26" height="26" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="233" y="321.5" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<text x="308" y="244" class="t t-b t-mono" text-anchor="start">s₃₁₁₁</text>
+<text x="308" y="266" class="t t-s t-mono t-m" text-anchor="start">lee 112</text>
+<rect x="400" y="226" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="426" y="226" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="400" y="252" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="426" y="252" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="439" y="269.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="400" y="278" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="413" y="295.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="426" y="278" width="26" height="26" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="439" y="295.5" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<text x="462" y="244" class="t t-b t-mono" text-anchor="start">s₂₂₂</text>
+<text x="462" y="266" class="t t-s t-mono t-m" text-anchor="start">lee 121</text>
+<rect x="580" y="226" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="606" y="226" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="580" y="252" width="26" height="26" style="fill:var(--line);stroke:var(--ink);stroke-width:1.3;"/>
+<rect x="606" y="252" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="619" y="269.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="580" y="278" width="26" height="26" style="fill:var(--c-enl-s);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="593" y="295.5" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="580" y="304" width="26" height="26" style="fill:var(--warm-soft);stroke:var(--ink);stroke-width:1.3;"/>
+<text x="593" y="321.5" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<text x="642" y="244" class="t t-b t-mono" text-anchor="start">s₂₂₁₁</text>
+<text x="642" y="266" class="t t-s t-mono t-m" text-anchor="start">lee 112</text>
+<rect x="60" y="386" width="640" height="46" rx="10" class="caja"/>
+<text x="380" y="415" class="t t-b t-mono" text-anchor="middle">s₂₁ s₂₁ = s₄₂ + s₄₁₁ + s₃₃ + 2 s₃₂₁ + s₃₁₁₁ + s₂₂₂ + s₂₂₁₁</text>
+</svg></div><figcaption><b>Littlewood-Richardson con <span class="math">s_{21}s_{21}</span>.</b> Las siete formas que aparecen, cada una con <span class="math">(2,1)</span> en gris y la parte sesgada llenada con tablas de Littlewood-Richardson. Solo <span class="math">(3,2,1)</span> admite dos llenados, con lecturas <span class="math">1\,1\,2</span> y <span class="math">1\,2\,1</span>; por eso su coeficiente es <span class="math">2</span>.</figcaption></figure><div class="prose"><p>La comprobación del ejemplo usa la dimensión: el coeficiente de <span class="math">x_1\cdots x_6</span> en <span class="math">s_\mu s_\nu</span> es <span class="math">\binom63f^\mu f^\nu</span>, porque se eligen qué tres índices van al primer factor. Los coeficientes <span class="math">c^\lambda_{\mu\nu}</span> aparecen en muchas partes: son las multiplicidades al descomponer el producto tensorial de dos representaciones irreducibles de <span class="math">GL_n</span>, los números de intersección de las variedades de Schubert en la grassmanniana y las condiciones de la conjetura de Horn sobre autovalores de sumas de matrices hermitianas, que Allen Knutson y Terence Tao probaron en 1999 con un modelo de «panales».</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Contar tablas y comparar con la fórmula del contenido y los ganchos</h3></div><p>Vas a generar todas las tablas semiestándar de una forma con entradas <span class="math">\le n</span>, contarlas y comparar con la fórmula de Stanley <span class="math">s_\lambda(1,\dots,1)=\prod_{u}\frac{n+c(u)}{h(u)}</span>, donde <span class="math">c(u)=j-i</span> es el contenido de la caja <span class="math">u=(i,j)</span> y <span class="math">h(u)</span> su gancho (las cajas a su derecha, debajo y ella misma). Usa la carpeta <code>combinatoria-algebraica</code> del capítulo 7; si no la tienes, créala como allí.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>schur.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Funciones de Schur: tablas semiestándar contadas una por una y con la fórmula del contenido y los ganchos."""</span>
+<span class="ln">from fractions import Fraction</span>
+<span class="ln">from math import prod</span>
+<span class="ln"></span>
+<span class="ln">from sympy import expand, symbols</span>
+<span class="ln">from sympy.polys.polyfuncs import symmetrize</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def tablas(forma, n):</span>
+<span class="ln">    """Genera las tablas semiestándar de la forma dada con entradas 1..n (filas que no bajan, columnas que suben)."""</span>
+<span class="ln">    casillas = [(i, j) for i, fila in enumerate(forma) for j in range(fila)]</span>
+<span class="ln">    T = {}</span>
+<span class="ln"></span>
+<span class="ln">    def llenar(k):</span>
+<span class="ln">        if k == len(casillas):</span>
+<span class="ln">            yield [[T[(i, j)] for j in range(fila)] for i, fila in enumerate(forma)]</span>
+<span class="ln">            return</span>
+<span class="ln">        i, j = casillas[k]</span>
+<span class="ln">        minimo = max(T[(i, j - 1)] if j else 1, T[(i - 1, j)] + 1 if i else 1)</span>
+<span class="ln">        for v in range(minimo, n + 1):</span>
+<span class="ln">            T[(i, j)] = v</span>
+<span class="ln">            yield from llenar(k + 1)</span>
+<span class="ln"></span>
+<span class="ln">    yield from llenar(0)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def contenido_y_ganchos(forma, n):</span>
+<span class="ln">    """La fórmula de Stanley: producto de (n + contenido) / gancho sobre las casillas."""</span>
+<span class="ln">    conj = [sum(1 for f in forma if f &gt; j) for j in range(forma[0])]</span>
+<span class="ln">    r = Fraction(1)</span>
+<span class="ln">    for i, fila in enumerate(forma):</span>
+<span class="ln">        for j in range(fila):</span>
+<span class="ln">            gancho = (fila - j) + (conj[j] - i) - 1</span>
+<span class="ln">            r *= Fraction(n + j - i, gancho)</span>
+<span class="ln">    return r</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for forma in [(2, 1), (3, 2), (3, 2, 1), (4, 2, 1), (2, 2, 2)]:</span>
+<span class="ln">    fila = []</span>
+<span class="ln">    for n in (2, 3, 4, 5):</span>
+<span class="ln">        directo = sum(1 for _ in tablas(forma, n))</span>
+<span class="ln">        fila.append(f"n={n}: {directo} = {contenido_y_ganchos(forma, n)}")</span>
+<span class="ln">    print(forma, "  ".join(fila))</span>
+<span class="ln"></span>
+<span class="ln">x = symbols("x1:4")</span>
+<span class="ln">s21 = expand(sum(prod(x[v - 1] for fila in T for v in fila) for T in tablas((2, 1), 3)))</span>
+<span class="ln">print("s_21(x1, x2, x3) =", s21)</span>
+<span class="ln">print("en las elementales:", symmetrize(s21, formal=True)[:2])</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 48 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python schur.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 schur.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">(2, 1) n=2: 2 = 2  n=3: 8 = 8  n=4: 20 = 20  n=5: 40 = 40</span>
+<span class="ln">(3, 2) n=2: 2 = 2  n=3: 15 = 15  n=4: 60 = 60  n=5: 175 = 175</span>
+<span class="ln">(3, 2, 1) n=2: 0 = 0  n=3: 8 = 8  n=4: 64 = 64  n=5: 280 = 280</span>
+<span class="ln">(4, 2, 1) n=2: 0 = 0  n=3: 15 = 15  n=4: 140 = 140  n=5: 700 = 700</span>
+<span class="ln">(2, 2, 2) n=2: 0 = 0  n=3: 1 = 1  n=4: 10 = 10  n=5: 50 = 50</span>
+<span class="ln">s_21(x1, x2, x3) = x1**2*x2 + x1**2*x3 + x1*x2**2 + 2*x1*x2*x3 + x1*x3**2 + x2**2*x3 + x2*x3**2</span>
+<span class="ln">en las elementales: (s1*s2 - s3, 0)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el conteo directo y la fórmula coinciden siempre, también cuando dan <span class="math">0</span>: con <span class="math">n=2</span> no caben columnas de tres cajas, y la fórmula lo detecta porque la caja <span class="math">(3,1)</span> tiene contenido <span class="math">-2</span> y <span class="math">n+c=0</span>. La última línea muestra que <span class="math">s_{21}(x_1,x_2,x_3)</span> es simétrico (resto <span class="math">0</span>, como garantiza Bender-Knuth) y que vale <span class="math">e_1e_2-e_3</span>.</p></div><div class="ml"><b>En la práctica</b><p><b>Las funciones de Schur en el software, la física y la computación cuántica.</b> SageMath trae la base de Schur en <code>SymmetricFunctions(QQ).schur()</code>, con productos, <span class="math">\omega</span> y cambios de base; los coeficientes de Littlewood-Richardson se calculan con la biblioteca <code>lrcalc</code> de Anders Buch, que tiene interfaz para Python. En física, <span class="math">s_\lambda(x_1,\dots,x_n)</span> es el carácter de una representación de <span class="math">U(n)</span> o <span class="math">GL_n</span>, y la regla de Littlewood-Richardson dice cómo se descompone el producto de dos sistemas con esas simetrías; la dualidad de Schur-Weyl la conecta con el grupo simétrico. En información cuántica, la <b>transformada de Schur</b> (<i>Schur transform</i>), con circuitos eficientes desde el trabajo de Bacon, Chuang y Harrow (2006), separa un estado de <span class="math">n</span> qubits según esa dualidad y se usa en estimación de espectros y compresión. En probabilidad, la <b>medida de Schur</b> de Okounkov (2001) asigna a cada <span class="math">\lambda</span> un peso proporcional a <span class="math">s_\lambda(x)s_\lambda(y)</span> y aparece en modelos de crecimiento aleatorio de superficies y en las fluctuaciones de la subsucesión creciente más larga del <a href="09-rsk.html">capítulo 9</a>. Y el lema de Lindström-Gessel-Viennot se usa en física estadística para contar teselados por rombos y particiones planas como familias de caminos.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c08-ejr-1"><p class="enunciado-t"><b>Ejercicio 8.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Lista las tablas semiestándar de forma <span class="math">(2,2)</span> con entradas <span class="math">\le3</span> y escribe <span class="math">s_{22}(x_1,x_2,x_3)</span> en la base monomial.</p></div><details class="pista"><summary>Pista</summary><p>La primera fila no puede tener un <span class="math">3</span> en la segunda caja si la de abajo debe ser mayor. Son seis tablas.</p></details><details class="solucion"><summary>Solución</summary><p>Las tablas (fila de arriba / fila de abajo) son <span class="math">11/22</span>, <span class="math">11/23</span>, <span class="math">11/33</span>, <span class="math">12/23</span>, <span class="math">12/33</span> y <span class="math">22/33</span>. Las de contenido de tipo <span class="math">(2,2)</span> son <span class="math">11/22</span>, <span class="math">11/33</span>, <span class="math">22/33</span>; las de tipo <span class="math">(2,1,1)</span>, una por monomio: <span class="math">11/23</span> da <span class="math">x_1^2x_2x_3</span>, <span class="math">12/23</span> da <span class="math">x_1x_2^2x_3</span> y <span class="math">12/33</span> da <span class="math">x_1x_2x_3^2</span>. Así <span class="math">s_{22}(x_1,x_2,x_3)=m_{22}+m_{211}</span>; la <span class="math">m_{1111}</span> no aparece porque con tres variables es <span class="math">0</span>.</p></details><div class="ejercicio" id="c08-ejr-2"><p class="enunciado-t"><b>Ejercicio 8.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula <span class="math">f^\lambda</span> para las cinco particiones de <span class="math">4</span> y comprueba que <span class="math">\sum_{\lambda\vdash4}(f^\lambda)^2=24</span>.</p></div><details class="pista"><summary>Pista</summary><p>Es la última columna de la matriz de Kostka en grado 4. Para <span class="math">(2,2)</span>, el <span class="math">1</span> va arriba a la izquierda y el <span class="math">4</span> abajo a la derecha.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">f^{(4)}=1</span>, <span class="math">f^{(3,1)}=3</span> (el número debajo del <span class="math">1</span> es <span class="math">2</span>, <span class="math">3</span> o <span class="math">4</span>), <span class="math">f^{(2,2)}=2</span> (<span class="math">12/34</span> y <span class="math">13/24</span>), <span class="math">f^{(2,1,1)}=3</span> y <span class="math">f^{(1^4)}=1</span>. Y <span class="math">1+9+4+9+1=24=4!</span>. El <a href="09-rsk.html">capítulo 9</a> explica por qué con RSK.</p></details><div class="ejercicio" id="c08-ejr-3"><p class="enunciado-t"><b>Ejercicio 8.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Aplica <span class="math">\beta_1</span> y <span class="math">\beta_2</span> a la tabla de filas <span class="math">1\,1\,2</span> y <span class="math">2\,3</span> y comprueba qué pasa con el contenido.</p></div><details class="pista"><summary>Pista</summary><p>Para <span class="math">\beta_1</span>, el <span class="math">1</span> de la caja <span class="math">(1,1)</span> tiene un <span class="math">2</span> debajo. Para <span class="math">\beta_2</span>, mira qué hay encima del <span class="math">3</span> de la segunda fila.</p></details><details class="solucion"><summary>Solución</summary><p>Contenido inicial <span class="math">(2,2,1)</span>. Con <span class="math">\beta_1</span>: la pareja fija es la columna 1; en la fila 1 quedan libres un <span class="math">1</span> (columna 2, con un <span class="math">3</span> debajo) y un <span class="math">2</span> (columna 3), y <span class="math">r=s=1</span>: la tabla no cambia, lo que cuadra con que el contenido ya tiene tantos <span class="math">1</span> como <span class="math">2</span>. Con <span class="math">\beta_2</span>: no hay parejas fijas (encima del <span class="math">3</span> hay un <span class="math">1</span>). En la fila 1 hay un <span class="math">2</span> libre y ningún <span class="math">3</span>: pasa a ser <span class="math">3</span>. En la fila 2 hay un <span class="math">2</span> y un <span class="math">3</span> libres: no cambian. Queda <span class="math">1\,1\,3</span> sobre <span class="math">2\,3</span>, con contenido <span class="math">(2,1,2)</span>.</p></details><div class="ejercicio" id="c08-ejr-4"><p class="enunciado-t"><b>Ejercicio 8.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Comprueba la identidad de Jacobi-Trudi para <span class="math">\lambda=(2,2)</span> con las expansiones en monomiales de grado 4 del capítulo 7: <span class="math">h_{22}=m_4+2m_{31}+3m_{22}+4m_{211}+6m_{1111}</span> y <span class="math">h_{31}=m_4+2m_{31}+2m_{22}+3m_{211}+4m_{1111}</span>.</p></div><details class="pista"><summary>Pista</summary><p>La identidad dice <span class="math">s_{22}=h_2^2-h_1h_3=h_{22}-h_{31}</span>. Compara con la fila de <span class="math">(2,2)</span> de la matriz de Kostka.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">h_{22}-h_{31}=m_{22}+m_{211}+2m_{1111}</span>. La fila de <span class="math">(2,2)</span> en la matriz de Kostka es <span class="math">0,0,1,1,2</span>: coincide, y <span class="math">K_{22,1111}=f^{22}=2</span>.</p></details><div class="ejercicio" id="c08-ejr-5"><p class="enunciado-t"><b>Ejercicio 8.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con dos variables, prueba que <span class="math">s_{(a,b)}(x,y)=(xy)^b\,h_{a-b}(x,y)</span> de dos maneras: con las tablas y con el cociente de alternantes.</p></div><details class="pista"><summary>Pista</summary><p>En una tabla de dos filas con entradas <span class="math">1</span> y <span class="math">2</span>, la segunda fila solo puede tener <span class="math">2</span>, y encima de cada uno debe haber un <span class="math">1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><i>Tablas:</i> la fila 2 tiene <span class="math">b</span> cajas con <span class="math">2</span>; encima, las primeras <span class="math">b</span> cajas de la fila 1 tienen <span class="math">1</span>. Las otras <span class="math">a-b</span> cajas de la fila 1 forman una sucesión que no baja de <span class="math">1</span> y <span class="math">2</span>: un monomio de <span class="math">h_{a-b}(x,y)</span>. El peso total es <span class="math">(xy)^b</span> por ese monomio. <i>Alternantes:</i> <span class="math">a_{(a+1,b)}=x^{a+1}y^b-x^by^{a+1}=(xy)^b(x^{a-b+1}-y^{a-b+1})</span>, y al dividir entre <span class="math">x-y</span> queda <span class="math">(xy)^bh_{a-b}(x,y)</span>.</p></details><div class="ejercicio" id="c08-ejr-6"><p class="enunciado-t"><b>Ejercicio 8.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usa la regla de Pieri para escribir <span class="math">s_1^3=h_1^3</span> en la base de Schur y deduce que el coeficiente de <span class="math">s_\lambda</span> en <span class="math">s_1^n</span> es <span class="math">f^\lambda</span>.</p></div><details class="pista"><summary>Pista</summary><p>Cada multiplicación por <span class="math">h_1</span> agrega una caja en cualquier esquina posible. Una sucesión de formas que crecen de a una caja es una tabla estándar.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">s_1h_1=s_2+s_{11}</span>; <span class="math">s_2h_1=s_3+s_{21}</span> y <span class="math">s_{11}h_1=s_{21}+s_{111}</span>, así que <span class="math">s_1^3=s_3+2s_{21}+s_{111}</span>. En general, el coeficiente de <span class="math">s_\lambda</span> en <span class="math">s_1^n</span> cuenta las maneras de construir <span class="math">\lambda</span> agregando una caja a la vez; numerar las cajas en el orden en que se agregan da una tabla estándar, y al revés. Es <span class="math">f^\lambda</span>, y en grado 3 da <span class="math">1,2,1</span>.</p></details><div class="ejercicio" id="c08-ejr-7"><p class="enunciado-t"><b>Ejercicio 8.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">f^{(n,n)}</span> es el número de Catalan <span class="math">C_n=\frac1{n+1}\binom{2n}n</span>.</p></div><details class="pista"><summary>Pista</summary><p>Lee los números <span class="math">1,2,\dots,2n</span> en orden: si el número está en la fila 1, da un paso hacia arriba; si está en la fila 2, uno hacia abajo.</p></details><details class="solucion"><summary>Solución</summary><p>La regla de la pista da un camino de <span class="math">2n</span> pasos, <span class="math">n</span> arriba y <span class="math">n</span> abajo. La condición de columnas que suben dice que el <span class="math">k</span>-ésimo número de la fila 2 es mayor que el <span class="math">k</span>-ésimo de la fila 1: en cada momento se han leído al menos tantos números de la fila 1 como de la fila 2, es decir, el camino nunca baja del eje. Esos son los caminos de Dyck, contados por <span class="math">C_n</span> (<a href="03-generatrices-racionales-y-algebraicas.html">capítulo 3</a>), y la correspondencia es biyectiva porque el camino dice en qué fila está cada número.</p></details><div class="ejercicio" id="c08-ejr-8"><p class="enunciado-t"><b>Ejercicio 8.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Prueba que <span class="math">h_k(1,q,q^2,\dots,q^{n-1})</span> es el coeficiente gaussiano <span class="math">\binom{n+k-1}{k}_q</span>.</p></div><details class="pista"><summary>Pista</summary><p>Un monomio de <span class="math">h_k</span> evaluado en <span class="math">x_i=q^{i-1}</span> es <span class="math">q^{a_1+\cdots+a_k}</span> con <span class="math">0\le a_1\le\cdots\le a_k\le n-1</span>. Usa las particiones en una caja del <a href="05-q-analogos.html">capítulo 5</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">h_k(1,q,\dots,q^{n-1})=\sum q^{a_1+\cdots+a_k}</span> sobre las sucesiones <span class="math">0\le a_1\le\cdots\le a_k\le n-1</span>. Leídas de mayor a menor, son las particiones con a lo sumo <span class="math">k</span> partes, cada una <span class="math">\le n-1</span>: las que caben en una caja de <span class="math">k\times(n-1)</span>. Su función generatriz es <span class="math">\binom{k+n-1}{k}_q</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Bender-Knuth con mis tablas</h3></div><div class="code-copia"><pre><code>Dame una tabla semiestándar de forma $(5,3,2)$ con entradas hasta $4$ y pídeme aplicar $\beta_2$. No me des el resultado: pregúntame primero cuáles son las parejas fijas, después cuáles son los bloques libres de cada fila, y al final revisa mi tabla resultante, sus columnas y su contenido.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Jacobi-Trudi con una forma nueva</h3></div><div class="code-copia"><pre><code>Quiero comprobar la identidad de Jacobi-Trudi para $\lambda=(3,1,1)$. Ayúdame a armar la matriz de $3\times3$ de funciones completas, a expandir su determinante y a escribir el resultado en la base monomial con tres variables. Luego pídeme contar a mano las tablas de esa forma con entradas $\le3$ para comparar, sin darme la lista.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un determinante con signos alternos cuenta configuraciones que no se cruzan: los cruces se cancelan de a pares.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué condiciones cumple una tabla semiestándar?</summary><p>Las entradas no bajan a lo largo de cada fila y suben estrictamente a lo largo de cada columna.</p></details><details><summary>¿Qué son <span class="math">s_{(k)}</span> y <span class="math">s_{(1^k)}</span>?</summary><p><span class="math">h_k</span> y <span class="math">e_k</span>: una fila es un multiconjunto y una columna, un subconjunto.</p></details><details><summary>¿Qué hace la involución de Bender-Knuth <span class="math">\beta_i</span>?</summary><p>Deja fijas las parejas de <span class="math">i</span> sobre <span class="math">i+1</span> e invierte, en cada fila, los tamaños del bloque libre de <span class="math">i</span> y del de <span class="math">i+1</span>; así intercambia el número de <span class="math">i</span> y de <span class="math">i+1</span>.</p></details><details><summary>¿Por qué las <span class="math">s_\lambda</span> son una base de <span class="math">\Lambda^n</span>?</summary><p>Porque <span class="math">s_\lambda=m_\lambda+\sum_{\mu\triangleleft\lambda}K_{\lambda\mu}m_\mu</span>: la matriz de Kostka es unitriangular.</p></details><details><summary>¿Qué dice el lema de Lindström-Gessel-Viennot?</summary><p>Que <span class="math">\det(e(A_i,B_j))</span> es la suma con signo de las familias de caminos sin vértices comunes; si solo la identidad las admite, las cuenta.</p></details><details><summary>¿Qué dice la identidad de Jacobi-Trudi?</summary><p><span class="math">s_\lambda=\det(h_{\lambda_i-i+j})</span>.</p></details><details><summary>¿Qué formas aparecen en <span class="math">s_\mu h_k</span>?</summary><p>Las <span class="math">\lambda</span> tales que <span class="math">\lambda/\mu</span> es una franja horizontal de <span class="math">k</span> cajas, cada una con coeficiente <span class="math">1</span>.</p></details><details><summary>¿Cuánto vale el coeficiente de <span class="math">s_{321}</span> en <span class="math">s_{21}^2</span>?</summary><p><span class="math">2</span>, por las dos tablas de Littlewood-Richardson de forma <span class="math">(3,2,1)/(2,1)</span> y contenido <span class="math">(2,1)</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el cálculo de Schubert y por qué el anillo de cohomología de la grassmanniana es un cociente de <span class="math">\Lambda</span> en el que las clases de Schubert son funciones de Schur?<small>Pista: busca «Schubert calculus Grassmannian cohomology Schur functions».</small></li><li>¿Qué es el <i>jeu de taquin</i> de Schützenberger y cómo convierte una tabla de forma sesgada en una de forma normal?<small>Pista: busca «jeu de taquin rectification».</small></li><li>¿Qué dice la fórmula de caracteres de Weyl para un grupo de Lie compacto y por qué el cociente de alternantes es su caso para <span class="math">U(n)</span>?<small>Pista: busca «Weyl character formula unitary group».</small></li><li>¿Qué son las particiones planas y cómo se cuentan con familias de caminos sin cruces, hasta llegar a la fórmula de MacMahon?<small>Pista: busca «plane partitions MacMahon formula Lindström Gessel Viennot».</small></li><li>¿Qué probaron Knutson y Tao sobre los coeficientes de Littlewood-Richardson con su modelo de panales (<i>honeycombs</i>), y qué es la propiedad de saturación?<small>Pista: busca «Knutson Tao saturation honeycomb».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Schur_polynomial" target="_blank" rel="noopener">Schur polynomial <small>definiciones por tablas y por alternantes, Jacobi-Trudi y propiedades, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Lindstr%C3%B6m%E2%80%93Gessel%E2%80%93Viennot_lemma" target="_blank" rel="noopener">Lindström–Gessel–Viennot lemma <small>el enunciado, la demostración y aplicaciones, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Littlewood%E2%80%93Richardson_rule" target="_blank" rel="noopener">Littlewood–Richardson rule <small>la regla, ejemplos e historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Young_tableau" target="_blank" rel="noopener">Young tableau <small>tablas estándar y semiestándar, la fórmula del gancho y sus usos, en inglés</small></a><a class="vid" href="https://pypi.org/project/lrcalc/" target="_blank" rel="noopener">lrcalc <small>la biblioteca de Anders Buch para coeficientes de Littlewood-Richardson, con interfaz para Python, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=k=>String(k).split('').map(d=>SUP[d]).join(''),SUB='₀₁₂₃₄₅₆₇₈₉',sub=k=>String(k).split('').map(d=>SUB[d]).join('');
+  let lam=[3,2],n=3,T=[],maxv=3;
+  const conj=l=>{const c=[];for(let j=0;j<l[0];j++)c.push(l.filter(x=>x>j).length);return c;};
+  function todas(l,m){const cas=[];l.forEach((r,i)=>{for(let j=0;j<r;j++)cas.push([i,j]);});const A=l.map(r=>Array(r).fill(0)),res=[];
+    (function rec(k){if(k===cas.length){res.push(A.map(r=>r.slice()));return;}const [i,j]=cas[k];const lo=Math.max(j?A[i][j-1]:1,i?A[i-1][j]+1:1);for(let v=lo;v<=m;v++){A[i][j]=v;rec(k+1);}A[i][j]=0;})(0);return res;}
+  function stanley(l,m){const c=conj(l);let num=1,den=1;l.forEach((r,i)=>{for(let j=0;j<r;j++){num*=(m+j-i);den*=(r-j)+(c[j]-i)-1;}});return {num,den,v:num/den};}
+  function armar(){lam=el('cb8a-l').value.split(',').map(Number);n=+el('cb8a-n').value;minima();}
+  function minima(){T=lam.map((r,i)=>Array(r).fill(i+1));dibujar();}
+  function malas(){const bad=lam.map(r=>Array(r).fill(false));lam.forEach((r,i)=>{for(let j=0;j<r;j++){if(j&&T[i][j]<T[i][j-1]){bad[i][j]=bad[i][j-1]=true;}if(i&&T[i][j]<=T[i-1][j]){bad[i][j]=bad[i-1][j]=true;}}});return bad;}
+  function dibujar(){
+    const g=el('cb8a-t');g.style.gridTemplateColumns='repeat('+lam[0]+',46px)';const bad=malas();let h='';
+    lam.forEach((r,i)=>{for(let j=0;j<lam[0];j++){if(j<r)h+='<button type="button" data-i="'+i+'" data-j="'+j+'" class="'+(bad[i][j]?'mal':'')+'" aria-label="Caja fila '+(i+1)+' columna '+(j+1)+': '+T[i][j]+'">'+T[i][j]+'</button>';else h+='<span></span>';}});
+    g.innerHTML=h;
+    const sizes=lam.map((r,i)=>'fila '+(i+1)+': '+r).join(' · ');el('cb8a-c').innerHTML='λ = ('+lam.join(', ')+'), |λ| = '+lam.reduce((a,b)=>a+b,0)+'<br>'+sizes;
+    const L=[];const N=lam.reduce((a,b)=>a+b,0);
+    const okF=[],okC=[];lam.forEach((r,i)=>{for(let j=1;j<r;j++)if(T[i][j]<T[i][j-1])okF.push(i+1);});for(let i=1;i<lam.length;i++)for(let j=0;j<lam[i];j++)if(T[i][j]<=T[i-1][j])okC.push(j+1);
+    const valida=!okF.length&&!okC.length;
+    const mx=Math.max(...T.flat());const alpha=[];for(let v=1;v<=Math.max(mx,n);v++)alpha.push(T.flat().filter(x=>x===v).length);
+    if(valida)L.push('<span class="big ok">Es una tabla semiestándar.</span>');
+    else{L.push('<span class="big warn">No es una tabla semiestándar.</span>');
+      if(okF.length)L.push('<span>Alguna fila baja: fila '+[...new Set(okF)].join(', ')+'.</span>');
+      if(okC.length)L.push('<span>Alguna columna no sube estrictamente: columna '+[...new Set(okC)].join(', ')+'.</span>');}
+    const mono=alpha.map((a,k)=>a?('x'+sub(k+1)+(a>1?sup(a):'')):'').join('');
+    L.push('<span>Contenido α = ('+alpha.join(', ')+') · monomio '+mono+'</span>');
+    const est=valida&&mx===N&&alpha.every(a=>a===1);
+    if(est)L.push('<span>Usa 1, …, '+N+' una vez cada uno: es estándar.</span>');
+    const ts=todas(lam,n);const st=stanley(lam,n);
+    if(valida){const key=alpha.join(',');const K=(mx>n?todas(lam,mx):ts).filter(A=>{const c=[];for(let v=1;v<=alpha.length;v++)c.push(A.flat().filter(x=>x===v).length);return c.join(',')===key;}).length;
+      const ord=alpha.slice().sort((a,b)=>b-a);
+      L.push('<span>Tablas de esta forma con el mismo contenido: K = '+K+'. Con el contenido ordenado, ('+ord.filter(x=>x).join(', ')+'), sale el mismo número: es lo que garantiza Bender-Knuth.</span>');}
+    L.push('<span>Tablas de forma ('+lam.join(', ')+') con entradas ≤ '+n+': '+ts.length+'. Contenido y ganchos: '+st.num+' / '+st.den+' = '+st.v+(ts.length===st.v?' ✓':'')+'.</span>');
+    el('cb8a-out').innerHTML=L.join('');
+    // guardar para azar
+    cache=ts;
+  }
+  let cache=[];
+  el('cb8a-t').addEventListener('click',ev=>{const b=ev.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i,j=+b.dataset.j;T[i][j]=T[i][j]%Math.max(n,1)+1;dibujar();const nb=el('cb8a-t').querySelector('button[data-i="'+i+'"][data-j="'+j+'"]');if(nb)nb.focus();});
+  el('cb8a-min').addEventListener('click',minima);
+  el('cb8a-rnd').addEventListener('click',()=>{if(!cache.length){T=lam.map(r=>Array(r).fill(1));dibujar();el('cb8a-out').insertAdjacentHTML('afterbegin','<span class="warn">Con n = '+n+' no cabe ninguna tabla: hay una columna de '+lam.length+' cajas.</span>');return;}T=cache[Math.floor(Math.random()*cache.length)].map(r=>r.slice());dibujar();});
+  function estandar(l){const N=l.reduce((a,b)=>a+b,0),res=[],A=l.map(r=>Array(r).fill(0)),h=l.map(()=>0);
+    (function rec(k){if(k>N){res.push(A.map(r=>r.slice()));return;}for(let i=0;i<l.length;i++){if(h[i]<l[i]&&(i===0||h[i-1]>h[i])){A[i][h[i]]=k;h[i]++;rec(k+1);h[i]--;A[i][h[i]]=0;}}})(1);return res;}
+  el('cb8a-std').addEventListener('click',()=>{const ts=estandar(lam);T=ts[Math.floor(Math.random()*ts.length)].map(r=>r.slice());dibujar();el('cb8a-out').insertAdjacentHTML('beforeend','<span>Hay f<sup>λ</sup> = '+ts.length+' tablas estándar de esta forma; el coeficiente de x₁x₂⋯ en s<sub>λ</sub> es ese número.</span>');});
+  el('cb8a-l').addEventListener('change',armar);
+  el('cb8a-n').addEventListener('change',()=>{n=+el('cb8a-n').value;dibujar();});
+  armar();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  let lam=[6,4,1],n=4,i0=1,T0=[],T=[],veces=0;
+  const SUB='₀₁₂₃₄₅₆₇₈₉',sub=k=>String(k).split('').map(d=>SUB[d]).join('');
+  function azar(){for(let t=0;t<400;t++){const A=lam.map(r=>Array(r).fill(0));let ok=true;
+      for(let i=0;i<lam.length&&ok;i++)for(let j=0;j<lam[i];j++){const lo=Math.max(j?A[i][j-1]:1,i?A[i-1][j]+1:1);if(lo>n){ok=false;break;}
+        // sesgo hacia valores chicos para que aparezcan bloques de i e i+1
+        const u=Math.random();A[i][j]=Math.min(n,u<0.5?lo:u<0.8?lo+1:lo+1+Math.floor(Math.random()*(n-lo)));}
+      if(ok)return A;}return lam.map((r,i)=>Array(r).fill(i+1));}
+  function interesante(){// entre varias tablas al azar, la que tiene más cajas libres con i e i+1
+    let mejor=null,pm=-1;for(let t=0;t<40;t++){const A=azar(),C=clasif(A,i0);let p=0;C.forEach(r=>{const R=r.filter(c=>c===2).length,S=r.filter(c=>c===3).length;p+=R+S+(R&&S?2:0)+(R!==S?1:0);});if(p>pm){pm=p;mejor=A;}}return mejor;}
+  function clasif(A,i){// 0 otro, 1 fija, 2 i libre, 3 i+1 libre
+    return A.map((r,a)=>r.map((v,b)=>{if(v===i){return (A[a+1]&&A[a+1][b]===i+1)?1:2;}if(v===i+1){return (a>0&&A[a-1][b]===i)?1:3;}return 0;}));}
+  function beta(A,i){const C=clasif(A,i);return A.map((r,a)=>{const libres=[];r.forEach((v,b)=>{if(C[a][b]>=2)libres.push(b);});const R=libres.filter(b=>r[b]===i).length,S=libres.length-R;const nr=r.slice();libres.forEach((b,k)=>{nr[b]=k<S?i:i+1;});return nr;});}
+  function cont(A){const c=[];for(let v=1;v<=n;v++)c.push(A.flat().filter(x=>x===v).length);return c;}
+  function svg(A,i){const s=40,C=clasif(A,i),W=Math.max(...lam)*s+4,H=lam.length*s+4;let h='<svg width="'+W+'" height="'+H+'" viewBox="-2 -2 '+W+' '+H+'" role="img" aria-label="Tabla '+A.map(r=>r.join(' ')).join(' / ')+'">';
+    const col=['--card','--line','--accent-soft','--warm-soft'];
+    A.forEach((r,a)=>r.forEach((v,b)=>{h+='<rect x="'+b*s+'" y="'+a*s+'" width="'+s+'" height="'+s+'" style="fill:var('+col[C[a][b]]+');stroke:var(--ink);stroke-width:1.3"/>';h+='<text x="'+(b*s+s/2)+'" y="'+(a*s+s/2+6)+'" text-anchor="middle" style="font:700 17px var(--f-mono);fill:var(--ink)">'+v+'</text>';}));
+    return h+'</svg>';}
+  function opcionesI(){const s=el('cb8b-i');const prev=+s.value;s.innerHTML='';for(let k=1;k<n;k++){const o=document.createElement('option');o.textContent=k;if(k===Math.min(prev,n-1))o.selected=true;s.appendChild(o);}i0=+s.value;}
+  function nueva(){lam=el('cb8b-l').value.split(',').map(Number);n=+el('cb8b-n').value;if(lam.length>n){n=lam.length;el('cb8b-n').value=String(n);}opcionesI();T0=interesante();T=T0.map(r=>r.slice());veces=0;dibujar();}
+  function dibujar(){i0=+el('cb8b-i').value;el('cb8b-ap').textContent='Aplicar β'+sub(i0);
+    el('cb8b-a').innerHTML=svg(T0,i0);el('cb8b-b').innerHTML=svg(T,i0);el('cb8b-cap').textContent=veces?('Después de aplicar β'+sub(i0)+' '+veces+(veces===1?' vez':' veces')):'Ahora (todavía sin cambios)';
+    const C=clasif(T,i0);const L=[];const c0=cont(T0),c=cont(T);
+    L.push('<span class="big">Contenido inicial ('+c0.join(', ')+') · ahora ('+c.join(', ')+')</span>');
+    const filas=[];T.forEach((r,a)=>{let R=0,S=0,F=0;r.forEach((v,b)=>{if(C[a][b]===2)R++;if(C[a][b]===3)S++;if(C[a][b]===1&&v===i0)F++;});if(R||S||F)filas.push('fila '+(a+1)+': '+(F?F+' fija'+(F>1?'s':'')+', ':'')+'libres r = '+R+' de '+i0+' y s = '+S+' de '+(i0+1));});
+    L.push('<span>'+(filas.length?filas.join(' · '):'No hay ningún '+i0+' ni '+(i0+1)+': β'+sub(i0)+' no cambia nada.')+'</span>');
+    const igual=JSON.stringify(T)===JSON.stringify(T0);
+    if(veces){const a=c0[i0-1],b=c0[i0];L.push('<span class="'+(veces%2?'':'ok')+'">'+(veces%2?('Se intercambiaron: había '+a+' de '+i0+' y '+b+' de '+(i0+1)+'; ahora hay '+c[i0-1]+' y '+c[i0]+'. Los demás números no se movieron.'):(igual?'Dos aplicaciones devuelven la tabla inicial: β'+sub(i0)+' es una involución.':''))+'</span>');}
+    else L.push('<span class="hint">Toca «Aplicar» para cambiar cada bloque libre: r cajas con '+i0+' y s con '+(i0+1)+' pasan a ser s y r.</span>');
+    el('cb8b-out').innerHTML=L.join('');}
+  el('cb8b-nueva').addEventListener('click',nueva);
+  el('cb8b-ap').addEventListener('click',()=>{T=beta(T,i0);veces++;dibujar();});
+  el('cb8b-i').addEventListener('change',()=>{T=T0.map(r=>r.slice());veces=0;dibujar();});
+  el('cb8b-l').addEventListener('change',nueva);
+  el('cb8b-n').addEventListener('change',nueva);
+  nueva();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const SUB='₀₁₂₃₄₅₆₇₈₉',sub=k=>String(k).split('').map(d=>SUB[d]).join('');
+  const COL=['--accent','--warm','--good'];
+  let k=2,W=4,H=3,A=[0,2],B=[2,4],fams=[],idx=0;
+  function binom(n,r){if(r<0||r>n)return 0;let v=1;for(let i=1;i<=r;i++)v=v*(n-r+i)/i;return Math.round(v);}
+  function caminos(a,b){// de (a,0) a (b,H): listas de vértices
+    const res=[];if(b<a)return res;const P=[[a,0]];(function rec(x,y){if(x===b&&y===H){res.push(P.slice());return;}if(x<b){P.push([x+1,y]);rec(x+1,y);P.pop();}if(y<H){P.push([x,y+1]);rec(x,y+1);P.pop();}})(a,0);return res;}
+  function mask(p){let lo=0,hi=0;p.forEach(([x,y])=>{const id=y*(W+1)+x;if(id<30)lo|=1<<id;else hi|=1<<(id-30);});return [lo,hi];}
+  function det(M){const n=M.length;if(n===1)return M[0][0];if(n===2)return M[0][0]*M[1][1]-M[0][1]*M[1][0];
+    return M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);}
+  function perms(n){if(n===2)return [[0,1],[1,0]];return [[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]];}
+  function signo(p){let s=1;for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++)if(p[i]>p[j])s=-s;return s;}
+  function controles(){k=+el('cb8c-k').value;W=+el('cb8c-w').value;H=+el('cb8c-h').value;
+    if(k===3){if(W>5){W=5;el('cb8c-w').value='5';}if(H>3){H=3;el('cb8c-h').value='3';}}
+    const defA=k===2?[0,Math.min(2,W)]:[0,1,2],defB=k===2?[Math.min(2,W),W]:[W-2,W-1,W];A=defA;B=defB;
+    let h='';for(let i=0;i<k;i++){h+='<label>A'+sub(i+1)+' = (<select data-t="A" data-i="'+i+'">'+opts(A[i])+'</select>, 0)</label>';}
+    for(let i=0;i<k;i++){h+='<label>B'+sub(i+1)+' = (<select data-t="B" data-i="'+i+'">'+opts(B[i])+'</select>, '+H+')</label>';}
+    el('cb8c-pts').innerHTML=h;calcular();}
+  function opts(v){let h='';for(let x=0;x<=W;x++)h+='<option'+(x===v?' selected':'')+'>'+x+'</option>';return h;}
+  let M=[],D=0,firmado=0,porSigma=[];
+  function calcular(){
+    M=A.map(a=>B.map(b=>binom(b-a+H,H)));D=det(M);
+    const C=A.map(a=>B.map(b=>caminos(a,b).map(p=>({p,m:mask(p)}))));
+    fams=[];firmado=0;porSigma=[];
+    perms(k).forEach(s=>{let cnt=0;const lists=s.map((j,i)=>C[i][j]);
+      (function rec(i,lo,hi,acc){if(i===k){cnt++;if(s.every((j,t)=>j===t)&&fams.length<5000)fams.push(acc.slice());return;}
+        for(const q of lists[i]){if((q.m[0]&lo)||(q.m[1]&hi))continue;acc.push(q.p);rec(i+1,lo|q.m[0],hi|q.m[1],acc);acc.pop();}})(0,0,0,[]);
+      firmado+=signo(s)*cnt;if(cnt)porSigma.push({s,cnt});});
+    idx=0;dibujar();}
+  function dibujar(){
+    const u=Math.min(56,Math.floor(300/Math.max(W,1))),pad=28,Wp=W*u+2*pad,Hp=H*u+2*pad+10;
+    let g='<svg width="'+Wp+'" height="'+Hp+'" viewBox="0 0 '+Wp+' '+Hp+'" role="img" aria-label="Cuadrícula con '+k+' caminos">';
+    const X=x=>pad+x*u,Y=y=>pad+(H-y)*u;
+    for(let x=0;x<=W;x++)g+='<path d="M'+X(x)+' '+Y(0)+' L'+X(x)+' '+Y(H)+'" style="stroke:var(--line);stroke-width:1"/>';
+    for(let y=0;y<=H;y++)g+='<path d="M'+X(0)+' '+Y(y)+' L'+X(W)+' '+Y(y)+'" style="stroke:var(--line);stroke-width:1"/>';
+    const F=fams[idx];
+    if(F)F.forEach((p,i)=>{g+='<path d="M'+p.map(([x,y])=>X(x)+' '+Y(y)).join(' L')+'" style="stroke:var('+COL[i]+');stroke-width:4.5;fill:none;stroke-linejoin:round;stroke-linecap:round"/>';});
+    A.forEach((a,i)=>{g+='<circle cx="'+X(a)+'" cy="'+Y(0)+'" r="6" style="fill:var('+COL[i]+')"/><text x="'+X(a)+'" y="'+(Y(0)+22)+'" text-anchor="middle" style="font:700 12px var(--f-mono);fill:var(--ink)">A'+sub(i+1)+'</text>';});
+    B.forEach((b,i)=>{g+='<circle cx="'+X(b)+'" cy="'+Y(H)+'" r="6" style="fill:var('+COL[i]+')"/><text x="'+X(b)+'" y="'+(Y(H)-11)+'" text-anchor="middle" style="font:700 12px var(--f-mono);fill:var(--ink)">B'+sub(i+1)+'</text>';});
+    el('cb8c-g').innerHTML=g+'</svg>';
+    let t='<tr><th></th>'+B.map((_,j)=>'<th>B'+sub(j+1)+'</th>').join('')+'</tr>';
+    M.forEach((r,i)=>{t+='<tr><th>A'+sub(i+1)+'</th>'+r.map((v,j)=>'<td class="'+(i===j?'d':'')+'">'+v+'</td>').join('')+'</tr>';});
+    el('cb8c-m').innerHTML=t;
+    const L=[];const nid=(porSigma.find(o=>o.s.every((j,t)=>j===t))||{cnt:0}).cnt;
+    L.push('<span class="big">det = '+D+' · familias sin cruces con Aᵢ → Bᵢ: '+nid+(D===nid?' ✓':'')+'</span>');
+    const dup=new Set(A).size<k||new Set(B).size<k;
+    if(dup)L.push('<span class="warn">Dos puntos coinciden: ningún par de caminos puede evitar ese vértice, así que no hay familias sin cruces.</span>');
+    const otras=porSigma.filter(o=>!o.s.every((j,t)=>j===t));
+    if(otras.length){L.push('<span class="warn">Con estos puntos también hay familias sin cruces que van a otros destinos ('+otras.map(o=>'σ = '+o.s.map(x=>x+1).join('')+': '+o.cnt).join(', ')+'). El lema les da su signo: la suma con signo es '+firmado+' = det.</span>');}
+    else if(!dup)L.push('<span>Ninguna otra permutación admite familias sin cruces: con los Aᵢ y los Bᵢ en el mismo orden, caminos que cambian de orden se cruzan.</span>');
+    L.push('<span>'+(F?'Familia '+(idx+1)+' de '+nid+(fams.length<nid?' (se recorren las primeras '+fams.length+')':'')+'.':'No hay familias que dibujar.')+'</span>');
+    el('cb8c-out').innerHTML=L.join('');}
+  el('cb8c-pts').addEventListener('change',ev=>{const s=ev.target.closest('select');if(!s)return;const v=+s.value,i=+s.dataset.i;if(s.dataset.t==='A')A[i]=v;else B[i]=v;calcular();});
+  el('cb8c-otra').addEventListener('click',()=>{if(fams.length){idx=(idx+1+Math.floor(Math.random()*Math.min(7,fams.length)))%fams.length;dibujar();}});
+  ['cb8c-k','cb8c-w','cb8c-h'].forEach(id=>el(id).addEventListener('change',controles));
+  controles();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const SUB='₀₁₂₃₄₅₆₇₈₉',sub=k=>String(k).split('').map(d=>SUB[d]).join('');
+  const CONF=[{W:4,H:3,A:[0,2],B:[2,4]},{W:4,H:3,A:[0,1],B:[3,4]},{W:5,H:4,A:[0,2],B:[3,5]}];
+  let cf=CONF[0],P=[],sigma=[0,1],v=null,cambios=0;
+  function binom(n,r){if(r<0||r>n)return 0;let x=1;for(let i=1;i<=r;i++)x=x*(n-r+i)/i;return Math.round(x);}
+  function caminos(a,b){const res=[];if(b<a)return res;const Q=[[a,0]];(function rec(x,y){if(x===b&&y===cf.H){res.push(Q.slice());return;}if(x<b){Q.push([x+1,y]);rec(x+1,y);Q.pop();}if(y<cf.H){Q.push([x,y+1]);rec(x,y+1);Q.pop();}})(a,0);return res;}
+  const key=p=>p[0]+','+p[1];
+  function toca(p,q){const s=new Set(q.map(key));return p.some(x=>s.has(key(x)));}
+  function primerCruce(){// i = 0 (el menor índice que toca), v = primer vértice de P0 que está en P1
+    const s=new Set(P[1].map(key));for(let t=0;t<P[0].length;t++)if(s.has(key(P[0][t])))return P[0][t];return null;}
+  function nuevo(){cf=CONF[+el('cb8d-c').value];
+    const ids=[];caminos(cf.A[0],cf.B[0]).forEach(p=>caminos(cf.A[1],cf.B[1]).forEach(q=>{if(toca(p,q))ids.push([p,q]);}));
+    const sw=[];caminos(cf.A[0],cf.B[1]).forEach(p=>caminos(cf.A[1],cf.B[0]).forEach(q=>sw.push([p,q])));
+    cuenta={ids:ids.length,sw:sw.length,tot:binom(cf.B[0]-cf.A[0]+cf.H,cf.H)*binom(cf.B[1]-cf.A[1]+cf.H,cf.H)};
+    const usar=Math.random()<0.5||!sw.length?ids:sw;const pr=usar[Math.floor(Math.random()*usar.length)];
+    P=[pr[0],pr[1]];sigma=usar===ids?[0,1]:[1,0];cambios=0;v=primerCruce();dibujar();}
+  let cuenta={};
+  function intercambiar(){if(!v)return;const kv=key(v);const t0=P[0].findIndex(x=>key(x)===kv),t1=P[1].findIndex(x=>key(x)===kv);
+    const n0=P[0].slice(0,t0).concat(P[1].slice(t1)),n1=P[1].slice(0,t1).concat(P[0].slice(t0));P=[n0,n1];sigma=[sigma[1],sigma[0]];cambios++;v=primerCruce();dibujar();}
+  function aristas(Q){const s=[];Q.forEach(p=>{for(let t=1;t<p.length;t++)s.push(key(p[t-1])+'>'+key(p[t]));});return s.sort().join('|');}
+  let antes='';
+  function dibujar(){
+    const W=cf.W,H=cf.H,u=Math.min(60,Math.floor(320/W)),pad=30,Wp=W*u+2*pad,Hp=H*u+2*pad+8,X=x=>pad+x*u,Y=y=>pad+(H-y)*u;
+    let g='<svg width="'+Wp+'" height="'+Hp+'" viewBox="0 0 '+Wp+' '+Hp+'" role="img" aria-label="Par de caminos con un vértice común">';
+    for(let x=0;x<=W;x++)g+='<path d="M'+X(x)+' '+Y(0)+' L'+X(x)+' '+Y(H)+'" style="stroke:var(--line)"/>';
+    for(let y=0;y<=H;y++)g+='<path d="M'+X(0)+' '+Y(y)+' L'+X(W)+' '+Y(y)+'" style="stroke:var(--line)"/>';
+    const col=['--accent','--warm'],w=[6,3];
+    P.forEach((p,i)=>{g+='<path d="M'+p.map(([x,y])=>X(x)+' '+Y(y)).join(' L')+'" style="stroke:var('+col[i]+');stroke-width:'+w[i]+';fill:none;stroke-linejoin:round;stroke-linecap:round"/>';});
+    if(v)g+='<circle cx="'+X(v[0])+'" cy="'+Y(v[1])+'" r="10" style="fill:none;stroke:var(--good);stroke-width:3"/><text x="'+(X(v[0])+13)+'" y="'+(Y(v[1])-9)+'" style="font:700 13px var(--f-mono);fill:var(--good)">v</text>';
+    cf.A.forEach((a,i)=>{g+='<circle cx="'+X(a)+'" cy="'+Y(0)+'" r="6" style="fill:var('+col[i]+')"/><text x="'+X(a)+'" y="'+(Y(0)+22)+'" text-anchor="middle" style="font:700 12px var(--f-mono);fill:var(--ink)">A'+sub(i+1)+'</text>';});
+    cf.B.forEach((b,i)=>{g+='<circle cx="'+X(b)+'" cy="'+Y(H)+'" r="5" style="fill:var(--ink)"/><text x="'+X(b)+'" y="'+(Y(H)-11)+'" text-anchor="middle" style="font:700 12px var(--f-mono);fill:var(--ink)">B'+sub(i+1)+'</text>';});
+    el('cb8d-g').innerHTML=g+'</svg>';
+    const sg=sigma[0]===0?1:-1;
+    el('cb8d-cap').innerHTML='Signo <span class="cb8d-s'+(sg<0?' neg':'')+'">'+(sg>0?'+':'−')+'</span> · A₁ → B'+sub(sigma[0]+1)+', A₂ → B'+sub(sigma[1]+1);
+    const L=[];const ar=aristas(P);if(!cambios)antes=ar;
+    L.push('<span class="big">Permutación '+(sg>0?'identidad, signo +':'transposición, signo −')+(v?' · primer vértice común de A₁: v = ('+v[0]+', '+v[1]+')':'')+'</span>');
+    if(cambios)L.push('<span>'+(ar===antes?'Las aristas son las mismas que antes del intercambio (mismo peso), ':'')+'pero el camino que sale de A₁ ahora termina en B'+sub(sigma[0]+1)+'. '+(cambios%2===0?'Dos intercambios devuelven el par inicial: es una involución.':'El primer cruce sigue siendo v, así que intercambiar otra vez deshace el cambio.')+'</span>');
+    L.push('<span>Pares A₁ → B₁, A₂ → B₂ que se tocan: '+cuenta.ids+' · pares A₁ → B₂, A₂ → B₁ (todos se tocan): '+cuenta.sw+(cuenta.ids===cuenta.sw?' ✓ se cancelan':'')+'.</span>');
+    L.push('<span>Por eso det = '+cuenta.tot+' − '+cuenta.sw+' = '+(cuenta.tot-cuenta.sw)+', el número de pares sin cruces.</span>');
+    el('cb8d-out').innerHTML=L.join('');}
+  el('cb8d-n').addEventListener('click',nuevo);
+  el('cb8d-x').addEventListener('click',intercambiar);
+  el('cb8d-c').addEventListener('change',nuevo);
+  nuevo();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const SUB='₀₁₂₃₄₅₆₇₈₉',nom=l=>l.join('').replace(/[0-9]/g,d=>SUB[d]);
+  function binom(n,r){if(r<0||r>n)return 0;let x=1;for(let i=1;i<=r;i++)x=x*(n-r+i)/i;return Math.round(x);}
+  const conj=l=>{const c=[];for(let j=0;j<(l[0]||0);j++)c.push(l.filter(x=>x>j).length);return c;};
+  function sch(l,n){// contenido y ganchos: s_λ(1,…,1)
+    const c=conj(l);let num=1,den=1;l.forEach((r,i)=>{for(let j=0;j<r;j++){num*=(n+j-i);den*=(r-j)+(c[j]-i)-1;}});return Math.round(num/den);}
+  function horizontales(mu,k){// λ ⊇ μ con λ/μ franja horizontal de k cajas: μᵢ ≤ λᵢ ≤ μᵢ₋₁
+    const m=mu.concat([0]),res=[];(function rec(i,rest,acc){if(i===m.length){if(rest===0)res.push(acc.filter(x=>x>0));return;}
+      const tope=i===0?m[0]+rest:Math.min(m[i-1],m[i]+rest);for(let v=tope;v>=m[i];v--){acc.push(v);rec(i+1,rest-(v-m[i]),acc);acc.pop();}})(0,k,[]);return res;}
+  function svg(l,mu,col){const s=18,W=l[0]*s+2,H=l.length*s+2;let h='<svg width="'+W+'" height="'+H+'" viewBox="-1 -1 '+W+' '+H+'" role="img" aria-label="Diagrama ('+l.join(', ')+')">';
+    l.forEach((r,i)=>{for(let j=0;j<r;j++){const nuevo=j>=(mu[i]||0);h+='<rect x="'+j*s+'" y="'+i*s+'" width="'+s+'" height="'+s+'" style="fill:var('+(nuevo?col:'--line')+');stroke:var(--ink);stroke-width:1.2"/>';}});return h+'</svg>';}
+  function dibujar(){
+    const mu=el('cb8e-m').value.split(',').map(Number),t=el('cb8e-t').value,k=+el('cb8e-k').value,n=+el('cb8e-n').value;el('cb8e-ko').textContent=k;
+    let L=t==='h'?horizontales(mu,k):horizontales(conj(mu),k).map(conj);
+    const col=t==='h'?'--c-enl-s':'--warm-soft';
+    el('cb8e-mu').innerHTML=svg(mu,mu,col)+'<span>s'+nom(mu)+' · '+t+String(k).replace(/[0-9]/g,d=>SUB[d])+' =</span>';
+    el('cb8e-ls').innerHTML=L.map(l=>'<figure>'+svg(l,mu,col)+'<figcaption>s'+nom(l)+'<small>'+sch(l,n)+'</small></figcaption></figure>').join('');
+    const izq=sch(mu,n)*(t==='h'?binom(n+k-1,k):binom(n,k)),der=L.reduce((a,l)=>a+sch(l,n),0);
+    const O=[];O.push('<span class="big">'+L.length+' formas: s'+nom(mu)+' '+t+String(k).replace(/[0-9]/g,d=>SUB[d])+' = '+L.map(l=>'s'+nom(l)).join(' + ')+'</span>');
+    O.push('<span>'+(t==='h'?'Ninguna columna recibe dos cajas nuevas: las cajas nuevas de una franja horizontal se llenan con un mismo número, y las columnas deben subir.':'Ninguna fila recibe dos cajas nuevas: es la regla anterior transpuesta por ω, que cambia h por e.')+'</span>');
+    O.push('<span'+(izq===der?' class="ok"':'')+'>Con n = '+n+' variables iguales a 1: s'+nom(mu)+'(1,…,1) · '+t+String(k).replace(/[0-9]/g,d=>SUB[d])+'(1,…,1) = '+sch(mu,n)+' · '+(t==='h'?binom(n+k-1,k):binom(n,k))+' = '+izq+', y la suma de los números bajo las formas da '+der+(izq===der?' ✓':'')+'.</span>');
+    el('cb8e-out').innerHTML=O.join('');}
+  ['cb8e-m','cb8e-t','cb8e-n'].forEach(id=>el(id).addEventListener('change',dibujar));
+  el('cb8e-k').addEventListener('input',dibujar);
+  dibujar();
+})();
+</script>
+</body>
+</html>

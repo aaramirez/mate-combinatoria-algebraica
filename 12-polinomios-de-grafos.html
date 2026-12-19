@@ -1,0 +1,1286 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polinomios de grafos · Combinatoria algebraica · Combinatoria algebraica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Contar con álgebra: el anillo de series formales, el método simbólico, particiones y q-análogos, la enumeración de Pólya, funciones simétricas y de Schur, tablas de Young, RSK y la fórmula del gancho, la función de Möbius de un orden parcial, matroides y polinomios de grafos, con las demostraciones completas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="polinomios-de-grafos">
+<header class="topbar"><a class="brand" href="index.html">Combinatoria <b>algebraica</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 12</span><h1>Polinomios de grafos: cromático y de Tutte</h1><p class="lede">¿De cuántas formas se pintan los vértices de un grafo con k colores sin que dos vecinos compartan color? La respuesta es un polinomio en k, y se calcula con un solo truco: borrar una arista o contraerla. Ese truco tiene consecuencias inesperadas: el polinomio evaluado en −1 cuenta las maneras de orientar las aristas sin crear ciclos, y todos los invariantes que obedecen el mismo truco (árboles generadores, bosques, flujos, la fiabilidad de una red, la función de partición de un imán) son evaluaciones de un único polinomio en dos variables, el de Tutte.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>La coloración y el número cromático están en Matemáticas discretas; aquí, contar coloraciones con k colores</h2><div class="prose"><p>En <a href="https://aaramirez.github.io/matematicas-discretas/11-coloracion-y-planaridad.html" target="_blank" rel="noopener">Matemáticas discretas</a> se pregunta cuál es el <b>menor</b> número de colores con que se pueden pintar los vértices de un grafo sin que dos vecinos coincidan: el número cromático <span class="math">\chi(G)</span>. Aquí la pregunta es más fina: con <span class="math">k</span> colores disponibles, <b>¿cuántas</b> coloraciones hay? El número cromático es solo el primer <span class="math">k</span> para el que la respuesta deja de ser cero.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un horario de exámenes: cada vértice es un examen, cada arista une dos exámenes que comparten algún estudiante y cada color es una franja horaria. Una coloración propia es un horario sin choques. Contar los horarios posibles con <span class="math">k</span> franjas, para cada <span class="math">k</span>, dice mucho más que saber cuál es el mínimo de franjas.</p></div><div class="enunciado enunciado-definicion" id="c12-cromatico"><p class="enunciado-t"><b>Definición 12.1</b> <span class="nombre">(coloración propia y polinomio cromático)</span></p><p>Sea <span class="math">G=(V,E)</span> un grafo con <span class="math">n</span> vértices y <span class="math">k\ge0</span> un entero. Una <b>coloración propia</b> (<i>proper coloring</i>) con <span class="math">k</span> colores es una función <span class="math">f\colon V\to\{1,\dots,k\}</span> con <span class="math">f(u)\neq f(v)</span> para cada arista <span class="math">uv</span>. El número de coloraciones propias se escribe <span class="math">P(G,k)</span>; como se probará enseguida, es un polinomio en <span class="math">k</span>, el <b>polinomio cromático</b> (<i>chromatic polynomial</i>) de <span class="math">G</span>.</p></div><div class="prose"><p>Los primeros ejemplos salen eligiendo colores de a un vértice. Sin aristas, cada vértice elige libremente: <span class="math">P(\overline{K_n},k)=k^n</span>. En el triángulo <span class="math">K_3</span>, el primer vértice tiene <span class="math">k</span> opciones, el segundo <span class="math">k-1</span> y el tercero <span class="math">k-2</span>: <span class="math">P(K_3,k)=k(k-1)(k-2)</span>. En general, <span class="math">P(K_n,k)=k(k-1)\cdots(k-n+1)</span>, el factorial decreciente, cuyos coeficientes son los números de Stirling de primera especie con signo del <a href="02-metodo-simbolico.html">capítulo 2</a>. En un árbol de <span class="math">n</span> vértices, se pinta la raíz y después cada vértice solo debe evitar el color de su padre: <span class="math">k(k-1)^{n-1}</span>.</p><p>El grafo <b>diamante</b> del <a href="11-matroides.html">capítulo 11</a> (vértices <span class="math">1,2,3,4</span> y aristas <span class="math">12,13,23,24,34</span>) se cuenta igual: los vértices <span class="math">2</span> y <span class="math">3</span> son vecinos (<span class="math">k(k-1)</span> formas), y después <span class="math">1</span> y <span class="math">4</span> deben evitar esos dos colores, cada uno por su lado:</p><div class="math-display" id="eq:c12-diamante">P(\text{diamante},k)=k(k-1)(k-2)^2.\tag{12.1}</div><p>Con <span class="math">k=3</span> hay <span class="math">3\cdot2\cdot1\cdot1=6</span> coloraciones; con <span class="math">k=2</span>, ninguna, porque el triángulo <span class="math">1,2,3</span> no se deja pintar con dos colores. Así, <span class="math">\chi(\text{diamante})=3</span>.</p></div><figure class="fig fig-esquema" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Contar coloraciones del diamante eligiendo de a un vértice. A la izquierda, el diamante con el orden en que se pintan sus vértices: primero el 2 con k opciones, luego el 3 con k menos 1, y después el 1 y el 4, cada uno con k menos 2 porque deben evitar los colores de 2 y de 3. Abajo, P igual a k por k menos 1 por k menos 2 al cuadrado. A la derecha, una coloración con tres colores: 2 azul, 3 rojo, 1 y 4 verdes; con k igual a 3 hay seis.">
+
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">CONTAR COLORACIONES DE A UN VÉRTICE</text>
+<rect x="20.0" y="40.0" width="400.0" height="260.0" rx="10" class="caja"/>
+<line x1="80.0" y1="170.0" x2="220.0" y2="70.0" style="stroke:var(--muted);stroke-width:2.4;fill:none;"/>
+<line x1="80.0" y1="170.0" x2="220.0" y2="270.0" style="stroke:var(--muted);stroke-width:2.4;fill:none;"/>
+<line x1="220.0" y1="70.0" x2="220.0" y2="270.0" style="stroke:var(--muted);stroke-width:2.4;fill:none;"/>
+<line x1="220.0" y1="70.0" x2="360.0" y2="170.0" style="stroke:var(--muted);stroke-width:2.4;fill:none;"/>
+<line x1="220.0" y1="270.0" x2="360.0" y2="170.0" style="stroke:var(--muted);stroke-width:2.4;fill:none;"/>
+<circle cx="220.0" cy="70.0" r="18" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="220.0" y="75.0" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="254.0" y="75.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">1º: k</text>
+<circle cx="220.0" cy="270.0" r="18" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="220.0" y="275.0" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="254.0" y="275.0" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">2º: k − 1</text>
+<circle cx="80.0" cy="170.0" r="18" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="80.0" y="175.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="74.0" y="136.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">3º: k − 2</text>
+<circle cx="360.0" cy="170.0" r="18" style="fill:var(--card);stroke:var(--ink);stroke-width:2;"/>
+<text x="360.0" y="175.0" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="366.0" y="136.0" class="t t-s t-b" text-anchor="middle" style="fill:var(--accent)">4º: k − 2</text>
+<rect x="440.0" y="40.0" width="300.0" height="260.0" rx="10" class="caja"/>
+<text x="590.0" y="64.0" class="t t-b" text-anchor="middle">Una coloración con k = 3</text>
+<line x1="500.0" y1="180.0" x2="590.0" y2="104.0" style="stroke:var(--muted);stroke-width:2.4;fill:none;"/>
+<line x1="500.0" y1="180.0" x2="590.0" y2="256.0" style="stroke:var(--muted);stroke-width:2.4;fill:none;"/>
+<line x1="590.0" y1="104.0" x2="590.0" y2="256.0" style="stroke:var(--muted);stroke-width:2.4;fill:none;"/>
+<line x1="590.0" y1="104.0" x2="680.0" y2="180.0" style="stroke:var(--muted);stroke-width:2.4;fill:none;"/>
+<line x1="590.0" y1="256.0" x2="680.0" y2="180.0" style="stroke:var(--muted);stroke-width:2.4;fill:none;"/>
+<circle cx="500.0" cy="180.0" r="18" style="fill:var(--good);stroke:var(--good);stroke-width:2;"/>
+<text x="500.0" y="185.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--card)">1</text>
+<circle cx="590.0" cy="104.0" r="18" style="fill:var(--accent);stroke:var(--accent);stroke-width:2;"/>
+<text x="590.0" y="109.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--card)">2</text>
+<circle cx="590.0" cy="256.0" r="18" style="fill:var(--warm);stroke:var(--warm);stroke-width:2;"/>
+<text x="590.0" y="261.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--card)">3</text>
+<circle cx="680.0" cy="180.0" r="18" style="fill:var(--good);stroke:var(--good);stroke-width:2;"/>
+<text x="680.0" y="185.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--card)">4</text>
+<text x="590.0" y="290.0" class="t t-s t-m" text-anchor="middle">1 y 4 comparten color: no son vecinos</text>
+<rect x="20.0" y="312.0" width="720.0" height="54.0" rx="10" class="caja c-red"/>
+<text x="380.0" y="336.0" class="t t-b" text-anchor="middle">P(diamante, k) = k · (k − 1) · (k − 2) · (k − 2) = k(k − 1)(k − 2)²</text>
+<text x="250.0" y="356.0" class="t t-s t-mono" text-anchor="middle">k = 3:  3 · 2 · 1 · 1 = 6</text>
+<text x="530.0" y="356.0" class="t t-s t-mono" text-anchor="middle">k = 2:  0</text>
+</svg></div><figcaption><b>Contar coloraciones eligiendo de a un vértice.</b> En el diamante, el vértice <span class="math">2</span> tiene <span class="math">k</span> colores, el <span class="math">3</span> debe evitar uno (<span class="math">k-1</span>), y el <span class="math">1</span> y el <span class="math">4</span> deben evitar dos cada uno (<span class="math">k-2</span>). A la derecha, una de las <span class="math">6</span> coloraciones con <span class="math">k=3</span>.</figcaption></figure><div class="prose"><p>No todo grafo se deja contar así: en el ciclo <span class="math">C_4</span> el último vértice tiene dos vecinos ya pintados, que pueden tener el mismo color o no, y el número de opciones cambia. Hace falta una herramienta general.</p></div><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Contar coloraciones: mueve k y compara el polinomio cromático con el conteo exhaustivo de coloraciones propias</h3></div><p class="hint">Elige un grafo y mueve <span class="math">k</span>. El laboratorio recorre las <span class="math">k^n</span> asignaciones de colores, cuenta las propias y las compara con <span class="math">P(G,k)</span>; dibuja una coloración propia (cambia con «otra») y las barras de <span class="math">P(G,k)</span> para <span class="math">k=0,\dots,6</span>.</p><style>
+[id="12-lab-2"] canvas{max-width:100%}
+[id="12-lab-2"] .cb12b-fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){[id="12-lab-2"] .cb12b-fila{grid-template-columns:1fr}}
+[id="12-lab-2"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Grafo
+    <select id="cb12b-pre">
+      <option value="k3">Triángulo K₃</option>
+      <option value="c4">Ciclo C₄</option>
+      <option value="c5">Ciclo C₅</option>
+      <option value="dia" selected>Diamante</option>
+      <option value="k4">K₄</option>
+      <option value="casa">Casa</option>
+      <option value="rueda">Rueda de 7 vértices</option>
+      <option value="arbol">Árbol de 7 vértices</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Colores disponibles k = <output id="cb12b-ko">3</output>
+    <input type="range" id="cb12b-k" min="1" max="6" step="1" value="3"></label>
+</div>
+<div class="btns"><button type="button" id="cb12b-otra" class="primary">Otra coloración</button></div>
+<div class="cb12b-fila">
+  <canvas id="cb12b-g" role="img" aria-label="El grafo pintado con una coloración propia con k colores, si existe."></canvas>
+  <canvas id="cb12b-b" role="img" aria-label="Barras con el número de coloraciones propias para k de 0 a 6; la barra del k elegido va resaltada."></canvas>
+</div>
+<div class="readout texto" id="cb12b-out" aria-live="polite"></div></div></section>
+<section><h2>El polinomio cromático y la recurrencia de borrar y contraer</h2><div class="prose"><p>Recuerda del <a href="11-matroides.html">capítulo 11</a> las dos operaciones con una arista <span class="math">e=uv</span>: <b>borrar</b> (<i>delete</i>), <span class="math">G\setminus e</span>, la quita; <b>contraer</b> (<i>contract</i>), <span class="math">G/e</span>, pega <span class="math">u</span> y <span class="math">v</span> en un solo vértice. Al contraer pueden aparecer aristas paralelas, que no cambian qué coloraciones son propias (se reemplazan por una sola), y lazos, que no dejan ninguna (<span class="math">P=0</span>).</p></div><div class="enunciado enunciado-teorema" id="c12-borrar-contraer"><p class="enunciado-t"><b>Teorema 12.2</b> <span class="nombre">(borrar y contraer)</span></p><p>Si <span class="math">e=uv</span> es una arista de <span class="math">G</span> que no es un lazo,</p><div class="math-display" id="eq:c12-bc">P(G,k)=P(G\setminus e,k)-P(G/e,k).\tag{12.2}</div></div><div class="prose"><p>La idea: en <span class="math">G\setminus e</span> los extremos de <span class="math">e</span> pueden quedar con colores distintos (eso es una coloración de <span class="math">G</span>) o con el mismo (eso es una coloración de <span class="math">G/e</span>).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-borrar-contraer">Teorema 12.2</a></summary><p>Las coloraciones propias de <span class="math">G\setminus e</span> se parten en dos clases. Las que dan a <span class="math">u</span> y <span class="math">v</span> colores distintos respetan también la arista <span class="math">e</span>: son exactamente las coloraciones propias de <span class="math">G</span>. Las que dan a <span class="math">u</span> y <span class="math">v</span> el mismo color <span class="math">c</span> corresponden, una a una, a las coloraciones propias de <span class="math">G/e</span>: el vértice pegado recibe el color <span class="math">c</span> y los demás conservan el suyo; una arista de <span class="math">G/e</span> que sale del vértice pegado viene de una arista que salía de <span class="math">u</span> o de <span class="math">v</span>, y es propia en un lado si y solo si lo es en el otro. Así, <span class="math">P(G\setminus e,k)=P(G,k)+P(G/e,k)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c12-es-polinomio"><p class="enunciado-t"><b>Corolario 12.3</b> <span class="nombre">(es un polinomio)</span></p><p><span class="math">P(G,k)</span> es un polinomio en <span class="math">k</span> con coeficientes enteros. Si <span class="math">G</span> no tiene lazos, es mónico de grado <span class="math">n</span>, el número de vértices.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-es-polinomio">Corolario 12.3</a></summary><p>Inducción sobre el número de aristas. Sin aristas, <span class="math">P=k^n</span>. Si hay un lazo, <span class="math">P=0</span>. Si no, se elige una arista <span class="math">e</span> y se aplica <a class="ref" href="#c12-borrar-contraer">Teorema 12.2</a>: <span class="math">G\setminus e</span> tiene <span class="math">n</span> vértices y una arista menos, así que por hipótesis <span class="math">P(G\setminus e,k)</span> es mónico de grado <span class="math">n</span>; <span class="math">G/e</span> tiene <span class="math">n-1</span> vértices y una arista menos, y <span class="math">P(G/e,k)</span> tiene grado a lo sumo <span class="math">n-1</span>. La diferencia es un polinomio entero mónico de grado <span class="math">n</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para el ciclo <span class="math">C_4</span>: al borrar una arista queda el camino de cuatro vértices, un árbol, y al contraerla queda el triángulo. Por tanto</p><div class="math-display">P(C_4,k)=k(k-1)^3-k(k-1)(k-2)=k(k-1)(k^2-3k+3).</div><p>Y el diamante se obtiene borrando y contrayendo su arista central <span class="math">c=23</span>: <span class="math">G\setminus c=C_4</span> y <span class="math">G/c</span> es, tras fundir las paralelas, el camino de tres vértices, con <span class="math">P=k(k-1)^2</span>. La diferencia <span class="math">k(k-1)(k^2-3k+3)-k(k-1)^2=k(k-1)(k-2)^2</span> confirma <a class="ref" href="#eq:c12-diamante">(12.1)</a>.</p></div><figure class="fig fig-flujo" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 490" role="img" aria-label="Árbol de borrar y contraer del diamante. Arriba, el diamante con la arista central c marcada. Borrar c da el ciclo de cuatro vértices; contraer c da, tras fundir las aristas paralelas, un camino de tres vértices con polinomio k por k menos 1 al cuadrado. El ciclo de cuatro se descompone a su vez: borrar una arista da un camino de cuatro vértices, un árbol con k por k menos 1 al cubo, y contraerla da un triángulo con k por k menos 1 por k menos 2. Subiendo: P de C cuatro es k por k menos 1 por k cuadrado menos 3k más 3, y P del diamante es esa resta, k por k menos 1 por k menos 2 al cuadrado.">
+<defs><marker id="m12-d2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m12-d2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">BORRAR Y CONTRAER: EL ÁRBOL DEL DIAMANTE</text>
+<rect x="280.0" y="40.0" width="200.0" height="120.0" rx="10" class="caja c-red"/>
+<text x="380.0" y="58.0" class="t t-s t-b" text-anchor="middle">G = diamante (arista c)</text>
+<line x1="354.0" y1="96.0" x2="380.0" y2="70.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="354.0" y1="96.0" x2="380.0" y2="122.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="380.0" y1="70.0" x2="380.0" y2="122.0" style="stroke:var(--warm);stroke-width:4;fill:none;"/>
+<line x1="380.0" y1="70.0" x2="406.0" y2="96.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="380.0" y1="122.0" x2="406.0" y2="96.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<circle cx="354.0" cy="96.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="354.0" y="100.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="380.0" cy="70.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="380.0" y="74.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="380.0" cy="122.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="380.0" y="126.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<circle cx="406.0" cy="96.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="406.0" y="100.0" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<text x="380.0" y="150.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">k(k−1)(k−2)²</text>
+<rect x="90.0" y="200.0" width="200.0" height="120.0" rx="10" class="caja"/>
+<text x="190.0" y="218.0" class="t t-s t-b" text-anchor="middle">G ∖ c = C₄</text>
+<line x1="164.0" y1="256.0" x2="190.0" y2="230.0" style="stroke:var(--warm);stroke-width:4;fill:none;"/>
+<line x1="164.0" y1="256.0" x2="190.0" y2="282.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="190.0" y1="230.0" x2="216.0" y2="256.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="190.0" y1="282.0" x2="216.0" y2="256.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<circle cx="164.0" cy="256.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="164.0" y="260.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="190.0" cy="230.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="190.0" y="234.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="190.0" cy="282.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="190.0" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<circle cx="216.0" cy="256.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="216.0" y="260.0" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<text x="190.0" y="310.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">k(k−1)(k²−3k+3)</text>
+<rect x="470.0" y="200.0" width="200.0" height="120.0" rx="10" class="caja"/>
+<text x="570.0" y="218.0" class="t t-s t-b" text-anchor="middle">G / c → camino P₃</text>
+<line x1="525.0" y1="230.0" x2="570.0" y2="230.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="570.0" y1="230.0" x2="615.0" y2="230.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<circle cx="525.0" cy="230.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="525.0" y="234.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="570.0" cy="230.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="570.0" y="234.0" class="t t-xs t-b t-mono" text-anchor="middle">23</text>
+<circle cx="615.0" cy="230.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="615.0" y="234.0" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<text x="570.0" y="310.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">k(k−1)²</text>
+<rect x="20.0" y="350.0" width="180.0" height="128.0" rx="10" class="caja c-enl"/>
+<text x="110.0" y="368.0" class="t t-s t-b" text-anchor="middle">C₄ ∖ e: árbol</text>
+<line x1="84.0" y1="406.0" x2="110.0" y2="432.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="110.0" y1="380.0" x2="136.0" y2="406.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="110.0" y1="432.0" x2="136.0" y2="406.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<circle cx="84.0" cy="406.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="84.0" y="410.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="110.0" cy="432.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="110.0" y="436.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<circle cx="136.0" cy="406.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="136.0" y="410.0" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<circle cx="110.0" cy="380.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="110.0" y="384.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<text x="110.0" y="468.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">k(k−1)³</text>
+<rect x="220.0" y="350.0" width="180.0" height="128.0" rx="10" class="caja c-enl"/>
+<text x="310.0" y="368.0" class="t t-s t-b" text-anchor="middle">C₄ / e: triángulo</text>
+<line x1="310.0" y1="380.0" x2="281.1" y2="432.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="310.0" y1="380.0" x2="338.9" y2="432.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="281.1" y1="432.0" x2="338.9" y2="432.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<circle cx="310.0" cy="380.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="310.0" y="384.0" class="t t-xs t-b t-mono" text-anchor="middle">12</text>
+<circle cx="281.1" cy="432.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="281.1" y="436.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<circle cx="338.9" cy="432.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="338.9" y="436.0" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<text x="310.0" y="468.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">k(k−1)(k−2)</text>
+<path d="M330 160 L210 198" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m12-d2-accent)"/>
+<path d="M430 160 L560 198" style="stroke:var(--warm);stroke-width:1.8;fill:none;" marker-end="url(#m12-d2-warm)"/>
+<text x="250.0" y="170.0" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">borrar  (+)</text>
+<text x="515.0" y="170.0" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">contraer  (−)</text>
+<path d="M150 320 L115 348" style="stroke:var(--accent);stroke-width:1.6;fill:none;" marker-end="url(#m12-d2-accent)"/>
+<path d="M230 320 L295 348" style="stroke:var(--warm);stroke-width:1.6;fill:none;" marker-end="url(#m12-d2-warm)"/>
+<rect x="430.0" y="350.0" width="310.0" height="128.0" rx="10" class="caja"/>
+<text x="585.0" y="374.0" class="t t-s t-b" text-anchor="middle">Subiendo, cada nodo = izquierda − derecha</text>
+<text x="585.0" y="400.0" class="t t-s t-mono" text-anchor="middle">C₄:  k(k−1)³ − k(k−1)(k−2)</text>
+<text x="585.0" y="424.0" class="t t-s t-mono" text-anchor="middle">diamante:  P(C₄) − k(k−1)²</text>
+<text x="585.0" y="448.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--accent)">= k(k−1)(k−2)²</text>
+</svg></div><figcaption><b>El árbol de borrar y contraer del diamante.</b> Cada nodo es un grafo; la rama de la izquierda borra la arista marcada y la de la derecha la contrae. Las hojas son árboles y un triángulo, cuyos polinomios se conocen; subiendo, cada nodo resta el de la derecha al de la izquierda.</figcaption></figure><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Borrar y contraer: elige una arista de un grafo que dibujas y mira el árbol de recursión hasta grafos sin aristas</h3></div><p class="hint">Dibuja un grafo (toca dos vértices para poner o quitar una arista) y elige la arista con la que empieza la recursión. El laboratorio despliega el árbol: cada nodo muestra su grafo y su polinomio, y la raíz suma con signo las hojas. Con «parar en bosques» las hojas son bosques; sin esa opción, la recursión llega a grafos sin aristas.</p><style>
+[id="12-lab-1"] canvas{max-width:100%;touch-action:manipulation;cursor:pointer}
+[id="12-lab-1"] .cb12a-tree{list-style:none;margin:0;padding-left:0;max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+[id="12-lab-1"] .cb12a-tree ul{list-style:none;margin:0;padding-left:18px;border-left:2px solid var(--line)}
+[id="12-lab-1"] .cb12a-n{display:flex;align-items:center;gap:8px;padding:3px 6px;font:500 .82rem var(--f-mono);color:var(--ink);flex-wrap:wrap}
+[id="12-lab-1"] .cb12a-n svg{width:64px;height:40px;flex:none}
+[id="12-lab-1"] .cb12a-n b{font:700 .78rem var(--f-display);min-width:7.5em}
+[id="12-lab-1"] .cb12a-n b.d{color:var(--accent)}
+[id="12-lab-1"] .cb12a-n b.c{color:var(--warm)}
+[id="12-lab-1"] .cb12a-n span.h{color:var(--good);font-weight:600}
+[id="12-lab-1"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Grafo de partida
+    <select id="cb12a-pre">
+      <option value="dia" selected>Diamante</option>
+      <option value="c4">Ciclo C₄</option>
+      <option value="k4">K₄</option>
+      <option value="casa">Casa (5 vértices)</option>
+      <option value="cola">Triángulo con cola</option>
+    </select></label>
+</div>
+<div class="btns" role="group" aria-label="Modo">
+  <button type="button" id="cb12a-m-ed" aria-pressed="false">Editar el grafo</button>
+  <button type="button" id="cb12a-m-ar" aria-pressed="true">Elegir la primera arista</button>
+  <label style="display:flex;align-items:center;gap:6px;font:600 .85rem var(--f-display)"><input type="checkbox" id="cb12a-bos" checked> Parar en bosques</label>
+</div>
+<canvas id="cb12a-cv" role="img" aria-label="El grafo de partida con vértices numerados; la arista con la que empieza la recursión va marcada en rojo."></canvas>
+<p class="hint" id="cb12a-h">Toca una arista para que la recursión empiece por ella.</p>
+<ul class="cb12a-tree" id="cb12a-tree" aria-label="Árbol de borrar y contraer"></ul>
+<div class="readout texto" id="cb12a-out" aria-live="polite"></div></div></section>
+<section><h2>Propiedades: grado, coeficientes que alternan y el teorema de Whitney</h2><div class="prose"><p>La recurrencia da propiedades que valen para todo grafo.</p></div><div class="enunciado enunciado-proposicion" id="c12-coeficientes"><p class="enunciado-t"><b>Proposición 12.4</b> <span class="nombre">(los coeficientes alternan)</span></p><p>Sea <span class="math">G</span> un grafo simple con <span class="math">n</span> vértices y <span class="math">m</span> aristas. Entonces</p><div class="math-display">P(G,k)=\sum_{i=0}^{n}(-1)^i a_i\,k^{n-i},\qquad a_0=1,\quad a_1=m,\quad a_i\ge0,</div><p>y <span class="math">k</span> divide a <span class="math">P(G,k)</span> si <span class="math">n\ge1</span>.</p></div><div class="prose"><p>La idea: borrar conserva el patrón de signos, y contraer lo corre un lugar, de modo que restar lo vuelve a alinear.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-coeficientes">Proposición 12.4</a></summary><p>Inducción sobre <span class="math">m</span>. Sin aristas, <span class="math">P=k^n</span>, con <span class="math">a_0=1</span> y los demás nulos. Si <span class="math">m\ge1</span>, toma una arista <span class="math">e</span>. <span class="math">G\setminus e</span> es simple con <span class="math">m-1</span> aristas: <span class="math">P(G\setminus e,k)=\sum(-1)^ib_ik^{n-i}</span> con <span class="math">b_0=1</span>, <span class="math">b_1=m-1</span> y <span class="math">b_i\ge0</span>. <span class="math">G/e</span>, tras fundir sus aristas paralelas, es simple con <span class="math">n-1</span> vértices: <span class="math">P(G/e,k)=\sum(-1)^jc_jk^{n-1-j}</span> con <span class="math">c_0=1</span> y <span class="math">c_j\ge0</span>. Entonces</p><div class="math-display">-P(G/e,k)=\sum_j(-1)^{j+1}c_jk^{n-(j+1)},</div><p>que tiene el mismo patrón de signos que <span class="math">P(G\setminus e,k)</span>. Sumando, <span class="math">a_i=b_i+c_{i-1}\ge0</span>, <span class="math">a_0=1</span> y <span class="math">a_1=(m-1)+1=m</span>. Por último, <span class="math">P(G,0)=0</span> si hay al menos un vértice (no hay funciones a un conjunto vacío de colores), así que el término constante es cero. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Así, por ejemplo, <span class="math">k^4-3k^3+3k^2</span> no es el polinomio cromático de ningún grafo: tendría <span class="math">3</span> aristas, y un grafo con aristas tiene <span class="math">P(G,1)=0</span> (con un color no hay coloración propia), pero <span class="math">1-3+3=1</span>.</p><p>Hassler Whitney dio en 1932 una fórmula cerrada para los coeficientes. La primera versión es la inclusión-exclusión del <a href="10-posets-y-moebius.html">capítulo 10</a> en el álgebra de Boole de los conjuntos de aristas. Escribe <span class="math">c(A)</span> para el número de componentes del grafo con todos los vértices y solo las aristas de <span class="math">A</span>.</p></div><div class="enunciado enunciado-teorema" id="c12-whitney"><p class="enunciado-t"><b>Teorema 12.5</b> <span class="nombre">(expansión de Whitney)</span></p><div class="math-display" id="eq:c12-whitney">P(G,k)=\sum_{A\subseteq E}(-1)^{|A|}\,k^{c(A)}.\tag{12.3}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-whitney">Teorema 12.5</a></summary><p>Entre las <span class="math">k^n</span> funciones <span class="math">f\colon V\to\{1,\dots,k\}</span>, sea <span class="math">B_e</span> el conjunto de las que dan el mismo color a los dos extremos de la arista <span class="math">e</span>. Las coloraciones propias son las que no están en ningún <span class="math">B_e</span>. Por inclusión-exclusión (<a href="https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html" target="_blank" rel="noopener">Matemáticas discretas</a>), su número es <span class="math">\sum_{A\subseteq E}(-1)^{|A|}\bigl|\bigcap_{e\in A}B_e\bigr|</span>. Una función está en todos los <span class="math">B_e</span> con <span class="math">e\in A</span> si y solo si es constante en cada componente de <span class="math">(V,A)</span>, y hay <span class="math">k^{c(A)}</span> de esas. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En el triángulo: el vacío aporta <span class="math">k^3</span>; cada una de las tres aristas, <span class="math">-k^2</span>; cada uno de los tres pares, <span class="math">+k</span>; y las tres juntas, <span class="math">-k</span>. Suma: <span class="math">k^3-3k^2+2k</span>.</p></div><figure class="fig fig-esquema" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="La expansión de Whitney del triángulo. Ocho triángulos pequeños, uno por cada subconjunto de aristas, con las aristas del subconjunto resaltadas. El vacío aporta más k al cubo; cada una de las tres aristas sueltas, menos k al cuadrado; cada uno de los tres pares, más k; las tres aristas juntas, menos k. La suma es k al cubo menos 3 k al cuadrado más 2 k.">
+
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">LA EXPANSIÓN DE WHITNEY DEL TRIÁNGULO</text>
+<rect x="20.0" y="44.0" width="170.0" height="140.0" rx="10" class="caja"/>
+<line x1="105.0" y1="60.0" x2="65.0" y2="124.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="105.0" y1="60.0" x2="145.0" y2="124.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="65.0" y1="124.0" x2="145.0" y2="124.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<circle cx="105.0" cy="60.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="105.0" y="64.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="65.0" cy="124.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="65.0" y="128.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="145.0" cy="124.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="145.0" y="128.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="105.0" y="148.0" class="t t-xs t-mono t-m" text-anchor="middle">A = ∅</text>
+<text x="105.0" y="170.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">+k³</text>
+<rect x="202.0" y="44.0" width="170.0" height="140.0" rx="10" class="caja"/>
+<line x1="287.0" y1="60.0" x2="247.0" y2="124.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<line x1="287.0" y1="60.0" x2="327.0" y2="124.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="247.0" y1="124.0" x2="327.0" y2="124.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<circle cx="287.0" cy="60.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="287.0" y="64.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="247.0" cy="124.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="247.0" y="128.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="327.0" cy="124.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="327.0" y="128.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="287.0" y="148.0" class="t t-xs t-mono t-m" text-anchor="middle">A = {12}</text>
+<text x="287.0" y="170.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">−k²</text>
+<rect x="384.0" y="44.0" width="170.0" height="140.0" rx="10" class="caja"/>
+<line x1="469.0" y1="60.0" x2="429.0" y2="124.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="469.0" y1="60.0" x2="509.0" y2="124.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<line x1="429.0" y1="124.0" x2="509.0" y2="124.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<circle cx="469.0" cy="60.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="469.0" y="64.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="429.0" cy="124.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="429.0" y="128.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="509.0" cy="124.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="509.0" y="128.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="469.0" y="148.0" class="t t-xs t-mono t-m" text-anchor="middle">A = {13}</text>
+<text x="469.0" y="170.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">−k²</text>
+<rect x="566.0" y="44.0" width="170.0" height="140.0" rx="10" class="caja"/>
+<line x1="651.0" y1="60.0" x2="611.0" y2="124.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="651.0" y1="60.0" x2="691.0" y2="124.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="611.0" y1="124.0" x2="691.0" y2="124.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<circle cx="651.0" cy="60.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="651.0" y="64.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="611.0" cy="124.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="611.0" y="128.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="691.0" cy="124.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="691.0" y="128.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="651.0" y="148.0" class="t t-xs t-mono t-m" text-anchor="middle">A = {23}</text>
+<text x="651.0" y="170.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">−k²</text>
+<rect x="20.0" y="194.0" width="170.0" height="140.0" rx="10" class="caja"/>
+<line x1="105.0" y1="210.0" x2="65.0" y2="274.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<line x1="105.0" y1="210.0" x2="145.0" y2="274.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<line x1="65.0" y1="274.0" x2="145.0" y2="274.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<circle cx="105.0" cy="210.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="105.0" y="214.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="65.0" cy="274.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="65.0" y="278.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="145.0" cy="274.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="145.0" y="278.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="105.0" y="298.0" class="t t-xs t-mono t-m" text-anchor="middle">A = {12, 13}</text>
+<text x="105.0" y="320.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">+k</text>
+<rect x="202.0" y="194.0" width="170.0" height="140.0" rx="10" class="caja"/>
+<line x1="287.0" y1="210.0" x2="247.0" y2="274.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<line x1="287.0" y1="210.0" x2="327.0" y2="274.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="247.0" y1="274.0" x2="327.0" y2="274.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<circle cx="287.0" cy="210.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="287.0" y="214.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="247.0" cy="274.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="247.0" y="278.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="327.0" cy="274.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="327.0" y="278.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="287.0" y="298.0" class="t t-xs t-mono t-m" text-anchor="middle">A = {12, 23}</text>
+<text x="287.0" y="320.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">+k</text>
+<rect x="384.0" y="194.0" width="170.0" height="140.0" rx="10" class="caja"/>
+<line x1="469.0" y1="210.0" x2="429.0" y2="274.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="469.0" y1="210.0" x2="509.0" y2="274.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<line x1="429.0" y1="274.0" x2="509.0" y2="274.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<circle cx="469.0" cy="210.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="469.0" y="214.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="429.0" cy="274.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="429.0" y="278.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="509.0" cy="274.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="509.0" y="278.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="469.0" y="298.0" class="t t-xs t-mono t-m" text-anchor="middle">A = {13, 23}</text>
+<text x="469.0" y="320.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">+k</text>
+<rect x="566.0" y="194.0" width="170.0" height="140.0" rx="10" class="caja"/>
+<line x1="651.0" y1="210.0" x2="611.0" y2="274.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<line x1="651.0" y1="210.0" x2="691.0" y2="274.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<line x1="611.0" y1="274.0" x2="691.0" y2="274.0" style="stroke:var(--accent);stroke-width:4;fill:none;"/>
+<circle cx="651.0" cy="210.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="651.0" y="214.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="611.0" cy="274.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="611.0" y="278.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="691.0" cy="274.0" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="691.0" y="278.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="651.0" y="298.0" class="t t-xs t-mono t-m" text-anchor="middle">A = {12, 13, 23}</text>
+<text x="651.0" y="320.0" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">−k</text>
+<rect x="20.0" y="346.0" width="720.0" height="44.0" rx="10" class="caja c-red"/>
+<text x="380.0" y="373.0" class="t t-b t-mono" text-anchor="middle">k³ − 3k² + 3k − k = k³ − 3k² + 2k = k(k − 1)(k − 2)</text>
+</svg></div><figcaption><b>La expansión de Whitney del triángulo.</b> Los ocho subconjuntos de aristas, cada uno con su signo <span class="math">(-1)^{|A|}</span> y su término <span class="math">k^{c(A)}</span>. Los dos pares y el triple, que tienen una sola componente, aportan <span class="math">+k,+k,+k</span> y <span class="math">-k</span>.</figcaption></figure><div class="prose"><p>Muchos subconjuntos dan el mismo término: lo único que importa de <span class="math">A</span> es la partición de los vértices en las componentes de <span class="math">(V,A)</span>. Esas particiones, cuyos bloques inducen subgrafos conexos, forman el <b>retículo de enlaces</b> (<i>bond lattice</i>) <span class="math">L_G</span>, ordenado por refinamiento: es el retículo de los cerrados del matroide gráfico del <a href="11-matroides.html">capítulo 11</a>. La segunda versión del teorema agrupa los términos con la función de Möbius de ese retículo.</p></div><div class="enunciado enunciado-teorema" id="c12-whitney-moebius"><p class="enunciado-t"><b>Teorema 12.6</b> <span class="nombre">(Whitney por la función de Möbius)</span></p><p>Sea <span class="math">\hat0</span> la partición de <span class="math">V</span> en vértices sueltos y <span class="math">|\pi|</span> el número de bloques de <span class="math">\pi</span>. Entonces</p><div class="math-display" id="eq:c12-moebius">P(G,k)=\sum_{\pi\in L_G}\mu(\hat0,\pi)\,k^{|\pi|}.\tag{12.4}</div></div><div class="prose"><p>La idea: cada función <span class="math">f</span> (propia o no) define la partición de los vértices en «manchas» del mismo color conectadas por aristas; contar funciones por su mancha y despejar con la inversión de Möbius deja las que no tienen manchas.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-whitney-moebius">Teorema 12.6</a></summary><p>Para <span class="math">f\colon V\to\{1,\dots,k\}</span>, sea <span class="math">\pi_f\in L_G</span> la partición en las componentes del grafo cuyas aristas son las de <span class="math">G</span> con extremos del mismo color. Para <span class="math">\sigma\in L_G</span>, sea <span class="math">g(\sigma)</span> el número de <span class="math">f</span> con <span class="math">\pi_f=\sigma</span>. Una <span class="math">f</span> cumple <span class="math">\pi_f\ge\sigma</span> (cada bloque de <span class="math">\sigma</span> dentro de un bloque de <span class="math">\pi_f</span>) si y solo si es constante en cada bloque de <span class="math">\sigma</span>: los bloques son conexos, y sus aristas internas quedan monocromáticas. Por tanto</p><div class="math-display">\sum_{\pi\ge\sigma}g(\pi)=k^{|\sigma|}\quad\text{para todo }\sigma\in L_G.</div><p>La inversión de Möbius «desde arriba» en <span class="math">L_G</span> (<a href="10-posets-y-moebius.html">capítulo 10</a>) da <span class="math">g(\sigma)=\sum_{\pi\ge\sigma}\mu(\sigma,\pi)k^{|\pi|}</span>. Las coloraciones propias son las <span class="math">f</span> sin aristas monocromáticas, es decir, con <span class="math">\pi_f=\hat0</span>: su número es <span class="math">g(\hat0)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para <span class="math">K_n</span>, todo bloque es conexo y <span class="math">L_{K_n}</span> es el retículo de todas las particiones de <span class="math">\{1,\dots,n\}</span>. Comparando <a class="ref" href="#eq:c12-moebius">(12.4)</a> con <span class="math">k(k-1)\cdots(k-n+1)</span>, el coeficiente de <span class="math">k^1</span> es <span class="math">\mu(\hat0,\hat1)=(-1)^{n-1}(n-1)!</span>, el valor que el capítulo 10 calculó en el retículo de particiones. Hay además una lectura de los <span class="math">a_i</span> sin signos, también de Whitney: con un orden fijo de las aristas, un <b>circuito roto</b> (<i>broken circuit</i>) es un ciclo sin su arista menor, y <span class="math">a_i</span> cuenta los conjuntos de <span class="math">i</span> aristas que no contienen ningún circuito roto.</p></div><figure class="fig fig-mapa" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Dos retículos de enlaces con su función de Möbius. Izquierda: el camino 1, 2, 3. Abajo la partición en vértices sueltos con mu igual a 1 y término k al cubo; en medio 12 barra 3 y 1 barra 23, cada uno con mu menos 1 y término k al cuadrado; arriba la partición de un solo bloque con mu 1 y término k. La partición 13 barra 2 no está porque 1 y 3 no son vecinos. P igual a k al cubo menos 2 k al cuadrado más k. Derecha: el triángulo, cuyo retículo tiene las tres particiones de dos bloques con mu menos 1 y el bloque único con mu 2. P igual a k al cubo menos 3 k al cuadrado más 2 k.">
+
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">RETÍCULOS DE ENLACES Y LA FÓRMULA DE WHITNEY</text>
+<rect x="20.0" y="40.0" width="350.0" height="370.0" rx="10" class="caja"/>
+<text x="195.0" y="64.0" class="t t-b" text-anchor="middle">Camino 1 – 2 – 3</text>
+<line x1="170.0" y1="78.0" x2="195.0" y2="78.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="195.0" y1="78.0" x2="220.0" y2="78.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<circle cx="170.0" cy="78.0" r="7" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="170.0" y="82.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="195.0" cy="78.0" r="7" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="195.0" y="82.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="220.0" cy="78.0" r="7" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="220.0" y="82.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<line x1="195.0" y1="308.0" x2="142.5" y2="258.0" style="stroke:var(--muted);stroke-width:1.6;fill:none;"/>
+<line x1="142.5" y1="214.0" x2="195.0" y2="162.0" style="stroke:var(--muted);stroke-width:1.6;fill:none;"/>
+<line x1="195.0" y1="308.0" x2="247.5" y2="258.0" style="stroke:var(--muted);stroke-width:1.6;fill:none;"/>
+<line x1="247.5" y1="214.0" x2="195.0" y2="162.0" style="stroke:var(--muted);stroke-width:1.6;fill:none;"/>
+<rect x="147.0" y="308.0" width="96.0" height="44.0" rx="8" class="caja c-red"/>
+<text x="195.0" y="326.0" class="t t-s t-mono t-b" text-anchor="middle">1|2|3</text>
+<text x="195.0" y="344.0" class="t t-xs t-mono" text-anchor="middle" style="fill:var(--accent)">μ = 1 · k³</text>
+<rect x="94.5" y="214.0" width="96.0" height="44.0" rx="8" class="caja c-red"/>
+<text x="142.5" y="232.0" class="t t-s t-mono t-b" text-anchor="middle">12|3</text>
+<text x="142.5" y="250.0" class="t t-xs t-mono" text-anchor="middle" style="fill:var(--accent)">μ = −1 · k²</text>
+<rect x="199.5" y="214.0" width="96.0" height="44.0" rx="8" class="caja c-red"/>
+<text x="247.5" y="232.0" class="t t-s t-mono t-b" text-anchor="middle">1|23</text>
+<text x="247.5" y="250.0" class="t t-xs t-mono" text-anchor="middle" style="fill:var(--accent)">μ = −1 · k²</text>
+<rect x="147.0" y="118.0" width="96.0" height="44.0" rx="8" class="caja c-red"/>
+<text x="195.0" y="136.0" class="t t-s t-mono t-b" text-anchor="middle">123</text>
+<text x="195.0" y="154.0" class="t t-xs t-mono" text-anchor="middle" style="fill:var(--accent)">μ = 1 · k</text>
+<rect x="40.0" y="374.0" width="310.0" height="28.0" rx="8" class="caja c-enl"/>
+<text x="195.0" y="393.0" class="t t-s t-b t-mono" text-anchor="middle">P = k³ − 2k² + k</text>
+<rect x="390.0" y="40.0" width="350.0" height="370.0" rx="10" class="caja"/>
+<text x="565.0" y="64.0" class="t t-b" text-anchor="middle">Triángulo K₃</text>
+<line x1="565.0" y1="78.0" x2="540.0" y2="98.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="565.0" y1="78.0" x2="590.0" y2="98.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="540.0" y1="98.0" x2="590.0" y2="98.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<circle cx="565.0" cy="78.0" r="7" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="565.0" y="82.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="540.0" cy="98.0" r="7" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="540.0" y="102.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="590.0" cy="98.0" r="7" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="590.0" y="102.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<line x1="565.0" y1="308.0" x2="460.0" y2="258.0" style="stroke:var(--muted);stroke-width:1.6;fill:none;"/>
+<line x1="460.0" y1="214.0" x2="565.0" y2="162.0" style="stroke:var(--muted);stroke-width:1.6;fill:none;"/>
+<line x1="565.0" y1="308.0" x2="565.0" y2="258.0" style="stroke:var(--muted);stroke-width:1.6;fill:none;"/>
+<line x1="565.0" y1="214.0" x2="565.0" y2="162.0" style="stroke:var(--muted);stroke-width:1.6;fill:none;"/>
+<line x1="565.0" y1="308.0" x2="670.0" y2="258.0" style="stroke:var(--muted);stroke-width:1.6;fill:none;"/>
+<line x1="670.0" y1="214.0" x2="565.0" y2="162.0" style="stroke:var(--muted);stroke-width:1.6;fill:none;"/>
+<rect x="517.0" y="308.0" width="96.0" height="44.0" rx="8" class="caja c-red"/>
+<text x="565.0" y="326.0" class="t t-s t-mono t-b" text-anchor="middle">1|2|3</text>
+<text x="565.0" y="344.0" class="t t-xs t-mono" text-anchor="middle" style="fill:var(--accent)">μ = 1 · k³</text>
+<rect x="412.0" y="214.0" width="96.0" height="44.0" rx="8" class="caja c-red"/>
+<text x="460.0" y="232.0" class="t t-s t-mono t-b" text-anchor="middle">12|3</text>
+<text x="460.0" y="250.0" class="t t-xs t-mono" text-anchor="middle" style="fill:var(--accent)">μ = −1 · k²</text>
+<rect x="517.0" y="214.0" width="96.0" height="44.0" rx="8" class="caja c-red"/>
+<text x="565.0" y="232.0" class="t t-s t-mono t-b" text-anchor="middle">13|2</text>
+<text x="565.0" y="250.0" class="t t-xs t-mono" text-anchor="middle" style="fill:var(--accent)">μ = −1 · k²</text>
+<rect x="622.0" y="214.0" width="96.0" height="44.0" rx="8" class="caja c-red"/>
+<text x="670.0" y="232.0" class="t t-s t-mono t-b" text-anchor="middle">1|23</text>
+<text x="670.0" y="250.0" class="t t-xs t-mono" text-anchor="middle" style="fill:var(--accent)">μ = −1 · k²</text>
+<rect x="517.0" y="118.0" width="96.0" height="44.0" rx="8" class="caja c-red"/>
+<text x="565.0" y="136.0" class="t t-s t-mono t-b" text-anchor="middle">123</text>
+<text x="565.0" y="154.0" class="t t-xs t-mono" text-anchor="middle" style="fill:var(--accent)">μ = 2 · k</text>
+<rect x="410.0" y="374.0" width="310.0" height="28.0" rx="8" class="caja c-enl"/>
+<text x="565.0" y="393.0" class="t t-s t-b t-mono" text-anchor="middle">P = k³ − 3k² + 2k</text>
+</svg></div><figcaption><b>Dos retículos de enlaces.</b> A la izquierda, el camino <span class="math">1</span>–<span class="math">2</span>–<span class="math">3</span>: sus enlaces son <span class="math">\hat0</span>, <span class="math">\{12\mid3\}</span>, <span class="math">\{1\mid23\}</span> y <span class="math">\hat1</span> (<span class="math">\{13\mid2\}</span> no, porque <span class="math">1</span> y <span class="math">3</span> no son vecinos), con <span class="math">\mu=1,-1,-1,1</span> y <span class="math">P=k^3-2k^2+k</span>. A la derecha, el triángulo, cuyo retículo es el de todas las particiones de tres elementos, con <span class="math">\mu=1,-1,-1,-1,2</span> y <span class="math">P=k^3-3k^2+2k</span>.</figcaption></figure><figure class="fig fig-comparacion" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Tabla de polinomios cromáticos de familias conocidas, con su número cromático y el número de coloraciones con tres colores. Sin aristas: k a la n, número cromático 1, 3 a la n. Árbol de n vértices: k por k menos 1 a la n menos 1, número cromático 2, 3 por 2 a la n menos 1. Ciclo C n: k menos 1 a la n más menos 1 a la n por k menos 1, número cromático 2 si n es par y 3 si es impar, 2 a la n más 2 por menos 1 a la n. Completo K n: factorial decreciente, número cromático n, 6 si n es 3 y 0 si n es al menos 4. Diamante: k por k menos 1 por k menos 2 al cuadrado, 3, 6. Petersen: k por k menos 1 por k menos 2 por un factor de grado 7, 3, 120.">
+
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">POLINOMIOS CROMÁTICOS DE FAMILIAS CONOCIDAS</text>
+<rect x="20.0" y="40.0" width="720.0" height="36.0" rx="8" class="caja c-red"/>
+<text x="110.0" y="63.0" class="t t-b t-s" text-anchor="middle">grafo</text>
+<text x="345.0" y="63.0" class="t t-b t-s" text-anchor="middle">P(G, k)</text>
+<text x="545.0" y="63.0" class="t t-b t-s" text-anchor="middle">χ(G)</text>
+<text x="665.0" y="63.0" class="t t-b t-s" text-anchor="middle">coloraciones con k = 3</text>
+<rect x="20.0" y="84.0" width="720.0" height="52.0" rx="8" class="caja"/>
+<text x="110.0" y="115.0" class="t t-s" text-anchor="middle">sin aristas, n vértices</text>
+<text x="345.0" y="115.0" class="t t-s t-mono" text-anchor="middle">kⁿ</text>
+<text x="545.0" y="115.0" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="665.0" y="115.0" class="t t-s" text-anchor="middle">3ⁿ</text>
+<rect x="20.0" y="142.0" width="720.0" height="52.0" rx="8" class="caja"/>
+<text x="110.0" y="173.0" class="t t-s" text-anchor="middle">árbol de n vértices</text>
+<text x="345.0" y="173.0" class="t t-s t-mono" text-anchor="middle">k(k − 1)ⁿ⁻¹</text>
+<text x="545.0" y="173.0" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="665.0" y="173.0" class="t t-s" text-anchor="middle">3 · 2ⁿ⁻¹</text>
+<rect x="20.0" y="200.0" width="720.0" height="52.0" rx="8" class="caja"/>
+<text x="110.0" y="231.0" class="t t-s" text-anchor="middle">ciclo de n vértices</text>
+<text x="345.0" y="231.0" class="t t-s t-mono" text-anchor="middle">(k − 1)ⁿ + (−1)ⁿ(k − 1)</text>
+<text x="545.0" y="231.0" class="t t-s t-mono" text-anchor="middle">2 o 3</text>
+<text x="665.0" y="231.0" class="t t-s" text-anchor="middle">2ⁿ + 2(−1)ⁿ</text>
+<rect x="20.0" y="258.0" width="720.0" height="52.0" rx="8" class="caja"/>
+<text x="110.0" y="289.0" class="t t-s" text-anchor="middle">completo de n vértices</text>
+<text x="345.0" y="289.0" class="t t-s t-mono" text-anchor="middle">k(k − 1)⋯(k − n + 1)</text>
+<text x="545.0" y="289.0" class="t t-s t-mono" text-anchor="middle">n</text>
+<text x="665.0" y="289.0" class="t t-s" text-anchor="middle">6 si n = 3; 0 si n ≥ 4</text>
+<rect x="20.0" y="316.0" width="720.0" height="52.0" rx="8" class="caja"/>
+<text x="110.0" y="347.0" class="t t-s" text-anchor="middle">diamante</text>
+<text x="345.0" y="347.0" class="t t-s t-mono" text-anchor="middle">k(k − 1)(k − 2)²</text>
+<text x="545.0" y="347.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="665.0" y="347.0" class="t t-s" text-anchor="middle">6</text>
+<rect x="20.0" y="374.0" width="720.0" height="52.0" rx="8" class="caja"/>
+<text x="110.0" y="405.0" class="t t-s" text-anchor="middle">Petersen</text>
+<text x="345.0" y="405.0" class="t t-s t-mono" text-anchor="middle">k(k − 1)(k − 2)(k⁷ − 12k⁶ + …)</text>
+<text x="545.0" y="405.0" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="665.0" y="405.0" class="t t-s" text-anchor="middle">120</text>
+</svg></div><figcaption><b>Polinomios cromáticos de familias conocidas.</b> Sin aristas, árboles, ciclos, completos, el diamante y el grafo de Petersen: la fórmula, el número cromático y el número de coloraciones con <span class="math">3</span> colores.</figcaption></figure></section>
+<section><h2>El teorema de Stanley: P(−1) cuenta las orientaciones acíclicas</h2><div class="prose"><p>Un polinomio se puede evaluar donde el conteo no tiene sentido. ¿Qué significa «colorear con <span class="math">-1</span> colores»? Richard Stanley (1973) encontró la respuesta.</p></div><div class="enunciado enunciado-definicion" id="c12-orientacion"><p class="enunciado-t"><b>Definición 12.7</b> <span class="nombre">(orientación acíclica)</span></p><p>Una <b>orientación</b> (<i>orientation</i>) de <span class="math">G</span> elige una dirección para cada arista. Es <b>acíclica</b> (<i>acyclic</i>) si no tiene ciclos dirigidos. Se escribe <span class="math">a(G)</span> para el número de orientaciones acíclicas.</p></div><div class="prose"><p>El triángulo tiene <span class="math">2^3=8</span> orientaciones; exactamente dos (los dos sentidos de giro) son ciclos dirigidos, así que <span class="math">a(K_3)=6</span>. Y <span class="math">P(K_3,-1)=(-1)(-2)(-3)=-6</span>.</p></div><div class="enunciado enunciado-teorema" id="c12-stanley"><p class="enunciado-t"><b>Teorema 12.8</b> <span class="nombre">(Stanley)</span></p><p>Para todo grafo <span class="math">G</span> con <span class="math">n</span> vértices, <span class="math">a(G)=(-1)^n\,P(G,-1)=|P(G,-1)|</span>.</p></div><div class="prose"><p>La idea: el número de orientaciones acíclicas cumple la recurrencia de borrar y contraer, pero con un signo <span class="math">+</span>, y <span class="math">(-1)^nP(G,-1)</span> cumple exactamente esa misma recurrencia.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-stanley">Teorema 12.8</a></summary><p>Se prueba para multigrafos, por inducción sobre el número de aristas. Sin aristas, <span class="math">a=1</span> (la orientación vacía) y <span class="math">(-1)^nP=(-1)^n(-1)^n=1</span>. Si hay un lazo, no hay orientaciones acíclicas y <span class="math">P=0</span>. Si no, sea <span class="math">e=uv</span> una arista.</p><p><i>Paso 1: <span class="math">a(G)=a(G\setminus e)+a(G/e)</span>.</i> Toda orientación acíclica de <span class="math">G</span> se restringe a una de <span class="math">G\setminus e</span>. Recíprocamente, una orientación acíclica <span class="math">O</span> de <span class="math">G\setminus e</span> se puede completar al menos de una manera: si orientar <span class="math">u\to v</span> cerrara un ciclo, habría un camino dirigido <span class="math">v\leadsto u</span> en <span class="math">O</span>; si orientar <span class="math">v\to u</span> también lo cerrara, habría <span class="math">u\leadsto v</span>; juntos darían un ciclo dirigido en <span class="math">O</span>. Se completa de las dos maneras si y solo si <span class="math">O</span> no tiene camino dirigido entre <span class="math">u</span> y <span class="math">v</span> en ningún sentido. Esas <span class="math">O</span> son exactamente las que siguen siendo acíclicas al pegar <span class="math">u</span> con <span class="math">v</span>, es decir, las orientaciones acíclicas de <span class="math">G/e</span>: un ciclo dirigido de <span class="math">G/e</span> que pasa por el vértice pegado es, en <span class="math">G\setminus e</span>, un ciclo o un camino dirigido entre <span class="math">u</span> y <span class="math">v</span>. Contando, <span class="math">a(G)=a(G\setminus e)+a(G/e)</span>.</p><p><i>Paso 2: la misma recurrencia.</i> Por <a class="ref" href="#c12-borrar-contraer">Teorema 12.2</a> en <span class="math">k=-1</span>, y como <span class="math">G/e</span> tiene <span class="math">n-1</span> vértices,</p><div class="math-display">(-1)^nP(G,-1)=(-1)^nP(G\setminus e,-1)+(-1)^{n-1}P(G/e,-1).</div><p>Por hipótesis de inducción los dos sumandos son <span class="math">a(G\setminus e)</span> y <span class="math">a(G/e)</span>, y el paso 1 da <span class="math">a(G)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Dos consecuencias. En <span class="math">K_n</span>, una orientación acíclica es un orden total de los vértices, y en efecto <span class="math">|P(K_n,-1)|=n!</span>. En el diamante, <span class="math">|P(-1)|=1\cdot2\cdot9=18</span> orientaciones acíclicas de <span class="math">32</span>. Stanley probó más: <span class="math">(-1)^nP(G,-k)</span> cuenta los pares <span class="math">(O,f)</span> formados por una orientación acíclica <span class="math">O</span> y una función <span class="math">f\colon V\to\{1,\dots,k\}</span> con <span class="math">f(u)\ge f(v)</span> para cada arista orientada <span class="math">u\to v</span>. Este fenómeno, evaluar en negativos y obtener otro conteo, se llama <b>reciprocidad combinatoria</b> (<i>combinatorial reciprocity</i>).</p></div><figure class="fig fig-esquema" id="12-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Las ocho orientaciones del triángulo con vértices 1, 2 y 3. Seis son acíclicas, enmarcadas en verde, y cada una corresponde a un orden de los tres vértices, de la fuente al sumidero: 1 2 3, 1 3 2, 2 1 3, 2 3 1, 3 1 2 y 3 2 1. Dos son ciclos dirigidos, en rojo: el giro 1 2 3 1 y el giro 1 3 2 1. P del triángulo en menos 1 es menos 6, y su valor absoluto 6 es el número de orientaciones acíclicas.">
+<defs><marker id="m12-d6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m12-d6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">LAS OCHO ORIENTACIONES DEL TRIÁNGULO</text>
+<rect x="20.0" y="44.0" width="170.0" height="136.0" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<line x1="99.1" y1="71.3" x2="66.5" y2="121.9" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<line x1="110.9" y1="71.3" x2="143.5" y2="121.9" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<line x1="71.0" y1="132.0" x2="138.0" y2="132.0" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<circle cx="105.0" cy="62.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="105.0" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="60.0" cy="132.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="60.0" y="136.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="150.0" cy="132.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="150.0" y="136.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="105.0" y="166.0" class="t t-xs t-mono" text-anchor="middle">orden 1, 2, 3</text>
+<rect x="202.0" y="44.0" width="170.0" height="136.0" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<line x1="281.1" y1="71.3" x2="248.5" y2="121.9" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<line x1="292.9" y1="71.3" x2="325.5" y2="121.9" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<line x1="321.0" y1="132.0" x2="254.0" y2="132.0" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<circle cx="287.0" cy="62.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="287.0" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="242.0" cy="132.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="242.0" y="136.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="332.0" cy="132.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="332.0" y="136.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="287.0" y="166.0" class="t t-xs t-mono" text-anchor="middle">orden 1, 3, 2</text>
+<rect x="384.0" y="44.0" width="170.0" height="136.0" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<line x1="429.9" y1="122.7" x2="462.5" y2="72.1" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<line x1="474.9" y1="71.3" x2="507.5" y2="121.9" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<line x1="435.0" y1="132.0" x2="502.0" y2="132.0" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<circle cx="469.0" cy="62.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="469.0" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="424.0" cy="132.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="424.0" y="136.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="514.0" cy="132.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="514.0" y="136.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="469.0" y="166.0" class="t t-xs t-mono" text-anchor="middle">orden 2, 1, 3</text>
+<rect x="566.0" y="44.0" width="170.0" height="136.0" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<line x1="611.9" y1="122.7" x2="644.5" y2="72.1" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<line x1="690.1" y1="122.7" x2="657.5" y2="72.1" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<line x1="617.0" y1="132.0" x2="684.0" y2="132.0" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<circle cx="651.0" cy="62.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="651.0" y="66.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="606.0" cy="132.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="606.0" y="136.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="696.0" cy="132.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="696.0" y="136.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="651.0" y="166.0" class="t t-xs t-mono" text-anchor="middle">orden 2, 3, 1</text>
+<rect x="20.0" y="194.0" width="170.0" height="136.0" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<line x1="99.1" y1="221.3" x2="66.5" y2="271.9" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<line x1="144.1" y1="272.7" x2="111.5" y2="222.1" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<line x1="139.0" y1="282.0" x2="72.0" y2="282.0" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<circle cx="105.0" cy="212.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="105.0" y="216.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="60.0" cy="282.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="60.0" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="150.0" cy="282.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="150.0" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="105.0" y="316.0" class="t t-xs t-mono" text-anchor="middle">orden 3, 1, 2</text>
+<rect x="202.0" y="194.0" width="170.0" height="136.0" rx="10" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<line x1="247.9" y1="272.7" x2="280.5" y2="222.1" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<line x1="326.1" y1="272.7" x2="293.5" y2="222.1" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<line x1="321.0" y1="282.0" x2="254.0" y2="282.0" style="stroke:var(--accent);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-accent)"/>
+<circle cx="287.0" cy="212.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="287.0" y="216.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="242.0" cy="282.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="242.0" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="332.0" cy="282.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="332.0" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="287.0" y="316.0" class="t t-xs t-mono" text-anchor="middle">orden 3, 2, 1</text>
+<rect x="384.0" y="194.0" width="170.0" height="136.0" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<line x1="463.1" y1="221.3" x2="430.5" y2="271.9" style="stroke:var(--warm);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-warm)"/>
+<line x1="508.1" y1="272.7" x2="475.5" y2="222.1" style="stroke:var(--warm);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-warm)"/>
+<line x1="435.0" y1="282.0" x2="502.0" y2="282.0" style="stroke:var(--warm);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-warm)"/>
+<circle cx="469.0" cy="212.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="469.0" y="216.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="424.0" cy="282.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="424.0" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="514.0" cy="282.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="514.0" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="469.0" y="316.0" class="t t-xs t-mono" text-anchor="middle">ciclo 1→2→3→1</text>
+<rect x="566.0" y="194.0" width="170.0" height="136.0" rx="10" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<line x1="611.9" y1="272.7" x2="644.5" y2="222.1" style="stroke:var(--warm);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-warm)"/>
+<line x1="656.9" y1="221.3" x2="689.5" y2="271.9" style="stroke:var(--warm);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-warm)"/>
+<line x1="685.0" y1="282.0" x2="618.0" y2="282.0" style="stroke:var(--warm);stroke-width:2.2;fill:none;" marker-end="url(#m12-d6-warm)"/>
+<circle cx="651.0" cy="212.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="651.0" y="216.0" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="606.0" cy="282.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="606.0" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="696.0" cy="282.0" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="696.0" y="286.0" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="651.0" y="316.0" class="t t-xs t-mono" text-anchor="middle">ciclo 1→3→2→1</text>
+</svg></div><figcaption><b>Las ocho orientaciones del triángulo.</b> Seis son acíclicas (cada una es un orden de los tres vértices, de la fuente al sumidero) y dos son ciclos dirigidos, en rojo. <span class="math">P(K_3,-1)=(-1)(-2)(-3)=-6</span>.</figcaption></figure><div class="lab" id="12-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Orientaciones acíclicas: genera todas las orientaciones de un grafo pequeño y cuenta las acíclicas junto a |P(−1)|</h3></div><p class="hint">Elige un grafo. Toca sus aristas para invertirlas: el laboratorio dice si tu orientación es acíclica o señala un ciclo dirigido. Abajo están todas las <span class="math">2^m</span> orientaciones, con las que tienen ciclo atenuadas, y la comparación con <span class="math">|P(G,-1)|</span>.</p><style>
+[id="12-lab-3"] canvas{max-width:100%;touch-action:manipulation;cursor:pointer}
+[id="12-lab-3"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Grafo
+    <select id="cb12c-pre">
+      <option value="k3" selected>Triángulo K₃</option>
+      <option value="c4">Ciclo C₄</option>
+      <option value="dia">Diamante</option>
+      <option value="k4">K₄</option>
+      <option value="casa">Casa</option>
+    </select></label>
+</div>
+<div class="btns">
+  <button type="button" id="cb12c-sig" class="primary">Siguiente acíclica</button>
+  <button type="button" id="cb12c-inv">Invertir todas</button>
+</div>
+<canvas id="cb12c-cv" role="img" aria-label="El grafo con una orientación de sus aristas; si hay un ciclo dirigido, sus aristas van en rojo."></canvas>
+<p class="hint">Toca una arista para invertirla. Abajo, toca una miniatura para cargar esa orientación.</p>
+<canvas id="cb12c-all" role="img" aria-label="Cuadrícula con todas las orientaciones del grafo; las que tienen un ciclo dirigido van atenuadas y en rojo, la actual va enmarcada."></canvas>
+<div class="readout texto" id="cb12c-out" aria-live="polite"></div></div></section>
+<section><h2>El polinomio de Tutte y su universalidad</h2><div class="prose"><p>El polinomio cromático no es el único invariante que obedece una recurrencia de borrar y contraer. El número de árboles generadores <span class="math">\tau(G)</span> cumple <span class="math">\tau(G)=\tau(G\setminus e)+\tau(G/e)</span> (los que no usan <span class="math">e</span> y los que la usan), y lo mismo los bosques, las orientaciones acíclicas y la probabilidad de que una red siga conexa. W. T. Tutte (1954) encontró el polinomio que los contiene a todos. Usa el rango <span class="math">r(A)=n-c(A)</span> del matroide gráfico.</p></div><div class="enunciado enunciado-definicion" id="c12-tutte"><p class="enunciado-t"><b>Definición 12.9</b> <span class="nombre">(polinomio de Tutte)</span></p><p>El <b>polinomio de Tutte</b> (<i>Tutte polynomial</i>) de un grafo <span class="math">G=(V,E)</span> es</p><div class="math-display" id="eq:c12-tutte">T(G;x,y)=\sum_{A\subseteq E}(x-1)^{r(E)-r(A)}\,(y-1)^{|A|-r(A)}.\tag{12.5}</div><p>El exponente de <span class="math">x-1</span> es el <b>corango</b> de <span class="math">A</span> (cuántas componentes le sobran respecto de <span class="math">E</span>) y el de <span class="math">y-1</span> su <b>nulidad</b> (cuántos ciclos independientes tiene). La definición vale igual para cualquier matroide.</p></div><div class="prose"><p>Para el triángulo: <span class="math">A=\varnothing</span> tiene corango <span class="math">2</span> y nulidad <span class="math">0</span>; las tres aristas sueltas, corango <span class="math">1</span>; los tres pares, <span class="math">0</span> y <span class="math">0</span>; las tres aristas juntas, corango <span class="math">0</span> y nulidad <span class="math">1</span>. Así, <span class="math">T(K_3)=(x-1)^2+3(x-1)+3+(y-1)=x^2+x+y</span>. Del mismo modo, el diamante tiene <span class="math">T=x^3+2x^2+x+2xy+y^2+y</span>.</p></div><div class="enunciado enunciado-proposicion" id="c12-tutte-bc"><p class="enunciado-t"><b>Proposición 12.10</b> <span class="nombre">(la recurrencia de Tutte)</span></p><p>Si <span class="math">G</span> no tiene aristas, <span class="math">T(G)=1</span>. Si <span class="math">e</span> es una arista:</p><ul><li>si no es puente ni lazo, <span class="math">T(G)=T(G\setminus e)+T(G/e)</span>;</li><li>si es un <b>puente</b> (<i>bridge</i>, su eliminación desconecta), <span class="math">T(G)=x\,T(G/e)</span>;</li><li>si es un lazo, <span class="math">T(G)=y\,T(G\setminus e)</span>.</li></ul></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-tutte-bc">Proposición 12.10</a></summary><p>Separa la suma <a class="ref" href="#eq:c12-tutte">(12.5)</a> según <span class="math">e\notin A</span> o <span class="math">e\in A</span>. Si <span class="math">e\notin A</span>, <span class="math">A</span> es un conjunto de aristas de <span class="math">G\setminus e</span> con el mismo rango; si <span class="math">e</span> no es puente, <span class="math">r(E)=r(E\setminus e)</span> y el término es el de <span class="math">A</span> en <span class="math">T(G\setminus e)</span>. Si <span class="math">e\in A</span> y <span class="math">e</span> no es lazo, escribe <span class="math">A=A'\cup\{e\}</span>: contraer <span class="math">e</span> baja en uno el número de vértices sin cambiar componentes, así que <span class="math">r_G(A)=r_{G/e}(A')+1</span> y <span class="math">r_G(E)=r_{G/e}(E\setminus e)+1</span>; corango y nulidad no cambian, y el término es el de <span class="math">A'</span> en <span class="math">T(G/e)</span>. Eso da el primer caso. Si <span class="math">e</span> es puente, los <span class="math">A</span> sin <span class="math">e</span> tienen un corango más que en <span class="math">G\setminus e</span>, y <span class="math">G\setminus e</span> y <span class="math">G/e</span> tienen el mismo polinomio (sus bosques se corresponden); queda <span class="math">(x-1)T(G/e)+T(G/e)=xT(G/e)</span>. Si <span class="math">e</span> es lazo, los <span class="math">A</span> con <span class="math">e</span> tienen una nulidad más, y <span class="math">G/e=G\setminus e</span>; queda <span class="math">T(G\setminus e)+(y-1)T(G\setminus e)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La recurrencia muestra que los coeficientes de <span class="math">T</span> son enteros no negativos, porque solo suma y multiplica por <span class="math">x</span> o <span class="math">y</span>. También muestra su costo: cada arista que no es puente ni lazo duplica el trabajo, así que el árbol de la recursión puede tener del orden de <span class="math">2^{|E|}</span> hojas. En la práctica se poda: se detiene en árboles, ciclos y grafos completos, cuyos polinomios se conocen, y se reconocen los grafos isomorfos que reaparecen en distintas ramas. Ahora el resultado central: el polinomio de Tutte es <b>universal</b>.</p></div><div class="enunciado enunciado-teorema" id="c12-universal"><p class="enunciado-t"><b>Teorema 12.11</b> <span class="nombre">(universalidad del polinomio de Tutte)</span></p><p>Sea <span class="math">f</span> una función de los grafos (con aristas múltiples y lazos) en un anillo conmutativo, igual en grafos isomorfos, con <span class="math">f=1</span> en los grafos sin aristas, y tal que para constantes <span class="math">a,b</span> invertibles y <span class="math">x_0,y_0</span>:</p><ul><li><span class="math">f(G)=a\,f(G\setminus e)+b\,f(G/e)</span> si <span class="math">e</span> no es puente ni lazo;</li><li><span class="math">f(G)=x_0\,f(G/e)</span> si <span class="math">e</span> es puente; <span class="math">f(G)=y_0\,f(G\setminus e)</span> si <span class="math">e</span> es lazo.</li></ul><p>Entonces</p><div class="math-display" id="eq:c12-universal">f(G)=a^{|E|-r(E)}\,b^{r(E)}\;T\!\left(G;\frac{x_0}{b},\frac{y_0}{a}\right).\tag{12.6}</div></div><div class="prose"><p>La idea: las dos funciones cumplen la misma recurrencia con los mismos valores iniciales, y los factores <span class="math">a</span> y <span class="math">b</span> llevan la cuenta de cuántas veces se borró y cuántas se contrajo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-universal">Teorema 12.11</a></summary><p>Inducción sobre <span class="math">|E|</span>. Sin aristas, ambos lados valen <span class="math">1</span>. Si <span class="math">e</span> no es puente ni lazo, <span class="math">G\setminus e</span> tiene el mismo rango <span class="math">r</span> y <span class="math">G/e</span> rango <span class="math">r-1</span>, ambos con <span class="math">|E|-1</span> aristas. Por hipótesis de inducción, abreviando <span class="math">T(\cdot)=T(\cdot\,;x_0/b,y_0/a)</span>,</p><div class="math-display">f(G)=a\cdot a^{|E|-1-r}b^{r}\,T(G\setminus e)+b\cdot a^{|E|-r}b^{r-1}\,T(G/e)=a^{|E|-r}b^{r}\bigl(T(G\setminus e)+T(G/e)\bigr),</div><p>que es el lado derecho por <a class="ref" href="#c12-tutte-bc">Proposición 12.10</a>. Si <span class="math">e</span> es puente, <span class="math">G/e</span> tiene rango <span class="math">r-1</span> y <span class="math">f(G)=x_0\,a^{|E|-r}b^{r-1}T(G/e)=a^{|E|-r}b^{r}\,\tfrac{x_0}{b}T(G/e)</span>. Si es lazo, <span class="math">G\setminus e</span> tiene rango <span class="math">r</span> y <span class="math">f(G)=y_0\,a^{|E|-1-r}b^{r}T(G\setminus e)=a^{|E|-r}b^r\,\tfrac{y_0}{a}T(G\setminus e)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c12-ej-universal"><p class="enunciado-t"><b>Ejemplo 12.12</b> <span class="nombre">(dos invariantes como prueba)</span></p><p>El número de bases del matroide gráfico (los árboles generadores, si <span class="math">G</span> es conexo) cumple <span class="math">\tau(G)=\tau(G\setminus e)+\tau(G/e)</span> para una arista normal, porque cada base usa <span class="math">e</span> o no la usa; un puente está en todas las bases, <span class="math">\tau(G)=\tau(G/e)</span>, y un lazo en ninguna, <span class="math">\tau(G)=\tau(G\setminus e)</span>. Así <span class="math">a=b=x_0=y_0=1</span> y <a class="ref" href="#eq:c12-universal">(12.6)</a> da <span class="math">\tau(G)=T(G;1,1)</span>. Con <span class="math">f(G)=2^{|E|}</span>, cada arista duplica: <span class="math">2^{|E|}=2^{|E|-1}+2^{|E|-1}</span>, con <span class="math">a=b=1</span> y <span class="math">x_0=y_0=2</span>; la fórmula da <span class="math">2^{|E|}=T(G;2,2)</span>.</p></div><div class="enunciado enunciado-corolario" id="c12-cromatico-tutte"><p class="enunciado-t"><b>Corolario 12.13</b> <span class="nombre">(el cromático dentro de Tutte)</span></p><p>Si <span class="math">G</span> tiene <span class="math">c(G)</span> componentes y rango <span class="math">r(E)=n-c(G)</span>, entonces</p><div class="math-display" id="eq:c12-cromatico-tutte">P(G,k)=(-1)^{r(E)}\,k^{c(G)}\,T(G;1-k,0).\tag{12.7}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-cromatico-tutte">Corolario 12.13</a></summary><p>Sea <span class="math">f(G)=P(G,k)/k^{c(G)}</span>, que vale <span class="math">1</span> sin aristas. Para <span class="math">e</span> normal, borrar y contraer no cambian el número de componentes, y <a class="ref" href="#c12-borrar-contraer">Teorema 12.2</a> da <span class="math">f(G)=f(G\setminus e)-f(G/e)</span>: <span class="math">a=1</span>, <span class="math">b=-1</span>. Si <span class="math">e</span> es un puente, sus dos lados se pintan por separado y <span class="math">e</span> solo prohíbe que sus extremos coincidan: <span class="math">P(G)=\tfrac{k-1}{k}P(G\setminus e)</span> y <span class="math">P(G/e)=\tfrac1kP(G\setminus e)</span>, así que <span class="math">P(G)=(k-1)P(G/e)</span>, y como <span class="math">c(G/e)=c(G)</span>, <span class="math">x_0=k-1</span>. Con un lazo, <span class="math">P=0</span>: <span class="math">y_0=0</span>. Por <a class="ref" href="#c12-universal">Teorema 12.11</a>, <span class="math">f(G)=(-1)^{r(E)}T(G;1-k,0)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">K_3</span>: <span class="math">(-1)^2k\,T(K_3;1-k,0)=k\bigl((1-k)^2+(1-k)\bigr)=k(k-1)(k-2)</span>. Hay además una simetría notable: si <span class="math">G</span> es plano y conexo, <span class="math">T(G^*;x,y)=T(G;y,x)</span>, porque el dual intercambia corango y nulidad (es la dualidad de matroides del <a href="11-matroides.html">capítulo 11</a>). <span class="math">K_4</span>, que es su propio dual, tiene un polinomio simétrico: <span class="math">T(K_4)=x^3+3x^2+2x+4xy+2y+3y^2+y^3</span>.</p></div><figure class="fig fig-mapa" id="12-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 460" role="img" aria-label="El plano de Tutte con ejes x e y de menos 1 a 3. Puntos marcados: 1 1 árboles generadores, 2 1 bosques, 1 2 subgrafos conexos, 2 2 todos los subconjuntos, 2 0 orientaciones acíclicas y 0 2 orientaciones totalmente cíclicas. Rectas: y igual a 0 lleva al polinomio cromático, x igual a 0 al de flujos, x igual a 1 con y mayor que 1 a la fiabilidad. Curvas: las hipérbolas x menos 1 por y menos 1 igual a q, del modelo de Potts; la de q igual a 1 es donde el cálculo es fácil y la de q igual a 2 corresponde al modelo de Ising.">
+
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">EL PLANO DE TUTTE: DÓNDE CUENTA ALGO</text>
+<rect x="20.0" y="40.0" width="450.0" height="410.0" rx="10" class="caja"/>
+<line x1="80.0" y1="430.0" x2="80.0" y2="50.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<line x1="80.0" y1="430.0" x2="460.0" y2="430.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="80.0" y="446.0" class="t t-xs t-mono t-m" text-anchor="middle">-1</text>
+<text x="70.0" y="434.0" class="t t-xs t-mono t-m" text-anchor="end">-1</text>
+<line x1="175.0" y1="430.0" x2="175.0" y2="50.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<line x1="80.0" y1="335.0" x2="460.0" y2="335.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="175.0" y="446.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<text x="70.0" y="339.0" class="t t-xs t-mono t-m" text-anchor="end">0</text>
+<line x1="270.0" y1="430.0" x2="270.0" y2="50.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<line x1="80.0" y1="240.0" x2="460.0" y2="240.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="270.0" y="446.0" class="t t-xs t-mono t-m" text-anchor="middle">1</text>
+<text x="70.0" y="244.0" class="t t-xs t-mono t-m" text-anchor="end">1</text>
+<line x1="365.0" y1="430.0" x2="365.0" y2="50.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<line x1="80.0" y1="145.0" x2="460.0" y2="145.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="365.0" y="446.0" class="t t-xs t-mono t-m" text-anchor="middle">2</text>
+<text x="70.0" y="149.0" class="t t-xs t-mono t-m" text-anchor="end">2</text>
+<line x1="460.0" y1="430.0" x2="460.0" y2="50.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<line x1="80.0" y1="50.0" x2="460.0" y2="50.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="460.0" y="446.0" class="t t-xs t-mono t-m" text-anchor="middle">3</text>
+<text x="70.0" y="54.0" class="t t-xs t-mono t-m" text-anchor="end">3</text>
+<text x="456.0" y="424.0" class="t t-s t-b" text-anchor="end">x</text>
+<text x="88.0" y="62.0" class="t t-s t-b" text-anchor="start">y</text>
+<path d="M318.7 54.7 L320.6 61.7 L322.5 68.1 L324.4 74.2 L326.3 79.8 L328.2 85.0 L330.2 90.0 L332.1 94.6 L334.0 98.9 L335.9 103.0 L337.8 106.9 L339.7 110.5 L341.6 114.0 L343.5 117.2 L345.4 120.3 L347.3 123.3 L349.2 126.1 L351.2 128.8 L353.1 131.4 L355.0 133.8 L356.9 136.1 L358.8 138.4 L360.7 140.5 L362.6 142.6 L364.5 144.5 L366.4 146.4 L368.3 148.2 L370.3 150.0 L372.2 151.7 L374.1 153.3 L376.0 154.8 L377.9 156.3 L379.8 157.8 L381.7 159.2 L383.6 160.6 L385.5 161.9 L387.4 163.2 L389.3 164.4 L391.3 165.6 L393.2 166.7 L395.1 167.8 L397.0 168.9 L398.9 170.0 L400.8 171.0 L402.7 172.0 L404.6 173.0 L406.5 173.9 L408.4 174.8 L410.4 175.7 L412.3 176.6 L414.2 177.4 L416.1 178.2 L418.0 179.0 L419.9 179.8 L421.8 180.6 L423.7 181.3 L425.6 182.0 L427.5 182.7 L429.4 183.4 L431.4 184.1 L433.3 184.7 L435.2 185.4 L437.1 186.0 L439.0 186.6 L440.9 187.2 L442.8 187.8 L444.7 188.3 L446.6 188.9 L448.5 189.5 L450.5 190.0 L452.4 190.5 L454.3 191.0 L456.2 191.5 L458.1 192.0 L460.0 192.5" style="stroke:var(--good);stroke-width:2;fill:none;"/>
+<path d="M80.0 287.5 L81.9 288.0 L83.8 288.5 L85.7 289.0 L87.6 289.5 L89.5 290.0 L91.5 290.5 L93.4 291.1 L95.3 291.7 L97.2 292.2 L99.1 292.8 L101.0 293.4 L102.9 294.0 L104.8 294.6 L106.7 295.3 L108.6 295.9 L110.6 296.6 L112.5 297.3 L114.4 298.0 L116.3 298.7 L118.2 299.4 L120.1 300.2 L122.0 301.0 L123.9 301.8 L125.8 302.6 L127.7 303.4 L129.6 304.3 L131.6 305.2 L133.5 306.1 L135.4 307.0 L137.3 308.0 L139.2 309.0 L141.1 310.0 L143.0 311.1 L144.9 312.2 L146.8 313.3 L148.7 314.4 L150.7 315.6 L152.6 316.8 L154.5 318.1 L156.4 319.4 L158.3 320.8 L160.2 322.2 L162.1 323.7 L164.0 325.2 L165.9 326.7 L167.8 328.3 L169.7 330.0 L171.7 331.8 L173.6 333.6 L175.5 335.5 L177.4 337.4 L179.3 339.5 L181.2 341.6 L183.1 343.9 L185.0 346.2 L186.9 348.6 L188.8 351.2 L190.8 353.9 L192.7 356.7 L194.6 359.7 L196.5 362.8 L198.4 366.0 L200.3 369.5 L202.2 373.1 L204.1 377.0 L206.0 381.1 L207.9 385.4 L209.8 390.0 L211.8 395.0 L213.7 400.2 L215.6 405.8 L217.5 411.9 L219.4 418.3 L221.3 425.3" style="stroke:var(--good);stroke-width:2;fill:none;"/>
+<path d="M366.4 52.8 L368.3 56.5 L370.3 60.0 L372.2 63.3 L374.1 66.6 L376.0 69.7 L377.9 72.7 L379.8 75.6 L381.7 78.4 L383.6 81.1 L385.5 83.8 L387.4 86.3 L389.3 88.8 L391.3 91.1 L393.2 93.4 L395.1 95.7 L397.0 97.9 L398.9 100.0 L400.8 102.0 L402.7 104.0 L404.6 105.9 L406.5 107.8 L408.4 109.6 L410.4 111.4 L412.3 113.1 L414.2 114.8 L416.1 116.4 L418.0 118.0 L419.9 119.6 L421.8 121.1 L423.7 122.6 L425.6 124.0 L427.5 125.4 L429.4 126.8 L431.4 128.1 L433.3 129.4 L435.2 130.7 L437.1 132.0 L439.0 133.2 L440.9 134.4 L442.8 135.6 L444.7 136.7 L446.6 137.8 L448.5 138.9 L450.5 140.0 L452.4 141.0 L454.3 142.0 L456.2 143.1 L458.1 144.0 L460.0 145.0" style="stroke:var(--muted);stroke-width:2;fill:none;stroke-dasharray:5 4;"/>
+<path d="M80.0 335.0 L81.9 336.0 L83.8 336.9 L85.7 338.0 L87.6 339.0 L89.5 340.0 L91.5 341.1 L93.4 342.2 L95.3 343.3 L97.2 344.4 L99.1 345.6 L101.0 346.8 L102.9 348.0 L104.8 349.3 L106.7 350.6 L108.6 351.9 L110.6 353.2 L112.5 354.6 L114.4 356.0 L116.3 357.4 L118.2 358.9 L120.1 360.4 L122.0 362.0 L123.9 363.6 L125.8 365.2 L127.7 366.9 L129.6 368.6 L131.6 370.4 L133.5 372.2 L135.4 374.1 L137.3 376.0 L139.2 378.0 L141.1 380.0 L143.0 382.1 L144.9 384.3 L146.8 386.6 L148.7 388.9 L150.7 391.2 L152.6 393.7 L154.5 396.2 L156.4 398.9 L158.3 401.6 L160.2 404.4 L162.1 407.3 L164.0 410.3 L165.9 413.4 L167.8 416.7 L169.7 420.0 L171.7 423.5 L173.6 427.2" style="stroke:var(--muted);stroke-width:2;fill:none;stroke-dasharray:5 4;"/>
+<line x1="80.0" y1="335.0" x2="460.0" y2="335.0" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<line x1="175.0" y1="430.0" x2="175.0" y2="50.0" style="stroke:var(--c-tra);stroke-width:3;fill:none;"/>
+<line x1="270.0" y1="240.0" x2="270.0" y2="50.0" style="stroke:var(--accent);stroke-width:3;fill:none;"/>
+<circle cx="270.0" cy="240.0" r="7" style="fill:var(--card);stroke:var(--ink);stroke-width:2.4;"/>
+<circle cx="365.0" cy="240.0" r="7" style="fill:var(--card);stroke:var(--ink);stroke-width:2.4;"/>
+<circle cx="270.0" cy="145.0" r="7" style="fill:var(--card);stroke:var(--ink);stroke-width:2.4;"/>
+<circle cx="365.0" cy="145.0" r="7" style="fill:var(--card);stroke:var(--ink);stroke-width:2.4;"/>
+<circle cx="365.0" cy="335.0" r="7" style="fill:var(--card);stroke:var(--ink);stroke-width:2.4;"/>
+<circle cx="175.0" cy="145.0" r="7" style="fill:var(--card);stroke:var(--ink);stroke-width:2.4;"/>
+<text x="280.0" y="258.0" class="t t-xs t-mono" text-anchor="start">(1,1)</text>
+<text x="375.0" y="258.0" class="t t-xs t-mono" text-anchor="start">(2,1)</text>
+<text x="280.0" y="137.0" class="t t-xs t-mono" text-anchor="start">(1,2)</text>
+<text x="375.0" y="137.0" class="t t-xs t-mono" text-anchor="start">(2,2)</text>
+<text x="375.0" y="327.0" class="t t-xs t-mono" text-anchor="start">(2,0)</text>
+<text x="185.0" y="137.0" class="t t-xs t-mono" text-anchor="start">(0,2)</text>
+<rect x="490.0" y="40.0" width="250.0" height="410.0" rx="10" class="caja"/>
+<line x1="506.0" y1="62.0" x2="530.0" y2="62.0" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<text x="538.0" y="66.0" class="t t-xs t-b" text-anchor="start">recta y = 0</text>
+<text x="538.0" y="82.0" class="t t-xs" text-anchor="start">polinomio cromático: T(1 − k, 0)</text>
+<line x1="506.0" y1="110.0" x2="530.0" y2="110.0" style="stroke:var(--c-tra);stroke-width:3;fill:none;"/>
+<text x="538.0" y="114.0" class="t t-xs t-b" text-anchor="start">recta x = 0</text>
+<text x="538.0" y="130.0" class="t t-xs" text-anchor="start">polinomio de flujos: T(0, 1 − k)</text>
+<line x1="506.0" y1="158.0" x2="530.0" y2="158.0" style="stroke:var(--accent);stroke-width:3;fill:none;"/>
+<text x="538.0" y="162.0" class="t t-xs t-b" text-anchor="start">recta x = 1, y ≥ 1</text>
+<text x="538.0" y="178.0" class="t t-xs" text-anchor="start">fiabilidad: T(1, 1/(1 − p))</text>
+<line x1="506.0" y1="206.0" x2="530.0" y2="206.0" style="stroke:var(--good);stroke-width:3;fill:none;"/>
+<text x="538.0" y="210.0" class="t t-xs t-b" text-anchor="start">hipérbola (x−1)(y−1) = 1</text>
+<text x="538.0" y="226.0" class="t t-xs" text-anchor="start">se calcula fácil (q = 1)</text>
+<line x1="506.0" y1="254.0" x2="530.0" y2="254.0" style="stroke:var(--muted);stroke-width:3;fill:none;"/>
+<text x="538.0" y="258.0" class="t t-xs t-b" text-anchor="start">hipérbolas (x−1)(y−1) = q</text>
+<text x="538.0" y="274.0" class="t t-xs" text-anchor="start">modelo de Potts (q = 2: Ising)</text>
+<text x="506.0" y="318.0" class="t t-xs t-mono t-b" text-anchor="start">(1, 1)</text>
+<text x="560.0" y="318.0" class="t t-xs" text-anchor="start">árboles generadores</text>
+<text x="506.0" y="339.0" class="t t-xs t-mono t-b" text-anchor="start">(2, 1)</text>
+<text x="560.0" y="339.0" class="t t-xs" text-anchor="start">bosques</text>
+<text x="506.0" y="360.0" class="t t-xs t-mono t-b" text-anchor="start">(1, 2)</text>
+<text x="560.0" y="360.0" class="t t-xs" text-anchor="start">subgrafos conexos</text>
+<text x="506.0" y="381.0" class="t t-xs t-mono t-b" text-anchor="start">(2, 2)</text>
+<text x="560.0" y="381.0" class="t t-xs" text-anchor="start">2^|E| subconjuntos</text>
+<text x="506.0" y="402.0" class="t t-xs t-mono t-b" text-anchor="start">(2, 0)</text>
+<text x="560.0" y="402.0" class="t t-xs" text-anchor="start">orientaciones acíclicas</text>
+<text x="506.0" y="423.0" class="t t-xs t-mono t-b" text-anchor="start">(0, 2)</text>
+<text x="560.0" y="423.0" class="t t-xs" text-anchor="start">orient. totalmente cíclicas</text>
+</svg></div><figcaption><b>El plano de Tutte.</b> Los puntos y las rectas donde <span class="math">T(G;x,y)</span> cuenta algo: <span class="math">(1,1)</span> árboles, <span class="math">(2,1)</span> bosques, <span class="math">(1,2)</span> subgrafos conexos, <span class="math">(2,2)</span> todos los subconjuntos, <span class="math">(2,0)</span> orientaciones acíclicas, <span class="math">(0,2)</span> orientaciones totalmente cíclicas; la recta <span class="math">y=0</span> lleva al polinomio cromático, la recta <span class="math">x=0</span> al de flujos, la recta <span class="math">x=1</span> a la fiabilidad y la hipérbola <span class="math">(x-1)(y-1)=q</span> al modelo de Potts.</figcaption></figure></section>
+<section><h2>Evaluaciones: árboles, bosques, flujos y fiabilidad</h2><div class="prose"><p>En <a class="ref" href="#eq:c12-tutte">(12.5)</a>, poner <span class="math">x=1</span> anula todo término con corango positivo, y poner <span class="math">y=1</span> anula todo término con nulidad positiva (<span class="math">0^0=1</span>). De ahí salen los conteos más simples. Sea <span class="math">G</span> conexo.</p></div><div class="enunciado enunciado-proposicion" id="c12-evaluaciones"><p class="enunciado-t"><b>Proposición 12.14</b> <span class="nombre">(evaluaciones que cuentan)</span></p><p><span class="math">T(G;1,1)</span> es el número de árboles generadores; <span class="math">T(G;2,1)</span>, el de bosques (subconjuntos de aristas sin ciclos); <span class="math">T(G;1,2)</span>, el de subconjuntos de aristas que conectan todos los vértices; <span class="math">T(G;2,2)=2^{|E|}</span>; y <span class="math">T(G;2,0)</span> es el número de orientaciones acíclicas.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c12-evaluaciones">Proposición 12.14</a></summary><p>En <span class="math">(1,1)</span> solo sobreviven los <span class="math">A</span> con corango y nulidad cero: conectan todo y no tienen ciclos, es decir, son árboles generadores. En <span class="math">(2,1)</span> cada <span class="math">A</span> sin ciclos aporta <span class="math">1^{\text{corango}}=1</span> y los demás <span class="math">0</span>. En <span class="math">(1,2)</span>, igual con los <span class="math">A</span> de corango cero. En <span class="math">(2,2)</span> cada <span class="math">A</span> aporta <span class="math">1</span>. Para <span class="math">(2,0)</span>, <a class="ref" href="#eq:c12-cromatico-tutte">(12.7)</a> con <span class="math">k=-1</span> y <span class="math">c(G)=1</span> da <span class="math">P(G,-1)=(-1)^{n-1}(-1)\,T(G;2,0)=(-1)^nT(G;2,0)</span>, y <a class="ref" href="#c12-stanley">Teorema 12.8</a> dice que eso es <span class="math">a(G)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El número de árboles generadores también lo da el teorema de la matriz-árbol de Kirchhoff, un determinante del laplaciano (<a href="https://aaramirez.github.io/matematicas-discretas/10-arboles.html" target="_blank" rel="noopener">Matemáticas discretas</a>); que coincida con <span class="math">T(1,1)</span> es una buena prueba de cualquier programa. Para el grafo de Petersen, ambos dan <span class="math">2000</span>.</p><p>Hay una evaluación dual de la cromática. Fija una orientación de las aristas. Un <b>flujo nunca nulo</b> (<i>nowhere-zero flow</i>) con valores en <span class="math">\mathbb Z/k\mathbb Z</span> asigna a cada arista un elemento no nulo de modo que, en cada vértice, lo que entra es igual a lo que sale. Su número no depende de la orientación elegida y es el <b>polinomio de flujos</b> (<i>flow polynomial</i>):</p><div class="math-display" id="eq:c12-flujos">F(G,k)=(-1)^{|E|-r(E)}\,T(G;0,1-k).\tag{12.8}</div><p>Si <span class="math">G</span> es plano y conexo, la dualidad da <span class="math">P(G^*,k)=k\,F(G,k)</span>: colorear las caras es lo mismo que hacer circular un flujo. Para <span class="math">K_4</span>, <span class="math">F(K_4,k)=(k-1)(k-2)(k-3)</span>, que se anula en <span class="math">k=3</span>: <span class="math">K_4</span> no admite un flujo nunca nulo con tres valores, igual que su dual, <span class="math">K_4</span> otra vez, no se colorea con tres colores.</p></div><figure class="fig fig-comparacion" id="12-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Tabla de evaluaciones del polinomio de Tutte. Columnas: T de 1 1 árboles, T de 2 1 bosques, T de 1 2 subgrafos conexos, T de 2 0 orientaciones acíclicas, T de 0 2 orientaciones totalmente cíclicas y T de 2 2 subconjuntos. Triángulo: 3, 7, 4, 6, 2, 8. Ciclo de cuatro: 4, 15, 5, 14, 2, 16. Diamante: 8, 24, 14, 18, 6, 32. K cuatro: 16, 38, 38, 24, 24, 64. Petersen: 2000, 22292, 5968, 16680, 1920, 32768.">
+
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">UNA TABLA DE EVALUACIONES DE T(G; x, y)</text>
+<rect x="20.0" y="40.0" width="720.0" height="52.0" rx="8" class="caja c-red"/>
+<text x="85.0" y="62.0" class="t t-b t-s t-mono" text-anchor="middle">grafo</text>
+<text x="85.0" y="80.0" class="t t-xs" text-anchor="middle"></text>
+<text x="210.0" y="62.0" class="t t-b t-s t-mono" text-anchor="middle">T(1,1)</text>
+<text x="210.0" y="80.0" class="t t-xs" text-anchor="middle">árboles</text>
+<text x="305.0" y="62.0" class="t t-b t-s t-mono" text-anchor="middle">T(2,1)</text>
+<text x="305.0" y="80.0" class="t t-xs" text-anchor="middle">bosques</text>
+<text x="400.0" y="62.0" class="t t-b t-s t-mono" text-anchor="middle">T(1,2)</text>
+<text x="400.0" y="80.0" class="t t-xs" text-anchor="middle">conexos</text>
+<text x="495.0" y="62.0" class="t t-b t-s t-mono" text-anchor="middle">T(2,0)</text>
+<text x="495.0" y="80.0" class="t t-xs" text-anchor="middle">acíclicas</text>
+<text x="590.0" y="62.0" class="t t-b t-s t-mono" text-anchor="middle">T(0,2)</text>
+<text x="590.0" y="80.0" class="t t-xs" text-anchor="middle">tot. cíclicas</text>
+<text x="685.0" y="62.0" class="t t-b t-s t-mono" text-anchor="middle">T(2,2)</text>
+<text x="685.0" y="80.0" class="t t-xs" text-anchor="middle">subconjuntos</text>
+<rect x="20.0" y="100.0" width="720.0" height="50.0" rx="8" class="caja"/>
+<text x="85.0" y="130.0" class="t t-b" text-anchor="middle">K₃</text>
+<text x="210.0" y="130.0" class="t t-mono" text-anchor="middle">3</text>
+<text x="305.0" y="130.0" class="t t-mono" text-anchor="middle">7</text>
+<text x="400.0" y="130.0" class="t t-mono" text-anchor="middle">4</text>
+<text x="495.0" y="130.0" class="t t-mono" text-anchor="middle">6</text>
+<text x="590.0" y="130.0" class="t t-mono" text-anchor="middle">2</text>
+<text x="685.0" y="130.0" class="t t-mono" text-anchor="middle">8</text>
+<rect x="20.0" y="158.0" width="720.0" height="50.0" rx="8" class="caja"/>
+<text x="85.0" y="188.0" class="t t-b" text-anchor="middle">C₄</text>
+<text x="210.0" y="188.0" class="t t-mono" text-anchor="middle">4</text>
+<text x="305.0" y="188.0" class="t t-mono" text-anchor="middle">15</text>
+<text x="400.0" y="188.0" class="t t-mono" text-anchor="middle">5</text>
+<text x="495.0" y="188.0" class="t t-mono" text-anchor="middle">14</text>
+<text x="590.0" y="188.0" class="t t-mono" text-anchor="middle">2</text>
+<text x="685.0" y="188.0" class="t t-mono" text-anchor="middle">16</text>
+<rect x="20.0" y="216.0" width="720.0" height="50.0" rx="8" class="caja"/>
+<text x="85.0" y="246.0" class="t t-b" text-anchor="middle">diamante</text>
+<text x="210.0" y="246.0" class="t t-mono" text-anchor="middle">8</text>
+<text x="305.0" y="246.0" class="t t-mono" text-anchor="middle">24</text>
+<text x="400.0" y="246.0" class="t t-mono" text-anchor="middle">14</text>
+<text x="495.0" y="246.0" class="t t-mono" text-anchor="middle">18</text>
+<text x="590.0" y="246.0" class="t t-mono" text-anchor="middle">6</text>
+<text x="685.0" y="246.0" class="t t-mono" text-anchor="middle">32</text>
+<rect x="20.0" y="274.0" width="720.0" height="50.0" rx="8" class="caja"/>
+<text x="85.0" y="304.0" class="t t-b" text-anchor="middle">K₄</text>
+<text x="210.0" y="304.0" class="t t-mono" text-anchor="middle">16</text>
+<text x="305.0" y="304.0" class="t t-mono" text-anchor="middle">38</text>
+<text x="400.0" y="304.0" class="t t-mono" text-anchor="middle">38</text>
+<text x="495.0" y="304.0" class="t t-mono" text-anchor="middle">24</text>
+<text x="590.0" y="304.0" class="t t-mono" text-anchor="middle">24</text>
+<text x="685.0" y="304.0" class="t t-mono" text-anchor="middle">64</text>
+<rect x="20.0" y="332.0" width="720.0" height="50.0" rx="8" class="caja"/>
+<text x="85.0" y="362.0" class="t t-b" text-anchor="middle">Petersen</text>
+<text x="210.0" y="362.0" class="t t-mono" text-anchor="middle">2000</text>
+<text x="305.0" y="362.0" class="t t-mono" text-anchor="middle">22292</text>
+<text x="400.0" y="362.0" class="t t-mono" text-anchor="middle">5968</text>
+<text x="495.0" y="362.0" class="t t-mono" text-anchor="middle">16680</text>
+<text x="590.0" y="362.0" class="t t-mono" text-anchor="middle">1920</text>
+<text x="685.0" y="362.0" class="t t-mono" text-anchor="middle">32768</text>
+</svg></div><figcaption><b>Una tabla de evaluaciones.</b> Para el triángulo, el ciclo <span class="math">C_4</span>, el diamante, <span class="math">K_4</span> y el grafo de Petersen: árboles <span class="math">T(1,1)</span>, bosques <span class="math">T(2,1)</span>, subgrafos conexos <span class="math">T(1,2)</span>, orientaciones acíclicas <span class="math">T(2,0)</span>, totalmente cíclicas <span class="math">T(0,2)</span> y subconjuntos <span class="math">T(2,2)</span>.</figcaption></figure><div class="prose"><p>La última evaluación viene de las redes de comunicación. Si cada arista funciona con probabilidad <span class="math">p</span>, de forma independiente, la <b>fiabilidad</b> (<i>all-terminal reliability</i>) <span class="math">R(G;p)</span> es la probabilidad de que los enlaces que funcionan sigan conectando a todos los vértices:</p><div class="math-display" id="eq:c12-fiabilidad">R(G;p)=\sum_{A\text{ conecta todo}}p^{|A|}(1-p)^{|E|-|A|}=(1-p)^{|E|-r(E)}\,p^{\,r(E)}\;T\!\left(G;1,\frac1{1-p}\right).\tag{12.9}</div><p>La segunda igualdad es <a class="ref" href="#c12-universal">Teorema 12.11</a> con <span class="math">f=R</span>: una arista normal falla (y se borra) o funciona (y se contrae), así que <span class="math">a=1-p</span> y <span class="math">b=p</span>; un puente tiene que funcionar, <span class="math">x_0=p</span>; un lazo no importa, <span class="math">y_0=1</span>. (Para que <span class="math">f</span> valga <span class="math">1</span> sin aristas, en un grafo no conexo se toma <span class="math">R</span> como la probabilidad de que cada componente siga conexa.) Para el triángulo, <span class="math">R=3p^2-2p^3</span>: con <span class="math">p=0{,}9</span>, la red de tres nodos en anillo sigue conectada con probabilidad <span class="math">0{,}972</span>, mientras que una cadena de tres enlaces, un árbol, solo con <span class="math">p^3=0{,}729</span>.</p></div><figure class="fig fig-comparacion" id="12-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Gráfica de fiabilidad de cuatro redes de cuatro nodos en función de la probabilidad p de que cada enlace funcione, con p de 0 a 1 en el eje horizontal y la fiabilidad de 0 a 1 en el vertical. De abajo arriba: la cadena, un árbol, con p al cubo; el anillo C cuatro con 4 p al cubo menos 3 p a la cuarta; el diamante; y la malla completa K cuatro. Una línea vertical en p igual a 0,9 marca los valores 0,729, 0,948, 0,977 y 0,996.">
+
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">FIABILIDAD DE CUATRO REDES DE CUATRO NODOS</text>
+<rect x="20.0" y="40.0" width="470.0" height="390.0" rx="10" class="caja"/>
+<line x1="70.0" y1="400.0" x2="70.0" y2="60.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<line x1="70.0" y1="400.0" x2="450.0" y2="400.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="70.0" y="416.0" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<text x="62.0" y="404.0" class="t t-xs t-mono t-m" text-anchor="end">0</text>
+<line x1="165.0" y1="400.0" x2="165.0" y2="60.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<line x1="70.0" y1="315.0" x2="450.0" y2="315.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="165.0" y="416.0" class="t t-xs t-mono t-m" text-anchor="middle">0,25</text>
+<text x="62.0" y="319.0" class="t t-xs t-mono t-m" text-anchor="end">0,25</text>
+<line x1="260.0" y1="400.0" x2="260.0" y2="60.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<line x1="70.0" y1="230.0" x2="450.0" y2="230.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="260.0" y="416.0" class="t t-xs t-mono t-m" text-anchor="middle">0,5</text>
+<text x="62.0" y="234.0" class="t t-xs t-mono t-m" text-anchor="end">0,5</text>
+<line x1="355.0" y1="400.0" x2="355.0" y2="60.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<line x1="70.0" y1="145.0" x2="450.0" y2="145.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="355.0" y="416.0" class="t t-xs t-mono t-m" text-anchor="middle">0,75</text>
+<text x="62.0" y="149.0" class="t t-xs t-mono t-m" text-anchor="end">0,75</text>
+<line x1="450.0" y1="400.0" x2="450.0" y2="60.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<line x1="70.0" y1="60.0" x2="450.0" y2="60.0" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="450.0" y="416.0" class="t t-xs t-mono t-m" text-anchor="middle">1</text>
+<text x="62.0" y="64.0" class="t t-xs t-mono t-m" text-anchor="end">1</text>
+<text x="450.0" y="430.0" class="t t-xs" text-anchor="end">p (cada enlace funciona)</text>
+<path d="M70.0 400.0 L73.8 400.0 L77.6 400.0 L81.4 400.0 L85.2 400.0 L89.0 400.0 L92.8 399.9 L96.6 399.9 L100.4 399.8 L104.2 399.8 L108.0 399.7 L111.8 399.5 L115.6 399.4 L119.4 399.3 L123.2 399.1 L127.0 398.9 L130.8 398.6 L134.6 398.3 L138.4 398.0 L142.2 397.7 L146.0 397.3 L149.8 396.9 L153.6 396.4 L157.4 395.9 L161.2 395.3 L165.0 394.7 L168.8 394.0 L172.6 393.3 L176.4 392.5 L180.2 391.7 L184.0 390.8 L187.8 389.9 L191.6 388.9 L195.4 387.8 L199.2 386.6 L203.0 385.4 L206.8 384.1 L210.6 382.8 L214.4 381.3 L218.2 379.8 L222.0 378.2 L225.8 376.6 L229.6 374.8 L233.4 373.0 L237.2 371.0 L241.0 369.0 L244.8 366.9 L248.6 364.7 L252.4 362.4 L256.2 360.0 L260.0 357.5 L263.8 354.9 L267.6 352.2 L271.4 349.4 L275.2 346.5 L279.0 343.4 L282.8 340.3 L286.6 337.0 L290.4 333.7 L294.2 330.2 L298.0 326.6 L301.8 322.8 L305.6 319.0 L309.4 315.0 L313.2 310.9 L317.0 306.6 L320.8 302.3 L324.6 297.7 L328.4 293.1 L332.2 288.3 L336.0 283.4 L339.8 278.3 L343.6 273.1 L347.4 267.7 L351.2 262.2 L355.0 256.6 L358.8 250.7 L362.6 244.8 L366.4 238.7 L370.2 232.4 L374.0 225.9 L377.8 219.3 L381.6 212.5 L385.4 205.6 L389.2 198.5 L393.0 191.2 L396.8 183.7 L400.6 176.1 L404.4 168.3 L408.2 160.3 L412.0 152.1 L415.8 143.8 L419.6 135.2 L423.4 126.5 L427.2 117.6 L431.0 108.5 L434.8 99.2 L438.6 89.7 L442.4 80.0 L446.2 70.1 L450.0 60.0" style="stroke:var(--muted);stroke-width:3;fill:none;"/>
+<path d="M70.0 400.0 L73.8 400.0 L77.6 400.0 L81.4 400.0 L85.2 399.9 L89.0 399.8 L92.8 399.7 L96.6 399.6 L100.4 399.3 L104.2 399.1 L108.0 398.7 L111.8 398.3 L115.6 397.9 L119.4 397.3 L123.2 396.7 L127.0 395.9 L130.8 395.1 L134.6 394.2 L138.4 393.1 L142.2 392.0 L146.0 390.8 L149.8 389.4 L153.6 387.9 L157.4 386.3 L161.2 384.6 L165.0 382.7 L168.8 380.8 L172.6 378.7 L176.4 376.4 L180.2 374.0 L184.0 371.5 L187.8 368.9 L191.6 366.1 L195.4 363.2 L199.2 360.2 L203.0 357.0 L206.8 353.7 L210.6 350.2 L214.4 346.6 L218.2 342.9 L222.0 339.1 L225.8 335.1 L229.6 331.0 L233.4 326.7 L237.2 322.4 L241.0 317.9 L244.8 313.3 L248.6 308.6 L252.4 303.7 L256.2 298.8 L260.0 293.8 L263.8 288.6 L267.6 283.4 L271.4 278.0 L275.2 272.6 L279.0 267.1 L282.8 261.5 L286.6 255.8 L290.4 250.1 L294.2 244.3 L298.0 238.4 L301.8 232.5 L305.6 226.6 L309.4 220.6 L313.2 214.6 L317.0 208.6 L320.8 202.5 L324.6 196.5 L328.4 190.5 L332.2 184.4 L336.0 178.4 L339.8 172.4 L343.6 166.5 L347.4 160.6 L351.2 154.8 L355.0 149.0 L358.8 143.3 L362.6 137.7 L366.4 132.2 L370.2 126.8 L374.0 121.5 L377.8 116.3 L381.6 111.3 L385.4 106.4 L389.2 101.8 L393.0 97.2 L396.8 92.9 L400.6 88.8 L404.4 84.9 L408.2 81.2 L412.0 77.8 L415.8 74.6 L419.6 71.7 L423.4 69.1 L427.2 66.8 L431.0 64.8 L434.8 63.1 L438.6 61.8 L442.4 60.8 L446.2 60.2 L450.0 60.0" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<path d="M70.0 400.0 L73.8 400.0 L77.6 400.0 L81.4 399.9 L85.2 399.8 L89.0 399.7 L92.8 399.5 L96.6 399.2 L100.4 398.8 L104.2 398.3 L108.0 397.6 L111.8 396.9 L115.6 396.0 L119.4 395.0 L123.2 393.9 L127.0 392.6 L130.8 391.2 L134.6 389.6 L138.4 387.8 L142.2 385.9 L146.0 383.8 L149.8 381.5 L153.6 379.1 L157.4 376.5 L161.2 373.7 L165.0 370.8 L168.8 367.7 L172.6 364.4 L176.4 360.9 L180.2 357.3 L184.0 353.5 L187.8 349.6 L191.6 345.5 L195.4 341.3 L199.2 336.9 L203.0 332.4 L206.8 327.7 L210.6 322.9 L214.4 318.0 L218.2 312.9 L222.0 307.7 L225.8 302.5 L229.6 297.1 L233.4 291.6 L237.2 286.0 L241.0 280.4 L244.8 274.7 L248.6 268.9 L252.4 263.1 L256.2 257.2 L260.0 251.2 L263.8 245.3 L267.6 239.3 L271.4 233.3 L275.2 227.3 L279.0 221.2 L282.8 215.2 L286.6 209.2 L290.4 203.3 L294.2 197.3 L298.0 191.4 L301.8 185.6 L305.6 179.8 L309.4 174.1 L313.2 168.4 L317.0 162.8 L320.8 157.3 L324.6 152.0 L328.4 146.7 L332.2 141.5 L336.0 136.4 L339.8 131.5 L343.6 126.7 L347.4 122.0 L351.2 117.5 L355.0 113.1 L358.8 108.9 L362.6 104.8 L366.4 100.9 L370.2 97.2 L374.0 93.6 L377.8 90.2 L381.6 87.0 L385.4 84.0 L389.2 81.1 L393.0 78.4 L396.8 76.0 L400.6 73.7 L404.4 71.5 L408.2 69.6 L412.0 67.9 L415.8 66.3 L419.6 64.9 L423.4 63.7 L427.2 62.7 L431.0 61.9 L434.8 61.2 L438.6 60.6 L442.4 60.3 L446.2 60.1 L450.0 60.0" style="stroke:var(--good);stroke-width:3;fill:none;"/>
+<path d="M70.0 400.0 L73.8 400.0 L77.6 400.0 L81.4 399.9 L85.2 399.7 L89.0 399.4 L92.8 399.0 L96.6 398.4 L100.4 397.6 L104.2 396.7 L108.0 395.6 L111.8 394.3 L115.6 392.7 L119.4 391.0 L123.2 389.0 L127.0 386.7 L130.8 384.2 L134.6 381.5 L138.4 378.6 L142.2 375.4 L146.0 372.0 L149.8 368.3 L153.6 364.4 L157.4 360.3 L161.2 355.9 L165.0 351.4 L168.8 346.6 L172.6 341.6 L176.4 336.5 L180.2 331.2 L184.0 325.7 L187.8 320.0 L191.6 314.2 L195.4 308.3 L199.2 302.2 L203.0 296.0 L206.8 289.7 L210.6 283.4 L214.4 276.9 L218.2 270.4 L222.0 263.9 L225.8 257.3 L229.6 250.6 L233.4 244.0 L237.2 237.4 L241.0 230.7 L244.8 224.1 L248.6 217.5 L252.4 211.0 L256.2 204.5 L260.0 198.1 L263.8 191.8 L267.6 185.5 L271.4 179.4 L275.2 173.3 L279.0 167.4 L282.8 161.6 L286.6 155.9 L290.4 150.4 L294.2 145.0 L298.0 139.7 L301.8 134.6 L305.6 129.7 L309.4 124.9 L313.2 120.4 L317.0 115.9 L320.8 111.7 L324.6 107.6 L328.4 103.8 L332.2 100.1 L336.0 96.6 L339.8 93.2 L343.6 90.1 L347.4 87.1 L351.2 84.3 L355.0 81.7 L358.8 79.3 L362.6 77.1 L366.4 75.0 L370.2 73.1 L374.0 71.3 L377.8 69.7 L381.6 68.3 L385.4 67.0 L389.2 65.8 L393.0 64.8 L396.8 63.9 L400.6 63.1 L404.4 62.5 L408.2 61.9 L412.0 61.4 L415.8 61.0 L419.6 60.7 L423.4 60.5 L427.2 60.3 L431.0 60.2 L434.8 60.1 L438.6 60.0 L442.4 60.0 L446.2 60.0 L450.0 60.0" style="stroke:var(--accent);stroke-width:3;fill:none;"/>
+<line x1="412.0" y1="400.0" x2="412.0" y2="60.0" style="stroke:var(--ink);stroke-width:1.2;fill:none;stroke-dasharray:4 4;"/>
+<rect x="510.0" y="40.0" width="230.0" height="390.0" rx="10" class="caja"/>
+<line x1="526.0" y1="64.0" x2="550.0" y2="64.0" style="stroke:var(--muted);stroke-width:3;fill:none;"/>
+<text x="558.0" y="68.0" class="t t-s t-b" text-anchor="start">cadena (árbol)</text>
+<text x="726.0" y="68.0" class="t t-s t-mono" text-anchor="end">0,729</text>
+<line x1="560.0" y1="84.0" x2="600.0" y2="84.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="600.0" y1="84.0" x2="640.0" y2="84.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<line x1="640.0" y1="84.0" x2="680.0" y2="84.0" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<circle cx="560.0" cy="84.0" r="4" style="fill:var(--ink);"/>
+<circle cx="600.0" cy="84.0" r="4" style="fill:var(--ink);"/>
+<circle cx="640.0" cy="84.0" r="4" style="fill:var(--ink);"/>
+<circle cx="680.0" cy="84.0" r="4" style="fill:var(--ink);"/>
+<line x1="526.0" y1="156.0" x2="550.0" y2="156.0" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<text x="558.0" y="160.0" class="t t-s t-b" text-anchor="start">anillo C₄</text>
+<text x="726.0" y="160.0" class="t t-s t-mono" text-anchor="end">0,948</text>
+<line x1="560.0" y1="176.0" x2="600.0" y2="176.0" style="stroke:var(--warm);stroke-width:2;fill:none;"/>
+<line x1="600.0" y1="176.0" x2="600.0" y2="216.0" style="stroke:var(--warm);stroke-width:2;fill:none;"/>
+<line x1="600.0" y1="216.0" x2="560.0" y2="216.0" style="stroke:var(--warm);stroke-width:2;fill:none;"/>
+<line x1="560.0" y1="216.0" x2="560.0" y2="176.0" style="stroke:var(--warm);stroke-width:2;fill:none;"/>
+<circle cx="560.0" cy="176.0" r="4" style="fill:var(--ink);"/>
+<circle cx="600.0" cy="176.0" r="4" style="fill:var(--ink);"/>
+<circle cx="600.0" cy="216.0" r="4" style="fill:var(--ink);"/>
+<circle cx="560.0" cy="216.0" r="4" style="fill:var(--ink);"/>
+<line x1="526.0" y1="248.0" x2="550.0" y2="248.0" style="stroke:var(--good);stroke-width:3;fill:none;"/>
+<text x="558.0" y="252.0" class="t t-s t-b" text-anchor="start">diamante</text>
+<text x="726.0" y="252.0" class="t t-s t-mono" text-anchor="end">0,977</text>
+<line x1="560.0" y1="288.0" x2="590.0" y2="268.0" style="stroke:var(--good);stroke-width:2;fill:none;"/>
+<line x1="560.0" y1="288.0" x2="590.0" y2="308.0" style="stroke:var(--good);stroke-width:2;fill:none;"/>
+<line x1="590.0" y1="268.0" x2="590.0" y2="308.0" style="stroke:var(--good);stroke-width:2;fill:none;"/>
+<line x1="590.0" y1="268.0" x2="620.0" y2="288.0" style="stroke:var(--good);stroke-width:2;fill:none;"/>
+<line x1="590.0" y1="308.0" x2="620.0" y2="288.0" style="stroke:var(--good);stroke-width:2;fill:none;"/>
+<circle cx="560.0" cy="288.0" r="4" style="fill:var(--ink);"/>
+<circle cx="590.0" cy="268.0" r="4" style="fill:var(--ink);"/>
+<circle cx="590.0" cy="308.0" r="4" style="fill:var(--ink);"/>
+<circle cx="620.0" cy="288.0" r="4" style="fill:var(--ink);"/>
+<line x1="526.0" y1="340.0" x2="550.0" y2="340.0" style="stroke:var(--accent);stroke-width:3;fill:none;"/>
+<text x="558.0" y="344.0" class="t t-s t-b" text-anchor="start">malla K₄</text>
+<text x="726.0" y="344.0" class="t t-s t-mono" text-anchor="end">0,996</text>
+<line x1="560.0" y1="360.0" x2="600.0" y2="360.0" style="stroke:var(--accent);stroke-width:2;fill:none;"/>
+<line x1="600.0" y1="360.0" x2="600.0" y2="400.0" style="stroke:var(--accent);stroke-width:2;fill:none;"/>
+<line x1="600.0" y1="400.0" x2="560.0" y2="400.0" style="stroke:var(--accent);stroke-width:2;fill:none;"/>
+<line x1="560.0" y1="400.0" x2="560.0" y2="360.0" style="stroke:var(--accent);stroke-width:2;fill:none;"/>
+<line x1="560.0" y1="360.0" x2="600.0" y2="400.0" style="stroke:var(--accent);stroke-width:2;fill:none;"/>
+<line x1="600.0" y1="360.0" x2="560.0" y2="400.0" style="stroke:var(--accent);stroke-width:2;fill:none;"/>
+<circle cx="560.0" cy="360.0" r="4" style="fill:var(--ink);"/>
+<circle cx="600.0" cy="360.0" r="4" style="fill:var(--ink);"/>
+<circle cx="600.0" cy="400.0" r="4" style="fill:var(--ink);"/>
+<circle cx="560.0" cy="400.0" r="4" style="fill:var(--ink);"/>
+<text x="625.0" y="420.0" class="t t-xs t-m" text-anchor="middle">valores en p = 0,9</text>
+</svg></div><figcaption><b>Fiabilidad de cuatro redes de cuatro nodos.</b> La probabilidad <span class="math">R(p)</span> de seguir conectada en función de la probabilidad <span class="math">p</span> de que cada enlace funcione: la cadena (un árbol, <span class="math">p^3</span>), el anillo <span class="math">C_4</span>, el diamante y la malla completa <span class="math">K_4</span>. Con <span class="math">p=0{,}9</span>: <span class="math">0{,}729</span>, <span class="math">0{,}948</span>, <span class="math">0{,}977</span> y <span class="math">0{,}996</span>.</figcaption></figure><div class="lab" id="12-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El plano de Tutte: evalúa T(x, y) en distintos puntos y mira aparecer árboles, bosques, subgrafos conexos y orientaciones</h3></div><p class="hint">Elige un grafo y toca un punto del plano (o usa los botones de los puntos especiales). El laboratorio muestra <span class="math">T(G;x,y)</span> como polinomio, su valor en el punto y, si el punto es especial, lo que cuenta, comparado con un conteo directo.</p><style>
+[id="12-lab-4"] canvas{max-width:100%;touch-action:manipulation;cursor:crosshair}
+[id="12-lab-4"] .cb12d-fila{display:grid;grid-template-columns:2fr 1fr;gap:12px;align-items:start}
+@media (max-width:560px){[id="12-lab-4"] .cb12d-fila{grid-template-columns:1fr}}
+[id="12-lab-4"] .cb12d-pol{font:500 .86rem var(--f-mono);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;overflow-wrap:anywhere}
+[id="12-lab-4"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Grafo
+    <select id="cb12d-pre">
+      <option value="k3">Triángulo K₃</option>
+      <option value="c4">Ciclo C₄</option>
+      <option value="dia" selected>Diamante</option>
+      <option value="k4">K₄</option>
+      <option value="casa">Casa</option>
+      <option value="pet">Grafo de Petersen</option>
+    </select></label>
+</div>
+<div class="btns" role="group" aria-label="Puntos especiales" id="cb12d-btns">
+  <button type="button" data-p="1,1">(1, 1) árboles</button>
+  <button type="button" data-p="2,1">(2, 1) bosques</button>
+  <button type="button" data-p="1,2">(1, 2) conexos</button>
+  <button type="button" data-p="2,2">(2, 2) todos</button>
+  <button type="button" data-p="2,0">(2, 0) acíclicas</button>
+  <button type="button" data-p="0,2">(0, 2) tot. cíclicas</button>
+</div>
+<div class="cb12d-pol" id="cb12d-pol"></div>
+<div class="cb12d-fila">
+  <canvas id="cb12d-cv" role="img" aria-label="El plano de Tutte con la recta y = 0 del polinomio cromático, la recta x = 0 del de flujos, la recta x = 1 de la fiabilidad, la hipérbola (x − 1)(y − 1) = 1 y el punto elegido."></canvas>
+  <canvas id="cb12d-g" role="img" aria-label="Dibujo del grafo elegido."></canvas>
+</div>
+<p class="hint">Toca el plano para evaluar T(G; x, y) en ese punto; cerca de un punto entero, el punto se ajusta a él.</p>
+<div class="readout texto" id="cb12d-out" aria-live="polite"></div></div><div class="lab" id="12-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Fiabilidad de una red: asigna a cada arista una probabilidad de fallar y mira la probabilidad de que la red siga conexa</h3></div><p class="hint">Elige una red, toca un enlace y mueve su probabilidad de fallar (o mueve todas a la vez). El laboratorio calcula la fiabilidad exacta recorriendo los <span class="math">2^m</span> estados de los enlaces y dibuja la curva de la fiabilidad cuando todos fallan con la misma probabilidad.</p><style>
+[id="12-lab-5"] canvas{max-width:100%;touch-action:manipulation;cursor:pointer}
+[id="12-lab-5"] .cb12e-fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){[id="12-lab-5"] .cb12e-fila{grid-template-columns:1fr}}
+[id="12-lab-5"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Red
+    <select id="cb12e-pre">
+      <option value="cad">Cadena de 4 nodos (árbol)</option>
+      <option value="ani">Anillo de 4 nodos</option>
+      <option value="dia" selected>Diamante</option>
+      <option value="k4">Malla completa K₄</option>
+      <option value="casa">Casa</option>
+      <option value="pet">Grafo de Petersen</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Todas las aristas fallan con probabilidad <output id="cb12e-qo">0,10</output>
+    <input type="range" id="cb12e-q" min="0" max="1" step="0.01" value="0.1"></label>
+  <label class="ctl">Solo la arista elegida falla con probabilidad <output id="cb12e-qeo">—</output>
+    <input type="range" id="cb12e-qe" min="0" max="1" step="0.01" value="0.1" disabled></label>
+</div>
+<div class="cb12e-fila">
+  <canvas id="cb12e-g" role="img" aria-label="La red: cada enlace es más grueso y más oscuro cuanto menos probable es que falle; el enlace elegido va enmarcado."></canvas>
+  <canvas id="cb12e-c" role="img" aria-label="Curva de la fiabilidad R en función de la probabilidad p de que cada enlace funcione, con el punto actual marcado."></canvas>
+</div>
+<p class="hint">Toca un enlace para elegirlo y mover solo su probabilidad de fallar.</p>
+<div class="readout texto" id="cb12e-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Los polinomios del grafo de Petersen con NetworkX</h3></div><p>Vas a calcular el polinomio de Tutte y el cromático del grafo de Petersen, evaluarlos y comparar <span class="math">T(1,1)</span> con la fórmula de Kirchhoff. Usa la carpeta <code>combinatoria-algebraica</code> y su entorno virtual de la práctica del <a href="01-series-formales.html">capítulo 1</a>; si no la tienes, créala como allí y activa el entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>petersen.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Polinomios de Tutte y cromático del grafo de Petersen con NetworkX.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python petersen.py</span>
+<span class="ln">"""</span>
+<span class="ln">import networkx as nx</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import sympy as sp</span>
+<span class="ln"></span>
+<span class="ln">G = nx.petersen_graph()</span>
+<span class="ln">T = sp.expand(nx.tutte_polynomial(G))</span>
+<span class="ln">P = sp.expand(nx.chromatic_polynomial(G))</span>
+<span class="ln">x, y = sorted(T.free_symbols, key=str)</span>
+<span class="ln">(z,) = P.free_symbols</span>
+<span class="ln">k = sp.Symbol("k")</span>
+<span class="ln">P = P.subs(z, k)</span>
+<span class="ln"></span>
+<span class="ln">print("vértices", G.number_of_nodes(), "aristas", G.number_of_edges())</span>
+<span class="ln">print("P(k) =", sp.factor(P))</span>
+<span class="ln">print("coloraciones con 3 y 4 colores:", P.subs(k, 3), P.subs(k, 4))</span>
+<span class="ln">print("|P(-1)| = orientaciones acíclicas:", abs(P.subs(k, -1)))</span>
+<span class="ln"></span>
+<span class="ln">for punto, que in [((1, 1), "árboles generadores"), ((2, 1), "bosques"),</span>
+<span class="ln">                   ((1, 2), "subgrafos conexos"), ((2, 0), "orientaciones acíclicas"),</span>
+<span class="ln">                   ((2, 2), "2^15 subconjuntos")]:</span>
+<span class="ln">    print(f"T{punto} = {T.subs({x: punto[0], y: punto[1]})}  ({que})")</span>
+<span class="ln"></span>
+<span class="ln"># Kirchhoff: cualquier menor principal del laplaciano</span>
+<span class="ln">L = np.diag([d for _, d in G.degree()]) - nx.to_numpy_array(G)</span>
+<span class="ln">print("Kirchhoff:", round(np.linalg.det(L[1:, 1:])))</span>
+<span class="ln"></span>
+<span class="ln"># El cromático dentro de Tutte: P(k) = (-1)^(n-1) k T(1-k, 0)</span>
+<span class="ln">n = G.number_of_nodes()</span>
+<span class="ln">print("P = (-1)^(n-1) k T(1-k, 0):", sp.expand((-1) ** (n - 1) * k * T.subs({x: 1 - k, y: 0}) - P) == 0)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 33 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python petersen.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 petersen.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">vértices 10 aristas 15</span>
+<span class="ln">P(k) = k*(k - 2)*(k - 1)*(k**7 - 12*k**6 + 67*k**5 - 230*k**4 + 529*k**3 - 814*k**2 + 775*k - 352)</span>
+<span class="ln">coloraciones con 3 y 4 colores: 120 12960</span>
+<span class="ln">|P(-1)| = orientaciones acíclicas: 16680</span>
+<span class="ln">T(1, 1) = 2000  (árboles generadores)</span>
+<span class="ln">T(2, 1) = 22292  (bosques)</span>
+<span class="ln">T(1, 2) = 5968  (subgrafos conexos)</span>
+<span class="ln">T(2, 0) = 16680  (orientaciones acíclicas)</span>
+<span class="ln">T(2, 2) = 32768  (2^15 subconjuntos)</span>
+<span class="ln">Kirchhoff: 2000</span>
+<span class="ln">P = (-1)^(n-1) k T(1-k, 0): True</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> que <span class="math">T(1,1)=2000</span>, el número de árboles generadores, igual al determinante de Kirchhoff, y que <span class="math">T(2,0)</span> coincide con <span class="math">|P(-1)|</span>, como dicen <a class="ref" href="#c12-stanley">Teorema 12.8</a> y <a class="ref" href="#c12-evaluaciones">Proposición 12.14</a>. El grafo de Petersen tiene <span class="math">120</span> coloraciones con tres colores, así que <span class="math">\chi=3</span>, y la última línea comprueba <a class="ref" href="#eq:c12-cromatico-tutte">(12.7)</a> con álgebra simbólica. NetworkX calcula <span class="math">T</span> con borrar y contraer: cambia el grafo por <code>nx.complete_graph(7)</code>, con <span class="math">21</span> aristas, y mira cuánto más tarda (en esta máquina, unos <span class="math">15</span> segundos contra <span class="math">3</span>).</p></div></section>
+<section><h2>Del polinomio de Tutte al modelo de Potts y al polinomio de Jones, en una mirada</h2><div class="prose"><p>El polinomio de Tutte apareció también, por su cuenta, en física estadística y en teoría de nudos.</p><p><b>El modelo de Potts.</b> Cada vértice de <span class="math">G</span> es un átomo con un «espín» que toma <span class="math">q</span> valores, y cada arista cuyos extremos coinciden aporta una energía <span class="math">-J</span>. La <b>función de partición</b> (<i>partition function</i>) es <span class="math">Z=\sum_\sigma\exp\bigl(\beta J\cdot\#\{uv\in E:\sigma_u=\sigma_v\}\bigr)</span>, sumando sobre las <span class="math">q^n</span> asignaciones de espines, donde <span class="math">\beta</span> es el inverso de la temperatura. Escribiendo <span class="math">e^{\beta J}=1+v</span> y desarrollando el producto, Fortuin y Kasteleyn (1972) obtuvieron</p><div class="math-display" id="eq:c12-potts">Z(G;q,v)=\sum_{A\subseteq E}q^{c(A)}\,v^{|A|}=q^{c(G)}\,v^{r(E)}\;T\!\left(G;1+\frac qv,\,1+v\right).\tag{12.10}</div><p>Con <span class="math">q=2</span> es el modelo de Ising de los imanes. Si <span class="math">J&gt;0</span>, los vecinos prefieren alinearse (un ferromagneto) y, en redes grandes, al bajar la temperatura aparece una transición de fase: el imán se magnetiza de golpe. Toda esa física está guardada en una evaluación del polinomio de Tutte sobre una hipérbola del plano. Con <span class="math">v=-1</span> (un antiferromagneto a temperatura cero), <a class="ref" href="#eq:c12-potts">(12.10)</a> es exactamente la expansión de Whitney <a class="ref" href="#eq:c12-whitney">(12.3)</a>: <span class="math">Z=P(G,q)</span>.</p><p><b>El polinomio de Jones.</b> Un nudo alternante se dibuja como un diagrama cuyas regiones, pintadas como un tablero de ajedrez, definen un grafo plano, su <b>grafo de Tait</b>. Morwen Thistlethwaite (1987) probó que el polinomio de Jones del nudo es, salvo un signo y una potencia de <span class="math">t</span>, el polinomio de Tutte de ese grafo evaluado en <span class="math">x=-t</span>, <span class="math">y=-1/t</span>.</p><p>Una advertencia: calcular <span class="math">T(G;x,y)</span> es en general #P-difícil (tan difícil como contar las soluciones de cualquier problema de la clase NP). Solo unos pocos puntos y la hipérbola <span class="math">(x-1)(y-1)=1</span> se calculan en tiempo polinomial; el resto exige algoritmos exponenciales, como el de borrar y contraer.</p></div><figure class="fig fig-mapa" id="12-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Mapa de las especializaciones del polinomio de Tutte. En el centro, T de G en x e y. Alrededor, ocho cajas unidas al centro: el polinomio cromático, evaluando en 1 menos k y 0; el de flujos, en 0 y 1 menos k; la fiabilidad, en 1 y 1 sobre 1 menos p; el modelo de Potts, en 1 más q sobre v y 1 más v; el polinomio de Jones de un nudo alternante, en menos t y menos 1 sobre t; árboles y bosques, en 1 1 y 2 1; orientaciones acíclicas, en 2 0; y el enumerador de pesos de un código lineal, por el teorema de Greene.">
+<defs><marker id="m12-d10-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m12-d10-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m12-d10-c-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-fis)"/></marker><marker id="m12-d10-c-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker><marker id="m12-d10-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m12-d10-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">TODO LO QUE GUARDA EL POLINOMIO DE TUTTE</text>
+<rect x="290.0" y="196.0" width="180.0" height="56.0" rx="12" class="caja c-red"/>
+<text x="380.0" y="222.0" class="t t-b t-mono" text-anchor="middle">T(G; x, y)</text>
+<text x="380.0" y="240.0" class="t t-xs" text-anchor="middle">borrar y contraer</text>
+<rect x="20.0" y="50.0" width="200.0" height="60.0" rx="10" class="caja"/>
+<text x="120.0" y="75.0" class="t t-s t-b" text-anchor="middle">Polinomio cromático</text>
+<text x="120.0" y="96.0" class="t t-xs t-mono" text-anchor="middle">(−1)ʳ kᶜ T(1 − k, 0)</text>
+<line x1="322.2" y1="192.0" x2="181.4" y2="114.0" style="stroke:var(--warm);stroke-width:1.8;fill:none;" marker-end="url(#m12-d10-warm)"/>
+<rect x="280.0" y="50.0" width="200.0" height="60.0" rx="10" class="caja"/>
+<text x="380.0" y="75.0" class="t t-s t-b" text-anchor="middle">Polinomio de flujos</text>
+<text x="380.0" y="96.0" class="t t-xs t-mono" text-anchor="middle">(−1)^(|E|−r) T(0, 1 − k)</text>
+<line x1="380.0" y1="192.0" x2="380.0" y2="114.0" style="stroke:var(--c-tra);stroke-width:1.8;fill:none;" marker-end="url(#m12-d10-c-tra)"/>
+<rect x="540.0" y="50.0" width="200.0" height="60.0" rx="10" class="caja"/>
+<text x="640.0" y="75.0" class="t t-s t-b" text-anchor="middle">Fiabilidad de una red</text>
+<text x="640.0" y="96.0" class="t t-xs t-mono" text-anchor="middle">q^(|E|−r) pʳ T(1, 1/q)</text>
+<line x1="437.8" y1="192.0" x2="578.6" y2="114.0" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m12-d10-accent)"/>
+<rect x="20.0" y="196.0" width="200.0" height="60.0" rx="10" class="caja"/>
+<text x="120.0" y="221.0" class="t t-s t-b" text-anchor="middle">Modelo de Potts</text>
+<text x="120.0" y="242.0" class="t t-xs t-mono" text-anchor="middle">qᶜ vʳ T(1 + q/v, 1 + v)</text>
+<line x1="286.0" y1="224.7" x2="224.0" y2="225.2" style="stroke:var(--good);stroke-width:1.8;fill:none;" marker-end="url(#m12-d10-good)"/>
+<rect x="540.0" y="196.0" width="200.0" height="60.0" rx="10" class="caja"/>
+<text x="640.0" y="221.0" class="t t-s t-b" text-anchor="middle">Polinomio de Jones</text>
+<text x="640.0" y="242.0" class="t t-xs t-mono" text-anchor="middle">nudo alternante: T(−t, −1/t)</text>
+<line x1="474.0" y1="224.7" x2="536.0" y2="225.2" style="stroke:var(--c-apl);stroke-width:1.8;fill:none;" marker-end="url(#m12-d10-c-apl)"/>
+<rect x="20.0" y="342.0" width="200.0" height="60.0" rx="10" class="caja"/>
+<text x="120.0" y="367.0" class="t t-s t-b" text-anchor="middle">Árboles y bosques</text>
+<text x="120.0" y="388.0" class="t t-xs t-mono" text-anchor="middle">T(1, 1) y T(2, 1)</text>
+<line x1="323.8" y1="256.0" x2="179.7" y2="338.0" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m12-d10-accent)"/>
+<rect x="280.0" y="342.0" width="200.0" height="60.0" rx="10" class="caja"/>
+<text x="380.0" y="367.0" class="t t-s t-b" text-anchor="middle">Orientaciones acíclicas</text>
+<text x="380.0" y="388.0" class="t t-xs t-mono" text-anchor="middle">T(2, 0) = |P(−1)|</text>
+<line x1="380.0" y1="256.0" x2="380.0" y2="338.0" style="stroke:var(--good);stroke-width:1.8;fill:none;" marker-end="url(#m12-d10-good)"/>
+<rect x="540.0" y="342.0" width="200.0" height="60.0" rx="10" class="caja"/>
+<text x="640.0" y="367.0" class="t t-s t-b" text-anchor="middle">Códigos lineales</text>
+<text x="640.0" y="388.0" class="t t-xs t-mono" text-anchor="middle">enumerador de pesos (Greene)</text>
+<line x1="436.2" y1="256.0" x2="580.3" y2="338.0" style="stroke:var(--c-fis);stroke-width:1.8;fill:none;" marker-end="url(#m12-d10-c-fis)"/>
+</svg></div><figcaption><b>Todo lo que guarda el polinomio de Tutte.</b> Al centro <span class="math">T(G;x,y)</span>; alrededor, sus especializaciones con el punto o la curva donde se evalúa: el cromático, el de flujos, la fiabilidad, el modelo de Potts, el polinomio de Jones de los nudos alternantes, los conteos de árboles, bosques y orientaciones y, para el matroide de un código lineal, su enumerador de pesos (teorema de Greene, <a href="11-matroides.html">capítulo 11</a>).</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Polinomios de grafos en el software.</b> NetworkX trae <code>tutte_polynomial</code> y <code>chromatic_polynomial</code>, que devuelven expresiones de SymPy calculadas con borrar y contraer; SageMath ofrece los mismos métodos sobre <code>Graph</code> y el polinomio de Tutte de cualquier matroide. La fiabilidad de una red se usa en el diseño de redes de comunicaciones y de energía para comparar topologías (un anillo contra una malla), y como su cálculo exacto es difícil, en la práctica se combina con cotas y simulación de Monte Carlo. En física estadística, la expansión de Fortuin-Kasteleyn es la base del algoritmo de Swendsen-Wang, que simula el modelo de Potts volteando grupos enteros de espines. Y la coloración de grafos está dentro de los compiladores: asignar registros a variables es colorear el grafo de interferencias, la idea de Gregory Chaitin (1982).</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c12-ejr-1"><p class="enunciado-t"><b>Ejercicio 12.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula el polinomio cromático de la estrella <span class="math">K_{1,3}</span> y del camino de cuatro vértices, y explica por qué todos los árboles de <span class="math">n</span> vértices tienen el mismo, <span class="math">k(k-1)^{n-1}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Pinta primero un vértice y recorre el árbol desde él.</p></details><details class="solucion"><summary>Solución</summary><p>En un árbol, al recorrerlo desde un vértice (por ejemplo, en anchura), cada vértice nuevo tiene un único vecino ya pintado, su padre, y debe evitar solo ese color. Así, <span class="math">P=k(k-1)^{n-1}</span> para todo árbol. Para <span class="math">K_{1,3}</span> y para el camino de cuatro vértices sale <span class="math">k(k-1)^3</span>.</p></details><div class="ejercicio" id="c12-ejr-2"><p class="enunciado-t"><b>Ejercicio 12.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Demuestra que <span class="math">P(C_n,k)=(k-1)^n+(-1)^n(k-1)</span> para <span class="math">n\ge3</span>.</p></div><details class="pista"><summary>Pista</summary><p>Borra una arista de <span class="math">C_n</span> y contráela; usa inducción con <span class="math">C_3=K_3</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Borrar una arista deja un camino, un árbol: <span class="math">k(k-1)^{n-1}</span>. Contraerla deja <span class="math">C_{n-1}</span>. Por inducción, <span class="math">P(C_n)=k(k-1)^{n-1}-(k-1)^{n-1}-(-1)^{n-1}(k-1)=(k-1)^{n-1}(k-1)+(-1)^n(k-1)</span>, que es la fórmula. Para <span class="math">n=3</span>, <span class="math">(k-1)^3-(k-1)=k(k-1)(k-2)</span>.</p></details><div class="ejercicio" id="c12-ejr-3"><p class="enunciado-t"><b>Ejercicio 12.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Puede ser <span class="math">k^4-4k^3+3k^2</span> el polinomio cromático de un grafo? ¿Y <span class="math">k^4-3k^3+3k^2-k</span>?</p></div><details class="pista"><summary>Pista</summary><p>Mira el número de aristas que dice <span class="math">a_1</span>, el valor en <span class="math">k=1</span> y el término de menor grado.</p></details><details class="solucion"><summary>Solución</summary><p>El primero tendría <span class="math">4</span> aristas, y <span class="math">P(1)=1-4+3=0</span>, lo que es compatible; pero <span class="math">P(2)=16-32+12=-4&lt;0</span>, y un conteo no es negativo: no lo es. El segundo es <span class="math">k(k-1)^3</span>, el de cualquier árbol de cuatro vértices.</p></details><div class="ejercicio" id="c12-ejr-4"><p class="enunciado-t"><b>Ejercicio 12.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">P</span> del camino <span class="math">1</span>–<span class="math">2</span>–<span class="math">3</span> con la expansión de Whitney <a class="ref" href="#eq:c12-whitney">(12.3)</a> y con el retículo de enlaces <a class="ref" href="#eq:c12-moebius">(12.4)</a>.</p></div><details class="pista"><summary>Pista</summary><p>El camino tiene dos aristas y cuatro subconjuntos; su retículo de enlaces tiene cuatro elementos.</p></details><details class="solucion"><summary>Solución</summary><p>Whitney: <span class="math">k^3-k^2-k^2+k=k^3-2k^2+k</span>. Möbius: el retículo es <span class="math">\hat0&lt;\{12\mid3\},\{1\mid23\}&lt;\hat1</span>, un álgebra de Boole de dos átomos, con <span class="math">\mu=1,-1,-1,1</span>: <span class="math">k^3-k^2-k^2+k</span>. Ambos dan <span class="math">k(k-1)^2</span>.</p></details><div class="ejercicio" id="c12-ejr-5"><p class="enunciado-t"><b>Ejercicio 12.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Cuenta las orientaciones acíclicas de <span class="math">C_n</span> directamente y con <a class="ref" href="#c12-stanley">Teorema 12.8</a>.</p></div><details class="pista"><summary>Pista</summary><p>Una orientación de un ciclo tiene un ciclo dirigido solo si todas las aristas giran en el mismo sentido.</p></details><details class="solucion"><summary>Solución</summary><p>De las <span class="math">2^n</span> orientaciones, solo las dos «circulares» tienen un ciclo dirigido: <span class="math">a(C_n)=2^n-2</span>. Con el ejercicio 2, <span class="math">P(C_n,-1)=(-2)^n+(-1)^n(-2)=(-1)^n(2^n-2)</span>, y <span class="math">(-1)^nP(C_n,-1)=2^n-2</span>.</p></details><div class="ejercicio" id="c12-ejr-6"><p class="enunciado-t"><b>Ejercicio 12.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">T(C_n;x,y)=x^{n-1}+x^{n-2}+\dots+x+y</span> y comprueba que <span class="math">T(C_n;1,1)=n</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa la recurrencia de Tutte: en <span class="math">C_n</span> ninguna arista es puente; al borrar una queda un camino, todo puentes.</p></details><details class="solucion"><summary>Solución</summary><p>Un camino con <span class="math">n-1</span> aristas tiene todas sus aristas puente: <span class="math">T=x^{n-1}</span>. Contraer una arista de <span class="math">C_n</span> da <span class="math">C_{n-1}</span>, y <span class="math">C_1</span> es un lazo, con <span class="math">T=y</span>. Por inducción, <span class="math">T(C_n)=x^{n-1}+T(C_{n-1})=x^{n-1}+x^{n-2}+\dots+x+y</span>. En <span class="math">(1,1)</span> vale <span class="math">n</span>: los <span class="math">n</span> caminos que quedan al quitar una arista.</p></details><div class="ejercicio" id="c12-ejr-7"><p class="enunciado-t"><b>Ejercicio 12.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">G</span> plano y conexo, con dual <span class="math">G^*</span>. Usa <span class="math">T(G^*;x,y)=T(G;y,x)</span>, <a class="ref" href="#eq:c12-cromatico-tutte">(12.7)</a> y <a class="ref" href="#eq:c12-flujos">(12.8)</a> para probar que <span class="math">P(G^*,k)=k\,F(G,k)</span>.</p></div><details class="pista"><summary>Pista</summary><p>El rango de <span class="math">M(G^*)</span> es <span class="math">|E|-r(E)</span>, la nulidad de <span class="math">G</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">G^*</span> es conexo, así que <span class="math">P(G^*,k)=(-1)^{r^*}k\,T(G^*;1-k,0)</span> con <span class="math">r^*=|E|-r(E)</span>. Por la dualidad, <span class="math">T(G^*;1-k,0)=T(G;0,1-k)</span>. Y <span class="math">F(G,k)=(-1)^{|E|-r(E)}T(G;0,1-k)</span>. Comparando, <span class="math">P(G^*,k)=k\,F(G,k)</span>.</p></details><div class="ejercicio" id="c12-ejr-8"><p class="enunciado-t"><b>Ejercicio 12.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Calcula la fiabilidad del diamante con <a class="ref" href="#eq:c12-fiabilidad">(12.9)</a> a partir de <span class="math">T=x^3+2x^2+x+2xy+y^2+y</span>, y evalúala en <span class="math">p=0{,}9</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">|E|=5</span> y <span class="math">r(E)=3</span>. Evalúa <span class="math">T(1,y)</span> y sustituye <span class="math">y=1/q</span> con <span class="math">q=1-p</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">T(1,y)=1+2+1+2y+y^2+y=4+3y+y^2</span>. Entonces <span class="math">R=q^2p^3\bigl(4+3/q+1/q^2\bigr)=p^3(4q^2+3q+1)</span>. Con <span class="math">q=1-p</span>: <span class="math">R=p^3(4p^2-11p+8)=4p^5-11p^4+8p^3</span>. En <span class="math">p=0{,}9</span>: <span class="math">R\approx0{,}977</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Borrar y contraer a mano</h3></div><div class="code-copia"><pre><code>Dame un grafo de cinco vértices y siete aristas, sin decirme su polinomio cromático. Guíame a calcularlo con borrar y contraer: pregúntame qué arista elijo en cada paso, revisa los grafos que obtengo (y si fundí bien las aristas paralelas) y detente en árboles y grafos completos. Al final compara mi resultado con la expansión de Whitney y dime si el número de aristas y el signo de los coeficientes cuadran.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Otro invariante de Tutte</h3></div><div class="code-copia"><pre><code>Quiero entender el teorema de universalidad. Propónme un invariante de grafos que cumpla una recurrencia de borrar y contraer (por ejemplo, el número de subgrafos generadores con un número par de aristas, o la fiabilidad con probabilidades distintas en puentes) y pídeme que identifique las constantes a, b, x₀ e y₀. Después ayúdame a escribirlo como evaluación del polinomio de Tutte y a comprobarlo en el triángulo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Todo invariante de grafos que se calcula borrando y contrayendo es una evaluación del polinomio de Tutte.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué cuenta el polinomio cromático <span class="math">P(G,k)</span>?</summary><p>El número de coloraciones propias de los vértices con <span class="math">k</span> colores disponibles.</p></details><details><summary>¿Cuál es la recurrencia de borrar y contraer?</summary><p><span class="math">P(G,k)=P(G\setminus e,k)-P(G/e,k)</span>: en <span class="math">G\setminus e</span> los extremos de <span class="math">e</span> tienen colores distintos (coloraciones de <span class="math">G</span>) o iguales (coloraciones de <span class="math">G/e</span>).</p></details><details><summary>¿Qué dicen el grado y los dos primeros coeficientes de <span class="math">P(G,k)</span>?</summary><p>El grado es el número de vértices, el coeficiente principal es <span class="math">1</span> y el siguiente es menos el número de aristas; los signos alternan.</p></details><details><summary>¿Qué cuenta <span class="math">|P(G,-1)|</span>?</summary><p>Las orientaciones acíclicas de <span class="math">G</span> (teorema de Stanley).</p></details><details><summary>¿Cómo se define el polinomio de Tutte?</summary><p><span class="math">T(G;x,y)=\sum_{A\subseteq E}(x-1)^{r(E)-r(A)}(y-1)^{|A|-r(A)}</span>, con <span class="math">r(A)=n-c(A)</span>.</p></details><details><summary>¿Qué dice la universalidad de Tutte?</summary><p>Que todo invariante que cumple una recurrencia de borrar y contraer (con valores dados en puentes y lazos) es un múltiplo de una evaluación de <span class="math">T</span>.</p></details><details><summary>¿Qué cuentan <span class="math">T(1,1)</span> y <span class="math">T(2,1)</span> en un grafo conexo?</summary><p>Los árboles generadores y los bosques.</p></details><details><summary>¿Qué tiene que ver el modelo de Potts con el polinomio cromático?</summary><p>Su función de partición es una evaluación de <span class="math">T</span>, y a temperatura cero en el caso antiferromagnético (<span class="math">v=-1</span>) es <span class="math">P(G,q)</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué dice la conjetura de los 5 flujos de Tutte y qué demostró Paul Seymour con su teorema de los 6 flujos?<small>Pista: busca «Tutte 5-flow conjecture Seymour 6-flow theorem».</small></li><li>¿Por qué las raíces reales de un polinomio cromático nunca están en el intervalo <span class="math">(0,1)</span>, y qué se sabe de la cota <span class="math">32/27</span> de Jackson?<small>Pista: busca «chromatic roots zero-free interval 32/27 Jackson».</small></li><li>¿Qué probaron Jaeger, Vertigan y Welsh sobre la complejidad de evaluar el polinomio de Tutte en cada punto del plano?<small>Pista: busca «Jaeger Vertigan Welsh complexity Tutte polynomial».</small></li><li>¿Qué dice la conjetura de Read sobre los coeficientes del polinomio cromático y cómo la demostró June Huh con geometría algebraica?<small>Pista: busca «Read's conjecture log-concave chromatic polynomial June Huh».</small></li><li>¿Qué es el teorema de Birkhoff-Lewis y por qué Birkhoff introdujo el polinomio cromático en 1912 buscando demostrar el teorema de los cuatro colores?<small>Pista: busca «Birkhoff 1912 chromatic polynomial four color theorem».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Chromatic_polynomial" target="_blank" rel="noopener">Chromatic polynomial <small>definición, borrar y contraer, propiedades y ejemplos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Tutte_polynomial" target="_blank" rel="noopener">Tutte polynomial <small>definición, especializaciones, dualidad y complejidad, en inglés</small></a><a class="vid" href="https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.polynomials.tutte_polynomial.html" target="_blank" rel="noopener">tutte_polynomial en NetworkX <small>la función, su algoritmo y ejemplos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Potts_model" target="_blank" rel="noopener">Potts model <small>el modelo de física estadística y su relación con el polinomio de Tutte, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Acyclic_orientation" target="_blank" rel="noopener">Acyclic orientation <small>orientaciones acíclicas y el teorema de Stanley, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const circ=(n,r,cx,cy,off)=>Array.from({length:n},(_,i)=>[cx+r*Math.cos(off+2*Math.PI*i/n),cy+r*Math.sin(off+2*Math.PI*i/n)]);
+  const PRE={k3:[circ(3,.38,.5,.55,-Math.PI/2),[[0,1],[1,2],[0,2]]],
+    c4:[[[.2,.2],[.8,.2],[.8,.8],[.2,.8]],[[0,1],[1,2],[2,3],[0,3]]],
+    c5:[circ(5,.4,.5,.52,-Math.PI/2),[[0,1],[1,2],[2,3],[3,4],[0,4]]],
+    dia:[[[.12,.5],[.5,.1],[.5,.9],[.88,.5]],[[0,1],[0,2],[1,2],[1,3],[2,3]]],
+    k4:[[[.5,.08],[.1,.9],[.9,.9],[.5,.6]],[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]],
+    casa:[[[.22,.92],[.78,.92],[.78,.48],[.22,.48],[.5,.08]],[[0,1],[1,2],[2,3],[0,3],[2,4],[3,4]]],
+    rueda:[[[.5,.5]].concat(circ(6,.42,.5,.5,-Math.PI/2)),[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,2],[2,3],[3,4],[4,5],[5,6],[1,6]]],
+    arbol:[[[.5,.1],[.25,.45],[.75,.45],[.1,.88],[.4,.88],[.62,.88],[.9,.88]],[[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]]]};
+  const PAL=['--accent','--warm','--good','--c-tra','--c-apl','--mark'];
+  const NOMB=['azul','rojo','verde','violeta','naranja','amarillo'];
+  const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';const sup=n=>n<=1?'':String(n).split('').map(d=>SUP[+d]).join('');
+  let V,E,n,poly,vals,col=null,semilla=1;
+  function comps(mask){const p=[...Array(n).keys()];const f=x=>p[x]===x?x:(p[x]=f(p[x]));let c=n;
+    E.forEach((e,i)=>{if(mask>>i&1){const a=f(e[0]),b=f(e[1]);if(a!==b){p[a]=b;c--;}}});return c;}
+  function whitney(){const P=new Array(n+1).fill(0);for(let m=0;m<(1<<E.length);m++){let s=0;for(let x=m;x;x&=x-1)s++;P[comps(m)]+=(s%2?-1:1);}return P;}
+  function pstr(a){const t=[];for(let i=a.length-1;i>=0;i--){const c=a[i];if(!c)continue;const ab=Math.abs(c);
+    const mon=i===0?String(ab):(ab===1?'':ab)+'k'+sup(i);t.push((c<0?'− ':(t.length?'+ ':''))+mon);}return t.join(' ')||'0';}
+  const pev=(a,k)=>a.reduce((s,c,i)=>s+c*Math.pow(k,i),0);
+  const ady=()=>{const A=Array.from({length:n},()=>[]);E.forEach(([a,b])=>{A[a].push(b);A[b].push(a);});return A;};
+  // conteo exhaustivo: recorre las k^n asignaciones (n ≤ 7, k ≤ 6: a lo sumo 279936)
+  function exhaustivo(k){const A=ady();let tot=Math.pow(k,n),buenas=0;const f=new Array(n).fill(0);
+    for(let t=0;t<tot;t++){let x=t;for(let i=0;i<n;i++){f[i]=x%k;x=(x-f[i])/k;}
+      let ok=true;for(const [a,b] of E){if(f[a]===f[b]){ok=false;break;}}if(ok)buenas++;}
+    return {tot,buenas};}
+  function aleatoria(k){const A=ady();let s=semilla;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+    const ord=[...Array(n).keys()];
+    for(let intento=0;intento<200;intento++){const f=new Array(n).fill(-1);let ok=true;
+      function bt(i){if(i===n)return true;const v=ord[i];const cs=[...Array(k).keys()].sort(()=>rnd()-.5);
+        for(const c of cs){if(A[v].every(w=>f[w]!==c)){f[v]=c;if(bt(i+1))return true;f[v]=-1;}}return false;}
+      if(bt(0))return f;ok=false;break;}
+    return null;}
+  function pintar(){
+    const k=+el('cb12b-k').value;el('cb12b-ko').textContent=k;
+    const t0=performance.now();const r=exhaustivo(k);const ms=performance.now()-t0;
+    col=aleatoria(k);
+    const chi=[1,2,3,4,5,6,7].find(j=>pev(poly,j)>0);
+    const L=[];
+    L.push('<span class="big">P(G, '+k+') = '+r.buenas.toLocaleString('es')+' coloraciones propias</span>');
+    L.push('<span>Conteo exhaustivo: de las '+k+sup(n)+' = '+r.tot.toLocaleString('es')+' asignaciones de colores, '+r.buenas.toLocaleString('es')+' no tienen ninguna arista con los extremos del mismo color ('+Math.max(1,Math.round(ms))+' ms).</span>');
+    L.push('<span>Polinomio (expansión de Whitney sobre los 2'+sup(E.length)+' subconjuntos de aristas): P(G, k) = '+pstr(poly)+'; en k = '+k+' vale '+pev(poly,k).toLocaleString('es')+(pev(poly,k)===r.buenas?' <span class="ok">· coincide</span>':' <span class="warn">· no coincide</span>')+'.</span>');
+    L.push('<span>Número cromático: χ(G) = '+chi+', el primer k con P(G, k) &gt; 0. '+(col?'La coloración dibujada usa '+new Set(col).size+' de los '+k+' colores.':'<span class="warn">Con '+k+' color'+(k>1?'es':'')+' no hay ninguna coloración propia.</span>')+'</span>');
+    el('cb12b-out').innerHTML=L.join('');dg();db();
+  }
+  const dg=canvasWidget($('#cb12b-g'),0.8,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!V)return;const s=Math.min(w,h)*0.86,P=V.map(v=>[w/2+(v[0]-.5)*s,h/2+(v[1]-.5)*s]);
+    E.forEach(([a,b])=>{ctx.strokeStyle=tok('--muted');ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(P[a][0],P[a][1]);ctx.lineTo(P[b][0],P[b][1]);ctx.stroke();});
+    P.forEach((p,i)=>{ctx.beginPath();ctx.arc(p[0],p[1],16,0,7);ctx.fillStyle=col?tok(PAL[col[i]]):tok('--card');ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--ink');ctx.stroke();
+      ctx.fillStyle=(col&&col[i]!==5)?tok('--card'):tok('--ink');ctx.font='700 13px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),p[0],p[1]+1);});
+    ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  });
+  const db=canvasWidget($('#cb12b-b'),0.8,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!poly)return;const k=+el('cb12b-k').value;
+    const ys=[0,1,2,3,4,5,6].map(j=>pev(poly,j));const mx=Math.max(1,...ys);
+    const x0=14,y0=h-30,bw=(w-28)/7;
+    ctx.strokeStyle=tok('--line');ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(w-14,y0);ctx.stroke();
+    ys.forEach((v,j)=>{const hh=(y0-34)*Math.sqrt(v/mx);ctx.fillStyle=tok(j===k?'--accent':'--accent-soft');ctx.fillRect(x0+j*bw+6,y0-hh,bw-12,hh);
+      ctx.fillStyle=tok('--ink');ctx.font='600 11px '+tok('--f-mono');ctx.textAlign='center';ctx.fillText(v.toLocaleString('es'),x0+j*bw+bw/2,y0-hh-5);
+      ctx.fillStyle=tok('--muted');ctx.fillText('k='+j,x0+j*bw+bw/2,y0+16);});
+    ctx.textAlign='left';ctx.fillStyle=tok('--muted');ctx.font='500 11px '+tok('--f-body');ctx.fillText('P(G, k) (altura en escala de raíz cuadrada)',x0,14);
+  });
+  function cargar(){const p=PRE[el('cb12b-pre').value];V=p[0];E=p[1];n=V.length;poly=whitney();pintar();}
+  el('cb12b-pre').addEventListener('change',cargar);
+  el('cb12b-k').addEventListener('input',pintar);
+  el('cb12b-otra').addEventListener('click',()=>{semilla=(semilla*48271+11)%2147483647;pintar();});
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const PRE={dia:[[[.15,.5],[.5,.1],[.5,.9],[.85,.5]],[[0,1],[0,2],[1,2],[1,3],[2,3]]],
+    c4:[[[.2,.2],[.8,.2],[.8,.8],[.2,.8]],[[0,1],[1,2],[2,3],[0,3]]],
+    k4:[[[.5,.08],[.12,.88],[.88,.88],[.5,.6]],[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]],
+    casa:[[[.25,.9],[.75,.9],[.75,.48],[.25,.48],[.5,.08]],[[0,1],[1,2],[2,3],[0,3],[2,4],[3,4]]],
+    cola:[[[.15,.2],[.15,.8],[.5,.5],[.85,.5]],[[0,1],[0,2],[1,2],[2,3]]]};
+  let G=null,primera=0,modo='ar',pend=-1,nodos=0;
+  const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+  const sup=n=>n<=1?'':String(n).split('').map(d=>SUP[+d]).join('');
+  const pmul=(a,b)=>{const r=new Array(a.length+b.length-1).fill(0);a.forEach((x,i)=>b.forEach((y,j)=>{r[i+j]+=x*y;}));return r;};
+  const psub=(a,b)=>{const n=Math.max(a.length,b.length),r=[];for(let i=0;i<n;i++)r.push((a[i]||0)-(b[i]||0));return r;};
+  const ppow=(a,e)=>{let r=[1];for(let i=0;i<e;i++)r=pmul(r,a);return r;};
+  const pev=(a,k)=>a.reduce((s,c,i)=>s+c*Math.pow(k,i),0);
+  function pstr(a){const t=[];for(let i=a.length-1;i>=0;i--){const c=a[i];if(!c)continue;const ab=Math.abs(c);
+      const mon=i===0?String(ab):(ab===1?'':ab)+'k'+sup(i);t.push((c<0?'− ':(t.length?'+ ':''))+mon);}
+    return t.length?t.join(' ').replace(/^\+ /,''):'0';}
+  const uf=n=>{const p=[...Array(n).keys()];const f=x=>p[x]===x?x:(p[x]=f(p[x]));return {f,u:(a,b)=>{a=f(a);b=f(b);if(a===b)return false;p[a]=b;return true;}};};
+  const esBosque=g=>{const U=uf(g.V.length);return g.E.every(e=>U.u(e[0],e[1]));};
+  function esPuente(g,i){const U=uf(g.V.length);g.E.forEach((e,j)=>{if(j!==i)U.u(e[0],e[1]);});return U.f(g.E[i][0])!==U.f(g.E[i][1]);}
+  const nom=(g,e)=>g.V[e[0]].l+'–'+g.V[e[1]].l;
+  function borrar(g,i){return {V:g.V.map(v=>({...v})),E:g.E.filter((_,j)=>j!==i).map(e=>e.slice())};}
+  function contraer(g,i){const [a,b]=g.E[i];const V=g.V.map(v=>({...v}));
+    V[a]={x:(V[a].x+V[b].x)/2,y:(V[a].y+V[b].y)/2,l:V[a].l+V[b].l};V.splice(b,1);
+    const mp=x=>x===b?a:x;const idx=x=>x>b?x-1:x;const vis=new Set(),E=[];
+    g.E.forEach((e,j)=>{if(j===i)return;let u=idx(mp(e[0])),w=idx(mp(e[1]));if(u===w)return;if(u>w)[u,w]=[w,u];const k=u+','+w;if(!vis.has(k)){vis.add(k);E.push([u,w]);}});
+    return {V,E};}
+  function rec(g,forzada){
+    nodos++;const n=g.V.length,m=g.E.length;
+    if(!m)return {g,p:ppow([0,1],n),hoja:'sin aristas: k'+sup(n)};
+    if(el('cb12a-bos').checked&&esBosque(g))return {g,p:pmul(ppow([0,1],n-m),ppow([-1,1],m)),hoja:'bosque: k'+sup(n-m)+'(k − 1)'+sup(m)};
+    if(nodos>400)return {g,p:null,hoja:'…'};
+    let i=forzada;
+    if(i===undefined||i<0||i>=m){i=0;if(el('cb12a-bos').checked){for(let j=0;j<m;j++)if(!esPuente(g,j)){i=j;break;}}}
+    const d=rec(borrar(g,i)),c=rec(contraer(g,i));
+    return {g,e:i,d,c,p:(d.p&&c.p)?psub(d.p,c.p):null};
+  }
+  function miniSvg(g,hl){
+    let s='<svg viewBox="0 0 64 40" aria-hidden="true">';
+    const P=g.V.map(v=>[6+v.x*52,4+v.y*32]);
+    g.E.forEach((e,j)=>{s+='<line x1="'+P[e[0]][0].toFixed(1)+'" y1="'+P[e[0]][1].toFixed(1)+'" x2="'+P[e[1]][0].toFixed(1)+'" y2="'+P[e[1]][1].toFixed(1)+'" style="stroke:var('+(j===hl?'--warm':'--muted')+');stroke-width:'+(j===hl?2.6:1.6)+'"/>';});
+    P.forEach(p=>{s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3.2" style="fill:var(--ink)"/>';});
+    return s+'</svg>';}
+  let mostrados=0;
+  function li(nodo,rot,cls){
+    const L=document.createElement('li');if(mostrados>=150)return L;mostrados++;
+    const d=document.createElement('div');d.className='cb12a-n';
+    d.innerHTML=miniSvg(nodo.g,nodo.e===undefined?-1:nodo.e)+'<b class="'+cls+'">'+rot+'</b><span>'+(nodo.p?pstr(nodo.p):'(recortado)')+'</span>'+(nodo.hoja?' <span class="h">· '+nodo.hoja+'</span>':' <span>· arista '+nom(nodo.g,nodo.g.E[nodo.e])+'</span>');
+    L.appendChild(d);
+    if(nodo.d){const U=document.createElement('ul');U.appendChild(li(nodo.d,'(+) borrar','d'));U.appendChild(li(nodo.c,'(−) contraer','c'));L.appendChild(U);}
+    return L;}
+  const cuenta=(n,f)=>n.d?cuenta(n.d,f)+cuenta(n.c,f):f(n);
+  function pintar(){
+    el('cb12a-m-ed').setAttribute('aria-pressed',modo==='ed'?'true':'false');el('cb12a-m-ar').setAttribute('aria-pressed',modo==='ar'?'true':'false');
+    el('cb12a-h').textContent=modo==='ed'?'Modo «editar»: toca un vértice y luego otro para poner o quitar la arista (hasta 7 aristas).':'Toca una arista para que la recursión empiece por ella.';
+    if(primera>=G.E.length)primera=0;
+    nodos=0;mostrados=0;const raiz=rec(G,G.E.length?primera:undefined);
+    const T=el('cb12a-tree');T.innerHTML='';T.appendChild(li(raiz,'G','g'));
+    const hojas=cuenta(raiz,()=>1);
+    const L=[];
+    if(raiz.p){L.push('<span class="big">P(G, k) = '+pstr(raiz.p)+'</span>');
+      L.push('<span>Valores: P(1) = '+pev(raiz.p,1)+', P(2) = '+pev(raiz.p,2)+', P(3) = '+pev(raiz.p,3)+', P(4) = '+pev(raiz.p,4)+'. |P(−1)| = '+Math.abs(pev(raiz.p,-1))+' orientaciones acíclicas.</span>');}
+    L.push('<span>El árbol tiene '+nodos+' nodos y '+hojas+' hojas'+(G.E.length?'; empieza por la arista '+nom(G,G.E[primera])+'.':'.')+' Cada nodo es su hijo «borrar» menos su hijo «contraer»'+(el('cb12a-bos').checked?'; las hojas son bosques, con P = kⁿ⁻ᵐ(k − 1)ᵐ.':'; las hojas son grafos sin aristas, con P = kⁿ.')+'</span>');
+    el('cb12a-out').innerHTML=L.join('');dib();
+  }
+  const pos=(v,w,h)=>{const s=Math.min(w,h)*0.86;return [w/2+(v.x-0.5)*s,h/2+(v.y-0.5)*s];};
+  const dib=canvasWidget($('#cb12a-cv'),w=>w<520?0.75:0.45,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!G)return;
+    G.E.forEach((e,j)=>{const a=pos(G.V[e[0]],w,h),b=pos(G.V[e[1]],w,h),on=j===primera&&modo==='ar';
+      ctx.strokeStyle=tok(on?'--warm':'--muted');ctx.lineWidth=on?5:2.5;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();});
+    G.V.forEach((v,i)=>{const p=pos(v,w,h);ctx.beginPath();ctx.arc(p[0],p[1],15,0,7);ctx.fillStyle=tok(i===pend?'--warm-soft':'--card');ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok(i===pend?'--warm':'--ink');ctx.stroke();
+      ctx.fillStyle=tok('--ink');ctx.font='700 14px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(v.l,p[0],p[1]+1);});
+    ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  });
+  function distSeg(px,py,a,b){const dx=b[0]-a[0],dy=b[1]-a[1];const t=Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(px-a[0]-t*dx,py-a[1]-t*dy);}
+  $('#cb12a-cv').addEventListener('click',ev=>{const bb=ev.currentTarget.getBoundingClientRect(),w=bb.width,h=bb.height,x=ev.clientX-bb.left,y=ev.clientY-bb.top;
+    if(modo==='ed'){let v=-1;G.V.forEach((q,i)=>{const p=pos(q,w,h);if(Math.hypot(x-p[0],y-p[1])<22)v=i;});if(v<0)return;
+      if(pend<0){pend=v;dib();return;}
+      if(v!==pend){const a=Math.min(v,pend),b=Math.max(v,pend);const k=G.E.findIndex(e=>e[0]===a&&e[1]===b);if(k>=0)G.E.splice(k,1);else if(G.E.length<7)G.E.push([a,b]);primera=0;}
+      pend=-1;pintar();}
+    else{let best=-1,bd=14;G.E.forEach((e,i)=>{const d=distSeg(x,y,pos(G.V[e[0]],w,h),pos(G.V[e[1]],w,h));if(d<bd){bd=d;best=i;}});if(best>=0){primera=best;pintar();}}});
+  function cargar(){const p=PRE[el('cb12a-pre').value];G={V:p[0].map((q,i)=>({x:q[0],y:q[1],l:String(i+1)})),E:p[1].map(e=>e.slice())};
+    primera=G.E.findIndex(e=>e[0]===1&&e[1]===2);if(primera<0)primera=0;pend=-1;pintar();}
+  el('cb12a-pre').addEventListener('change',cargar);
+  el('cb12a-bos').addEventListener('change',pintar);
+  el('cb12a-m-ed').addEventListener('click',()=>{modo='ed';pend=-1;pintar();});
+  el('cb12a-m-ar').addEventListener('click',()=>{modo='ar';pend=-1;pintar();});
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const PRE={k3:[[[.5,.1],[.1,.85],[.9,.85]],[[0,1],[0,2],[1,2]]],
+    c4:[[[.18,.18],[.82,.18],[.82,.82],[.18,.82]],[[0,1],[1,2],[2,3],[0,3]]],
+    dia:[[[.1,.5],[.5,.1],[.5,.9],[.9,.5]],[[0,1],[0,2],[1,2],[1,3],[2,3]]],
+    k4:[[[.5,.06],[.08,.92],[.92,.92],[.5,.6]],[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]],
+    casa:[[[.2,.92],[.8,.92],[.8,.48],[.2,.48],[.5,.06]],[[0,1],[1,2],[2,3],[0,3],[2,4],[3,4]]]};
+  let V,E,m,n,ori=0,info=[],poly1=0;
+  const dir=(o,i)=>(o>>i&1)?[E[i][1],E[i][0]]:[E[i][0],E[i][1]];
+  // devuelve null si es acíclica, o la lista de aristas de un ciclo dirigido
+  function ciclo(o){const A=Array.from({length:n},()=>[]);for(let i=0;i<m;i++){const [a,b]=dir(o,i);A[a].push([b,i]);}
+    const est=new Array(n).fill(0),pila=[];let res=null;
+    function dfs(u){est[u]=1;for(const [w,i] of A[u]){if(res)return;if(est[w]===1){const k=pila.findIndex(p=>dir(o,p)[0]===w);res=pila.slice(k).concat([i]);return;}
+      if(est[w]===0){pila.push(i);dfs(w);pila.pop();}}est[u]=2;}
+    for(let u=0;u<n&&!res;u++)if(!est[u])dfs(u);return res;}
+  function comps(mask){const p=[...Array(n).keys()];const f=x=>p[x]===x?x:(p[x]=f(p[x]));let c=n;
+    E.forEach((e,i)=>{if(mask>>i&1){const a=f(e[0]),b=f(e[1]);if(a!==b){p[a]=b;c--;}}});return c;}
+  function pMenosUno(){let s=0;for(let mk=0;mk<(1<<m);mk++){let b=0;for(let x=mk;x;x&=x-1)b++;s+=(b%2?-1:1)*Math.pow(-1,comps(mk));}return s;}
+  function pintar(){
+    const c=ciclo(ori);const ac=info.filter(x=>x).length;
+    const L=[];
+    L.push('<span class="big">'+(c?'<span class="warn">Tiene un ciclo dirigido</span> ('+c.map(i=>{const d=dir(ori,i);return (d[0]+1)+'→'+(d[1]+1);}).join(', ')+')':'<span class="ok">Orientación acíclica</span>')+'</span>');
+    if(!c){const ent=new Array(n).fill(0);for(let i=0;i<m;i++)ent[dir(ori,i)[1]]++;const fu=[...Array(n).keys()].filter(v=>!ent[v]).map(v=>v+1);
+      L.push('<span>Fuentes (no les llega ninguna flecha): '+fu.join(', ')+'. Toda orientación acíclica tiene al menos una.</span>');}
+    L.push('<span>De las 2'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[m]+' = '+(1<<m)+' orientaciones, '+ac+' son acíclicas y '+((1<<m)-ac)+' tienen algún ciclo dirigido.</span>');
+    L.push('<span>Polinomio cromático en −1: P(G, −1) = '+String(poly1).replace('-','−')+', y (−1)'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[n]+'·P(G, −1) = '+String(n%2?-poly1:poly1).replace('-','−')+(Math.abs(poly1)===ac?' <span class="ok">= número de orientaciones acíclicas (teorema de Stanley)</span>':'')+'.</span>');
+    el('cb12c-out').innerHTML=L.join('');dib();dall();
+  }
+  function flecha(ctx,a,b,r,col,lw){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+    const s=[a[0]+ux*r,a[1]+uy*r],e=[b[0]-ux*(r+1),b[1]-uy*(r+1)];ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=lw;
+    ctx.beginPath();ctx.moveTo(s[0],s[1]);ctx.lineTo(e[0]-ux*lw*2,e[1]-uy*lw*2);ctx.stroke();
+    const hl=Math.max(6,lw*3.2);ctx.beginPath();ctx.moveTo(e[0],e[1]);ctx.lineTo(e[0]-ux*hl-uy*hl*.55,e[1]-uy*hl+ux*hl*.55);ctx.lineTo(e[0]-ux*hl+uy*hl*.55,e[1]-uy*hl-ux*hl*.55);ctx.closePath();ctx.fill();}
+  const pos=(v,x0,y0,s)=>[x0+v[0]*s,y0+v[1]*s];
+  const dib=canvasWidget($('#cb12c-cv'),w=>w<520?0.75:0.42,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!V)return;const s=Math.min(w,h)*0.84,x0=(w-s)/2,y0=(h-s)/2;const P=V.map(v=>pos(v,x0,y0,s));
+    const c=ciclo(ori)||[];
+    for(let i=0;i<m;i++){const [a,b]=dir(ori,i);const on=c.includes(i);flecha(ctx,P[a],P[b],17,tok(on?'--warm':'--accent'),on?4:2.6);}
+    P.forEach((p,i)=>{ctx.beginPath();ctx.arc(p[0],p[1],16,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--ink');ctx.stroke();
+      ctx.fillStyle=tok('--ink');ctx.font='700 14px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),p[0],p[1]+1);});
+    ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  });
+  const cols=w=>w<520?(m>4?8:4):(m>4?16:8);
+  const dall=canvasWidget($('#cb12c-all'),w=>{const c=cols(w),r=Math.ceil((1<<m)/c);return r/c;},(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!V)return;const c=cols(w),cw=w/c;
+    for(let o=0;o<(1<<m);o++){const x=(o%c)*cw,y=Math.floor(o/c)*cw,ac=info[o];
+      ctx.fillStyle=tok(ac?'--good-soft':'--warm-soft');ctx.globalAlpha=ac?1:.55;ctx.fillRect(x+2,y+2,cw-4,cw-4);
+      const s=cw*0.7,P=V.map(v=>pos(v,x+cw*.15,y+cw*.15,s));
+      for(let i=0;i<m;i++){const [a,b]=dir(o,i);flecha(ctx,P[a],P[b],3,tok(ac?'--accent':'--warm'),Math.max(1,cw/40));}
+      P.forEach(p=>{ctx.beginPath();ctx.arc(p[0],p[1],2.2,0,7);ctx.fillStyle=tok('--ink');ctx.fill();});
+      ctx.globalAlpha=1;
+      if(o===ori){ctx.strokeStyle=tok('--ink');ctx.lineWidth=3;ctx.strokeRect(x+2,y+2,cw-4,cw-4);}}
+  });
+  function distSeg(px,py,a,b){const dx=b[0]-a[0],dy=b[1]-a[1];const t=Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(px-a[0]-t*dx,py-a[1]-t*dy);}
+  $('#cb12c-cv').addEventListener('click',ev=>{const bb=ev.currentTarget.getBoundingClientRect(),w=bb.width,h=bb.height,x=ev.clientX-bb.left,y=ev.clientY-bb.top;
+    const s=Math.min(w,h)*0.84,x0=(w-s)/2,y0=(h-s)/2;let best=-1,bd=16;
+    E.forEach((e,i)=>{const d=distSeg(x,y,pos(V[e[0]],x0,y0,s),pos(V[e[1]],x0,y0,s));if(d<bd){bd=d;best=i;}});
+    if(best>=0){ori^=1<<best;pintar();}});
+  $('#cb12c-all').addEventListener('click',ev=>{const bb=ev.currentTarget.getBoundingClientRect(),c=cols(bb.width),cw=bb.width/c;
+    const o=Math.floor((ev.clientY-bb.top)/cw)*c+Math.floor((ev.clientX-bb.left)/cw);if(o>=0&&o<(1<<m)){ori=o;pintar();}});
+  el('cb12c-sig').addEventListener('click',()=>{for(let t=1;t<=(1<<m);t++){const o=(ori+t)%(1<<m);if(info[o]){ori=o;break;}}pintar();});
+  el('cb12c-inv').addEventListener('click',()=>{ori=((1<<m)-1)^ori;pintar();});
+  function cargar(){const p=PRE[el('cb12c-pre').value];V=p[0];E=p[1];m=E.length;n=V.length;
+    info=[];for(let o=0;o<(1<<m);o++)info.push(!ciclo(o));poly1=pMenosUno();
+    ori=0;pintar();}
+  el('cb12c-pre').addEventListener('change',cargar);
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const circ=(n,r,cx,cy,off)=>Array.from({length:n},(_,i)=>[cx+r*Math.cos(off+2*Math.PI*i/n),cy+r*Math.sin(off+2*Math.PI*i/n)]);
+  const PRE={k3:[[[.5,.1],[.1,.85],[.9,.85]],[[0,1],[0,2],[1,2]]],
+    c4:[[[.18,.18],[.82,.18],[.82,.82],[.18,.82]],[[0,1],[1,2],[2,3],[0,3]]],
+    dia:[[[.1,.5],[.5,.1],[.5,.9],[.9,.5]],[[0,1],[0,2],[1,2],[1,3],[2,3]]],
+    k4:[[[.5,.06],[.08,.92],[.92,.92],[.5,.6]],[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]],
+    casa:[[[.2,.92],[.8,.92],[.8,.48],[.2,.48],[.5,.06]],[[0,1],[1,2],[2,3],[0,3],[2,4],[3,4]]],
+    pet:[circ(5,.46,.5,.52,-Math.PI/2).concat(circ(5,.22,.5,.52,-Math.PI/2)),[[0,1],[1,2],[2,3],[3,4],[0,4],[0,5],[1,6],[2,7],[3,8],[4,9],[5,7],[7,9],[9,6],[6,8],[8,5]]]};
+  const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';const sup=k=>k<=1?'':String(k).split('').map(d=>SUP[+d]).join('');
+  let V,E,n,m,r,T,N,px=1,py=1,cache={};
+  function comps(mask){const p=[...Array(n).keys()];const f=x=>p[x]===x?x:(p[x]=f(p[x]));let c=n;
+    for(let i=0;i<m;i++)if(mask>>i&1){const a=f(E[i][0]),b=f(E[i][1]);if(a!==b){p[a]=b;c--;}}return c;}
+  const binom=(a,b)=>{let r=1;for(let i=0;i<b;i++)r=r*(a-i)/(i+1);return Math.round(r);};
+  function calcular(){
+    // N[a][b] = número de A con corango a y nulidad b
+    N=Array.from({length:n+1},()=>new Array(m+1).fill(0));r=n-comps((1<<m)-1);
+    for(let A=0;A<(1<<m);A++){let s=0;for(let x=A;x;x&=x-1)s++;const rA=n-comps(A);N[r-rA][s-rA]++;}
+    T=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+    N.forEach((fila,a)=>fila.forEach((c,b)=>{if(!c)return;
+      for(let i=0;i<=a;i++)for(let j=0;j<=b;j++)T[i][j]+=c*binom(a,i)*binom(b,j)*((a-i)%2?-1:1)*((b-j)%2?-1:1);}));
+  }
+  const ev=(x,y)=>{let s=0;T.forEach((f,i)=>f.forEach((c,j)=>{if(c)s+=c*Math.pow(x,i)*Math.pow(y,j);}));return s;};
+  function pstr(){const t=[];for(let g=n+m;g>=0;g--)for(let i=g;i>=0;i--){const j=g-i;if(j>m||i>n)continue;const c=T[i][j];if(!c)continue;
+      let mon=(i?'x'+sup(i):'')+(j?'y'+sup(j):'');t.push((c===1&&mon?'':c)+mon);}return t.join(' + ');}
+  function directo(clave){if(clave in cache)return cache[clave];let v=0;
+    if(clave==='1,1'||clave==='2,1'||clave==='1,2'){for(let A=0;A<(1<<m);A++){let s=0;for(let x=A;x;x&=x-1)s++;const c=comps(A),rA=n-c;
+        if(clave==='1,1'&&c===1&&s===n-1)v++;if(clave==='2,1'&&s===rA)v++;if(clave==='1,2'&&c===1)v++;}}
+    else if(clave==='2,2')v=Math.pow(2,m);
+    else{for(let o=0;o<(1<<m);o++){const A=Array.from({length:n},()=>[]),B=Array.from({length:n},()=>[]);
+        for(let i=0;i<m;i++){let [a,b]=E[i];if(o>>i&1)[a,b]=[b,a];A[a].push(b);B[b].push(a);}
+        if(clave==='2,0'){const ent=new Array(n).fill(0);B.forEach((l,i)=>ent[i]=l.length);const q=[...Array(n).keys()].filter(i=>!ent[i]);let vis=0;
+          while(q.length){const u=q.pop();vis++;for(const w of A[u])if(--ent[w]===0)q.push(w);}if(vis===n)v++;}
+        else{const alc=G=>{const s=new Set([0]),q=[0];while(q.length){const u=q.pop();for(const w of G[u])if(!s.has(w)){s.add(w);q.push(w);}}return s.size===n;};
+          if(alc(A)&&alc(B))v++;}}}
+    return cache[clave]=v;}
+  const SIGN={'1,1':['árboles generadores','subconjuntos de aristas que conectan todo sin ciclos'],'2,1':['bosques','subconjuntos de aristas sin ciclos'],
+    '1,2':['subgrafos generadores conexos','subconjuntos de aristas que conectan todos los vértices'],'2,2':['subconjuntos de aristas','todos: 2 elevado al número de aristas'],
+    '2,0':['orientaciones acíclicas','orientaciones sin ciclos dirigidos, contadas una por una'],'0,2':['orientaciones totalmente cíclicas','orientaciones en las que toda arista está en un ciclo dirigido (fuertemente conexas)']};
+  const f2=v=>Number.isInteger(v)?v.toLocaleString('es'):v.toLocaleString('es',{maximumFractionDigits:4});
+  function pintar(){
+    const clave=px+','+py,val=ev(px,py),L=[];
+    el('cb12d-btns').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===clave?'true':'false'));
+    L.push('<span class="big">T(G; '+f2(px)+', '+f2(py)+') = '+f2(val)+'</span>');
+    if(SIGN[clave]){const d=directo(clave);L.push('<span>Cuenta los '+SIGN[clave][0]+': '+SIGN[clave][1]+'. Conteo directo: '+d.toLocaleString('es')+(d===Math.round(val)?' <span class="ok">· coincide</span>':' <span class="warn">· no coincide</span>')+'.</span>');}
+    else if(Math.abs(py)<1e-9){const k=1-px;L.push('<span>Estás en la recta y = 0, la del polinomio cromático: con k = 1 − x = '+f2(k)+', P(G, k) = (−1)'+sup(r)+'·k·T(1 − k, 0) = '+f2(Math.pow(-1,r)*k*val)+(Number.isInteger(k)&&k>0?' coloraciones propias con '+k+' colores':'')+'.</span>');}
+    else if(Math.abs(px)<1e-9){const k=1-py;L.push('<span>Estás en la recta x = 0, la del polinomio de flujos: con k = 1 − y = '+f2(k)+', F(G, k) = (−1)'+sup(m-r)+'·T(0, 1 − k) = '+f2(Math.pow(-1,m-r)*val)+(Number.isInteger(k)&&k>0?' flujos nunca nulos con valores en ℤ/'+k+'ℤ':'')+'.</span>');}
+    else if(Math.abs(px-1)<1e-9&&py>1){const p=1-1/py;L.push('<span>Estás en la recta x = 1, la de la fiabilidad: con probabilidad p = 1 − 1/y = '+f2(p)+' de que cada arista funcione, R(G; p) = (1 − p)'+sup(m-r)+'·p'+sup(r)+'·T(1, y) = '+f2(Math.pow(1-p,m-r)*Math.pow(p,r)*val)+'.</span>');}
+    else{const q=(px-1)*(py-1);L.push('<span>En este punto, (x − 1)(y − 1) = '+f2(q)+(Math.abs(q-1)<1e-9?': es la hipérbola donde T se calcula fácil: en ella, T(G; x, y) = x'+sup(m)+'·(x − 1)'+(r-m<0?'⁻':'')+String(Math.abs(r-m)).split('').map(d=>SUP[+d]).join('')+' = '+f2(Math.pow(px,m)*Math.pow(px-1,r-m))+'.':': es la hipérbola del modelo de Potts con q = '+f2(q)+'.')+'</span>');}
+    L.push('<span>El grafo tiene '+n+' vértices, '+m+' aristas y rango '+r+'; la suma recorre sus 2'+sup(m)+' = '+Math.pow(2,m).toLocaleString('es')+' subconjuntos de aristas.</span>');
+    el('cb12d-out').innerHTML=L.join('');dib();
+  }
+  const R={x0:-1.5,x1:3.5,y0:-1.5,y1:3.5};
+  const map=(w,h)=>{const pad=24,s=Math.min((w-pad-10)/(R.x1-R.x0),(h-pad-10)/(R.y1-R.y0));return {X:x=>pad+(x-R.x0)*s,Y:y=>h-pad-(y-R.y0)*s,IX:u=>R.x0+(u-pad)/s,IY:v=>R.y0+(h-pad-v)/s};};
+  const dib=canvasWidget($('#cb12d-cv'),w=>w<520?1:0.9,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const M=map(w,h);
+    ctx.lineWidth=1;ctx.strokeStyle=tok('--grid');ctx.fillStyle=tok('--muted');ctx.font='500 11px '+tok('--f-mono');ctx.textAlign='center';
+    for(let v=-1;v<=3;v++){ctx.beginPath();ctx.moveTo(M.X(v),M.Y(R.y0));ctx.lineTo(M.X(v),M.Y(R.y1));ctx.stroke();ctx.beginPath();ctx.moveTo(M.X(R.x0),M.Y(v));ctx.lineTo(M.X(R.x1),M.Y(v));ctx.stroke();
+      ctx.fillText(String(v),M.X(v),M.Y(R.y0)+14);ctx.textAlign='right';ctx.fillText(String(v),M.X(R.x0)-4,M.Y(v)+4);ctx.textAlign='center';}
+    const ln=(x1,y1,x2,y2,c,lw)=>{ctx.strokeStyle=tok(c);ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(M.X(x1),M.Y(y1));ctx.lineTo(M.X(x2),M.Y(y2));ctx.stroke();};
+    ln(R.x0,0,R.x1,0,'--warm',3);ln(0,R.y0,0,R.y1,'--c-tra',3);ln(1,1,1,R.y1,'--accent',3);
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=2;for(const s of [1,-1]){ctx.beginPath();let first=true;
+      for(let i=0;i<=200;i++){const x=s>0?1.2+i*(R.x1-1.2)/200:R.x0+i*(0.8-R.x0)/200;const y=1+1/(x-1);if(y<R.y0||y>R.y1){first=true;continue;}
+        if(first){ctx.moveTo(M.X(x),M.Y(y));first=false;}else ctx.lineTo(M.X(x),M.Y(y));}ctx.stroke();}
+    Object.keys(SIGN).forEach(k=>{const [a,b]=k.split(',').map(Number);ctx.beginPath();ctx.arc(M.X(a),M.Y(b),5,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.6;ctx.stroke();});
+    ctx.beginPath();ctx.arc(M.X(px),M.Y(py),8,0,7);ctx.fillStyle=tok('--mark');ctx.fill();ctx.strokeStyle=tok('--ink');ctx.lineWidth=2;ctx.stroke();
+    ctx.textAlign='left';ctx.font='600 11px '+tok('--f-body');
+    ctx.fillStyle=tok('--warm');ctx.fillText('y = 0: cromático',M.X(2.25),M.Y(0)-6);
+    ctx.textAlign='right';ctx.fillStyle=tok('--c-tra');ctx.fillText('x = 0: flujos',M.X(0)-6,M.Y(-1.25));
+    ctx.fillStyle=tok('--accent');ctx.fillText('x = 1: fiabilidad',M.X(1)-6,M.Y(3.3));ctx.textAlign='left';
+    ctx.fillStyle=tok('--good');ctx.fillText('(x−1)(y−1) = 1',M.X(2.3),M.Y(2.05));
+  });
+  const dg=canvasWidget($('#cb12d-g'),1,(ctx,w,h)=>{ctx.clearRect(0,0,w,h);if(!V)return;const s=Math.min(w,h)*0.86,P=V.map(v=>[w/2+(v[0]-.5)*s,h/2+(v[1]-.5)*s]);
+    E.forEach(([a,b])=>{ctx.strokeStyle=tok('--muted');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(P[a][0],P[a][1]);ctx.lineTo(P[b][0],P[b][1]);ctx.stroke();});
+    P.forEach(p=>{ctx.beginPath();ctx.arc(p[0],p[1],7,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--ink');ctx.stroke();});});
+  $('#cb12d-cv').addEventListener('click',ev=>{const bb=ev.currentTarget.getBoundingClientRect(),M=map(bb.width,bb.height);
+    let x=M.IX(ev.clientX-bb.left),y=M.IY(ev.clientY-bb.top);
+    const sn=v=>Math.abs(v-Math.round(v))<0.15?Math.round(v):Math.round(v*10)/10;x=sn(x);y=sn(y);
+    if(x<R.x0||x>R.x1||y<R.y0||y>R.y1)return;px=x;py=y;pintar();});
+  el('cb12d-btns').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;[px,py]=b.dataset.p.split(',').map(Number);pintar();});
+  function cargar(){const p=PRE[el('cb12d-pre').value];V=p[0];E=p[1];n=V.length;m=E.length;cache={};calcular();
+    el('cb12d-pol').textContent='T(G; x, y) = '+pstr();dg();pintar();}
+  el('cb12d-pre').addEventListener('change',cargar);
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const circ=(n,r,cx,cy,off)=>Array.from({length:n},(_,i)=>[cx+r*Math.cos(off+2*Math.PI*i/n),cy+r*Math.sin(off+2*Math.PI*i/n)]);
+  const PRE={cad:[[[.08,.5],[.36,.5],[.64,.5],[.92,.5]],[[0,1],[1,2],[2,3]]],
+    ani:[[[.18,.18],[.82,.18],[.82,.82],[.18,.82]],[[0,1],[1,2],[2,3],[0,3]]],
+    dia:[[[.1,.5],[.5,.1],[.5,.9],[.9,.5]],[[0,1],[0,2],[1,2],[1,3],[2,3]]],
+    k4:[[[.18,.18],[.82,.18],[.82,.82],[.18,.82]],[[0,1],[1,2],[2,3],[0,3],[0,2],[1,3]]],
+    casa:[[[.2,.92],[.8,.92],[.8,.48],[.2,.48],[.5,.06]],[[0,1],[1,2],[2,3],[0,3],[2,4],[3,4]]],
+    pet:[circ(5,.46,.5,.52,-Math.PI/2).concat(circ(5,.22,.5,.52,-Math.PI/2)),[[0,1],[1,2],[2,3],[3,4],[0,4],[0,5],[1,6],[2,7],[3,8],[4,9],[5,7],[7,9],[9,6],[6,8],[8,5]]]};
+  let V,E,n,m,q=[],sel=-1,con=[],C=[];
+  const fmt=(v,d)=>v.toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
+  function conexo(mask){const p=[...Array(n).keys()];const f=x=>p[x]===x?x:(p[x]=f(p[x]));let c=n;
+    for(let i=0;i<m;i++)if(mask>>i&1){const a=f(E[i][0]),b=f(E[i][1]);if(a!==b){p[a]=b;c--;}}return c===1;}
+  function fiab(qs){let R=0;for(let A=0;A<(1<<m);A++){if(!con[A])continue;let pr=1;for(let i=0;i<m;i++)pr*=(A>>i&1)?1-qs[i]:qs[i];R+=pr;}return R;}
+  const Ru=p=>C.reduce((s,c,k)=>s+c*Math.pow(p,k)*Math.pow(1-p,m-k),0);
+  function pintar(){
+    const R=fiab(q);const uni=q.every(x=>Math.abs(x-q[0])<1e-9);
+    
+    el('cb12e-qe').disabled=sel<0;el('cb12e-qeo').textContent=sel<0?'—':fmt(q[sel],2);if(sel>=0)el('cb12e-qe').value=q[sel];
+    const L=[];
+    L.push('<span class="big">Fiabilidad R = '+fmt(R,4)+' ('+fmt(100*R,2)+' % de que la red siga conexa)</span>');
+    L.push('<span>Cálculo exacto: se recorren los 2'+(m<10?'⁰¹²³⁴⁵⁶⁷⁸⁹'[m]:'¹'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[m-10])+' = '+(1<<m).toLocaleString('es')+' estados de los enlaces y se suman las probabilidades de los '+con.filter(x=>x).length.toLocaleString('es')+' estados en los que los enlaces que funcionan conectan todos los nodos.</span>');
+    L.push('<span>'+(sel<0?'Ninguna arista elegida: toca un enlace para mover solo su probabilidad.':'Arista elegida: '+(E[sel][0]+1)+'–'+(E[sel][1]+1)+', falla con probabilidad '+fmt(q[sel],2)+'.')+'</span>');
+    if(uni){L.push('<span>Todas fallan con la misma probabilidad q = '+fmt(q[0],2)+': R(p) con p = '+fmt(1-q[0],2)+' es el punto marcado en la curva, la misma que da el polinomio de Tutte, (1 − p)'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[m-n+1]+'·p'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[n-1]+'·T(G; 1, 1/(1 − p)) = '+fmt(Ru(1-q[0]),4)+'.</span>');}
+    else L.push('<span>Las probabilidades no son todas iguales: la curva (todas iguales) ya no describe la red, pero el cálculo exacto sigue valiendo.</span>');
+    let peor=-1,Rp=2;for(let i=0;i<m;i++){const qq=q.slice();qq[i]=1;const v=fiab(qq);if(v<Rp-1e-12){Rp=v;peor=i;}}
+    if(Rp<=1e-12)L.push('<span>Enlace crítico: '+(E[peor][0]+1)+'–'+(E[peor][1]+1)+' es un puente; si falla, la red se parte (R = 0).</span>');
+    else L.push('<span>Enlace más crítico: si '+(E[peor][0]+1)+'–'+(E[peor][1]+1)+' falla con seguridad, la fiabilidad baja a '+fmt(Rp,4)+'.</span>');
+    el('cb12e-out').innerHTML=L.join('');dg();dc();
+  }
+  const pos=(v,w,h)=>{const s=Math.min(w,h)*0.84;return [w/2+(v[0]-.5)*s,h/2+(v[1]-.5)*s];};
+  const dg=canvasWidget($('#cb12e-g'),0.85,(ctx,w,h)=>{ctx.clearRect(0,0,w,h);if(!V)return;const P=V.map(v=>pos(v,w,h));
+    E.forEach(([a,b],i)=>{const rel=1-q[i];if(i===sel){ctx.strokeStyle=tok('--mark');ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(P[a][0],P[a][1]);ctx.lineTo(P[b][0],P[b][1]);ctx.stroke();}
+      ctx.strokeStyle=tok('--accent');ctx.globalAlpha=0.2+0.8*rel;ctx.lineWidth=1+5*rel;ctx.setLineDash(q[i]>0.5?[6,5]:[]);
+      ctx.beginPath();ctx.moveTo(P[a][0],P[a][1]);ctx.lineTo(P[b][0],P[b][1]);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;});
+    P.forEach((p,i)=>{ctx.beginPath();ctx.arc(p[0],p[1],13,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--ink');ctx.stroke();
+      ctx.fillStyle=tok('--ink');ctx.font='700 12px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),p[0],p[1]+1);});
+    ctx.textAlign='left';ctx.textBaseline='alphabetic';});
+  const dc=canvasWidget($('#cb12e-c'),0.85,(ctx,w,h)=>{ctx.clearRect(0,0,w,h);if(!V)return;
+    const l=36,b=28,t=12,rr=20,X=p=>l+p*(w-l-rr),Y=r=>h-b-r*(h-b-t);
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.fillStyle=tok('--muted');ctx.font='500 10px '+tok('--f-mono');
+    for(const v of [0,.25,.5,.75,1]){ctx.beginPath();ctx.moveTo(X(v),Y(0));ctx.lineTo(X(v),Y(1));ctx.stroke();ctx.beginPath();ctx.moveTo(X(0),Y(v));ctx.lineTo(X(1),Y(v));ctx.stroke();
+      ctx.textAlign='center';ctx.fillText(fmt(v,2),X(v),h-b+13);ctx.textAlign='right';ctx.fillText(fmt(v,2),X(0)-4,Y(v)+3);}
+    ctx.textAlign='right';ctx.font='500 11px '+tok('--f-body');ctx.fillText('p: cada enlace funciona',X(1),h-3);
+    ctx.textAlign='left';ctx.fillText('R(p)',X(0)+4,Y(1)+12);
+    ctx.strokeStyle=tok('--line');ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(1),Y(1));ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<=100;i++){const p=i/100;i?ctx.lineTo(X(p),Y(Ru(p))):ctx.moveTo(X(p),Y(Ru(p)));}ctx.stroke();
+    const R=fiab(q),pm=q.reduce((s,x)=>s+(1-x),0)/m;ctx.beginPath();ctx.arc(X(pm),Y(R),7,0,7);ctx.fillStyle=tok('--warm');ctx.fill();ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.5;ctx.stroke();});
+  function distSeg(px,py,a,b){const dx=b[0]-a[0],dy=b[1]-a[1];const t=Math.max(0,Math.min(1,((px-a[0])*dx+(py-a[1])*dy)/(dx*dx+dy*dy)));return Math.hypot(px-a[0]-t*dx,py-a[1]-t*dy);}
+  $('#cb12e-g').addEventListener('click',ev=>{const bb=ev.currentTarget.getBoundingClientRect(),w=bb.width,h=bb.height,x=ev.clientX-bb.left,y=ev.clientY-bb.top;
+    let best=-1,bd=14;E.forEach((e,i)=>{const d=distSeg(x,y,pos(V[e[0]],w,h),pos(V[e[1]],w,h));if(d<bd){bd=d;best=i;}});sel=best===sel?-1:best;pintar();});
+  el('cb12e-q').addEventListener('input',ev=>{const v=+ev.target.value;el('cb12e-qo').textContent=fmt(v,2);q=q.map(()=>v);pintar();});
+  el('cb12e-qe').addEventListener('input',ev=>{if(sel<0)return;q[sel]=+ev.target.value;pintar();});
+  function cargar(){const p=PRE[el('cb12e-pre').value];V=p[0];E=p[1];n=V.length;m=E.length;sel=-1;
+    const v=+el('cb12e-q').value;q=E.map(()=>v);con=[];C=new Array(m+1).fill(0);
+    for(let A=0;A<(1<<m);A++){const c=conexo(A);con.push(c);if(c){let s=0;for(let x=A;x;x&=x-1)s++;C[s]++;}}pintar();}
+  el('cb12e-pre').addEventListener('change',cargar);
+  cargar();
+})();
+</script>
+</body>
+</html>

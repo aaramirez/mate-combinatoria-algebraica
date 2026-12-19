@@ -32,13 +32,11 @@ function frame(ctx,w,h,v){
   ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
   if(y0<=0&&y1>=0){ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.stroke();}
   if(x0<=0&&x1>=0){ctx.beginPath();ctx.moveTo(X(0),p.t);ctx.lineTo(X(0),p.t+ph);ctx.stroke();}
-  // v.etiqueta: formato de las marcas de los ejes (coma decimal, múltiplos de π…); sin ella, short
-  const et=v.etiqueta||short;
   ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');
   ctx.textAlign='center';ctx.textBaseline='top';
-  for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx)ctx.fillText(et(x),X(x),p.t+ph+5);
+  for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx)ctx.fillText(short(x),X(x),p.t+ph+5);
   ctx.textAlign='right';ctx.textBaseline='middle';
-  for(let y=Math.ceil(y0/sy)*sy;y<=y1+1e-9;y+=sy)ctx.fillText(et(y),p.l-5,Y(y));
+  for(let y=Math.ceil(y0/sy)*sy;y<=y1+1e-9;y+=sy)ctx.fillText(short(y),p.l-5,Y(y));
   return {X,Y,IX,IY,x0,x1,y0,y1,p,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(p.l,p.t,pw,ph);ctx.clip();}};
 }
 function curve(ctx,F,f,color,lw,dash){
@@ -72,7 +70,7 @@ function ring(ctx,x,y,color,fill){ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx
 /* ---------- Navegación entre páginas y avance ---------- */
 // Datos del curso: los escribe el motor al generar el sitio
 const CURSO={"prefijo": "comb-"};
-const PAGES=[["index", "index.html", "", "Inicio", 0, 0], ["temario", "temario.html", "", "Tabla de contenido", 0, "temario"], ["series-formales", "01-series-formales.html", "01", "Series formales", 1, 1], ["metodo-simbolico", "02-metodo-simbolico.html", "02", "El método simbólico", 1, 1], ["generatrices-racionales-y-algebraicas", "03-generatrices-racionales-y-algebraicas.html", "03", "Racionales, algebraicas y D-finitas", 1, 1], ["particiones", "04-particiones.html", "04", "Particiones", 1, 2], ["q-analogos", "05-q-analogos.html", "05", "q-análogos", 1, 2], ["enumeracion-de-polya", "06-enumeracion-de-polya.html", "06", "Enumeración de Pólya", 1, 3], ["funciones-simetricas", "07-funciones-simetricas.html", "07", "Funciones simétricas", 1, 3], ["funciones-de-schur", "08-funciones-de-schur.html", "08", "Funciones de Schur", 1, 3], ["rsk", "09-rsk.html", "09", "RSK y la fórmula del gancho", 1, 3], ["posets-y-moebius", "10-posets-y-moebius.html", "10", "Órdenes y Möbius", 1, 4], ["matroides", "11-matroides.html", "11", "Matroides", 1, 4], ["polinomios-de-grafos", "12-polinomios-de-grafos.html", "12", "Polinomios de grafos", 1, 4]];
+const PAGES=[["index", "index.html", "", "Inicio", 0, 0], ["temario", "temario.html", "", "Tabla de contenido", 0, "temario"], ["series-formales", "01-series-formales.html", "01", "Series formales", 0, 1], ["metodo-simbolico", "02-metodo-simbolico.html", "02", "El método simbólico", 0, 1], ["generatrices-racionales-y-algebraicas", "03-generatrices-racionales-y-algebraicas.html", "03", "Racionales, algebraicas y D-finitas", 0, 1], ["particiones", "04-particiones.html", "04", "Particiones", 0, 2], ["q-analogos", "05-q-analogos.html", "05", "q-análogos", 0, 2], ["enumeracion-de-polya", "06-enumeracion-de-polya.html", "06", "Enumeración de Pólya", 0, 3], ["funciones-simetricas", "07-funciones-simetricas.html", "07", "Funciones simétricas", 0, 3], ["funciones-de-schur", "08-funciones-de-schur.html", "08", "Funciones de Schur", 0, 3], ["rsk", "09-rsk.html", "09", "RSK y la fórmula del gancho", 0, 3], ["posets-y-moebius", "10-posets-y-moebius.html", "10", "Órdenes y Möbius", 0, 4], ["matroides", "11-matroides.html", "11", "Matroides", 0, 4], ["polinomios-de-grafos", "12-polinomios-de-grafos.html", "12", "Polinomios de grafos", 0, 4]];
 const ETAPAS=[["temario", "Tabla de contenido"], [1, "Parte 1 · Series formales y el método simbólico"], [2, "Parte 2 · Particiones"], [3, "Parte 3 · Simetría"], [4, "Parte 4 · Órdenes, matroides y grafos"]];
 const PREF=CURSO.prefijo;
 const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};

@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>q-análogos · Combinatoria algebraica · Combinatoria algebraica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Contar con álgebra: el anillo de series formales, el método simbólico, particiones y q-análogos, la enumeración de Pólya, funciones simétricas y de Schur, tablas de Young, RSK y la fórmula del gancho, la función de Möbius de un orden parcial, matroides y polinomios de grafos, con las demostraciones completas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="q-analogos">
+<header class="topbar"><a class="brand" href="index.html">Combinatoria <b>algebraica</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 12</span><h1>q-análogos: coeficientes gaussianos y conteos con peso</h1><p class="lede">El número de caminos en una cuadrícula, el de diagramas de Young dentro de una caja y el de subespacios de un espacio vectorial sobre un cuerpo finito son el mismo polinomio en una variable q. Si se pone q = 1 se recupera el coeficiente binomial de siempre. Si se lee coeficiente por coeficiente, aparecen las particiones en una caja contadas por su número de cajas. Y si q es una potencia de un primo, el resultado cuenta subespacios. Este capítulo construye ese polinomio, el coeficiente gaussiano, y lo usa para contar inversiones de permutaciones, probar dos identidades clásicas y mirar de lejos las identidades de Rogers y Ramanujan.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Los q-enteros, el q-factorial y los coeficientes gaussianos</h2><div class="prose"><p>El coeficiente binomial <span class="math">\binom{4}{2}=6</span> cuenta los caminos de la esquina inferior izquierda a la superior derecha de una cuadrícula de <span class="math">2\times2</span> con pasos hacia arriba y hacia la derecha. Esos seis caminos no son todos iguales: cada uno deja por encima una región de cajas, un diagrama de Young, que puede tener <span class="math">0</span>, <span class="math">1</span>, <span class="math">2</span>, <span class="math">3</span> o <span class="math">4</span> cajas. Si en lugar de sumar <span class="math">1</span> por cada camino se suma <span class="math">q^{\text{cajas}}</span>, el número <span class="math">6</span> se convierte en el polinomio <span class="math">1+q+2q^2+q^3+q^4</span>. Ese polinomio guarda más información que el número: sabe cuántos caminos hay de cada tamaño, y en <span class="math">q=1</span> devuelve el <span class="math">6</span>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un conteo con peso es como un inventario que, además de decir cuántas cajas hay en la bodega, dice cuántas pesan uno, dos o tres kilos. Sumar todos los renglones del inventario devuelve el total; leerlo renglón por renglón dice mucho más. La variable <span class="math">q</span> es la etiqueta del peso.</p></div><div class="prose"><p>Un <b>q-análogo</b> (<i>q-analog</i>) de una fórmula o de un número es una expresión con un parámetro <span class="math">q</span> que se reduce a la original cuando <span class="math">q\to1</span>, y que suele contar algo con un peso. El primero es el del entero <span class="math">n</span>.</p></div><div class="enunciado enunciado-definicion" id="c05-qentero"><p class="enunciado-t"><b>Definición 5.1</b> <span class="nombre">(q-entero, q-factorial y coeficiente gaussiano)</span></p><p>Para <span class="math">n\ge0</span>, el <b>q-entero</b> (<i>q-integer</i>) es</p><div class="math-display">[n]_q=1+q+q^2+\cdots+q^{n-1}=\frac{1-q^n}{1-q},</div><p>con <span class="math">[0]_q=0</span>. El <b>q-factorial</b> (<i>q-factorial</i>) es <span class="math">[n]_q!=[1]_q[2]_q\cdots[n]_q</span>, con <span class="math">[0]_q!=1</span>. Para <span class="math">0\le k\le n</span>, el <b>coeficiente gaussiano</b> o <b>q-binomio</b> (<i>Gaussian binomial coefficient</i>, <i>q-binomial coefficient</i>) es</p><div class="math-display">\binom{n}{k}_q=\frac{[n]_q!}{[k]_q!\,[n-k]_q!},</div><p>y se define <span class="math">\binom{n}{k}_q=0</span> si <span class="math">k&lt;0</span> o <span class="math">k&gt;n</span>.</p></div><div class="prose"><p>En <span class="math">q=1</span> cada <span class="math">[i]_q</span> vale <span class="math">i</span>, el q-factorial vale <span class="math">n!</span> y el q-binomio vale <span class="math">\binom nk</span>. Un ejemplo:</p><div class="math-display">\binom42_q=\frac{[4]_q[3]_q}{[2]_q[1]_q}=\frac{(1+q+q^2+q^3)(1+q+q^2)}{1+q}=(1+q^2)(1+q+q^2),</div><p>que al desarrollar da <span class="math">1+q+2q^2+q^3+q^4</span>, el polinomio de los caminos. Que el cociente sea un polinomio no es evidente: es un cociente de polinomios. Y que el cociente de los enteros sea entero no basta para garantizarlo. Un contraejemplo: <span class="math">\frac{4}{2\cdot2}=1</span> es entero, pero</p><div class="math-display">\frac{[4]_q}{[2]_q[2]_q}=\frac{1+q^2}{1+q}</div><p>no es un polinomio. Y <span class="math">\frac{6}{2\cdot3}=1</span>, pero <span class="math">\frac{[6]_q}{[2]_q[3]_q}=1-q+q^2</span> es un polinomio con un coeficiente negativo. El q-binomio, en cambio, siempre es un polinomio con coeficientes enteros no negativos. La recurrencia de Pascal lo demuestra.</p></div><figure class="fig fig-mapa" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 400" style="min-width:600px" role="img" aria-label="Mapa de las tres lecturas del coeficiente gaussiano cuatro sobre dos en q. En el centro el polinomio uno más q más dos q cuadrado más q cubo más q a la cuarta. A la izquierda, con q igual a uno vale seis, el número de caminos en una cuadrícula de dos por dos, con un camino dibujado. Abajo, sus coeficientes uno, uno, dos, uno, uno cuentan los seis diagramas de Young que caben en una caja de dos por dos según su número de cajas, dibujados en grupos. A la derecha, con q igual a dos vale treinta y cinco, los planos del espacio F dos a la cuarta, y con q igual a tres vale ciento treinta, los planos de F tres a la cuarta.">
+<defs><marker id="m05-d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UN POLINOMIO, TRES LECTURAS</text>
+<rect x="230" y="44" width="300" height="64" rx="10" class="caja c-red"/>
+<path d="M268 61 Q261 76 268 91" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="275.5" y="73" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<text x="275.5" y="88" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<path d="M283 61 Q290 76 283 91" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="292" y="92" class="t t-xs t-mono" text-anchor="middle">q</text>
+<text x="305" y="81" class="t t-b t-mono" text-anchor="start">= 1 + q + 2q² + q³ + q⁴</text>
+<rect x="20" y="160" width="220" height="220" rx="10" class="caja"/>
+<rect x="270" y="160" width="220" height="220" rx="10" class="caja"/>
+<rect x="520" y="160" width="220" height="220" rx="10" class="caja"/>
+<path d="M300 108 L140 156" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m05-d1-accent)"/>
+<path d="M380 108 L380 156" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m05-d1-accent)"/>
+<path d="M460 108 L620 156" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m05-d1-accent)"/>
+<text x="196" y="128" class="t t-s t-mono k-red" text-anchor="middle">q = 1</text>
+<text x="390" y="136" class="t t-s t-mono k-red" text-anchor="start">coeficientes</text>
+<text x="566" y="128" class="t t-s t-mono k-red" text-anchor="middle">q = 2, 3, …</text>
+<text x="130" y="186" class="t t-b t-mono" text-anchor="middle">1 + 1 + 2 + 1 + 1 = 6</text>
+<text x="130" y="206" class="t t-s" text-anchor="middle">caminos ↑ → en la cuadrícula</text>
+<path d="M90 228 L170 228" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M90 228 L90 308" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M90 268 L170 268" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M130 228 L130 308" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M90 308 L170 308" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M170 228 L170 308" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<rect x="90" y="228" width="40" height="40" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="130" y="228" width="40" height="40" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="90" y="268" width="40" height="40" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<path d="M90 308 L130 308 L130 268 L170 268 L170 228" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<text x="130" y="336" class="t t-s t-m" text-anchor="middle">este camino deja 3 cajas</text>
+<text x="130" y="356" class="t t-s t-m" text-anchor="middle">por encima: aporta q³</text>
+<text x="380" y="186" class="t t-b t-mono" text-anchor="middle">1 · 1 · 2 · 1 · 1</text>
+<text x="380" y="206" class="t t-s" text-anchor="middle">diagramas en la caja 2×2</text>
+<rect x="292" y="240" width="28" height="28" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<rect x="330" y="240" width="14" height="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="330" y="240" width="28" height="28" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<rect x="368" y="240" width="14" height="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="382" y="240" width="14" height="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="368" y="240" width="28" height="28" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<rect x="368" y="290" width="14" height="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="368" y="304" width="14" height="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="368" y="290" width="28" height="28" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<rect x="414" y="240" width="14" height="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="428" y="240" width="14" height="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="414" y="254" width="14" height="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="414" y="240" width="28" height="28" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<rect x="452" y="240" width="14" height="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="466" y="240" width="14" height="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="452" y="254" width="14" height="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="466" y="254" width="14" height="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="452" y="240" width="28" height="28" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<text x="306" y="340" class="t t-s t-mono" text-anchor="middle">q⁰</text>
+<text x="344" y="340" class="t t-s t-mono" text-anchor="middle">q¹</text>
+<text x="382" y="340" class="t t-s t-mono" text-anchor="middle">q²</text>
+<text x="428" y="340" class="t t-s t-mono" text-anchor="middle">q³</text>
+<text x="466" y="340" class="t t-s t-mono" text-anchor="middle">q⁴</text>
+<text x="380" y="362" class="t t-s t-m" text-anchor="middle">por número de cajas</text>
+<text x="630" y="186" class="t t-b t-mono" text-anchor="middle">1 + 2 + 8 + 8 + 16 = 35</text>
+<text x="630" y="206" class="t t-s" text-anchor="middle">planos de F₂⁴</text>
+<text x="630" y="246" class="t t-b t-mono" text-anchor="middle">1 + 3 + 18 + 27 + 81</text>
+<text x="630" y="266" class="t t-s" text-anchor="middle">= 130 planos de F₃⁴</text>
+<text x="630" y="312" class="t t-s t-m" text-anchor="middle">q = potencia de un primo:</text>
+<text x="630" y="332" class="t t-s t-m" text-anchor="middle">subespacios de dimensión 2</text>
+<text x="630" y="352" class="t t-s t-m" text-anchor="middle">del espacio de dimensión 4</text>
+</svg></div><figcaption><b>Un polinomio, tres lecturas.</b> En el centro, <span class="math">\binom42_q=1+q+2q^2+q^3+q^4</span>. A la izquierda, en <span class="math">q=1</span> da <span class="math">6</span>, los caminos de la cuadrícula. Abajo, sus coeficientes <span class="math">1,1,2,1,1</span> cuentan los diagramas de Young dentro de una caja de <span class="math">2\times2</span> por su número de cajas. A la derecha, en <span class="math">q=2</span> da <span class="math">35</span>, los planos de <span class="math">\mathbb F_2^4</span>, y en <span class="math">q=3</span> da <span class="math">130</span>, los de <span class="math">\mathbb F_3^4</span>.</figcaption></figure><div class="enunciado enunciado-proposicion" id="c05-qpascal"><p class="enunciado-t"><b>Proposición 5.2</b> <span class="nombre">(Pascal con q)</span></p><p>Para <span class="math">1\le k\le n-1</span>,</p><div class="math-display" id="eq:c05-pascal">\binom nk_q=\binom{n-1}{k-1}_q+q^k\binom{n-1}{k}_q=q^{n-k}\binom{n-1}{k-1}_q+\binom{n-1}{k}_q.\tag{5.1}</div></div><div class="prose"><p>La idea: se saca factor común <span class="math">\frac{[n-1]_q!}{[k]_q!\,[n-k]_q!}</span> y queda comprobar una igualdad entre q-enteros, la versión con <span class="math">q</span> de <span class="math">n=k+(n-k)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-qpascal">Proposición 5.2</a></summary><p>Sea <span class="math">A=\frac{[n-1]_q!}{[k]_q!\,[n-k]_q!}</span>. Entonces <span class="math">\binom{n-1}{k-1}_q=A\,[k]_q</span> y <span class="math">\binom{n-1}{k}_q=A\,[n-k]_q</span>, mientras que <span class="math">\binom nk_q=A\,[n]_q</span>. La primera igualdad equivale a <span class="math">[n]_q=[k]_q+q^k[n-k]_q</span>, que es cierta: <span class="math">1+\cdots+q^{n-1}=(1+\cdots+q^{k-1})+q^k(1+\cdots+q^{n-k-1})</span>. La segunda equivale a <span class="math">[n]_q=q^{n-k}[k]_q+[n-k]_q</span>, que se ve partiendo la suma en sus primeros <span class="math">n-k</span> términos y los últimos <span class="math">k</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c05-polinomio"><p class="enunciado-t"><b>Corolario 5.3</b> <span class="nombre">(el q-binomio es un polinomio)</span></p><p><span class="math">\binom nk_q</span> es un polinomio en <span class="math">q</span> con coeficientes enteros no negativos, de grado <span class="math">k(n-k)</span>, con término constante y coeficiente principal iguales a <span class="math">1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-polinomio">Corolario 5.3</a></summary><p>Por inducción sobre <span class="math">n</span>. Para <span class="math">n=0</span>, o si <span class="math">k=0</span> o <span class="math">k=n</span>, el q-binomio vale <span class="math">1</span>. Si <span class="math">1\le k\le n-1</span>, la primera forma de <a class="ref" href="#eq:c05-pascal">(5.1)</a> es suma de dos polinomios con coeficientes enteros no negativos (por hipótesis de inducción) y uno de ellos multiplicado por <span class="math">q^k</span>. El término constante viene solo de <span class="math">\binom{n-1}{k-1}_q</span> y vale <span class="math">1</span>. Los grados son <span class="math">(k-1)(n-k)</span> y <span class="math">k+k(n-1-k)=k(n-k)</span>; el segundo es el mayor y su coeficiente principal es <span class="math">1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <a class="ref" href="#eq:c05-pascal">(5.1)</a> se arma el triángulo de Pascal con <span class="math">q</span>, fila por fila, como el de siempre. En cada fila los polinomios son <b>palíndromos</b>: sus coeficientes se leen igual al derecho y al revés.</p></div><figure class="fig fig-comparacion" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 380" style="min-width:620px" role="img" aria-label="Triángulo de Pascal con q para n de cero a cinco. Cada entrada es la lista de coeficientes del coeficiente gaussiano. Fila cero: 1. Fila uno: 1 y 1. Fila dos: 1, 1 1, 1. Fila tres: 1, 1 1 1, 1 1 1, 1. Fila cuatro: 1, 1 1 1 1, 1 1 2 1 1, 1 1 1 1, 1. Fila cinco: 1, 1 1 1 1 1, 1 1 2 2 2 1 1, el mismo, 1 1 1 1 1, 1. Dos flechas muestran que la entrada cinco sobre dos sale de cuatro sobre uno tal cual y de cuatro sobre dos multiplicada por q cuadrado. Abajo, las sumas de la fila cinco: 1, 5, 10, 10, 5, 1.">
+<defs><marker id="m05-d2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m05-d2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL TRIÁNGULO DE PASCAL CON q (COEFICIENTES DE q⁰, q¹, …)</text>
+<rect x="363" y="45" width="34" height="26" rx="6" class="caja"/>
+<text x="380" y="63" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="24" y="63" class="t t-s t-mono t-m" text-anchor="start">n = 0</text>
+<rect x="304" y="95" width="34" height="26" rx="6" class="caja"/>
+<text x="321" y="113" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="422" y="95" width="34" height="26" rx="6" class="caja"/>
+<text x="439" y="113" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="24" y="113" class="t t-s t-mono t-m" text-anchor="start">n = 1</text>
+<rect x="245" y="145" width="34" height="26" rx="6" class="caja"/>
+<text x="262" y="163" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="362.2" y="145" width="35.6" height="26" rx="6" class="caja"/>
+<text x="380" y="163" class="t t-s t-mono" text-anchor="middle">1 1</text>
+<rect x="481" y="145" width="34" height="26" rx="6" class="caja"/>
+<text x="498" y="163" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="24" y="163" class="t t-s t-mono t-m" text-anchor="start">n = 2</text>
+<rect x="186" y="195" width="34" height="26" rx="6" class="caja"/>
+<text x="203" y="213" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="296" y="195" width="50" height="26" rx="6" class="caja"/>
+<text x="321" y="213" class="t t-s t-mono" text-anchor="middle">1 1 1</text>
+<rect x="414" y="195" width="50" height="26" rx="6" class="caja"/>
+<text x="439" y="213" class="t t-s t-mono" text-anchor="middle">1 1 1</text>
+<rect x="540" y="195" width="34" height="26" rx="6" class="caja"/>
+<text x="557" y="213" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="24" y="213" class="t t-s t-mono t-m" text-anchor="start">n = 3</text>
+<rect x="127" y="245" width="34" height="26" rx="6" class="caja"/>
+<text x="144" y="263" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="229.8" y="245" width="64.4" height="26" rx="6" class="caja c-enl"/>
+<text x="262" y="263" class="t t-s t-mono" text-anchor="middle">1 1 1 1</text>
+<rect x="340.6" y="245" width="78.8" height="26" rx="6" class="caja c-enl"/>
+<text x="380" y="263" class="t t-s t-mono" text-anchor="middle">1 1 2 1 1</text>
+<rect x="465.8" y="245" width="64.4" height="26" rx="6" class="caja"/>
+<text x="498" y="263" class="t t-s t-mono" text-anchor="middle">1 1 1 1</text>
+<rect x="599" y="245" width="34" height="26" rx="6" class="caja"/>
+<text x="616" y="263" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="24" y="263" class="t t-s t-mono t-m" text-anchor="start">n = 4</text>
+<rect x="68" y="295" width="34" height="26" rx="6" class="caja"/>
+<text x="85" y="313" class="t t-s t-mono" text-anchor="middle">1</text>
+<rect x="163.6" y="295" width="78.8" height="26" rx="6" class="caja"/>
+<text x="203" y="313" class="t t-s t-mono" text-anchor="middle">1 1 1 1 1</text>
+<rect x="267.2" y="295" width="107.6" height="26" rx="6" class="caja c-red"/>
+<text x="321" y="313" class="t t-s t-mono" text-anchor="middle">1 1 2 2 2 1 1</text>
+<rect x="385.2" y="295" width="107.6" height="26" rx="6" class="caja"/>
+<text x="439" y="313" class="t t-s t-mono" text-anchor="middle">1 1 2 2 2 1 1</text>
+<rect x="517.6" y="295" width="78.8" height="26" rx="6" class="caja"/>
+<text x="557" y="313" class="t t-s t-mono" text-anchor="middle">1 1 1 1 1</text>
+<rect x="658" y="295" width="34" height="26" rx="6" class="caja"/>
+<text x="675" y="313" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="24" y="313" class="t t-s t-mono t-m" text-anchor="start">n = 5</text>
+<path d="M268 272 L307 294" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m05-d2-accent)"/>
+<path d="M374 272 L335 294" style="stroke:var(--warm);stroke-width:1.8;fill:none;" marker-end="url(#m05-d2-warm)"/>
+<text x="269.5" y="290" class="t t-s t-b t-mono k-red" text-anchor="end">× 1</text>
+<text x="372.5" y="290" class="t t-s t-b t-mono k-red" text-anchor="start">× q² (corre 2 lugares)</text>
+<text x="380" y="338" class="t t-s t-mono" text-anchor="middle">1 1 1 1  +  0 0 1 1 2 1 1  =  1 1 2 2 2 1 1</text>
+<text x="380" y="364" class="t t-s t-b" text-anchor="middle">sumas de la fila 5 (q = 1):   1   5   10   10   5   1</text>
+</svg></div><figcaption><b>El triángulo de Pascal con q.</b> Las filas <span class="math">n=0</span> a <span class="math">5</span>; cada entrada se escribe como la lista de sus coeficientes (por ejemplo, <span class="math">1\,1\,2\,1\,1</span> es <span class="math">1+q+2q^2+q^3+q^4</span>). Una flecha recta baja de <span class="math">\binom{n-1}{k-1}_q</span> tal cual y la otra baja de <span class="math">\binom{n-1}{k}_q</span> corrida <span class="math">k</span> lugares, que es multiplicar por <span class="math">q^k</span>. Abajo, la suma de cada entrada: la fila <span class="math">1,5,10,10,5,1</span>.</figcaption></figure><div class="lab" id="05-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>q tiende a 1: mueve q y mira el coeficiente gaussiano convertirse en el binomial ordinario</h3></div><p class="hint">Elige <span class="math">n</span> y <span class="math">k</span> y mueve el deslizador de <span class="math">q</span> entre <span class="math">0</span> y <span class="math">1{,}6</span>. La curva es <span class="math">\binom nk_q</span> como función de <span class="math">q</span>; la línea horizontal marca <span class="math">\binom nk</span>. Se leen el valor de cada q-entero del cociente y del polinomio en el <span class="math">q</span> elegido.</p><div class="opciones">
+  <label>n
+    <select id="qa4-n"><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option><option>10</option></select></label>
+  <label>k
+    <select id="qa4-k"></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">q <output id="qa4-q-o"></output><input type="range" id="qa4-q" min="0" max="1.6" step="0.01" value="0.5"></label>
+</div>
+<canvas id="qa4-cv" role="img" aria-label="La gráfica del coeficiente gaussiano como función de q entre cero y uno coma seis, una línea horizontal en el valor del binomial ordinario y un punto en el q elegido."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>[n sobre k]_q</span><span><i style="background:var(--warm)"></i>binomial C(n, k)</span><span><i style="background:var(--good)"></i>el q elegido</span></div>
+<div class="readout texto" id="qa4-out" aria-live="polite"></div></div></section>
+<section><h2>Las particiones dentro de una caja k × (n − k)</h2><div class="prose"><p>El polinomio de los caminos no fue casualidad. Un camino de <span class="math">(0,0)</span> a <span class="math">(n-k,k)</span> con pasos <span class="math">\mathsf E</span> (este) y <span class="math">\mathsf N</span> (norte) es una palabra de <span class="math">n</span> letras con <span class="math">k</span> letras <span class="math">\mathsf N</span>. La región que queda entre el camino y el borde superior izquierdo de la caja es un diagrama de Young: sus filas, leídas de arriba abajo, miden lo que avanzó el camino hacia el este antes de cada paso al norte, de mayor a menor. Esa región cabe en una caja de <span class="math">k</span> filas y <span class="math">n-k</span> columnas.</p></div><div class="enunciado enunciado-definicion" id="c05-caja"><p class="enunciado-t"><b>Definición 5.4</b> <span class="nombre">(particiones en una caja)</span></p><p>Una partición <span class="math">\lambda=(\lambda_1,\dots,\lambda_k)</span>, con <span class="math">n-k\ge\lambda_1\ge\cdots\ge\lambda_k\ge0</span>, <b>cabe en la caja</b> <span class="math">k\times(n-k)</span>: su diagrama tiene a lo sumo <span class="math">k</span> filas y a lo sumo <span class="math">n-k</span> columnas. Se escribe <span class="math">\lambda\subseteq k\times(n-k)</span>, o <span class="math">\lambda\subseteq(n-k)^k</span>.</p></div><div class="prose"><p>Por ejemplo, en la caja <span class="math">2\times2</span> caben <span class="math">\varnothing</span>, <span class="math">(1)</span>, <span class="math">(2)</span>, <span class="math">(1,1)</span>, <span class="math">(2,1)</span> y <span class="math">(2,2)</span>: seis particiones de tamaños <span class="math">0,1,2,2,3,4</span>. La partición <span class="math">(3)</span> no cabe, porque tiene tres columnas, y <span class="math">(1,1,1)</span> tampoco, porque tiene tres filas. La conjugación <span class="math">\lambda\mapsto\lambda'</span> (el reflejo por la diagonal del <a href="04-particiones.html">capítulo 4</a>) lleva la caja <span class="math">k\times(n-k)</span> a la caja <span class="math">(n-k)\times k</span>.</p></div><div class="enunciado enunciado-teorema" id="c05-particiones-caja"><p class="enunciado-t"><b>Teorema 5.5</b> <span class="nombre">(el q-binomio cuenta particiones en una caja)</span></p><p>Para <span class="math">0\le k\le n</span>,</p><div class="math-display" id="eq:c05-caja">\binom nk_q=\sum_{\lambda\subseteq k\times(n-k)}q^{|\lambda|}.\tag{5.2}</div><p>Es decir, el coeficiente de <span class="math">q^m</span> en <span class="math">\binom nk_q</span> es el número de particiones de <span class="math">m</span> con a lo sumo <span class="math">k</span> partes, todas menores o iguales que <span class="math">n-k</span>.</p></div><div class="prose"><p>La idea: el lado derecho cumple la misma recurrencia <a class="ref" href="#eq:c05-pascal">(5.1)</a>. Se separan las particiones de la caja según si su última fila (la <span class="math">k</span>-ésima) está vacía o no; si no lo está, se le quita la primera columna completa.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-particiones-caja">Teorema 5.5</a></summary><p>Sea <span class="math">G(n,k)=\sum_{\lambda\subseteq k\times(n-k)}q^{|\lambda|}</span>. Si <span class="math">k=0</span> o <span class="math">k=n</span>, la única partición en la caja es la vacía y <span class="math">G(n,k)=1=\binom nk_q</span>. Sea <span class="math">1\le k\le n-1</span> y <span class="math">\lambda\subseteq k\times(n-k)</span>.</p><p>Si <span class="math">\lambda_k=0</span>, <span class="math">\lambda</span> tiene a lo sumo <span class="math">k-1</span> partes, todas <span class="math">\le n-k</span>: cabe en la caja <span class="math">(k-1)\times(n-k)=(k-1)\times((n-1)-(k-1))</span>, y toda partición de esa caja aparece así. Estas aportan <span class="math">G(n-1,k-1)</span>.</p><p>Si <span class="math">\lambda_k\ge1</span>, la primera columna de <span class="math">\lambda</span> tiene exactamente <span class="math">k</span> cajas. Quitarla da <span class="math">\mu=(\lambda_1-1,\dots,\lambda_k-1)</span>, que tiene a lo sumo <span class="math">k</span> partes, todas <span class="math">\le n-k-1</span>: cabe en <span class="math">k\times((n-1)-k)</span>. La correspondencia es biyectiva (se devuelve la columna sumando <span class="math">1</span> a cada parte) y <span class="math">|\lambda|=|\mu|+k</span>. Estas aportan <span class="math">q^kG(n-1,k)</span>.</p><p>Así <span class="math">G(n,k)=G(n-1,k-1)+q^kG(n-1,k)</span>, la misma recurrencia y los mismos valores en los bordes que <span class="math">\binom nk_q</span> por <a class="ref" href="#c05-qpascal">Proposición 5.2</a>. Por inducción sobre <span class="math">n</span>, <span class="math">G(n,k)=\binom nk_q</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 300" style="min-width:620px" role="img" aria-label="Las seis particiones que caben en una caja de dos filas y dos columnas, ordenadas por su número de cajas: la vacía con cero, la de una caja, las dos de dos cajas (una fila de dos y una columna de dos), la de tres y la de cuatro. En cada una se dibuja el camino de pasos este y norte que bordea el diagrama desde la esquina inferior izquierda hasta la superior derecha, y debajo su palabra: uno por cada paso este y cero por cada paso norte. El número de inversiones de la palabra es el número de cajas. La suma de q elevado al número de cajas es uno más q más dos q cuadrado más q cubo más q a la cuarta.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CAMINO, DIAGRAMA Y PALABRA EN LA CAJA 2 × 2</text>
+<rect x="18" y="44" width="108" height="200" rx="10" class="caja"/>
+<rect x="39" y="74" width="68" height="68" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<path d="M39 142 L39 108 L39 74 L73 74 L107 74" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<text x="72" y="170" class="t t-b t-mono" text-anchor="middle">∅</text>
+<text x="72" y="194" class="t t-mono" text-anchor="middle">0011</text>
+<text x="72" y="218" class="t t-s t-mono t-m" text-anchor="middle">inv = 0</text>
+<text x="72" y="236" class="t t-s t-mono k-red" text-anchor="middle">1</text>
+<rect x="138" y="44" width="108" height="200" rx="10" class="caja"/>
+<rect x="159" y="74" width="34" height="34" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="159" y="74" width="68" height="68" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<path d="M159 142 L159 108 L193 108 L193 74 L227 74" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<text x="192" y="170" class="t t-b t-mono" text-anchor="middle">(1)</text>
+<text x="192" y="194" class="t t-mono" text-anchor="middle">0101</text>
+<text x="192" y="218" class="t t-s t-mono t-m" text-anchor="middle">inv = 1</text>
+<text x="192" y="236" class="t t-s t-mono k-red" text-anchor="middle">q</text>
+<rect x="258" y="44" width="108" height="200" rx="10" class="caja"/>
+<rect x="279" y="74" width="34" height="34" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="313" y="74" width="34" height="34" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="279" y="74" width="68" height="68" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<path d="M279 142 L279 108 L313 108 L347 108 L347 74" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<text x="312" y="170" class="t t-b t-mono" text-anchor="middle">(2)</text>
+<text x="312" y="194" class="t t-mono" text-anchor="middle">0110</text>
+<text x="312" y="218" class="t t-s t-mono t-m" text-anchor="middle">inv = 2</text>
+<text x="312" y="236" class="t t-s t-mono k-red" text-anchor="middle">q²</text>
+<rect x="378" y="44" width="108" height="200" rx="10" class="caja"/>
+<rect x="399" y="74" width="34" height="34" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="399" y="108" width="34" height="34" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="399" y="74" width="68" height="68" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<path d="M399 142 L433 142 L433 108 L433 74 L467 74" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<text x="432" y="170" class="t t-b t-mono" text-anchor="middle">(1,1)</text>
+<text x="432" y="194" class="t t-mono" text-anchor="middle">1001</text>
+<text x="432" y="218" class="t t-s t-mono t-m" text-anchor="middle">inv = 2</text>
+<text x="432" y="236" class="t t-s t-mono k-red" text-anchor="middle">q²</text>
+<rect x="498" y="44" width="108" height="200" rx="10" class="caja"/>
+<rect x="519" y="74" width="34" height="34" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="553" y="74" width="34" height="34" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="519" y="108" width="34" height="34" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="519" y="74" width="68" height="68" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<path d="M519 142 L553 142 L553 108 L587 108 L587 74" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<text x="552" y="170" class="t t-b t-mono" text-anchor="middle">(2,1)</text>
+<text x="552" y="194" class="t t-mono" text-anchor="middle">1010</text>
+<text x="552" y="218" class="t t-s t-mono t-m" text-anchor="middle">inv = 3</text>
+<text x="552" y="236" class="t t-s t-mono k-red" text-anchor="middle">q³</text>
+<rect x="618" y="44" width="108" height="200" rx="10" class="caja"/>
+<rect x="639" y="74" width="34" height="34" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="673" y="74" width="34" height="34" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="639" y="108" width="34" height="34" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="673" y="108" width="34" height="34" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="639" y="74" width="68" height="68" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<path d="M639 142 L673 142 L707 142 L707 108 L707 74" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<text x="672" y="170" class="t t-b t-mono" text-anchor="middle">(2,2)</text>
+<text x="672" y="194" class="t t-mono" text-anchor="middle">1100</text>
+<text x="672" y="218" class="t t-s t-mono t-m" text-anchor="middle">inv = 4</text>
+<text x="672" y="236" class="t t-s t-mono k-red" text-anchor="middle">q⁴</text>
+<text x="380" y="276" class="t t-s t-b" text-anchor="middle">suma de q elevado al tamaño:  1 + q + 2q² + q³ + q⁴      (1 = paso este, 0 = paso norte)</text>
+</svg></div><figcaption><b>Camino, diagrama y palabra.</b> Las seis particiones que caben en la caja de <span class="math">2\times2</span>, ordenadas por su número de cajas. Cada una con su camino de <span class="math">\mathsf E</span> y <span class="math">\mathsf N</span> dibujado sobre el borde y la palabra de unos (pasos este) y ceros (pasos norte) que lo describe: sus inversiones son las cajas. Sumar <span class="math">q^{|\lambda|}</span> da <span class="math">1+q+2q^2+q^3+q^4</span>.</figcaption></figure><figure class="fig fig-flujo" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 420" style="min-width:620px" role="img" aria-label="Diagrama de flujo de la demostración de que el q-binomio cuenta particiones en una caja. Arriba, una partición lambda en la caja de k filas por n menos k columnas. La pregunta: ¿la fila k está vacía? Si sí, lambda cabe en la caja de k menos uno filas y n menos k columnas y aporta el término n menos uno sobre k menos uno. Si no, la primera columna tiene k cajas; se quita y el resto cabe en la caja de k filas y n menos k menos uno columnas, con peso q a la k por n menos uno sobre k. Ejemplos en la caja de dos por dos: la partición (2) tiene la segunda fila vacía y cabe en una caja de una fila; la partición (2,1) tiene la primera columna llena, al quitarla queda (1) y su peso es q cuadrado por q.">
+<defs><marker id="m05-d4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m05-d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA DEMOSTRACIÓN EN DOS CASOS</text>
+<rect x="230" y="44" width="300" height="56" rx="10" class="caja c-red"/>
+<text x="380" y="68" class="t t-b" text-anchor="middle">λ en la caja k × (n − k)</text>
+<text x="380" y="88" class="t t-s" text-anchor="middle">¿la fila k (la última) está vacía?</text>
+<path d="M300 100 L190 138" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m05-d4-accent)"/>
+<path d="M460 100 L570 138" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m05-d4-accent)"/>
+<text x="232" y="112" class="t t-s t-b k-red" text-anchor="middle">sí</text>
+<text x="528" y="112" class="t t-s t-b k-red" text-anchor="middle">no</text>
+<rect x="20" y="142" width="340" height="82" rx="10" class="caja c-enl"/>
+<text x="190" y="166" class="t t-b" text-anchor="middle">λ cabe en (k − 1) × (n − k)</text>
+<text x="190" y="188" class="t t-s" text-anchor="middle">mismo tamaño</text>
+<text x="176" y="204" class="t t-s" text-anchor="end">aporta</text>
+<path d="M190 184 Q183 199 190 214" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="204.5" y="196" class="t t-s t-mono t-b" text-anchor="middle">n−1</text>
+<text x="204.5" y="211" class="t t-s t-mono t-b" text-anchor="middle">k−1</text>
+<path d="M219 184 Q226 199 219 214" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="228" y="215" class="t t-xs t-mono" text-anchor="middle">q</text>
+<rect x="400" y="142" width="340" height="82" rx="10" class="caja c-enl"/>
+<text x="570" y="166" class="t t-b" text-anchor="middle">quita la 1.ª columna (k cajas)</text>
+<text x="570" y="188" class="t t-s" text-anchor="middle">lo que queda cabe en k × (n − k − 1)</text>
+<text x="546" y="204" class="t t-s" text-anchor="end">aporta  qᵏ ·</text>
+<path d="M560 184 Q553 199 560 214" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="574.5" y="196" class="t t-s t-mono t-b" text-anchor="middle">n−1</text>
+<text x="574.5" y="211" class="t t-s t-mono t-b" text-anchor="middle">k</text>
+<path d="M589 184 Q596 199 589 214" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="598" y="215" class="t t-xs t-mono" text-anchor="middle">q</text>
+<rect x="20" y="238" width="340" height="164" rx="10" class="caja"/>
+<text x="36" y="260" class="t t-s t-b" text-anchor="start">Ejemplo: λ = (2) en la caja 2 × 2</text>
+<rect x="60" y="280" width="30" height="30" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="90" y="280" width="30" height="30" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="60" y="280" width="60" height="60" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<path d="M132 310 L182 310" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m05-d4-muted)"/>
+<rect x="200" y="280" width="30" height="30" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="230" y="280" width="30" height="30" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="200" y="280" width="60" height="30" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<text x="230" y="336" class="t t-s t-m" text-anchor="middle">caja 1 × 2</text>
+<text x="60" y="384" class="t t-s" text-anchor="start">peso q² dentro de</text>
+<path d="M178 364 Q171 379 178 394" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="185.5" y="376" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<text x="185.5" y="391" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<path d="M193 364 Q200 379 193 394" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="202" y="395" class="t t-xs t-mono" text-anchor="middle">q</text>
+<text x="213" y="384" class="t t-s t-mono" text-anchor="start">= 1 + q + q²</text>
+<rect x="400" y="238" width="340" height="164" rx="10" class="caja"/>
+<text x="416" y="260" class="t t-s t-b" text-anchor="start">Ejemplo: λ = (2,1) en la caja 2 × 2</text>
+<rect x="440" y="280" width="30" height="30" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="470" y="280" width="30" height="30" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="440" y="310" width="30" height="30" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="440" y="280" width="60" height="60" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<path d="M512 310 L562 310" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m05-d4-muted)"/>
+<rect x="590" y="280" width="30" height="30" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="590" y="280" width="30" height="60" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<text x="605" y="356" class="t t-s t-m" text-anchor="middle">caja 2 × 1</text>
+<text x="416" y="384" class="t t-s" text-anchor="start">q³ = q² (columna) · q dentro de</text>
+<path d="M618 364 Q611 379 618 394" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="625.5" y="376" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<text x="625.5" y="391" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<path d="M633 364 Q640 379 633 394" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="642" y="395" class="t t-xs t-mono" text-anchor="middle">q</text>
+</svg></div><figcaption><b>La demostración en dos casos.</b> Una partición en la caja <span class="math">k\times(n-k)</span> tiene la última fila vacía (cabe en una caja con una fila menos: término <span class="math">\binom{n-1}{k-1}_q</span>) o tiene la primera columna llena (se quita esa columna de <span class="math">k</span> cajas y cabe en una caja con una columna menos: término <span class="math">q^k\binom{n-1}{k}_q</span>). Los ejemplos recorren <span class="math">\lambda=(2)</span> y <span class="math">\lambda=(2,1)</span> en la caja <span class="math">2\times2</span>.</figcaption></figure><div class="prose"><p>El teorema da de regalo la simetría de los coeficientes. Girar la caja media vuelta y quedarse con las cajas que <span class="math">\lambda</span> no ocupa produce otra partición de la caja, el <b>complemento</b>, de tamaño <span class="math">k(n-k)-|\lambda|</span>. Esa involución empareja el coeficiente de <span class="math">q^m</span> con el de <span class="math">q^{k(n-k)-m}</span>.</p></div><div class="enunciado enunciado-corolario" id="c05-palindromo"><p class="enunciado-t"><b>Corolario 5.6</b> <span class="nombre">(simetría)</span></p><p><span class="math">q^{k(n-k)}\binom nk_q(1/q)=\binom nk_q(q)</span>: los coeficientes de <span class="math">\binom nk_q</span> forman una sucesión palíndroma.</p></div><div class="prose"><p>Otro regalo: dejar crecer la caja. Si <span class="math">n-k\to\infty</span> con <span class="math">k</span> fijo, la restricción de que las partes sean <span class="math">\le n-k</span> desaparece para cada tamaño <span class="math">m</span> fijo, y el coeficiente de <span class="math">q^m</span> se estabiliza en el número de particiones de <span class="math">m</span> con a lo sumo <span class="math">k</span> partes. Su función generatriz es el límite formal (<a href="01-series-formales.html">capítulo 1</a>)</p><div class="math-display">\lim_{n\to\infty}\binom nk_q=\frac1{(1-q)(1-q^2)\cdots(1-q^k)}.</div></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Particiones en una caja: elige el tamaño de la caja y mira todas las escaleras que caben, agrupadas por el número de cajas</h3></div><p class="hint">Elige el número de filas <span class="math">k</span> y de columnas <span class="math">n-k</span>. Aparecen todos los diagramas de Young que caben en la caja, en columnas según su número de cajas, y el polinomio <span class="math">\binom nk_q</span> que suman. Toca un diagrama para ver su camino, su palabra de ceros y unos y su complemento en la caja.</p><style>
+[id="05-lab-1"] .qa1-grupos{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;align-items:flex-start}
+[id="05-lab-1"] .qa1-col{display:grid;gap:6px;justify-items:center;min-width:44px;padding:6px 4px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+[id="05-lab-1"] .qa1-col b{font:700 .78rem var(--f-mono);color:var(--muted)}
+[id="05-lab-1"] .qa1-col button{padding:3px;border:1px solid transparent;border-radius:6px;background:none;cursor:pointer;line-height:0}
+[id="05-lab-1"] .qa1-col button[aria-pressed="true"]{border-color:var(--warm);background:var(--warm-soft)}
+[id="05-lab-1"] .qa1-col button:focus-visible{outline:2px solid var(--accent)}
+[id="05-lab-1"] .qa1-vista{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+[id="05-lab-1"] .qa1-vista svg{width:min(100%,260px);height:auto;display:block}
+[id="05-lab-1"] .qa1-t{font:700 .82rem var(--f-display);color:var(--muted);margin:8px 0 2px}
+</style>
+<div class="opciones">
+  <label>Filas de la caja k
+    <select id="qa1-k"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+  <label>Columnas de la caja n − k
+    <select id="qa1-c"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+</div>
+<div class="qa1-t">Todos los diagramas que caben, en columnas según su número de cajas (toca uno)</div>
+<div class="qa1-grupos" id="qa1-grupos" role="group" aria-label="Diagramas de Young que caben en la caja, agrupados por tamaño"></div>
+<div class="qa1-t">El diagrama elegido: su camino (naranja) y su complemento girado (verde)</div>
+<div class="qa1-vista">
+  <svg id="qa1-svg" role="img" aria-label="El diagrama elegido dentro de la caja con su camino y su complemento"></svg>
+</div>
+<div class="readout texto" id="qa1-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El q-binomio con SymPy contra las particiones de la caja</h3></div><p>Vas a calcular <span class="math">\binom nk_q</span> como cociente de q-factoriales, simplificarlo y comparar sus coeficientes con un conteo directo de las particiones que caben en la caja. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>combinatoria-algebraica</code>, con un entorno virtual. Si ya la creaste en el <a href="01-series-formales.html">capítulo 1</a>, entra y activa el entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Si no, créala con el entorno y las bibliotecas:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy networkx numpy</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy networkx numpy</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>qbinomio.py</code> en la carpeta:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""El q-binomio como cociente de q-factoriales y como conteo de particiones en una caja."""</span>
+<span class="ln">from sympy import symbols, cancel, Poly</span>
+<span class="ln"></span>
+<span class="ln">q = symbols("q")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def qentero(n):</span>
+<span class="ln">    return sum(q**i for i in range(n))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def qfactorial(n):</span>
+<span class="ln">    r = 1</span>
+<span class="ln">    for i in range(1, n + 1):</span>
+<span class="ln">        r *= qentero(i)</span>
+<span class="ln">    return r</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def qbinomio(n, k):</span>
+<span class="ln">    return cancel(qfactorial(n) / (qfactorial(k) * qfactorial(n - k)))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def particiones_caja(filas, columnas):</span>
+<span class="ln">    """Las particiones con a lo sumo `filas` partes, todas &lt;= `columnas`."""</span>
+<span class="ln">    if filas == 0:</span>
+<span class="ln">        return [()]</span>
+<span class="ln">    return [(p,) + resto for p in range(columnas, -1, -1)</span>
+<span class="ln">            for resto in particiones_caja(filas - 1, p)]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for n, k in [(4, 2), (6, 3), (8, 4)]:</span>
+<span class="ln">    pol = qbinomio(n, k)</span>
+<span class="ln">    coef = Poly(pol, q).all_coeffs()[::-1]</span>
+<span class="ln">    conteo = [0] * (k * (n - k) + 1)</span>
+<span class="ln">    for lam in particiones_caja(k, n - k):</span>
+<span class="ln">        conteo[sum(lam)] += 1</span>
+<span class="ln">    print(f"[{n} {k}]_q = {pol}")</span>
+<span class="ln">    print(f"  coeficientes: {coef}")</span>
+<span class="ln">    print(f"  conteo caja : {conteo}  coinciden: {coef == conteo}")</span>
+<span class="ln">    print(f"  en q=1: {pol.subs(q, 1)}   en q=2: {pol.subs(q, 2)}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 39 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python qbinomio.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 qbinomio.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">[4 2]_q = q**4 + q**3 + 2*q**2 + q + 1</span>
+<span class="ln">  coeficientes: [1, 1, 2, 1, 1]</span>
+<span class="ln">  conteo caja : [1, 1, 2, 1, 1]  coinciden: True</span>
+<span class="ln">  en q=1: 6   en q=2: 35</span>
+<span class="ln">[6 3]_q = q**9 + q**8 + 2*q**7 + 3*q**6 + 3*q**5 + 3*q**4 + 3*q**3 + 2*q**2 + q + 1</span>
+<span class="ln">  coeficientes: [1, 1, 2, 3, 3, 3, 3, 2, 1, 1]</span>
+<span class="ln">  conteo caja : [1, 1, 2, 3, 3, 3, 3, 2, 1, 1]  coinciden: True</span>
+<span class="ln">  en q=1: 20   en q=2: 1395</span>
+<span class="ln">[8 4]_q = q**16 + q**15 + 2*q**14 + 3*q**13 + 5*q**12 + 5*q**11 + 7*q**10 + 7*q**9 + 8*q**8 + 7*q**7 + 7*q**6 + 5*q**5 + 5*q**4 + 3*q**3 + 2*q**2 + q + 1</span>
+<span class="ln">  coeficientes: [1, 1, 2, 3, 5, 5, 7, 7, 8, 7, 7, 5, 5, 3, 2, 1, 1]</span>
+<span class="ln">  conteo caja : [1, 1, 2, 3, 5, 5, 7, 7, 8, 7, 7, 5, 5, 3, 2, 1, 1]  coinciden: True</span>
+<span class="ln">  en q=1: 70   en q=2: 200787</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> <code>cancel</code> convierte el cociente de q-factoriales en un polinomio con coeficientes enteros positivos, siempre. Esos coeficientes son, uno por uno, los conteos de particiones en la caja. Son palíndromos (se leen igual al revés) y en <span class="math">q=1</span> dan el binomial de siempre. El valor en <span class="math">q=2</span> anticipa la próxima sección.</p></div></section>
+<section><h2>Contar subespacios de dimensión k en Fqⁿ</h2><div class="prose"><p>Ahora <span class="math">q</span> deja de ser una variable. Sea <span class="math">q</span> una potencia de un primo y <span class="math">\mathbb F_q</span> el cuerpo finito de <span class="math">q</span> elementos (su construcción está en <a href="https://aaramirez.github.io/mate-algebra/12-cuerpos-finitos.html" target="_blank" rel="noopener">Álgebra abstracta</a>). El espacio <span class="math">\mathbb F_q^n</span> tiene <span class="math">q^n</span> vectores. ¿Cuántos subespacios de dimensión <span class="math">k</span> tiene? En <span class="math">\mathbb F_2^3</span> hay <span class="math">7</span> rectas por el origen y <span class="math">7</span> planos, la configuración del plano de Fano. La respuesta general es el q-binomio evaluado en el número <span class="math">q</span>.</p></div><div class="enunciado enunciado-teorema" id="c05-subespacios"><p class="enunciado-t"><b>Teorema 5.7</b> <span class="nombre">(subespacios sobre un cuerpo finito)</span></p><p>El número de subespacios de dimensión <span class="math">k</span> de <span class="math">\mathbb F_q^n</span> es</p><div class="math-display" id="eq:c05-subesp">\binom nk_q=\frac{(q^n-1)(q^n-q)\cdots(q^n-q^{k-1})}{(q^k-1)(q^k-q)\cdots(q^k-q^{k-1})}.\tag{5.3}</div></div><div class="prose"><p>La idea: se cuentan de dos maneras las listas ordenadas de <span class="math">k</span> vectores linealmente independientes. Cada una genera un subespacio de dimensión <span class="math">k</span>, y cada subespacio de dimensión <span class="math">k</span> tiene el mismo número de bases ordenadas.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-subespacios">Teorema 5.7</a></summary><p>Una lista <span class="math">(v_1,\dots,v_k)</span> de vectores independientes de <span class="math">\mathbb F_q^n</span> se elige así: <span class="math">v_1</span> es cualquiera menos el <span class="math">0</span> (<span class="math">q^n-1</span> opciones); elegidos <span class="math">v_1,\dots,v_i</span>, el siguiente es cualquiera fuera de su generado, que tiene <span class="math">q^i</span> vectores (<span class="math">q^n-q^i</span> opciones). Hay <span class="math">N_n=\prod_{i=0}^{k-1}(q^n-q^i)</span> listas. Cada una genera un único subespacio de dimensión <span class="math">k</span>, y un subespacio <span class="math">W</span> de dimensión <span class="math">k</span> es isomorfo a <span class="math">\mathbb F_q^k</span>, así que tiene exactamente <span class="math">N_k=\prod_{i=0}^{k-1}(q^k-q^i)</span> bases ordenadas. El número de subespacios es <span class="math">N_n/N_k</span>. Falta ver que ese cociente es el q-binomio: sacando <span class="math">q^i</span> de cada factor,</p><div class="math-display">\frac{N_n}{N_k}=\frac{\prod_{i}q^i(q^{n-i}-1)}{\prod_i q^i(q^{k-i}-1)}=\frac{(q^n-1)\cdots(q^{n-k+1}-1)}{(q^k-1)\cdots(q-1)}=\frac{[n]_q[n-1]_q\cdots[n-k+1]_q}{[k]_q!},</div><p>que es <span class="math">\binom nk_q</span> (se dividieron numerador y denominador entre <span class="math">(q-1)^k</span>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para <span class="math">q=2</span>, <span class="math">n=4</span> y <span class="math">k=2</span>: <span class="math">\frac{15\cdot14}{3\cdot2}=35</span> planos en <span class="math">\mathbb F_2^4</span>, el valor de <span class="math">1+q+2q^2+q^3+q^4</span> en <span class="math">q=2</span>. El denominador <span class="math">N_k</span> es el orden del grupo <span class="math">GL_k(\mathbb F_q)</span> de matrices invertibles de <span class="math">k\times k</span>.</p><p>Hay una segunda demostración, que explica por qué <i>el mismo polinomio</i> cuenta particiones y subespacios. Cada subespacio de dimensión <span class="math">k</span> es el espacio de filas de una única matriz de <span class="math">k\times n</span> en <b>forma escalonada reducida</b> (<i>reduced row echelon form</i>): las columnas pivote tienen un <span class="math">1</span> en su fila y ceros en las demás, y a la izquierda de cada pivote solo hay ceros. Se fijan las posiciones de los pivotes. Las entradas libres, las que pueden valer cualquier elemento de <span class="math">\mathbb F_q</span>, están a la derecha de cada pivote y fuera de las columnas pivote; quitando las columnas pivote y reflejando, forman el diagrama de una partición <span class="math">\lambda\subseteq k\times(n-k)</span>. Así, cada elección de pivotes aporta <span class="math">q^{|\lambda|}</span> subespacios, y sumar sobre los pivotes es sumar sobre las particiones de la caja: otra vez <a class="ref" href="#eq:c05-caja">(5.2)</a>.</p></div><div class="enunciado enunciado-ejemplo" id="c05-ej-escalonadas"><p class="enunciado-t"><b>Ejemplo 5.8</b> <span class="nombre">(los 35 planos de F₂⁴)</span></p><p>Con <span class="math">n=4</span> y <span class="math">k=2</span> hay <span class="math">\binom42=6</span> elecciones de columnas pivote. Si los pivotes están en las columnas <span class="math">1</span> y <span class="math">2</span>, la matriz es <span class="math">\left(\begin{smallmatrix}1&amp;0&amp;*&amp;*\\0&amp;1&amp;*&amp;*\end{smallmatrix}\right)</span>, con cuatro estrellas libres: <span class="math">q^4</span> subespacios. Con pivotes en <span class="math">\{1,3\}</span> queda <span class="math">\left(\begin{smallmatrix}1&amp;*&amp;0&amp;*\\0&amp;0&amp;1&amp;*\end{smallmatrix}\right)</span>: tres estrellas, <span class="math">q^3</span>. Las demás elecciones, <span class="math">\{1,4\}</span>, <span class="math">\{2,3\}</span>, <span class="math">\{2,4\}</span> y <span class="math">\{3,4\}</span>, dejan <span class="math">2</span>, <span class="math">2</span>, <span class="math">1</span> y <span class="math">0</span> estrellas. La suma es <span class="math">q^4+q^3+2q^2+q+1</span>, y en <span class="math">q=2</span> da <span class="math">16+8+4+4+2+1=35</span>.</p></div><figure class="fig fig-esquema" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 470" style="min-width:620px" role="img" aria-label="Las seis formas escalonadas reducidas de dos filas y cuatro columnas, una por cada par de columnas pivote. Pivotes en uno y dos: cuatro estrellas, q a la cuarta subespacios. En uno y tres: tres estrellas. En uno y cuatro: dos. En dos y tres: dos. En dos y cuatro: una. En tres y cuatro: ninguna. Debajo de cada matriz, las estrellas reacomodadas como diagrama de Young dentro de la caja de dos por dos. La suma es q a la cuarta más q cubo más dos q cuadrado más q más uno, que en q igual a dos da treinta y cinco.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DE LA FORMA ESCALONADA A LA CAJA (k = 2, n = 4)</text>
+<rect x="20" y="44" width="230" height="192" rx="10" class="caja"/>
+<text x="34" y="66" class="t t-s t-b" text-anchor="start">pivotes en 1 y 2</text>
+<rect x="77" y="82" width="26" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="90" y="100" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="120" y="100" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="150" y="101" class="t t-b t-mono k-red" text-anchor="middle">∗</text>
+<text x="180" y="101" class="t t-b t-mono k-red" text-anchor="middle">∗</text>
+<text x="90" y="130" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="107" y="112" width="26" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="120" y="130" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="150" y="131" class="t t-b t-mono k-red" text-anchor="middle">∗</text>
+<text x="180" y="131" class="t t-b t-mono k-red" text-anchor="middle">∗</text>
+<path d="M71 80 L67 80 L67 140 L71 140" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<path d="M199 80 L203 80 L203 140 L199 140" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<rect x="116" y="156" width="18" height="18" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="134" y="156" width="18" height="18" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="116" y="174" width="18" height="18" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="134" y="174" width="18" height="18" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="116" y="156" width="36" height="36" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<text x="135" y="214" class="t t-s t-mono" text-anchor="middle">λ = (2,2)</text>
+<text x="135" y="230" class="t t-s t-mono k-red" text-anchor="middle">q⁴ subespacios</text>
+<rect x="265" y="44" width="230" height="192" rx="10" class="caja"/>
+<text x="279" y="66" class="t t-s t-b" text-anchor="start">pivotes en 1 y 3</text>
+<rect x="322" y="82" width="26" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="335" y="100" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="365" y="101" class="t t-b t-mono k-red" text-anchor="middle">∗</text>
+<text x="395" y="100" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="425" y="101" class="t t-b t-mono k-red" text-anchor="middle">∗</text>
+<text x="335" y="130" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="365" y="130" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="382" y="112" width="26" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="395" y="130" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="425" y="131" class="t t-b t-mono k-red" text-anchor="middle">∗</text>
+<path d="M316 80 L312 80 L312 140 L316 140" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<path d="M444 80 L448 80 L448 140 L444 140" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<rect x="361" y="156" width="18" height="18" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="379" y="156" width="18" height="18" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="361" y="174" width="18" height="18" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="361" y="156" width="36" height="36" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<text x="380" y="214" class="t t-s t-mono" text-anchor="middle">λ = (2,1)</text>
+<text x="380" y="230" class="t t-s t-mono k-red" text-anchor="middle">q³ subespacios</text>
+<rect x="510" y="44" width="230" height="192" rx="10" class="caja"/>
+<text x="524" y="66" class="t t-s t-b" text-anchor="start">pivotes en 1 y 4</text>
+<rect x="567" y="82" width="26" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="580" y="100" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="610" y="101" class="t t-b t-mono k-red" text-anchor="middle">∗</text>
+<text x="640" y="101" class="t t-b t-mono k-red" text-anchor="middle">∗</text>
+<text x="670" y="100" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="580" y="130" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="610" y="130" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="640" y="130" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="657" y="112" width="26" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="670" y="130" class="t t-b t-mono" text-anchor="middle">1</text>
+<path d="M561 80 L557 80 L557 140 L561 140" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<path d="M689 80 L693 80 L693 140 L689 140" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<rect x="606" y="156" width="18" height="18" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="624" y="156" width="18" height="18" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="606" y="156" width="36" height="36" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<text x="625" y="214" class="t t-s t-mono" text-anchor="middle">λ = (2,0)</text>
+<text x="625" y="230" class="t t-s t-mono k-red" text-anchor="middle">q² subespacios</text>
+<rect x="20" y="249" width="230" height="192" rx="10" class="caja"/>
+<text x="34" y="271" class="t t-s t-b" text-anchor="start">pivotes en 2 y 3</text>
+<text x="90" y="305" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="107" y="287" width="26" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="120" y="305" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="150" y="305" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="180" y="306" class="t t-b t-mono k-red" text-anchor="middle">∗</text>
+<text x="90" y="335" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="120" y="335" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="137" y="317" width="26" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="150" y="335" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="180" y="336" class="t t-b t-mono k-red" text-anchor="middle">∗</text>
+<path d="M71 285 L67 285 L67 345 L71 345" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<path d="M199 285 L203 285 L203 345 L199 345" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<rect x="116" y="361" width="18" height="18" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="116" y="379" width="18" height="18" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="116" y="361" width="36" height="36" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<text x="135" y="419" class="t t-s t-mono" text-anchor="middle">λ = (1,1)</text>
+<text x="135" y="435" class="t t-s t-mono k-red" text-anchor="middle">q² subespacios</text>
+<rect x="265" y="249" width="230" height="192" rx="10" class="caja"/>
+<text x="279" y="271" class="t t-s t-b" text-anchor="start">pivotes en 2 y 4</text>
+<text x="335" y="305" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="352" y="287" width="26" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="365" y="305" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="395" y="306" class="t t-b t-mono k-red" text-anchor="middle">∗</text>
+<text x="425" y="305" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="335" y="335" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="365" y="335" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="395" y="335" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="412" y="317" width="26" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="425" y="335" class="t t-b t-mono" text-anchor="middle">1</text>
+<path d="M316 285 L312 285 L312 345 L316 345" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<path d="M444 285 L448 285 L448 345 L444 345" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<rect x="361" y="361" width="18" height="18" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="361" y="361" width="36" height="36" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<text x="380" y="419" class="t t-s t-mono" text-anchor="middle">λ = (1,0)</text>
+<text x="380" y="435" class="t t-s t-mono k-red" text-anchor="middle">q subespacios</text>
+<rect x="510" y="249" width="230" height="192" rx="10" class="caja"/>
+<text x="524" y="271" class="t t-s t-b" text-anchor="start">pivotes en 3 y 4</text>
+<text x="580" y="305" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="610" y="305" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="627" y="287" width="26" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="640" y="305" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="670" y="305" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="580" y="335" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="610" y="335" class="t t-mono t-m" text-anchor="middle">0</text>
+<text x="640" y="335" class="t t-mono t-m" text-anchor="middle">0</text>
+<rect x="657" y="317" width="26" height="26" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="670" y="335" class="t t-b t-mono" text-anchor="middle">1</text>
+<path d="M561 285 L557 285 L557 345 L561 345" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<path d="M689 285 L693 285 L693 345 L689 345" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<rect x="606" y="361" width="36" height="36" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3;"/>
+<text x="625" y="419" class="t t-s t-mono" text-anchor="middle">λ = (0,0)</text>
+<text x="625" y="435" class="t t-s t-mono k-red" text-anchor="middle">1 subespacio</text>
+<text x="380" y="462" class="t t-s t-b" text-anchor="middle">total: q⁴ + q³ + 2q² + q + 1;  con q = 2:  16 + 8 + 4 + 4 + 2 + 1 = 35</text>
+</svg></div><figcaption><b>De la forma escalonada a la caja.</b> Las seis formas escalonadas reducidas de <span class="math">2\times4</span>, una por cada par de columnas pivote. Los pivotes valen <span class="math">1</span>; las estrellas, cualquier elemento de <span class="math">\mathbb F_q</span>. Debajo de cada matriz, las estrellas reacomodadas como diagrama de Young dentro de la caja <span class="math">2\times2</span> y el número de subespacios con esos pivotes.</figcaption></figure><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Subespacios de F₂ⁿ: elige n y k y mira contar los subespacios en forma escalonada, cada uno con su diagrama de Young</h3></div><p class="hint">Elige <span class="math">n</span> y <span class="math">k</span>. Cada tarjeta es una elección de columnas pivote con su forma escalonada, sus estrellas y su diagrama de Young; el total suma <span class="math">\binom nk_2</span>. Toca una tarjeta para listar todos los subespacios con esos pivotes, cada uno como matriz de ceros y unos.</p><style>
+[id="05-lab-2"] .qa2-cartas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+[id="05-lab-2"] .qa2-cartas button{display:grid;gap:4px;justify-items:center;padding:8px 6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;font:500 .8rem var(--f-display)}
+[id="05-lab-2"] .qa2-cartas button[aria-pressed="true"]{border-color:var(--warm);background:var(--warm-soft)}
+[id="05-lab-2"] .qa2-m{font:600 .82rem var(--f-mono);line-height:1.35;white-space:pre;text-align:left}
+[id="05-lab-2"] .qa2-m .p{color:var(--accent);font-weight:700}
+[id="05-lab-2"] .qa2-m .s{color:var(--warm);font-weight:700}
+[id="05-lab-2"] .qa2-m .z{color:var(--muted)}
+[id="05-lab-2"] .qa2-lista{display:flex;flex-wrap:wrap;gap:6px;max-height:240px;overflow:auto;padding:4px}
+[id="05-lab-2"] .qa2-lista div{border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--paper)}
+[id="05-lab-2"] .qa2-t{font:700 .82rem var(--f-display);color:var(--muted);margin:8px 0 3px}
+</style>
+<div class="opciones">
+  <label>Dimensión del espacio n
+    <select id="qa2-n"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label>
+  <label>Dimensión del subespacio k
+    <select id="qa2-k"></select></label>
+</div>
+<div class="qa2-t">Una tarjeta por cada elección de columnas pivote (toca una para ver sus subespacios)</div>
+<div class="qa2-cartas" id="qa2-cartas" role="group" aria-label="Formas escalonadas por columnas pivote"></div>
+<div class="qa2-t" id="qa2-tl"></div>
+<div class="qa2-lista" id="qa2-lista" aria-label="Subespacios con los pivotes elegidos"></div>
+<div class="readout texto" id="qa2-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Subespacios de F₂ⁿ por fuerza bruta</h3></div><p>Vas a generar todos los subespacios de <span class="math">\mathbb F_2^n</span> a partir de listas de vectores y compararlos con <span class="math">\binom nk_2</span>. Usa la carpeta y el entorno de la práctica anterior.</p><ol class="steps"><li><span>Guarda este programa como <code>subespacios.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Subespacios de F_2^n: fuerza bruta contra el q-binomio en q = 2."""</span>
+<span class="ln">from itertools import combinations, product</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def generado(vectores, n):</span>
+<span class="ln">    """El subespacio generado: todas las combinaciones con coeficientes 0 o 1."""</span>
+<span class="ln">    return frozenset(</span>
+<span class="ln">        tuple(sum(c * v[i] for c, v in zip(coef, vectores)) % 2 for i in range(n))</span>
+<span class="ln">        for coef in product((0, 1), repeat=len(vectores)))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def subespacios(n, k):</span>
+<span class="ln">    todos = list(product((0, 1), repeat=n))</span>
+<span class="ln">    vistos = set()</span>
+<span class="ln">    for lista in combinations(todos, k):</span>
+<span class="ln">        w = generado(lista, n)</span>
+<span class="ln">        if len(w) == 2**k:          # la lista era independiente</span>
+<span class="ln">            vistos.add(w)</span>
+<span class="ln">    return len(vistos)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def qbinomio_en(n, k, q):</span>
+<span class="ln">    num = den = 1</span>
+<span class="ln">    for i in range(k):</span>
+<span class="ln">        num *= q**n - q**i</span>
+<span class="ln">        den *= q**k - q**i</span>
+<span class="ln">    return num // den</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for n in range(1, 6):</span>
+<span class="ln">    print(n, [subespacios(n, k) for k in range(n + 1)],</span>
+<span class="ln">          [qbinomio_en(n, k, 2) for k in range(n + 1)])</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 32 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python subespacios.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 subespacios.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">1 [1, 1] [1, 1]</span>
+<span class="ln">2 [1, 3, 1] [1, 3, 1]</span>
+<span class="ln">3 [1, 7, 7, 1] [1, 7, 7, 1]</span>
+<span class="ln">4 [1, 15, 35, 15, 1] [1, 15, 35, 15, 1]</span>
+<span class="ln">5 [1, 31, 155, 155, 31, 1] [1, 31, 155, 155, 31, 1]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> las dos listas coinciden fila por fila y forman un triángulo simétrico, como el de Pascal pero con números más grandes (<span class="math">35</span> en lugar de <span class="math">6</span>, <span class="math">155</span> en lugar de <span class="math">10</span>). La simetría <span class="math">\binom nk_2=\binom n{n-k}_2</span> tiene aquí una lectura geométrica: cada subespacio de dimensión <span class="math">k</span> tiene un ortogonal de dimensión <span class="math">n-k</span>. Para <span class="math">n=5</span> la fuerza bruta ya tarda medio minuto o más, porque recorre todas las listas de <span class="math">k</span> vectores entre los <span class="math">32</span>; la fórmula es instantánea.</p></div></section>
+<section><h2>Inversiones de permutaciones y el índice mayor de MacMahon: la misma distribución</h2><div class="prose"><p>La palabra de ceros y unos del camino tiene otra lectura. En una palabra, una <b>inversión</b> es un par de posiciones en que la letra mayor va antes que la menor. Si se escribe <span class="math">1</span> por cada paso al este y <span class="math">0</span> por cada paso al norte, el camino este, norte, este, norte es la palabra <span class="math">\mathsf{1010}</span>. Tiene tres pares «<span class="math">1</span> antes de <span class="math">0</span>», y la partición encima del camino, <span class="math">(2,1)</span>, tiene tres cajas: cada caja del diagrama corresponde a un paso este que va antes de un paso norte. Contar cajas es contar inversiones, y eso lleva a las permutaciones.</p></div><div class="enunciado enunciado-definicion" id="c05-inv-maj"><p class="enunciado-t"><b>Definición 5.9</b> <span class="nombre">(inversiones, descensos e índice mayor)</span></p><p>Sea <span class="math">w=w_1w_2\cdots w_n</span> una permutación de <span class="math">\{1,\dots,n\}</span> en notación de una línea (o una palabra con letras repetidas). Una <b>inversión</b> (<i>inversion</i>) es un par <span class="math">i&lt;j</span> con <span class="math">w_i&gt;w_j</span>; <span class="math">\operatorname{inv}(w)</span> es su número. Un <b>descenso</b> (<i>descent</i>) es una posición <span class="math">i</span> con <span class="math">w_i&gt;w_{i+1}</span>; <span class="math">\operatorname{Des}(w)</span> es el conjunto de descensos. El <b>índice mayor</b> (<i>major index</i>) es la suma de las posiciones de los descensos:</p><div class="math-display">\operatorname{maj}(w)=\sum_{i\in\operatorname{Des}(w)}i.</div></div><div class="prose"><p>Para <span class="math">w=3142</span>: las inversiones son los pares de valores <span class="math">(3,1)</span>, <span class="math">(3,2)</span> y <span class="math">(4,2)</span>, así que <span class="math">\operatorname{inv}(w)=3</span>. Los descensos están en las posiciones <span class="math">1</span> (<span class="math">3&gt;1</span>) y <span class="math">3</span> (<span class="math">4&gt;2</span>), y <span class="math">\operatorname{maj}(w)=1+3=4</span>. Las dos estadísticas no coinciden permutación por permutación: <span class="math">2134\cdots n</span> y <span class="math">12\cdots(n-2)\,n\,(n-1)</span> tienen una inversión cada una, pero índices mayores <span class="math">1</span> y <span class="math">n-1</span>. Lo sorprendente es que, sobre todo <span class="math">S_n</span>, tienen la misma distribución.</p></div><div class="enunciado enunciado-teorema" id="c05-inv"><p class="enunciado-t"><b>Teorema 5.10</b> <span class="nombre">(las inversiones cuentan el q-factorial)</span></p><div class="math-display" id="eq:c05-inv">\sum_{w\in S_n}q^{\operatorname{inv}(w)}=[n]_q!=[1]_q[2]_q\cdots[n]_q.\tag{5.4}</div></div><div class="prose"><p>La idea: se construye <span class="math">w</span> insertando <span class="math">n</span> en una permutación de <span class="math">\{1,\dots,n-1\}</span>. En las <span class="math">n</span> posiciones posibles, la <span class="math">n</span> crea <span class="math">0,1,\dots,n-1</span> inversiones nuevas, que suman el factor <span class="math">[n]_q</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-inv">Teorema 5.10</a></summary><p>Por inducción sobre <span class="math">n</span>; para <span class="math">n=1</span> ambos lados valen <span class="math">1</span>. Toda <span class="math">w\in S_n</span> se obtiene de una única <span class="math">u\in S_{n-1}</span> (borrar <span class="math">n</span>) insertando <span class="math">n</span> en uno de los <span class="math">n</span> huecos de <span class="math">u</span>. Si <span class="math">n</span> queda con <span class="math">j</span> letras a su derecha, forma inversión exactamente con esas <span class="math">j</span> letras, porque es la mayor, y no cambia los pares entre las demás. Así <span class="math">\operatorname{inv}(w)=\operatorname{inv}(u)+j</span> con <span class="math">j=0,\dots,n-1</span>, y</p><div class="math-display">\sum_{w\in S_n}q^{\operatorname{inv}(w)}=\sum_{u\in S_{n-1}}q^{\operatorname{inv}(u)}(1+q+\cdots+q^{n-1})=[n-1]_q!\,[n]_q.\ \blacksquare</div><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c05-maj"><p class="enunciado-t"><b>Teorema 5.11</b> <span class="nombre">(MacMahon)</span></p><div class="math-display" id="eq:c05-maj">\sum_{w\in S_n}q^{\operatorname{maj}(w)}=[n]_q!.\tag{5.5}</div><p>En consecuencia, <span class="math">\operatorname{inv}</span> y <span class="math">\operatorname{maj}</span> tienen la misma distribución en <span class="math">S_n</span>. Una estadística con esta distribución se llama <b>mahoniana</b> (<i>Mahonian</i>).</p></div><div class="prose"><p>La idea es la misma inserción, pero el efecto de la <span class="math">n</span> sobre <span class="math">\operatorname{maj}</span> depende del hueco de una manera menos obvia: hay que ordenar los huecos con una regla, y entonces los incrementos vuelven a ser <span class="math">0,1,\dots,n-1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-maj">Teorema 5.11</a></summary><p>Sea <span class="math">u=u_1\cdots u_{n-1}\in S_{n-1}</span> con <span class="math">d</span> descensos y llamemos hueco <span class="math">j</span> (<span class="math">0\le j\le n-1</span>) al lugar después de <span class="math">u_j</span> (el <span class="math">0</span> es el principio y el <span class="math">n-1</span> el final). Sea <span class="math">w</span> el resultado de poner <span class="math">n</span> en el hueco <span class="math">j</span>.</p><p>Si <span class="math">j=n-1</span>, la <span class="math">n</span> va al final, no crea descensos y <span class="math">\operatorname{maj}(w)=\operatorname{maj}(u)</span>: incremento <span class="math">0</span>.</p><p>Si <span class="math">j&lt;n-1</span>, la <span class="math">n</span> ocupa la posición <span class="math">j+1</span> y <span class="math">n&gt;u_{j+1}</span>, así que <span class="math">j+1</span> es un descenso de <span class="math">w</span>. Los descensos de <span class="math">u</span> en posiciones <span class="math">&gt;j</span> se corren un lugar y suman <span class="math">1</span> cada uno. Un descenso de <span class="math">u</span> en la posición <span class="math">j</span> desaparece, porque <span class="math">u_j&lt;n</span>. Con <span class="math">r_j</span> el número de descensos de <span class="math">u</span> en posiciones <span class="math">&gt;j</span>, el incremento es</p><div class="math-display">\operatorname{maj}(w)-\operatorname{maj}(u)=\begin{cases}1+r_j,&amp;\text{si }j\in\operatorname{Des}(u),\\ j+1+r_j,&amp;\text{si }j\notin\operatorname{Des}(u).\end{cases}</div><p>Recorriendo los <span class="math">d</span> huecos que son descensos de derecha a izquierda, <span class="math">r_j</span> vale <span class="math">0,1,\dots,d-1</span> y los incrementos son <span class="math">1,2,\dots,d</span>. Los otros huecos con <span class="math">j&lt;n-1</span> son <span class="math">n-1-d</span>. El primero de ellos (de izquierda a derecha) es <span class="math">j=0</span>, con incremento <span class="math">1+d</span>. Entre dos consecutivos <span class="math">j&lt;j'</span> de ellos, los huecos intermedios <span class="math">j+1,\dots,j'-1</span> son descensos, de modo que <span class="math">r_j=r_{j'}+(j'-j-1)</span> y el incremento sube exactamente en <span class="math">(j'+1+r_{j'})-(j+1+r_j)=1</span>. Esos huecos dan entonces <span class="math">d+1,d+2,\dots,n-1</span>. En total, los <span class="math">n</span> huecos dan los incrementos <span class="math">0,1,\dots,n-1</span>, cada uno una vez, y se concluye como en <a class="ref" href="#c05-inv">Teorema 5.10</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="05-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:620px" role="img" aria-label="La permutación 3 1 4 2 de dos maneras. A la izquierda, un diagrama de hilos: arriba las posiciones uno a cuatro, abajo los valores uno a cuatro, y un hilo une cada posición con su valor. Los hilos se cruzan en tres puntos, marcados, que son las tres inversiones: tres con uno, tres con dos y cuatro con dos. A la derecha, la permutación como perfil de alturas tres, uno, cuatro, dos: hay bajadas en las posiciones uno y tres, que son los descensos, y el índice mayor es uno más tres igual a cuatro.">
+<defs><marker id="m05-d6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">INVERSIONES COMO CRUCES, DESCENSOS COMO BAJADAS:  w = 3 1 4 2</text>
+<rect x="20" y="44" width="350" height="270" rx="10" class="caja"/>
+<rect x="390" y="44" width="350" height="270" rx="10" class="caja"/>
+<text x="195" y="68" class="t t-s t-m" text-anchor="middle">posición i</text>
+<text x="195" y="296" class="t t-s t-m" text-anchor="middle">valor w(i)</text>
+<circle cx="80" cy="92" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="80" y="96" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="80" cy="250" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="80" y="254" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="150" cy="92" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="150" y="96" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="150" cy="250" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="150" y="254" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="220" cy="92" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="220" y="96" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="220" cy="250" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="220" y="254" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="290" cy="92" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="290" y="96" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<circle cx="290" cy="250" r="12" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="290" y="254" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<path d="M80 104 L220 238" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<path d="M150 104 L80 238" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<path d="M220 104 L290 238" style="stroke:var(--good);stroke-width:2.2;fill:none;"/>
+<path d="M290 104 L150 238" style="stroke:var(--c-apl);stroke-width:2.2;fill:none;"/>
+<circle cx="126.667" cy="148.667" r="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2;"/>
+<circle cx="185" cy="204.5" r="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2;"/>
+<circle cx="243.333" cy="148.667" r="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2;"/>
+<text x="195" y="316" class="t t-s" text-anchor="start"></text>
+<text x="345" y="172" class="t t-s t-b k-red" text-anchor="end">3 cruces</text>
+<text x="345" y="190" class="t t-s t-b t-mono" text-anchor="end">inv = 3</text>
+<rect x="448" y="140" width="44" height="120" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="470" y="134" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<text x="470" y="278" class="t t-s t-mono t-m" text-anchor="middle">i = 1</text>
+<rect x="508" y="220" width="44" height="40" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="530" y="214" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<text x="530" y="278" class="t t-s t-mono t-m" text-anchor="middle">i = 2</text>
+<rect x="568" y="100" width="44" height="160" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="590" y="94" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<text x="590" y="278" class="t t-s t-mono t-m" text-anchor="middle">i = 3</text>
+<rect x="628" y="180" width="44" height="80" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="650" y="174" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<text x="650" y="278" class="t t-s t-mono t-m" text-anchor="middle">i = 4</text>
+<path d="M480 150 L520 218" style="stroke:var(--warm);stroke-width:2.2;fill:none;" marker-end="url(#m05-d6-warm)"/>
+<text x="502" y="160" class="t t-s k-red" text-anchor="start">descenso en 1</text>
+<path d="M600 110 L640 178" style="stroke:var(--warm);stroke-width:2.2;fill:none;" marker-end="url(#m05-d6-warm)"/>
+<text x="622" y="120" class="t t-s k-red" text-anchor="start">descenso en 3</text>
+<text x="565" y="300" class="t t-s t-b t-mono" text-anchor="middle">maj = 1 + 3 = 4</text>
+</svg></div><figcaption><b>Inversiones como cruces, descensos como bajadas.</b> A la izquierda, la permutación <span class="math">3142</span> dibujada con hilos que unen cada posición con su valor: cada cruce de dos hilos es una inversión (hay <span class="math">3</span>). A la derecha, la misma permutación como perfil de alturas: las bajadas en las posiciones <span class="math">1</span> y <span class="math">3</span> son los descensos y suman <span class="math">\operatorname{maj}=4</span>.</figcaption></figure><figure class="fig fig-flujo" id="05-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 440" style="min-width:620px" role="img" aria-label="Diagrama de flujo de la inserción del cuatro en la permutación u igual a 3 1 2, que tiene dos inversiones e índice mayor uno. Hay cuatro huecos, del cero al tres. Hueco cero: 4 3 1 2, cinco inversiones, tres nuevas; índice mayor tres, incremento dos. Hueco uno, que es un descenso de u: 3 4 1 2, cuatro inversiones, dos nuevas; índice mayor dos, incremento uno. Hueco dos: 3 1 4 2, tres inversiones, una nueva; índice mayor cuatro, incremento tres. Hueco tres, el final: 3 1 2 4, dos inversiones, ninguna nueva; índice mayor uno, incremento cero. Los incrementos de inversiones son tres, dos, uno, cero y los del índice mayor dos, uno, tres, cero: en los dos casos el conjunto cero, uno, dos, tres, que da el factor q-entero cuatro.">
+<defs><marker id="m05-d7-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">INSERTAR LA n = 4 EN u = 3 1 2  (inv = 2, maj = 1)</text>
+<rect x="310" y="46" width="44" height="40" rx="6" class="caja c-red"/>
+<text x="332" y="72" class="t t-b t-mono" text-anchor="middle">3</text>
+<rect x="380" y="46" width="44" height="40" rx="6" class="caja c-red"/>
+<text x="402" y="72" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="450" y="46" width="44" height="40" rx="6" class="caja c-red"/>
+<text x="472" y="72" class="t t-b t-mono" text-anchor="middle">2</text>
+<path d="M298 96 L298 86" style="stroke:var(--warm);stroke-width:2;fill:none;" marker-end="url(#m05-d7-warm)"/>
+<text x="298" y="112" class="t t-s t-b t-mono k-red" text-anchor="middle">h0</text>
+<path d="M368 96 L368 86" style="stroke:var(--warm);stroke-width:2;fill:none;" marker-end="url(#m05-d7-warm)"/>
+<text x="368" y="112" class="t t-s t-b t-mono k-red" text-anchor="middle">h1</text>
+<path d="M438 96 L438 86" style="stroke:var(--warm);stroke-width:2;fill:none;" marker-end="url(#m05-d7-warm)"/>
+<text x="438" y="112" class="t t-s t-b t-mono k-red" text-anchor="middle">h2</text>
+<path d="M508 96 L508 86" style="stroke:var(--warm);stroke-width:2;fill:none;" marker-end="url(#m05-d7-warm)"/>
+<text x="508" y="112" class="t t-s t-b t-mono k-red" text-anchor="middle">h3</text>
+<text x="405" y="134" class="t t-s t-m" text-anchor="middle">el hueco h1 está en un descenso de u (3 &gt; 1)</text>
+<text x="70" y="156" class="t t-s t-b" text-anchor="middle">hueco</text>
+<text x="200" y="156" class="t t-s t-b" text-anchor="middle">w</text>
+<text x="330" y="156" class="t t-s t-b" text-anchor="middle">inv(w)</text>
+<text x="430" y="156" class="t t-s t-b" text-anchor="middle">nuevas</text>
+<text x="540" y="156" class="t t-s t-b" text-anchor="middle">maj(w)</text>
+<text x="660" y="156" class="t t-s t-b" text-anchor="middle">incremento</text>
+<rect x="30" y="164" width="700" height="40" rx="8" class="caja"/>
+<text x="70" y="189" class="t t-b t-mono" text-anchor="middle">h0</text>
+<text x="200" y="189" class="t t-b t-mono" text-anchor="middle">4 3 1 2</text>
+<text x="330" y="189" class="t t-mono" text-anchor="middle">5</text>
+<text x="430" y="189" class="t t-b t-mono k-red" text-anchor="middle">+3</text>
+<text x="540" y="189" class="t t-mono" text-anchor="middle">3</text>
+<text x="660" y="189" class="t t-b t-mono k-red" text-anchor="middle">+2</text>
+<rect x="30" y="214" width="700" height="40" rx="8" class="caja"/>
+<text x="70" y="239" class="t t-b t-mono" text-anchor="middle">h1</text>
+<text x="200" y="239" class="t t-b t-mono" text-anchor="middle">3 4 1 2</text>
+<text x="330" y="239" class="t t-mono" text-anchor="middle">4</text>
+<text x="430" y="239" class="t t-b t-mono k-red" text-anchor="middle">+2</text>
+<text x="540" y="239" class="t t-mono" text-anchor="middle">2</text>
+<text x="660" y="239" class="t t-b t-mono k-red" text-anchor="middle">+1</text>
+<rect x="30" y="264" width="700" height="40" rx="8" class="caja"/>
+<text x="70" y="289" class="t t-b t-mono" text-anchor="middle">h2</text>
+<text x="200" y="289" class="t t-b t-mono" text-anchor="middle">3 1 4 2</text>
+<text x="330" y="289" class="t t-mono" text-anchor="middle">3</text>
+<text x="430" y="289" class="t t-b t-mono k-red" text-anchor="middle">+1</text>
+<text x="540" y="289" class="t t-mono" text-anchor="middle">4</text>
+<text x="660" y="289" class="t t-b t-mono k-red" text-anchor="middle">+3</text>
+<rect x="30" y="314" width="700" height="40" rx="8" class="caja"/>
+<text x="70" y="339" class="t t-b t-mono" text-anchor="middle">h3</text>
+<text x="200" y="339" class="t t-b t-mono" text-anchor="middle">3 1 2 4</text>
+<text x="330" y="339" class="t t-mono" text-anchor="middle">2</text>
+<text x="430" y="339" class="t t-b t-mono k-red" text-anchor="middle">+0</text>
+<text x="540" y="339" class="t t-mono" text-anchor="middle">1</text>
+<text x="660" y="339" class="t t-b t-mono k-red" text-anchor="middle">+0</text>
+<text x="380" y="398" class="t t-s t-b" text-anchor="middle">inv suma {3, 2, 1, 0};  maj suma {2, 1, 3, 0} (final 0, descenso 1, los demás 2 y 3)</text>
+<text x="380" y="422" class="t t-s t-mono" text-anchor="middle">los dos conjuntos son {0, 1, 2, 3}:  factor 1 + q + q² + q³, el q-entero de 4</text>
+</svg></div><figcaption><b>Insertar la n paso a paso.</b> La permutación <span class="math">u=312</span> y los cuatro huecos donde puede ir el <span class="math">4</span>. Para cada hueco, la permutación que resulta, las inversiones nuevas (<span class="math">3,2,1,0</span>, de izquierda a derecha) y el incremento del índice mayor con la regla de la demostración: el hueco final da <span class="math">0</span>, el descenso da <span class="math">1</span> y los demás huecos, de izquierda a derecha, <span class="math">2</span> y <span class="math">3</span>. Las dos columnas son <span class="math">\{0,1,2,3\}</span>.</figcaption></figure><div class="prose"><p>Las palabras con repeticiones también cumplen esto, y cierran el círculo con la sección anterior. Una palabra con <span class="math">k</span> unos y <span class="math">n-k</span> ceros es un camino en la caja, y sus inversiones son las cajas de la partición.</p></div><div class="enunciado enunciado-proposicion" id="c05-palabras"><p class="enunciado-t"><b>Proposición 5.12</b> <span class="nombre">(inversiones de palabras de ceros y unos)</span></p><div class="math-display">\sum_{w}q^{\operatorname{inv}(w)}=\binom nk_q,</div><p>donde <span class="math">w</span> recorre las palabras de longitud <span class="math">n</span> con <span class="math">k</span> ceros y <span class="math">n-k</span> unos, o bien las de <span class="math">k</span> unos y <span class="math">n-k</span> ceros. MacMahon probó que lo mismo vale con <span class="math">\operatorname{maj}</span> en lugar de <span class="math">\operatorname{inv}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-palabras">Proposición 5.12</a></summary><p>Sea <span class="math">w</span> con <span class="math">k</span> ceros y <span class="math">n-k</span> unos, leída como camino: un <span class="math">1</span> es un paso al este y un <span class="math">0</span>, un paso al norte. Sea <span class="math">\lambda</span> la región de la caja <span class="math">k\times(n-k)</span> entre el camino y el borde superior izquierdo. Cada fila de la caja es la franja de un paso norte, y cada columna, la de un paso este. La caja en la columna de un <span class="math">1</span> y la fila de un <span class="math">0</span> está en <span class="math">\lambda</span> si y solo si ese paso este va antes que ese paso norte, es decir, si ese <span class="math">1</span> va antes que ese <span class="math">0</span> en <span class="math">w</span>. Así las cajas de <span class="math">\lambda</span> y las inversiones de <span class="math">w</span> se corresponden una a una, el camino determina <span class="math">\lambda</span> y toda <span class="math">\lambda</span> de la caja viene de un único camino. Por <a class="ref" href="#c05-particiones-caja">Teorema 5.5</a> la suma es <span class="math">\binom nk_q</span>. Para las palabras con <span class="math">k</span> unos la suma es <span class="math">\binom n{n-k}_q</span>, que es igual a <span class="math">\binom nk_q</span> porque la definición es simétrica en <span class="math">k</span> y <span class="math">n-k</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="05-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Inversiones e índice mayor: genera las permutaciones de n y compara los histogramas de las dos estadísticas</h3></div><p class="hint">Elige <span class="math">n</span> hasta <span class="math">7</span>. Las barras son, para cada <span class="math">m</span>, cuántas permutaciones tienen <span class="math">m</span> inversiones y cuántas tienen índice mayor <span class="math">m</span>; coinciden con los coeficientes de <span class="math">[n]_q!</span>. Abajo, una permutación de ejemplo con sus inversiones y sus descensos marcados: cámbiala y mira cómo cambian las dos estadísticas por separado.</p><style>
+[id="05-lab-3"] .qa3-perm{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin:6px 0}
+[id="05-lab-3"] .qa3-perm span{display:grid;place-items:center;min-width:2.1em;height:2.1em;border:1.5px solid var(--line);border-radius:6px;font:700 .95rem var(--f-mono);background:var(--card)}
+[id="05-lab-3"] .qa3-perm span.d{border-color:var(--warm);background:var(--warm-soft)}
+[id="05-lab-3"] .qa3-t{font:700 .82rem var(--f-display);color:var(--muted);margin:8px 0 3px}
+</style>
+<div class="opciones">
+  <label>Tamaño n
+    <select id="qa3-n"><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option></select></label>
+</div>
+<div class="legend"><span><i style="background:var(--accent)"></i>inversiones</span><span><i style="background:var(--warm)"></i>índice mayor</span></div>
+<canvas id="qa3-cv" role="img" aria-label="Dos histogramas superpuestos: cuántas permutaciones de n tienen m inversiones y cuántas tienen índice mayor m, para cada m."></canvas>
+<div class="qa3-t">Una permutación de ejemplo (en naranja, las posiciones que son descensos)</div>
+<div class="btns" role="group" aria-label="Cambiar la permutación">
+  <button type="button" id="qa3-az">Otra al azar</button>
+  <button type="button" id="qa3-sw">Intercambiar dos vecinas</button>
+  <button type="button" id="qa3-id">Identidad</button>
+  <button type="button" id="qa3-rev">Al revés</button>
+</div>
+<div class="qa3-perm" id="qa3-perm" aria-hidden="true"></div>
+<div class="readout texto" id="qa3-out" aria-live="polite"></div></div></section>
+<section><h2>El q-binomio de Cauchy y la q-serie de Vandermonde</h2><div class="prose"><p>El teorema del binomio dice que <span class="math">(1+x)^n=\sum_k\binom nkx^k</span>. Su q-análogo multiplica factores distintos, cada uno con su propia potencia de <span class="math">q</span>.</p></div><div class="enunciado enunciado-teorema" id="c05-cauchy"><p class="enunciado-t"><b>Teorema 5.13</b> <span class="nombre">(q-binomio de Cauchy)</span></p><p>Para <span class="math">n\ge0</span>,</p><div class="math-display" id="eq:c05-cauchy">\prod_{i=0}^{n-1}(1+q^ix)=\sum_{k=0}^nq^{\binom k2}\binom nk_q\,x^k.\tag{5.6}</div></div><div class="prose"><p>La idea: desarrollar el producto es elegir un subconjunto de factores. Si se eligen los índices <span class="math">0\le s_1&lt;\cdots&lt;s_k\le n-1</span>, el peso es <span class="math">q^{s_1+\cdots+s_k}</span>, y restar la escalera <span class="math">0,1,\dots,k-1</span> deja una partición en la caja.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-cauchy">Teorema 5.13</a></summary><p>Al desarrollar el producto, el coeficiente de <span class="math">x^k</span> es <span class="math">\sum q^{s_1+\cdots+s_k}</span> sobre los conjuntos <span class="math">\{s_1&lt;\cdots&lt;s_k\}\subseteq\{0,\dots,n-1\}</span>. Sea <span class="math">\mu_i=s_i-(i-1)</span>. Entonces <span class="math">0\le\mu_1\le\mu_2\le\cdots\le\mu_k\le n-k</span>, y leídos al revés, <span class="math">(\mu_k,\dots,\mu_1)</span> es una partición en la caja <span class="math">k\times(n-k)</span>. La correspondencia es biyectiva (se recupera <span class="math">s_i=\mu_i+i-1</span>) y <span class="math">s_1+\cdots+s_k=|\mu|+(0+1+\cdots+(k-1))=|\mu|+\binom k2</span>. Por <a class="ref" href="#c05-particiones-caja">Teorema 5.5</a> el coeficiente es <span class="math">q^{\binom k2}\binom nk_q</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En <span class="math">q=1</span> es el binomio de siempre. Con <span class="math">n\to\infty</span> y la convergencia formal en <span class="math">K[[q]][[x]]</span>, sale la versión infinita, que en el <a href="04-particiones.html">capítulo 4</a> cuenta particiones en partes distintas:</p><div class="math-display">\prod_{i\ge0}(1+q^ix)=\sum_{k\ge0}\frac{q^{\binom k2}x^k}{(1-q)(1-q^2)\cdots(1-q^k)}.</div><p>Su compañera, con el mismo argumento aplicado a multiconjuntos (sin la escalera), es</p><div class="math-display">\prod_{i\ge0}\frac1{1-q^ix}=\sum_{k\ge0}\frac{x^k}{(1-q)(1-q^2)\cdots(1-q^k)}.</div><p>El coeficiente de <span class="math">x^k</span> a la derecha cuenta las particiones con a lo sumo <span class="math">k</span> partes, y a la izquierda, las elecciones con repetición de <span class="math">k</span> índices <span class="math">i\ge0</span>.</p><p>La identidad de Vandermonde, <span class="math">\binom{m+n}k=\sum_j\binom mj\binom n{k-j}</span>, dice que elegir <span class="math">k</span> objetos entre <span class="math">m+n</span> es elegir <span class="math">j</span> entre los primeros <span class="math">m</span> y el resto entre los otros <span class="math">n</span>. Con <span class="math">q</span> hay que pagar las inversiones que cruzan de un bloque al otro.</p></div><div class="enunciado enunciado-teorema" id="c05-vandermonde"><p class="enunciado-t"><b>Teorema 5.14</b> <span class="nombre">(q-Vandermonde)</span></p><p>Para <span class="math">m,n,k\ge0</span>,</p><div class="math-display" id="eq:c05-vandermonde">\binom{m+n}k_q=\sum_{j}q^{\,j(n-k+j)}\binom mj_q\binom n{k-j}_q.\tag{5.7}</div></div><div class="prose"><p>La idea: se parte cada palabra de ceros y unos en sus primeras <span class="math">m</span> letras y sus últimas <span class="math">n</span>. Las inversiones son las de cada parte más las que cruzan, y estas solo dependen de cuántos unos quedaron a la izquierda.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-vandermonde">Teorema 5.14</a></summary><p>Por <a class="ref" href="#c05-palabras">Proposición 5.12</a>, el lado izquierdo es <span class="math">\sum q^{\operatorname{inv}(w)}</span> sobre las palabras <span class="math">w</span> de longitud <span class="math">m+n</span> con <span class="math">k</span> unos. Se escribe <span class="math">w=uv</span> con <span class="math">u</span> de longitud <span class="math">m</span> y <span class="math">v</span> de longitud <span class="math">n</span>. Si <span class="math">u</span> tiene <span class="math">j</span> unos, <span class="math">v</span> tiene <span class="math">k-j</span> unos y <span class="math">n-k+j</span> ceros. Una inversión de <span class="math">w</span> está dentro de <span class="math">u</span>, dentro de <span class="math">v</span>, o es un <span class="math">1</span> de <span class="math">u</span> antes de un <span class="math">0</span> de <span class="math">v</span>; de estas últimas hay <span class="math">j(n-k+j)</span>, sin importar el orden interno. Entonces</p><div class="math-display">\sum_wq^{\operatorname{inv}(w)}=\sum_jq^{\,j(n-k+j)}\Bigl(\sum_uq^{\operatorname{inv}(u)}\Bigr)\Bigl(\sum_vq^{\operatorname{inv}(v)}\Bigr),</div><p>y por <a class="ref" href="#c05-palabras">Proposición 5.12</a> las dos sumas internas son <span class="math">\binom mj_q</span> y <span class="math">\binom n{k-j}_q</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="05-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 340" style="min-width:620px" role="img" aria-label="La palabra 1 0 1 0 0 1, de longitud seis con tres unos, partida en un bloque izquierdo de tres letras, 1 0 1, con dos unos, y un bloque derecho de tres letras, 0 0 1. Dentro del bloque izquierdo hay una inversión; dentro del derecho, ninguna. Cuatro arcos cruzan el corte, uno por cada uno del bloque izquierdo con cada cero del derecho: j por n menos k más j es dos por dos igual a cuatro. En total la palabra tiene cinco inversiones.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">q-VANDERMONDE CON UN CORTE:  m = 3, n = 3, k = 3, j = 2</text>
+<rect x="88" y="178" width="44" height="40" rx="6" class="caja c-red"/>
+<text x="110" y="204" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="183" y="178" width="44" height="40" rx="6" class="caja"/>
+<text x="205" y="204" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="278" y="178" width="44" height="40" rx="6" class="caja c-red"/>
+<text x="300" y="204" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="373" y="178" width="44" height="40" rx="6" class="caja"/>
+<text x="395" y="204" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="468" y="178" width="44" height="40" rx="6" class="caja"/>
+<text x="490" y="204" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="563" y="178" width="44" height="40" rx="6" class="caja c-red"/>
+<text x="585" y="204" class="t t-b t-mono" text-anchor="middle">1</text>
+<path d="M347.5 64 L347.5 250" style="stroke:var(--ink);stroke-width:1.6;fill:none;stroke-dasharray:6 5;"/>
+<text x="353.5" y="246" class="t t-s t-m" text-anchor="start">corte</text>
+<path d="M110 220 C110 260 205 260 205 220" style="stroke:var(--muted);stroke-width:1.6;fill:none;stroke-dasharray:4 3;"/>
+<path d="M104 176 C104 54 401 54 401 176" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<path d="M110 176 C110 20 496 20 496 176" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<path d="M294 176 C294 122 389 122 389 176" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<path d="M300 176 C300 88 484 88 484 176" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<text x="165" y="272" class="t t-s t-mono" text-anchor="middle">u = 101: inv = 1, suma</text>
+<path d="M261 252 Q254 267 261 282" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="268.5" y="264" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<text x="268.5" y="279" class="t t-s t-mono t-b" text-anchor="middle">2</text>
+<path d="M276 252 Q283 267 276 282" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="285" y="283" class="t t-xs t-mono" text-anchor="middle">q</text>
+<text x="450" y="272" class="t t-s t-mono" text-anchor="middle">v = 001: inv = 0, suma</text>
+<path d="M546 252 Q539 267 546 282" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="553.5" y="264" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<text x="553.5" y="279" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<path d="M561 252 Q568 267 561 282" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="570" y="283" class="t t-xs t-mono" text-anchor="middle">q</text>
+<text x="347.5" y="52" class="t t-s t-b k-red" text-anchor="middle">4 arcos cruzan: j · (n − k + j) = 2 · 2</text>
+<text x="380" y="326" class="t t-s t-b" text-anchor="middle">inv(w) = 1 + 0 + 4 = 5;  con j = 2 fijo, las u y v suman q⁴ por los dos q-binomios</text>
+</svg></div><figcaption><b>q-Vandermonde con un corte.</b> Una palabra de <span class="math">m+n</span> letras se parte en un bloque izquierdo de <span class="math">m</span> letras con <span class="math">j</span> unos y uno derecho de <span class="math">n</span> letras. Las inversiones de cada bloque dan <span class="math">\binom mj_q</span> y <span class="math">\binom n{k-j}_q</span>; los arcos que cruzan el corte (cada <span class="math">1</span> de la izquierda con cada <span class="math">0</span> de la derecha) son <span class="math">j(n-k+j)</span>, el exponente de <span class="math">q</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c05-ej-vandermonde"><p class="enunciado-t"><b>Ejemplo 5.15</b> <span class="nombre">(una comprobación)</span></p><p>Con <span class="math">m=n=2</span> y <span class="math">k=2</span>: los términos son <span class="math">j=0</span>: <span class="math">q^0\binom20_q\binom22_q=1</span>; <span class="math">j=1</span>: <span class="math">q^{1}\binom21_q\binom21_q=q(1+q)^2</span>; <span class="math">j=2</span>: <span class="math">q^{4}\binom22_q\binom20_q=q^4</span>. La suma es <span class="math">1+q+2q^2+q^3+q^4=\binom42_q</span>.</p></div></section>
+<section><h2>Las identidades de Rogers-Ramanujan: enunciado y una interpretación con particiones</h2><div class="prose"><p>Las identidades de este capítulo tienen demostraciones de una página. Las dos siguientes, no. Las encontró Leonard Rogers en 1894; Srinivasa Ramanujan las redescubrió hacia 1913 sin demostración, y en 1917 Issai Schur las probó de forma independiente. Usan la notación <span class="math">(q;q)_n=(1-q)(1-q^2)\cdots(1-q^n)</span>, con <span class="math">(q;q)_0=1</span>.</p></div><div class="enunciado enunciado-teorema" id="c05-rr"><p class="enunciado-t"><b>Teorema 5.16</b> <span class="nombre">(Rogers-Ramanujan)</span></p><p>En <span class="math">\mathbb Z[[q]]</span>,</p><div class="math-display">\sum_{n\ge0}\frac{q^{n^2}}{(q;q)_n}=\prod_{i\ge0}\frac1{(1-q^{5i+1})(1-q^{5i+4})},</div><div class="math-display">\sum_{n\ge0}\frac{q^{n^2+n}}{(q;q)_n}=\prod_{i\ge0}\frac1{(1-q^{5i+2})(1-q^{5i+3})}.</div></div><div class="prose"><p>El lado derecho de la primera es fácil de leer: por el producto de Euler del <a href="04-particiones.html">capítulo 4</a>, cuenta las particiones en partes congruentes con <span class="math">1</span> o <span class="math">4</span> módulo <span class="math">5</span>. El lado izquierdo tiene una lectura combinatoria que sí se demuestra en pocas líneas.</p></div><div class="enunciado enunciado-proposicion" id="c05-rr-izquierda"><p class="enunciado-t"><b>Proposición 5.17</b> <span class="nombre">(el lado de las diferencias)</span></p><p>El coeficiente de <span class="math">q^N</span> en <span class="math">\sum_n q^{n^2}/(q;q)_n</span> es el número de particiones de <span class="math">N</span> cuyas partes difieren entre sí en al menos <span class="math">2</span>. En la segunda identidad, el coeficiente de <span class="math">q^N</span> cuenta las de esas particiones que además no tienen partes iguales a <span class="math">1</span>.</p></div><div class="prose"><p>La idea: una partición con <span class="math">n</span> partes que difieren en al menos <span class="math">2</span> es la escalera <span class="math">(2n-1,\dots,3,1)</span>, de tamaño <span class="math">n^2</span>, más una partición con a lo sumo <span class="math">n</span> partes.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-rr-izquierda">Proposición 5.17</a></summary><p>Sea <span class="math">\lambda=(\lambda_1&gt;\cdots&gt;\lambda_n)</span> con <span class="math">\lambda_i-\lambda_{i+1}\ge2</span> y <span class="math">\lambda_n\ge1</span>. Se define <span class="math">\mu_i=\lambda_i-(2(n-i)+1)</span>. Entonces <span class="math">\mu_n=\lambda_n-1\ge0</span> y <span class="math">\mu_i-\mu_{i+1}=\lambda_i-\lambda_{i+1}-2\ge0</span>: <span class="math">\mu</span> es una partición con a lo sumo <span class="math">n</span> partes, y <span class="math">|\lambda|=|\mu|+(1+3+\cdots+(2n-1))=|\mu|+n^2</span>. Recíprocamente, toda <span class="math">\mu</span> con a lo sumo <span class="math">n</span> partes da una <span class="math">\lambda</span> válida. Como <span class="math">1/(q;q)_n</span> cuenta las particiones con a lo sumo <span class="math">n</span> partes (la versión infinita del q-binomio), el término <span class="math">q^{n^2}/(q;q)_n</span> cuenta las <span class="math">\lambda</span> de <span class="math">n</span> partes, y se suma sobre <span class="math">n</span>. Para la segunda, se usa la escalera <span class="math">(2n,\dots,4,2)</span>, de tamaño <span class="math">n^2+n</span>, y la última parte queda <span class="math">\ge2</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Así, la primera identidad dice: <b>hay tantas particiones de <span class="math">N</span> con partes que difieren en al menos <span class="math">2</span> como particiones de <span class="math">N</span> en partes <span class="math">\equiv\pm1\pmod5</span></b>. Es un teorema del tipo de Euler (partes impares contra partes distintas), pero no se conoce una biyección tan simple como la de Glaisher: la primera biyección, de Adriano Garsia y Stephen Milne (1981), es larga y usa un principio de involuciones.</p></div><figure class="fig fig-comparacion" id="05-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 470" style="min-width:620px" role="img" aria-label="Rogers-Ramanujan para N igual a nueve. A la izquierda, las cinco particiones de nueve con partes que difieren en al menos dos: nueve, ocho más uno, siete más dos, seis más tres y cinco más tres más uno, como diagramas de Young. A la derecha, las cinco particiones de nueve en partes congruentes con uno o cuatro módulo cinco: nueve, seis más uno más uno más uno, cuatro más cuatro más uno, cuatro más cinco unos y nueve unos. Abajo, la descomposición en escalera: cinco más tres más uno es exactamente la escalera cinco, tres, uno; ocho más uno es la escalera tres, uno más la partición cinco, en otro color.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">ROGERS-RAMANUJAN PARA N = 9: 5 = 5</text>
+<rect x="20" y="44" width="350" height="270" rx="10" class="caja"/>
+<rect x="390" y="44" width="350" height="270" rx="10" class="caja"/>
+<text x="195" y="66" class="t t-s t-b" text-anchor="middle">partes que difieren en ≥ 2</text>
+<text x="565" y="66" class="t t-s t-b" text-anchor="middle">partes ≡ 1 o 4 (mód 5)</text>
+<rect x="50" y="84" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="63" y="84" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="76" y="84" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="89" y="84" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="102" y="84" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="115" y="84" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="128" y="84" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="141" y="84" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="154" y="84" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="190" y="95" class="t t-s t-mono" text-anchor="start">9</text>
+<rect x="50" y="111" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="63" y="111" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="76" y="111" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="89" y="111" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="102" y="111" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="115" y="111" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="128" y="111" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="141" y="111" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="50" y="124" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="190" y="122" class="t t-s t-mono" text-anchor="start">8 + 1</text>
+<rect x="50" y="151" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="63" y="151" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="76" y="151" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="89" y="151" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="102" y="151" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="115" y="151" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="128" y="151" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="50" y="164" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="63" y="164" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="190" y="162" class="t t-s t-mono" text-anchor="start">7 + 2</text>
+<rect x="50" y="191" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="63" y="191" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="76" y="191" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="89" y="191" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="102" y="191" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="115" y="191" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="50" y="204" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="63" y="204" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="76" y="204" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="190" y="202" class="t t-s t-mono" text-anchor="start">6 + 3</text>
+<rect x="50" y="231" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="63" y="231" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="76" y="231" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="89" y="231" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="102" y="231" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="50" y="244" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="63" y="244" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="76" y="244" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="50" y="257" width="13" height="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="190" y="242" class="t t-s t-mono" text-anchor="start">5 + 3 + 1</text>
+<rect x="406" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="417" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="428" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="439" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="450" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="461" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="472" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="483" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="494" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<text x="406" y="209" class="t t-s t-mono" text-anchor="start">9</text>
+<rect x="517" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="528" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="539" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="550" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="561" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="572" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="517" y="95" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="517" y="106" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="517" y="117" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<text x="517" y="209" class="t t-s t-mono" text-anchor="start">6+1³</text>
+<rect x="595" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="606" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="617" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="628" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="595" y="95" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="606" y="95" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="617" y="95" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="628" y="95" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="595" y="106" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<text x="595" y="209" class="t t-s t-mono" text-anchor="start">4+4+1</text>
+<rect x="651" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="662" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="673" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="684" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="651" y="95" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="651" y="106" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="651" y="117" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="651" y="128" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="651" y="139" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<text x="651" y="209" class="t t-s t-mono" text-anchor="start">4+1⁵</text>
+<rect x="707" y="84" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="707" y="95" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="707" y="106" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="707" y="117" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="707" y="128" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="707" y="139" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="707" y="150" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="707" y="161" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<rect x="707" y="172" width="11" height="11" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.2;"/>
+<text x="707" y="209" class="t t-s t-mono" text-anchor="start">1⁹</text>
+<text x="565" y="296" class="t t-s t-m" text-anchor="middle">producto de Euler con partes 1, 4, 6, 9, …</text>
+<text x="195" y="296" class="t t-s t-m" text-anchor="middle">suma de qⁿ² / (q;q)ₙ</text>
+<rect x="20" y="330" width="720" height="128" rx="10" class="caja"/>
+<text x="36" y="352" class="t t-s t-b" text-anchor="start">Escalera más partición:</text>
+<rect x="60" y="370" width="16" height="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="76" y="370" width="16" height="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="92" y="370" width="16" height="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="108" y="370" width="16" height="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="124" y="370" width="16" height="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="60" y="386" width="16" height="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="76" y="386" width="16" height="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="92" y="386" width="16" height="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="60" y="402" width="16" height="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="60" y="434" class="t t-s t-mono" text-anchor="start">5+3+1 = escalera (5,3,1) + ∅</text>
+<rect x="400" y="370" width="16" height="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="416" y="370" width="16" height="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="432" y="370" width="16" height="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<rect x="448" y="370" width="16" height="16" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="464" y="370" width="16" height="16" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="480" y="370" width="16" height="16" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="496" y="370" width="16" height="16" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="512" y="370" width="16" height="16" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.2;"/>
+<rect x="400" y="386" width="16" height="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="400" y="434" class="t t-s t-mono" text-anchor="start">8+1 = escalera (3,1) + (5)</text>
+<text x="400" y="452" class="t t-s t-m" text-anchor="start">la escalera de n partes tiene n² cajas</text>
+</svg></div><figcaption><b>Rogers-Ramanujan para N = 9.</b> A la izquierda, las cinco particiones de <span class="math">9</span> con partes que difieren en al menos <span class="math">2</span>: <span class="math">9</span>, <span class="math">8+1</span>, <span class="math">7+2</span>, <span class="math">6+3</span>, <span class="math">5+3+1</span>. A la derecha, las cinco en partes <span class="math">\equiv\pm1\pmod5</span>: <span class="math">9</span>, <span class="math">6+1+1+1</span>, <span class="math">4+4+1</span>, <span class="math">4+1+\dots+1</span> y <span class="math">1+\dots+1</span>. Abajo, <span class="math">5+3+1</span> como la escalera <span class="math">(5,3,1)</span> más la partición vacía, y <span class="math">8+1</span> como la escalera <span class="math">(3,1)</span> más <span class="math">(5)</span>.</figcaption></figure></section>
+<section><h2>Unimodalidad de los coeficientes gaussianos</h2><div class="prose"><p>Los coeficientes de <span class="math">\binom84_q</span> son <span class="math">1,1,2,3,5,5,7,7,8,7,7,5,5,3,2,1,1</span>: suben hasta el centro y bajan. Una sucesión <span class="math">a_0,\dots,a_d</span> es <b>unimodal</b> (<i>unimodal</i>) si existe un índice <span class="math">m</span> con <span class="math">a_0\le\cdots\le a_m\ge\cdots\ge a_d</span>. La simetría ya se demostró; la unimodalidad es mucho más difícil.</p></div><div class="enunciado enunciado-teorema" id="c05-unimodal"><p class="enunciado-t"><b>Teorema 5.18</b> <span class="nombre">(Sylvester)</span></p><p>Para todo <span class="math">0\le k\le n</span>, los coeficientes de <span class="math">\binom nk_q</span> forman una sucesión unimodal.</p></div><div class="prose"><p>James Joseph Sylvester lo demostró en 1878, con la teoría de invariantes, para resolver una conjetura de Arthur Cayley. Durante un siglo las demostraciones fueron algebraicas: la de Robert Proctor (1982) construye dos operadores lineales que suben y bajan entre las particiones de la caja y los convierte en una representación del álgebra de Lie <span class="math">\mathfrak{sl}_2</span>. La primera demostración combinatoria, de Kathleen O'Hara (1990), descompone el conjunto de particiones de la caja en «cadenas» simétricas sin usar álgebra lineal. Aquí queda como enunciado, con dos advertencias.</p><p>La primera: la unimodalidad no se hereda fácilmente. El producto de dos polinomios unimodales puede no serlo: <span class="math">(1+q+5q^2)^2=1+2q+11q^2+10q^3+25q^4</span> sube, baja y vuelve a subir. Lo que sí se conserva es la unimodalidad <b>simétrica</b>: el producto de dos polinomios palíndromos y unimodales con coeficientes no negativos es palíndromo y unimodal. La segunda: la recurrencia de Pascal no sirve. En <span class="math">\binom nk_q=\binom{n-1}{k-1}_q+q^k\binom{n-1}k_q</span>, los dos sumandos son unimodales pero centrados en lugares distintos, y su suma podría tener dientes.</p></div><figure class="fig fig-comparacion" id="05-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 440" style="min-width:620px" role="img" aria-label="Dos diagramas de barras. Arriba, los diecisiete coeficientes del coeficiente gaussiano ocho sobre cuatro: 1, 1, 2, 3, 5, 5, 7, 7, 8, 7, 7, 5, 5, 3, 2, 1, 1; suben hasta ocho en el centro y bajan en espejo, con escalones planos pero sin dientes, y una línea vertical marca el eje de simetría. Abajo, los coeficientes del cuadrado de uno más q más cinco q cuadrado: 1, 2, 11, 10, 25; el diez, entre el once y el veinticinco, es un diente marcado en otro color.">
+<defs><marker id="m05-d10-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UNIMODAL Y NO UNIMODAL</text>
+<rect x="20" y="40" width="720" height="230" rx="10" class="caja"/>
+<text x="36" y="66" class="t t-s t-b" text-anchor="start">coeficientes de</text>
+<path d="M142 46 Q135 61 142 76" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="149.5" y="58" class="t t-s t-mono t-b" text-anchor="middle">8</text>
+<text x="149.5" y="73" class="t t-s t-mono t-b" text-anchor="middle">4</text>
+<path d="M157 46 Q164 61 157 76" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="166" y="77" class="t t-xs t-mono" text-anchor="middle">q</text>
+<rect x="70" y="218" width="30" height="18" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="85" y="213" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="85" y="252" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="108" y="218" width="30" height="18" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="123" y="213" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="123" y="252" class="t t-xs t-mono t-m" text-anchor="middle">1</text>
+<rect x="146" y="200" width="30" height="36" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="161" y="195" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="161" y="252" class="t t-xs t-mono t-m" text-anchor="middle">2</text>
+<rect x="184" y="182" width="30" height="54" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="199" y="177" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="199" y="252" class="t t-xs t-mono t-m" text-anchor="middle">3</text>
+<rect x="222" y="146" width="30" height="90" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="237" y="141" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="237" y="252" class="t t-xs t-mono t-m" text-anchor="middle">4</text>
+<rect x="260" y="146" width="30" height="90" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="275" y="141" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="275" y="252" class="t t-xs t-mono t-m" text-anchor="middle">5</text>
+<rect x="298" y="110" width="30" height="126" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="313" y="105" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="313" y="252" class="t t-xs t-mono t-m" text-anchor="middle">6</text>
+<rect x="336" y="110" width="30" height="126" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="351" y="105" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="351" y="252" class="t t-xs t-mono t-m" text-anchor="middle">7</text>
+<rect x="374" y="92" width="30" height="144" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="389" y="87" class="t t-s t-mono" text-anchor="middle">8</text>
+<text x="389" y="252" class="t t-xs t-mono t-m" text-anchor="middle">8</text>
+<rect x="412" y="110" width="30" height="126" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="427" y="105" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="427" y="252" class="t t-xs t-mono t-m" text-anchor="middle">9</text>
+<rect x="450" y="110" width="30" height="126" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="465" y="105" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="465" y="252" class="t t-xs t-mono t-m" text-anchor="middle">10</text>
+<rect x="488" y="146" width="30" height="90" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="503" y="141" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="503" y="252" class="t t-xs t-mono t-m" text-anchor="middle">11</text>
+<rect x="526" y="146" width="30" height="90" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="541" y="141" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="541" y="252" class="t t-xs t-mono t-m" text-anchor="middle">12</text>
+<rect x="564" y="182" width="30" height="54" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="579" y="177" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="579" y="252" class="t t-xs t-mono t-m" text-anchor="middle">13</text>
+<rect x="602" y="200" width="30" height="36" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="617" y="195" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="617" y="252" class="t t-xs t-mono t-m" text-anchor="middle">14</text>
+<rect x="640" y="218" width="30" height="18" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="655" y="213" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="655" y="252" class="t t-xs t-mono t-m" text-anchor="middle">15</text>
+<rect x="678" y="218" width="30" height="18" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2;"/>
+<text x="693" y="213" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="693" y="252" class="t t-xs t-mono t-m" text-anchor="middle">16</text>
+<path d="M389 100 L389 236" style="stroke:var(--warm);stroke-width:1.4;fill:none;stroke-dasharray:5 4;"/>
+<text x="411" y="70" class="t t-s k-red" text-anchor="start">eje de simetría: q⁸</text>
+<path d="M409 66 L392 82" style="stroke:var(--warm);stroke-width:1.2;fill:none;" marker-end="url(#m05-d10-warm)"/>
+<rect x="20" y="284" width="720" height="146" rx="10" class="caja"/>
+<text x="36" y="306" class="t t-s t-b" text-anchor="start">coeficientes de (1 + q + 5q²)²</text>
+<rect x="300" y="400.4" width="40" height="3.6" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;"/>
+<text x="320" y="395.4" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<text x="320" y="420" class="t t-xs t-mono t-m" text-anchor="middle">0</text>
+<rect x="352" y="396.8" width="40" height="7.2" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;"/>
+<text x="372" y="391.8" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<text x="372" y="420" class="t t-xs t-mono t-m" text-anchor="middle">1</text>
+<rect x="404" y="364.4" width="40" height="39.6" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;"/>
+<text x="424" y="359.4" class="t t-s t-b t-mono" text-anchor="middle">11</text>
+<text x="424" y="420" class="t t-xs t-mono t-m" text-anchor="middle">2</text>
+<rect x="456" y="368" width="40" height="36" rx="2" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="476" y="363" class="t t-s t-b t-mono" text-anchor="middle">10</text>
+<text x="476" y="420" class="t t-xs t-mono t-m" text-anchor="middle">3</text>
+<rect x="508" y="314" width="40" height="90" rx="2" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;"/>
+<text x="528" y="309" class="t t-s t-b t-mono" text-anchor="middle">25</text>
+<text x="528" y="420" class="t t-xs t-mono t-m" text-anchor="middle">4</text>
+<text x="36" y="340" class="t t-s" text-anchor="start">sube, baja (11 → 10)</text>
+<text x="36" y="360" class="t t-s" text-anchor="start">y vuelve a subir (10 → 25):</text>
+<text x="36" y="380" class="t t-s t-b k-red" text-anchor="start">el 10 es un diente</text>
+</svg></div><figcaption><b>Unimodal y no unimodal.</b> Arriba, los <span class="math">17</span> coeficientes de <span class="math">\binom84_q</span> como barras: suben hasta <span class="math">8</span> en el centro y bajan en espejo, con escalones planos (<span class="math">5,5</span> y <span class="math">7,7</span>) pero sin dientes. Abajo, <span class="math">(1+q+5q^2)^2</span>: el <span class="math">10</span> entre el <span class="math">11</span> y el <span class="math">25</span> es un diente.</figcaption></figure><div class="lab" id="05-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Unimodal: grafica los coeficientes de [n, k]_q como barras y mira que suben y bajan sin dientes</h3></div><p class="hint">Elige <span class="math">n</span> hasta <span class="math">30</span> y <span class="math">k</span>. Las barras son los coeficientes de <span class="math">\binom nk_q</span>; la línea marca el centro de simetría. La lectura dice dónde está el máximo, si la sucesión es simétrica y unimodal, y cuál es el primer «diente» si lo hubiera. Compara con la suma de dos q-binomios corridos, que puede tenerlos.</p><div class="opciones">
+  <label>Qué graficar
+    <select id="qa5-modo"><option value="g" selected>El q-binomio [n sobre k]_q</option><option value="s">[n−1 sobre k−1]_q + q^s · [n−1 sobre k]_q</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">n <output id="qa5-n-o"></output><input type="range" id="qa5-n" min="1" max="30" step="1" value="10"></label>
+  <label class="ctl">k <output id="qa5-k-o"></output><input type="range" id="qa5-k" min="0" max="10" step="1" value="4"></label>
+  <label class="ctl">corrimiento s (solo en la suma) <output id="qa5-s-o"></output><input type="range" id="qa5-s" min="0" max="40" step="1" value="4"></label>
+</div>
+<canvas id="qa5-cv" role="img" aria-label="Diagrama de barras con los coeficientes del polinomio elegido; una línea punteada marca el centro y los dientes, si los hay, se pintan en otro color."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>coeficiente</span><span><i style="background:var(--warm)"></i>diente (rompe la unimodalidad)</span></div>
+<div class="readout texto" id="qa5-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Donde viven los q-análogos.</b> En <b>análisis de algoritmos</b>, el número de intercambios que hace el ordenamiento por inserción (o por burbuja) es exactamente <span class="math">\operatorname{inv}(w)</span>; por <a class="ref" href="#c05-inv">Teorema 5.10</a>, en promedio son <span class="math">n(n-1)/4</span>, y <span class="math">[n]_q!/n!</span> es su distribución completa. En <b>aprendizaje de rankings</b>, el modelo de Mallows da a cada orden <span class="math">w</span> una probabilidad proporcional a <span class="math">\theta^{\operatorname{inv}(w)}</span> respecto de un orden central, y su constante de normalización es <span class="math">[n]_\theta!</span>; la distancia de Kendall entre dos rankings es un número de inversiones. En <b>redes y códigos</b>, la codificación de red lineal aleatoria envía subespacios de <span class="math">\mathbb F_q^n</span> en lugar de vectores, y los códigos de subespacios de Ralf Koetter y Frank Kschischang (2008) se diseñan contando subespacios con <a class="ref" href="#eq:c05-subesp">(5.3)</a>. En <b>física estadística</b>, Rodney Baxter resolvió en 1980 el modelo de hexágonos duros y en su solución aparecen las identidades de Rogers-Ramanujan. Para calcular, SageMath trae <code>q_binomial</code> y <code>q_factorial</code> en <code>sage.combinat.q_analogues</code> (se prueba sin instalar nada en <a href="https://sagecell.sagemath.org/" target="_blank" rel="noopener">SageMathCell</a>), SymPy simplifica los cocientes con <code>cancel</code>, y la OEIS guarda el triángulo mahoniano (A008302) y el de los <span class="math">\binom nk_2</span> (A022166).</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c05-ejr-1"><p class="enunciado-t"><b>Ejercicio 5.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula <span class="math">\binom52_q</span> con la recurrencia <a class="ref" href="#eq:c05-pascal">(5.1)</a> y comprueba que en <span class="math">q=1</span> da <span class="math">10</span> y en <span class="math">q=2</span> da <span class="math">155</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\binom52_q=\binom41_q+q^2\binom42_q</span>, con <span class="math">\binom41_q=1+q+q^2+q^3</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\binom52_q=(1+q+q^2+q^3)+q^2(1+q+2q^2+q^3+q^4)=1+q+2q^2+2q^3+2q^4+q^5+q^6</span>. En <span class="math">q=1</span>: <span class="math">1+1+2+2+2+1+1=10</span>. En <span class="math">q=2</span>: <span class="math">1+2+8+16+32+32+64=155</span>.</p></details><div class="ejercicio" id="c05-ejr-2"><p class="enunciado-t"><b>Ejercicio 5.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Lista las particiones que caben en la caja <span class="math">2\times3</span> y agrúpalas por tamaño. Comprueba que dan <span class="math">\binom52_q</span>.</p></div><details class="pista"><summary>Pista</summary><p>Son las <span class="math">\lambda=(\lambda_1,\lambda_2)</span> con <span class="math">3\ge\lambda_1\ge\lambda_2\ge0</span>. Deben ser <span class="math">\binom52=10</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Tamaño <span class="math">0</span>: <span class="math">\varnothing</span>. Tamaño <span class="math">1</span>: <span class="math">(1)</span>. Tamaño <span class="math">2</span>: <span class="math">(2)</span>, <span class="math">(1,1)</span>. Tamaño <span class="math">3</span>: <span class="math">(3)</span>, <span class="math">(2,1)</span>. Tamaño <span class="math">4</span>: <span class="math">(3,1)</span>, <span class="math">(2,2)</span>. Tamaño <span class="math">5</span>: <span class="math">(3,2)</span>. Tamaño <span class="math">6</span>: <span class="math">(3,3)</span>. Los conteos <span class="math">1,1,2,2,2,1,1</span> son los coeficientes del ejercicio anterior.</p></details><div class="ejercicio" id="c05-ejr-3"><p class="enunciado-t"><b>Ejercicio 5.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Cuántas rectas por el origen tiene <span class="math">\mathbb F_q^n</span>? Deduce cuántos puntos tiene el plano proyectivo <span class="math">\mathbb P^2(\mathbb F_q)</span> y compruébalo para el plano de Fano (<span class="math">q=2</span>).</p></div><details class="pista"><summary>Pista</summary><p>Una recta es un subespacio de dimensión <span class="math">1</span>. Usa <a class="ref" href="#eq:c05-subesp">(5.3)</a> con <span class="math">k=1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\binom n1_q=\frac{q^n-1}{q-1}=1+q+\cdots+q^{n-1}=[n]_q</span>: cada recta tiene <span class="math">q-1</span> vectores no nulos y los <span class="math">q^n-1</span> vectores no nulos se reparten entre ellas. Los puntos de <span class="math">\mathbb P^2(\mathbb F_q)</span> son las rectas de <span class="math">\mathbb F_q^3</span>: <span class="math">1+q+q^2</span>. Para <span class="math">q=2</span>, <span class="math">7</span> puntos, los del plano de Fano.</p></details><div class="ejercicio" id="c05-ejr-4"><p class="enunciado-t"><b>Ejercicio 5.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">\operatorname{inv}</span> y <span class="math">\operatorname{maj}</span> de las seis permutaciones de <span class="math">S_3</span> y comprueba que las dos distribuciones son <span class="math">1+2q+2q^2+q^3</span>. Encuentra una permutación con <span class="math">\operatorname{inv}\ne\operatorname{maj}</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">[3]_q!=(1+q)(1+q+q^2)</span>. Los descensos de <span class="math">w_1w_2w_3</span> solo pueden estar en las posiciones <span class="math">1</span> y <span class="math">2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">123</span>: <span class="math">0</span> y <span class="math">0</span>. <span class="math">132</span>: <span class="math">1</span> y <span class="math">2</span>. <span class="math">213</span>: <span class="math">1</span> y <span class="math">1</span>. <span class="math">231</span>: <span class="math">2</span> y <span class="math">2</span>. <span class="math">312</span>: <span class="math">2</span> y <span class="math">1</span>. <span class="math">321</span>: <span class="math">3</span> y <span class="math">3</span>. Las inversiones dan <span class="math">0,1,1,2,2,3</span> y los índices mayores <span class="math">0,2,1,2,1,3</span>: los dos multiconjuntos son <span class="math">\{0,1,1,2,2,3\}</span>, es decir, <span class="math">1+2q+2q^2+q^3=(1+q)(1+q+q^2)</span>. En <span class="math">132</span> y en <span class="math">312</span> las estadísticas difieren.</p></details><div class="ejercicio" id="c05-ejr-5"><p class="enunciado-t"><b>Ejercicio 5.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usa <a class="ref" href="#c05-inv">Teorema 5.10</a> para probar que el número promedio de inversiones de una permutación de <span class="math">S_n</span> es <span class="math">n(n-1)/4</span>.</p></div><details class="pista"><summary>Pista</summary><p>El promedio es <span class="math">\frac{1}{n!}\frac{d}{dq}[n]_q!\Big|_{q=1}</span>. Deriva el logaritmo: <span class="math">\frac{d}{dq}\log[i]_q</span> en <span class="math">q=1</span> vale <span class="math">\frac{0+1+\cdots+(i-1)}{i}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Por la regla del producto, <span class="math">\frac{([n]_q!)'}{[n]_q!}=\sum_{i=1}^n\frac{[i]_q'}{[i]_q}</span>. En <span class="math">q=1</span>, <span class="math">[i]_1=i</span> y <span class="math">[i]_q'\big|_{q=1}=0+1+\cdots+(i-1)=\binom i2</span>, así que cada término vale <span class="math">(i-1)/2</span>. El promedio es <span class="math">\sum_{i=1}^n\frac{i-1}2=\frac{n(n-1)}4</span>. Otra forma: cada uno de los <span class="math">\binom n2</span> pares es inversión en la mitad de las permutaciones.</p></details><div class="ejercicio" id="c05-ejr-6"><p class="enunciado-t"><b>Ejercicio 5.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Prueba combinatoriamente que <span class="math">\binom nk_q=\binom n{n-k}_q</span> y da la interpretación de esta igualdad para subespacios de <span class="math">\mathbb F_q^n</span>.</p></div><details class="pista"><summary>Pista</summary><p>La conjugación de particiones lleva una caja <span class="math">k\times(n-k)</span> a una <span class="math">(n-k)\times k</span>. Para subespacios, piensa en el ortogonal con el producto punto.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\lambda\mapsto\lambda'</span> es una biyección entre las particiones de la caja <span class="math">k\times(n-k)</span> y las de la caja <span class="math">(n-k)\times k</span> que conserva el tamaño; por <a class="ref" href="#eq:c05-caja">(5.2)</a> los dos polinomios son iguales. Para subespacios, <span class="math">W\mapsto W^\perp=\{v:v\cdot w=0\ \forall w\in W\}</span> es una biyección entre los subespacios de dimensión <span class="math">k</span> y los de dimensión <span class="math">n-k</span>: la forma bilineal es no degenerada, así que <span class="math">\dim W^\perp=n-k</span> y <span class="math">(W^\perp)^\perp=W</span>, aunque <span class="math">W</span> y <span class="math">W^\perp</span> pueden cortarse.</p></details><div class="ejercicio" id="c05-ejr-7"><p class="enunciado-t"><b>Ejercicio 5.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Prueba que <span class="math">\displaystyle\sum_{k=0}^n(-1)^kq^{\binom k2}\binom nk_q=0</span> para <span class="math">n\ge1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Sustituye <span class="math">x=-1</span> en <a class="ref" href="#eq:c05-cauchy">(5.6)</a>.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">x=-1</span>, el lado izquierdo de <a class="ref" href="#eq:c05-cauchy">(5.6)</a> es <span class="math">\prod_{i=0}^{n-1}(1-q^i)</span>, que contiene el factor <span class="math">1-q^0=0</span> cuando <span class="math">n\ge1</span>. El lado derecho es la suma pedida.</p></details><div class="ejercicio" id="c05-ejr-8"><p class="enunciado-t"><b>Ejercicio 5.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Lista las particiones de <span class="math">N=10</span> con partes que difieren en al menos <span class="math">2</span> y las particiones de <span class="math">10</span> en partes <span class="math">\equiv\pm1\pmod5</span>. Comprueba que hay el mismo número y escribe cada una de las primeras como escalera más partición, como en <a class="ref" href="#c05-rr-izquierda">Proposición 5.17</a>.</p></div><details class="pista"><summary>Pista</summary><p>Las partes permitidas a la derecha son <span class="math">1,4,6,9</span>. A la izquierda, con tres partes la menor posible es <span class="math">5+3+1=9</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Diferencias <span class="math">\ge2</span>: <span class="math">10</span>, <span class="math">9+1</span>, <span class="math">8+2</span>, <span class="math">7+3</span>, <span class="math">6+4</span>, <span class="math">6+3+1</span>; son <span class="math">6</span>. Partes en <span class="math">\{1,4,6,9\}</span>: <span class="math">9+1</span>, <span class="math">6+4</span>, <span class="math">6+1+1+1+1</span>, <span class="math">4+4+1+1</span>, <span class="math">4+1^6</span>, <span class="math">1^{10}</span>; también <span class="math">6</span>. Como escalera más partición: <span class="math">10=(1)+(9)</span>; <span class="math">9+1=(3,1)+(6)</span>, <span class="math">8+2=(3,1)+(5,1)</span>, <span class="math">7+3=(3,1)+(4,2)</span>, <span class="math">6+4=(3,1)+(3,3)</span>; <span class="math">6+3+1=(5,3,1)+(1)</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Otra lectura del q-binomio</h3></div><div class="code-copia"><pre><code>Explícame por qué el coeficiente gaussiano $\binom nk_q$ cuenta a la vez las particiones en una caja $k\times(n-k)$ y los subespacios de dimensión $k$ de $\mathbb F_q^n$. No me lo demuestres de entrada: ponme el caso $n=4$, $k=2$, $q=3$, pídeme que liste las formas escalonadas reducidas y que cuente sus estrellas, y revisa mi conteo. Al final dime si el total que obtuve, $130$, es correcto.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración con índice mayor</h3></div><div class="code-copia"><pre><code>Voy a escribir la demostración de que $\operatorname{maj}$ es mahoniana insertando la $n$ en una permutación de $S_{n-1}$. Revisa cada paso: si calculé bien el incremento en cada hueco, si el orden de los huecos que propongo da $0,1,\dots,n-1$ y si hay un caso borde (la $n$ al principio o al final) que olvidé. Señala los errores sin reescribir la demostración por mí.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Poner un peso q a cada objeto refina un conteo: en q = 1 vuelve el número y en q = potencia de primo aparecen los espacios vectoriales.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es <span class="math">[n]_q</span> y cuánto vale en <span class="math">q=1</span>?</summary><p><span class="math">1+q+\cdots+q^{n-1}=\frac{1-q^n}{1-q}</span>; en <span class="math">q=1</span> vale <span class="math">n</span>.</p></details><details><summary>¿Qué cuentan los coeficientes de <span class="math">\binom nk_q</span>?</summary><p>Las particiones que caben en la caja <span class="math">k\times(n-k)</span>, según su número de cajas.</p></details><details><summary>¿Qué recurrencia cumple el q-binomio?</summary><p><span class="math">\binom nk_q=\binom{n-1}{k-1}_q+q^k\binom{n-1}k_q</span>.</p></details><details><summary>¿Cuántos planos tiene <span class="math">\mathbb F_2^4</span>?</summary><p><span class="math">\binom42_2=35</span>.</p></details><details><summary>¿Qué tienen en común <span class="math">\operatorname{inv}</span> y <span class="math">\operatorname{maj}</span>?</summary><p>La misma distribución en <span class="math">S_n</span>: las dos suman <span class="math">[n]_q!</span>.</p></details><details><summary>¿Qué dice la primera identidad de Rogers-Ramanujan en particiones?</summary><p>Hay tantas particiones de <span class="math">N</span> con partes que difieren en al menos <span class="math">2</span> como en partes <span class="math">\equiv\pm1\pmod5</span>.</p></details><details><summary>¿Por qué los coeficientes de <span class="math">\binom nk_q</span> son palíndromos?</summary><p>El complemento en la caja, girado media vuelta, lleva una partición de tamaño <span class="math">m</span> a una de tamaño <span class="math">k(n-k)-m</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la biyección de Foata, que lleva <span class="math">\operatorname{maj}</span> en <span class="math">\operatorname{inv}</span> permutación por permutación?<small>Pista: busca «Foata bijection major index inversions».</small></li><li>¿Qué es un grassmanniano y por qué el número de puntos del grassmanniano sobre <span class="math">\mathbb F_q</span> es un polinomio en <span class="math">q</span>?<small>Pista: busca «Grassmannian over finite field Schubert cells».</small></li><li>¿Qué es la q-exponencial y qué tiene que ver con el q-binomio de Cauchy?<small>Pista: busca «q-exponential function Euler identities».</small></li><li>¿Qué es el «fenómeno de tamiz cíclico» (<i>cyclic sieving phenomenon</i>) y cómo evalúa un q-binomio en raíces de la unidad?<small>Pista: busca «cyclic sieving phenomenon Reiner Stanton White».</small></li><li>¿Qué es el álgebra de Lie <span class="math">\mathfrak{sl}_2</span> y por qué una representación suya obliga a que una sucesión sea unimodal?<small>Pista: busca «sl2 representation unimodality Proctor».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Gaussian_binomial_coefficient" target="_blank" rel="noopener">Gaussian binomial coefficient <small>definición, recurrencias, conteo de subespacios y el q-binomio de Cauchy, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Major_index" target="_blank" rel="noopener">Major index <small>el índice mayor, la distribución mahoniana y la biyección de Foata, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Rogers%E2%80%93Ramanujan_identities" target="_blank" rel="noopener">Rogers–Ramanujan identities <small>las dos identidades, su historia y su interpretación con particiones, en inglés</small></a><a class="vid" href="https://oeis.org/A008302" target="_blank" rel="noopener">OEIS A008302 <small>el triángulo de los números mahonianos, con referencias, en inglés</small></a><a class="vid" href="https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/q_analogues.html" target="_blank" rel="noopener">q-análogos en SageMath <small><code>q_int</code>, <code>q_factorial</code>, <code>q_binomial</code> y más, en inglés</small></a><a class="vid" href="https://dlmf.nist.gov/17.2" target="_blank" rel="noopener">DLMF §17.2 <small>la notación de las q-series y sus identidades básicas, de la biblioteca digital de funciones del NIST, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {tok,canvasWidget,frame,curve,dot,fmt}=window.Lab;
+  const el=id=>document.getElementById(id);
+  let n=6,k=3,q=0.5,coef=[1];
+  const qint=(m,x)=>{let s=0;for(let i=0;i<m;i++)s+=Math.pow(x,i);return s;};
+  function qbinCoef(n,k){
+    const B=(n,k)=>{if(k<0||k>n)return [];if(k===0||k===n)return [1];const a=B(n-1,k-1),b=B(n-1,k),r=new Array(Math.max(a.length,b.length+k)).fill(0);a.forEach((v,i)=>r[i]+=v);b.forEach((v,i)=>r[i+k]+=v);return r;};
+    return B(n,k);
+  }
+  const pol=x=>coef.reduce((s,c,i)=>s+c*Math.pow(x,i),0);
+  const binom=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r);};
+  const dib=canvasWidget(el('qa4-cv'),w=>w<520?0.8:0.5,(ctx,W,H)=>{
+    const C=binom(n,k),ymax=Math.max(C*1.6,pol(1.6)>C*4?C*4:pol(1.6))*1.05;
+    const F=frame(ctx,W,H,{x0:0,x1:1.6,y0:0,y1:ymax});
+    F.clip();ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(F.X(0),F.Y(C));ctx.lineTo(F.X(1.6),F.Y(C));ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    F.clip();ctx.strokeStyle=tok('--muted');ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(F.X(1),F.Y(0));ctx.lineTo(F.X(1),F.Y(ymax));ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    curve(ctx,F,pol,tok('--accent'),2.8);
+    const v=pol(q);if(v<=ymax)dot(ctx,F.X(q),F.Y(v),tok('--good'),6);
+    dot(ctx,F.X(1),F.Y(C),tok('--warm'),4);
+  });
+  function llenarK(){const s=el('qa4-k'),prev=+s.value||3;s.innerHTML='';for(let i=0;i<=n;i++){const o=document.createElement('option');o.textContent=i;if(i===Math.min(prev,n))o.selected=true;s.appendChild(o);}}
+  function leer(){
+    n=+el('qa4-n').value;llenarK();k=+el('qa4-k').value;q=+el('qa4-q').value;coef=qbinCoef(n,k);
+    el('qa4-q-o').textContent=fmt(q,2);
+    const num=[],den=[];for(let i=0;i<k;i++){num.push(n-i);den.push(k-i);}
+    const vn=num.map(m=>qint(m,q)),vd=den.map(m=>qint(m,q));
+    const prod=vn.reduce((a,b)=>a*b,1)/vd.reduce((a,b)=>a*b,1);
+    const C=binom(n,k);
+    const L=[];
+    L.push('<span class="big">[ '+n+' sobre '+k+' ]_q en q = '+fmt(q,2)+':  '+fmt(pol(q),3)+'      binomial C('+n+', '+k+') = '+C+'</span>');
+    L.push('<span>Como cociente: '+(k?num.map((m,i)=>'['+m+']='+fmt(vn[i],3)).join(' · ')+'  ÷  '+den.map((m,i)=>'['+m+']='+fmt(vd[i],3)).join(' · ')+' = '+fmt(prod,3):'k = 0: el producto vacío vale 1')+'.</span>');
+    L.push('<span>Como polinomio: coeficientes '+coef.join(', ')+' (suman '+coef.reduce((a,b)=>a+b,0)+').</span>');
+    const dif=pol(q)-C;
+    L.push('<span>'+(Math.abs(q-1)<0.005?'En q = 1 cada [m]_q vale m y el q-binomio es exactamente el binomial.':(q<1?'Con q < 1 cada [m]_q es menor que m: el valor queda '+fmt(-dif,3)+' por debajo del binomial.':'Con q > 1 cada [m]_q es mayor que m: el valor queda '+fmt(dif,3)+' por encima.'))+' En q = 0 vale 1, el término constante.</span>');
+    el('qa4-out').innerHTML=L.join('');
+    dib();
+  }
+  el('qa4-n').addEventListener('change',leer);el('qa4-k').addEventListener('change',leer);el('qa4-q').addEventListener('input',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  let k=2,c=3,lista=[],sel=0;
+  const sup=n=>String(n).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
+  function particiones(f,m){ // a lo sumo f partes, todas <= m (de mayor a menor)
+    if(f===0)return [[]];
+    const r=[];for(let p=m;p>=0;p--)for(const resto of particiones(f-1,p))r.push([p].concat(resto));return r;
+  }
+  const tam=l=>l.reduce((a,b)=>a+b,0);
+  function camino(l){ // 1 = este, 0 = norte; puntos en unidades de celda
+    let x=0,y=k;const pts=[[x,y]],w=[];
+    for(let r=k-1;r>=0;r--){while(x<l[r]){x++;pts.push([x,y]);w.push(1);}y--;pts.push([x,y]);w.push(0);}
+    while(x<c){x++;pts.push([x,y]);w.push(1);}
+    return {pts,w};
+  }
+  const inv=w=>{let s=0;for(let i=0;i<w.length;i++)for(let j=i+1;j<w.length;j++)if(w[i]>w[j])s++;return s;};
+  function mini(l,s){
+    let h='<svg width="'+(c*s+2)+'" height="'+(k*s+2)+'" viewBox="-1 -1 '+(c*s+2)+' '+(k*s+2)+'" aria-hidden="true">';
+    h+='<rect x="0" y="0" width="'+c*s+'" height="'+k*s+'" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:2 2"/>';
+    l.forEach((p,r)=>{for(let j=0;j<p;j++)h+='<rect x="'+j*s+'" y="'+r*s+'" width="'+s+'" height="'+s+'" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1"/>';});
+    return h+'</svg>';
+  }
+  function grande(l){
+    const s=Math.min(44,Math.floor(220/Math.max(c,k))),W=c*s,H=k*s,pad=12;
+    const comp=[];for(let r=0;r<k;r++)comp.push(c-l[k-1-r]); // complemento girado: fila r del complemento
+    let h='';
+    for(let r=0;r<k;r++)for(let j=0;j<c;j++){
+      const enL=j<l[r];
+      h+='<rect x="'+(pad+j*s)+'" y="'+(pad+r*s)+'" width="'+s+'" height="'+s+'" style="fill:var('+(enL?'--accent-soft':'--good-soft')+');stroke:var('+(enL?'--accent':'--good')+');stroke-width:1.2"/>';
+    }
+    const {pts}=camino(l);
+    h+='<path d="M'+pts.map(p=>(pad+p[0]*s)+' '+(pad+p[1]*s)).join(' L')+'" style="fill:none;stroke:var(--warm);stroke-width:4;stroke-linejoin:round"/>';
+    h+='<circle cx="'+pad+'" cy="'+(pad+H)+'" r="5" style="fill:var(--warm)"/>';
+    const svg=el('qa1-svg');svg.setAttribute('viewBox','0 0 '+(W+2*pad)+' '+(H+2*pad));svg.innerHTML=h;
+    return comp;
+  }
+  function nuevo(){
+    k=+el('qa1-k').value;c=+el('qa1-c').value;
+    lista=particiones(k,c);sel=Math.min(sel,lista.length-1);
+    if(sel<0)sel=0;
+    const g=el('qa1-grupos');g.innerHTML='';
+    const N=k*c,s=Math.max(6,Math.min(12,Math.floor(60/Math.max(k,c))));
+    for(let m=0;m<=N;m++){
+      const col=document.createElement('div');col.className='qa1-col';
+      const idx=lista.map((l,i)=>[l,i]).filter(([l])=>tam(l)===m);
+      col.innerHTML='<b>q'+sup(m)+' · '+idx.length+'</b>';
+      idx.forEach(([l,i])=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;
+        b.setAttribute('aria-label','Partición ('+l.filter(x=>x).join(',')+'), '+m+' cajas');b.innerHTML=mini(l,s);
+        b.addEventListener('click',()=>{sel=i;pintar();});col.appendChild(b);});
+      g.appendChild(col);
+    }
+    pintar();
+  }
+  function pintar(){
+    el('qa1-grupos').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===sel?'true':'false'));
+    const l=lista[sel],comp=grande(l),{w}=camino(l);
+    const N=k*c,coef=new Array(N+1).fill(0);lista.forEach(x=>coef[tam(x)]++);
+    const pol=coef.map((a,m)=>a===0?'':(m===0?String(a):(a===1?'':a)+'q'+(m>1?sup(m):''))).filter(x=>x).join(' + ');
+    const pal=coef.every((a,i)=>a===coef[N-i]);
+    const txt=v=>'('+(v.filter(x=>x).join(',')||'∅')+')';
+    const L=[];
+    L.push('<span class="big">[ '+(k+c)+' sobre '+k+' ]_q = '+pol+'</span>');
+    L.push('<span>Caja de '+k+' × '+c+': '+lista.length+' diagramas en total, que es el binomial C('+(k+c)+', '+k+'). Coeficientes: '+coef.join(', ')+(pal?' (se leen igual al revés).':'.')+'</span>');
+    L.push('<span>Elegido: λ = '+txt(l)+', con '+tam(l)+' cajas. Palabra del camino (1 = este, 0 = norte): '+w.join('')+', con '+inv(w)+' inversiones, las mismas que cajas.</span>');
+    L.push('<span>Complemento girado media vuelta (en verde): '+txt(comp)+', con '+tam(comp)+' = '+N+' − '+tam(l)+' cajas. Esa involución empareja q'+sup(tam(l))+' con q'+sup(N-tam(l))+'.</span>');
+    el('qa1-out').innerHTML=L.join('');
+  }
+  el('qa1-k').addEventListener('change',nuevo);el('qa1-c').addEventListener('change',nuevo);
+  sel=4;nuevo();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  let n=4,k=2,piv=[],sel=0;
+  function combis(n,k){const r=[];const rec=(s,a)=>{if(a.length===k){r.push(a.slice());return;}for(let i=s;i<n;i++){a.push(i);rec(i+1,a);a.pop();}};rec(0,[]);return r;}
+  function libres(p){ // por fila, las columnas libres (a la derecha del pivote y no pivote)
+    return p.map(pc=>{const r=[];for(let j=pc+1;j<n;j++)if(!p.includes(j))r.push(j);return r;});
+  }
+  function matriz(p,vals){ // vals: mapa "fila,col" -> 0/1; si falta, estrella
+    const L=libres(p);let s='';
+    for(let i=0;i<k;i++){
+      let fila='';
+      for(let j=0;j<n;j++){
+        if(j===p[i])fila+='<span class="p">1</span>';
+        else if(L[i].includes(j))fila+=vals?'<span class="s">'+vals[i+','+j]+'</span>':'<span class="s">∗</span>';
+        else fila+='<span class="z">0</span>';
+        if(j<n-1)fila+=' ';
+      }
+      s+='['+fila+']'+(i<k-1?'\n':'');
+    }
+    return s;
+  }
+  function young(lam){
+    const s=9,W=Math.max(1,n-k)*s,H=k*s;
+    let h='<svg width="'+(W+2)+'" height="'+(H+2)+'" viewBox="-1 -1 '+(W+2)+' '+(H+2)+'" aria-hidden="true"><rect width="'+W+'" height="'+H+'" style="fill:none;stroke:var(--muted);stroke-dasharray:2 2"/>';
+    lam.forEach((p,r)=>{for(let j=0;j<p;j++)h+='<rect x="'+j*s+'" y="'+r*s+'" width="'+s+'" height="'+s+'" style="fill:var(--warm-soft);stroke:var(--warm)"/>';});
+    return h+'</svg>';
+  }
+  function qbin2(n,k){let a=1,b=1;for(let i=0;i<k;i++){a*=Math.pow(2,n)-Math.pow(2,i);b*=Math.pow(2,k)-Math.pow(2,i);}return a/b;}
+  function llenarK(){
+    const s=el('qa2-k'),prev=+s.value||2;s.innerHTML='';
+    for(let i=1;i<n;i++){const o=document.createElement('option');o.textContent=i;if(i===Math.min(prev,n-1))o.selected=true;s.appendChild(o);}
+  }
+  function nuevo(){
+    n=+el('qa2-n').value;llenarK();k=+el('qa2-k').value;
+    piv=combis(n,k);sel=0;
+    const box=el('qa2-cartas');box.innerHTML='';
+    piv.forEach((p,i)=>{
+      const lam=libres(p).map(r=>r.length);
+      const b=document.createElement('button');b.type='button';b.dataset.i=i;
+      b.setAttribute('aria-label','Pivotes en las columnas '+p.map(x=>x+1).join(' y ')+': '+Math.pow(2,lam.reduce((a,c)=>a+c,0))+' subespacios');
+      b.innerHTML='<span>pivotes '+p.map(x=>x+1).join(', ')+'</span><span class="qa2-m">'+matriz(p)+'</span>'+young(lam)+'<span>λ = ('+lam.join(',')+') · 2^'+lam.reduce((a,c)=>a+c,0)+' = '+Math.pow(2,lam.reduce((a,c)=>a+c,0))+'</span>';
+      b.addEventListener('click',()=>{sel=i;pintar();});
+      box.appendChild(b);
+    });
+    pintar();
+  }
+  function pintar(){
+    el('qa2-cartas').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===sel?'true':'false'));
+    const p=piv[sel],L=libres(p),pos=[];L.forEach((r,i)=>r.forEach(j=>pos.push(i+','+j)));
+    const tot=Math.pow(2,pos.length);
+    el('qa2-tl').textContent='Los '+tot+' subespacios con pivotes en '+p.map(x=>x+1).join(', ')+' (cada estrella vale 0 o 1)';
+    let h='';
+    for(let m=0;m<tot;m++){const v={};pos.forEach((key,t)=>{v[key]=(m>>(pos.length-1-t))&1;});h+='<div class="qa2-m">'+matriz(p,v)+'</div>';}
+    el('qa2-lista').innerHTML=h;
+    const sumas=piv.map(pp=>libres(pp).reduce((a,r)=>a+r.length,0));
+    const total=sumas.reduce((a,e)=>a+Math.pow(2,e),0);
+    const coef=new Array(k*(n-k)+1).fill(0);sumas.forEach(e=>coef[e]++);
+    const L2=[];
+    L2.push('<span class="big">Subespacios de dimensión '+k+' en F₂'+'⁰¹²³⁴⁵'[n]+': '+total+'</span>');
+    L2.push('<span>Por pivotes: '+sumas.map(e=>'2^'+e).join(' + ')+' = '+total+'. Agrupando por estrellas, los coeficientes '+coef.join(', ')+' son los de [ '+n+' sobre '+k+' ]_q, evaluado en q = 2.</span>');
+    L2.push('<span>Por la fórmula de las bases: '+qbin2(n,k)+(qbin2(n,k)===total?'. Coinciden.':'. ¡No coinciden!')+' Hay '+piv.length+' tarjetas = C('+n+', '+k+'), el valor en q = 1.</span>');
+    el('qa2-out').innerHTML=L2.join('');
+  }
+  el('qa2-n').addEventListener('change',nuevo);
+  el('qa2-k').addEventListener('change',nuevo);
+  nuevo();
+})();
+</script>
+<script>
+(function(){
+  const {tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  let n=5,I=[],M=[],w=[],semilla=7,pos=0;
+  const rnd=()=>{semilla=(semilla*1103515245+12345)%2147483648;return semilla/2147483648;};
+  const inv=a=>{let s=0;for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++)if(a[i]>a[j])s++;return s;};
+  const des=a=>{const d=[];for(let i=0;i<a.length-1;i++)if(a[i]>a[i+1])d.push(i+1);return d;};
+  function contar(){
+    const N=n*(n-1)/2;I=new Array(N+1).fill(0);M=new Array(N+1).fill(0);
+    const a=[];for(let i=1;i<=n;i++)a.push(i);
+    const usado=new Array(n+1).fill(false),p=[];
+    (function rec(){ if(p.length===n){I[inv(p)]++;M[des(p).reduce((s,x)=>s+x,0)]++;return;}
+      for(let v=1;v<=n;v++)if(!usado[v]){usado[v]=true;p.push(v);rec();p.pop();usado[v]=false;}})();
+  }
+  function qfact(){let c=[1];for(let i=1;i<=n;i++){const r=new Array(c.length+i-1).fill(0);c.forEach((v,j)=>{for(let t=0;t<i;t++)r[j+t]+=v;});c=r;}return c;}
+  const dib=canvasWidget(el('qa3-cv'),w=>w<520?0.8:0.45,(ctx,W,H)=>{
+    ctx.clearRect(0,0,W,H);if(!I.length)return;
+    const N=I.length,mx=Math.max(...I),pl=34,pb=24,pt=12,pw=W-pl-8,ph=H-pb-pt,bw=pw/N;
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.textBaseline='middle';
+    for(let t=0;t<=4;t++){const v=Math.round(mx*t/4),y=pt+ph-ph*v/mx;ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pl,y);ctx.lineTo(W-8,y);ctx.stroke();ctx.fillText(v,pl-4,y);}
+    const mi=inv(w),mm=des(w).reduce((s,x)=>s+x,0);
+    for(let m=0;m<N;m++){
+      const x=pl+m*bw,h1=ph*I[m]/mx,h2=ph*M[m]/mx,b=Math.max(1,bw*0.4);
+      ctx.fillStyle=tok('--accent');ctx.globalAlpha=m===mi?1:0.55;ctx.fillRect(x+bw*0.1,pt+ph-h1,b,h1);
+      ctx.fillStyle=tok('--warm');ctx.globalAlpha=m===mm?1:0.55;ctx.fillRect(x+bw*0.5,pt+ph-h2,b,h2);
+      ctx.globalAlpha=1;
+      if(N<=16||m%2===0){ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText(m,x+bw/2,pt+ph+5);}
+    }
+  });
+  function pintar(){
+    const d=des(w),mi=inv(w),mm=d.reduce((s,x)=>s+x,0);
+    el('qa3-perm').innerHTML=w.map((v,i)=>'<span class="'+(d.includes(i+1)?'d':'')+'" title="posición '+(i+1)+'">'+v+'</span>').join('');
+    const pares=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(w[i]>w[j])pares.push('('+w[i]+','+w[j]+')');
+    const qf=qfact(),ok=qf.every((v,i)=>v===I[i]&&v===M[i]);
+    const L=[];
+    L.push('<span class="big">w = '+w.join(' ')+':  inv = '+mi+',  maj = '+mm+'</span>');
+    L.push('<span>Inversiones (pares de valores mayor antes que menor): '+(pares.join(' ')||'ninguna')+'.</span>');
+    L.push('<span>Descensos en las posiciones '+(d.join(', ')||'ninguna')+'; maj = '+(d.join(' + ')||'0')+' = '+mm+'.</span>');
+    L.push('<span>Histograma de inv: '+I.join(', ')+'. Histograma de maj: '+M.join(', ')+'.</span>');
+    L.push('<span>Coeficientes de [1]_q[2]_q···['+n+']_q: '+qf.join(', ')+(ok?'. Las tres listas coinciden; el total es '+n+'! = '+I.reduce((a,b)=>a+b,0)+'.':'. ¡No coinciden!')+'</span>');
+    el('qa3-out').innerHTML=L.join('');
+    dib();
+  }
+  function azar(){w=[];for(let i=1;i<=n;i++)w.push(i);for(let i=n-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[w[i],w[j]]=[w[j],w[i]];}}
+  function nuevo(){n=+el('qa3-n').value;contar();azar();pos=0;pintar();}
+  el('qa3-n').addEventListener('change',nuevo);
+  el('qa3-az').addEventListener('click',()=>{azar();pintar();});
+  el('qa3-sw').addEventListener('click',()=>{const i=pos%(n-1);[w[i],w[i+1]]=[w[i+1],w[i]];pos++;pintar();});
+  el('qa3-id').addEventListener('click',()=>{w=w.slice().sort((a,b)=>a-b);pintar();});
+  el('qa3-rev').addEventListener('click',()=>{w=w.slice().sort((a,b)=>b-a);pintar();});
+  nuevo();
+})();
+</script>
+<script>
+(function(){
+  const {tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const memo={};
+  function B(n,k){ // coeficientes de [n sobre k]_q como BigInt
+    if(k<0||k>n)return [];if(k===0||k===n)return [1n];
+    const key=n+','+k;if(memo[key])return memo[key];
+    const a=B(n-1,k-1),b=B(n-1,k),r=new Array(Math.max(a.length,b.length+k)).fill(0n);
+    a.forEach((v,i)=>r[i]+=v);b.forEach((v,i)=>r[i+k]+=v);return memo[key]=r;
+  }
+  let c=[],dientes=[];
+  function analizar(c){ // dientes: índices donde, tras haber bajado, vuelve a subir
+    const d=[];let bajo=false;
+    for(let i=1;i<c.length;i++){if(c[i]<c[i-1])bajo=true;else if(c[i]>c[i-1]&&bajo){d.push(i-1);bajo=false;}}
+    return d;
+  }
+  const dib=canvasWidget(el('qa5-cv'),w=>w<520?0.8:0.45,(ctx,W,H)=>{
+    ctx.clearRect(0,0,W,H);if(!c.length)return;
+    const N=c.length,mx=c.reduce((a,b)=>b>a?b:a,0n),pl=10,pb=20,pt=10,pw=W-pl*2,ph=H-pb-pt,bw=pw/N;
+    for(let i=0;i<N;i++){
+      const h=mx>0n?ph*Number(c[i]*10000n/mx)/10000:0;
+      ctx.fillStyle=tok(dientes.includes(i)?'--warm':'--accent');ctx.globalAlpha=0.8;
+      ctx.fillRect(pl+i*bw+bw*0.12,pt+ph-h,Math.max(1,bw*0.76),h);ctx.globalAlpha=1;
+    }
+    ctx.strokeStyle=tok('--good');ctx.setLineDash([5,4]);ctx.lineWidth=1.5;const xc=pl+(N/2)*bw;
+    ctx.beginPath();ctx.moveTo(xc,pt);ctx.lineTo(xc,pt+ph);ctx.stroke();ctx.setLineDash([]);
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    const paso=Math.ceil(N/16);for(let i=0;i<N;i+=paso)ctx.fillText(i,pl+i*bw+bw/2,pt+ph+5);
+  });
+  function leer(){
+    const n=+el('qa5-n').value,ks=el('qa5-k');ks.max=n;if(+ks.value>n)ks.value=n;const k=+ks.value;
+    const s=+el('qa5-s').value,modo=el('qa5-modo').value;
+    el('qa5-n-o').textContent=n;el('qa5-k-o').textContent=k;el('qa5-s-o').textContent=s;
+    let titulo;
+    if(modo==='g'){c=B(n,k).slice();titulo='[ '+n+' sobre '+k+' ]_q';}
+    else{const a=B(n-1,k-1),b=B(n-1,k);c=new Array(Math.max(a.length,b.length+s,1)).fill(0n);a.forEach((v,i)=>c[i]+=v);b.forEach((v,i)=>c[i+s]+=v);
+      titulo='[ '+(n-1)+' sobre '+(k-1)+' ]_q + q^'+s+' · [ '+(n-1)+' sobre '+k+' ]_q';}
+    if(!c.length)c=[0n];
+    dientes=analizar(c);
+    const N=c.length-1,mx=c.reduce((a,b)=>b>a?b:a,0n),im=c.indexOf(mx);
+    const sim=c.every((v,i)=>v===c[N-i]);
+    const L=[];
+    L.push('<span class="big">'+titulo+': grado '+N+', '+(dientes.length?'NO es unimodal':'unimodal')+(sim?' y simétrico':', no simétrico')+'</span>');
+    L.push('<span>Máximo '+mx+' en q^'+im+'; centro en '+(N/2)+'. Suma de los coeficientes: '+c.reduce((a,b)=>a+b,0n)+'.</span>');
+    L.push('<span>'+(dientes.length?'Primer diente en q^'+dientes[0]+': el coeficiente '+c[dientes[0]]+' está entre '+c[dientes[0]-1]+' y '+c[dientes[0]+1]+'.':'Suben (o se quedan) hasta el máximo y después solo bajan (o se quedan): sin dientes.')+'</span>');
+    if(modo==='s')L.push('<span>'+(s===k?'Con s = k la suma es exactamente [ '+n+' sobre '+k+' ]_q, por la recurrencia de Pascal.':'Con s ≠ k los dos sumandos quedan centrados en lugares distintos; mueve s lejos de k = '+k+' y aparecen dos jorobas.')+'</span>');
+    el('qa5-out').innerHTML=L.join('');
+    dib();
+  }
+  ['qa5-n','qa5-k','qa5-s'].forEach(id=>el(id).addEventListener('input',leer));el('qa5-modo').addEventListener('change',leer);
+  leer();
+})();
+</script>
+</body>
+</html>

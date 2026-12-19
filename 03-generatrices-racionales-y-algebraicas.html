@@ -1,0 +1,1229 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Racionales, algebraicas y D-finitas · Combinatoria algebraica · Combinatoria algebraica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Contar con álgebra: el anillo de series formales, el método simbólico, particiones y q-análogos, la enumeración de Pólya, funciones simétricas y de Schur, tablas de Young, RSK y la fórmula del gancho, la función de Möbius de un orden parcial, matroides y polinomios de grafos, con las demostraciones completas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="generatrices-racionales-y-algebraicas">
+<header class="topbar"><a class="brand" href="index.html">Combinatoria <b>algebraica</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 03 DE 12</span><h1>Funciones generatrices racionales, algebraicas y D-finitas</h1><p class="lede">El método simbólico convierte cada clase combinatoria en una ecuación. Este capítulo mira la forma de esa ecuación. Si la serie es un cociente de polinomios, sus coeficientes cumplen una recurrencia lineal con coeficientes constantes y la cuenta un autómata finito. Si la serie resuelve una ecuación polinomial, como la de Catalan, detrás hay árboles y caminos que no bajan del suelo. Si solo cumple una ecuación diferencial lineal, sus coeficientes siguen una recurrencia con coeficientes polinomiales. Las tres clases están encajadas una dentro de otra, y el tipo de la serie anuncia cómo crecen sus números: la singularidad más cercana al origen fija la base exponencial y su forma fija la corrección, como el famoso n elevado a menos tres medios.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Las racionales y las recurrencias lineales con coeficientes constantes</h2><div class="prose"><p>En el <a href="02-metodo-simbolico.html">capítulo 2</a> cada especificación combinatoria se tradujo en una ecuación para su serie. Las sucesiones dieron <span class="math">1/(1-A(x))</span>, los árboles dieron ecuaciones cuadráticas, las permutaciones dieron exponenciales. Este capítulo clasifica las series por la clase de ecuación que cumplen, y la clasificación dice qué recurrencia cumplen los coeficientes y cómo crecen.</p></div><div class="analogia"><b>Imagínalo así</b><p>Clasificar una serie se parece a clasificar un número. <span class="math">\tfrac{3}{7}</span> es un cociente de enteros; <span class="math">\sqrt2</span> no lo es, pero es raíz del polinomio <span class="math">y^2-2</span>; <span class="math">\pi</span> no es raíz de ningún polinomio con coeficientes enteros. Con las series pasa lo mismo, con polinomios en <span class="math">x</span> en lugar de enteros, y en el último escalón aparecen las ecuaciones diferenciales.</p></div><div class="prose"><p>En todo el capítulo <span class="math">K</span> es un cuerpo de característica cero (<span class="math">\mathbb Q</span>, <span class="math">\mathbb R</span> o <span class="math">\mathbb C</span>), <span class="math">F(x)=\sum_{n\ge0}a_nx^n</span> es una serie de <span class="math">K[[x]]</span> y <span class="math">[x^n]F=a_n</span> es su coeficiente. Resolver recurrencias lineales con coeficientes constantes por funciones generadoras y fracciones parciales ya está en Matemáticas discretas (<a href="https://aaramirez.github.io/matematicas-discretas/04-recurrencias.html" target="_blank" rel="noopener">recurrencias</a> y <a href="https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html" target="_blank" rel="noopener">funciones generadoras</a>). Aquí interesa la misma idea vista como una propiedad del anillo.</p></div><div class="enunciado enunciado-definicion" id="c03-racional"><p class="enunciado-t"><b>Definición 3.1</b> <span class="nombre">(serie racional)</span></p><p>Una serie <span class="math">F\in K[[x]]</span> es <b>racional</b> (<i>rational</i>) si existen polinomios <span class="math">P,Q\in K[x]</span> con <span class="math">Q(0)\ne0</span> y <span class="math">F=P/Q</span>, es decir, <span class="math">QF=P</span> en <span class="math">K[[x]]</span>.</p></div><div class="prose"><p>La condición <span class="math">Q(0)\ne0</span> es la que hace a <span class="math">Q</span> invertible en <span class="math">K[[x]]</span> (<a href="01-series-formales.html">capítulo 1</a>); dividiendo por <span class="math">Q(0)</span> se puede suponer <span class="math">Q(0)=1</span>. Ejemplo: <span class="math">\frac{1}{1-x-x^2}=1+x+2x^2+3x^3+5x^4+\cdots</span>, los números de Fibonacci. Contraejemplo: <span class="math">\sqrt{1-4x}</span>, que tiene sentido en <span class="math">K[[x]]</span> por la serie binomial, no es racional; lo probamos en <a class="ref" href="#c03-raiz-no-racional">Proposición 3.12</a>.</p></div><div class="enunciado enunciado-teorema" id="c03-racional-recurrencia"><p class="enunciado-t"><b>Teorema 3.2</b> <span class="nombre">(racional equivale a recurrencia lineal)</span></p><p>Sean <span class="math">Q(x)=1-c_1x-\cdots-c_dx^d\in K[x]</span>, <span class="math">F=\sum a_nx^n\in K[[x]]</span> y <span class="math">m\ge0</span>. Con la convención <span class="math">a_k=0</span> para <span class="math">k&lt;0</span>, son equivalentes:</p><ol class="steps"><li><span><span class="math">QF</span> es un polinomio de grado menor que <span class="math">m</span>;</span></li><li><span><span class="math">a_n=c_1a_{n-1}+c_2a_{n-2}+\cdots+c_da_{n-d}</span> para todo <span class="math">n\ge m</span>.</span></li></ol><p>En particular, <span class="math">F</span> es racional si y solo si sus coeficientes cumplen, a partir de algún lugar, una recurrencia lineal con coeficientes constantes.</p></div><div class="prose"><p>La idea: el coeficiente <span class="math">n</span> del producto <span class="math">QF</span> es exactamente el lado izquierdo de la recurrencia menos el derecho.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-racional-recurrencia">Teorema 3.2</a></summary><p>Por la regla del producto, <span class="math">[x^n](QF)=a_n-c_1a_{n-1}-\cdots-c_da_{n-d}</span> para todo <span class="math">n\ge0</span>, usando <span class="math">a_k=0</span> si <span class="math">k&lt;0</span>. Que <span class="math">QF</span> sea un polinomio de grado menor que <span class="math">m</span> es que esos coeficientes se anulen para todo <span class="math">n\ge m</span>, y eso es la recurrencia. Para la última frase: si <span class="math">F=P/Q</span> con <span class="math">Q(0)=1</span>, se toma <span class="math">m=\deg P+1</span>; y si vale la recurrencia desde <span class="math">m</span>, <span class="math">QF</span> es un polinomio <span class="math">P</span> y <span class="math">F=P/Q</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>De la factorización del denominador sale la forma de los coeficientes. Es el resultado de Matemáticas discretas, que aquí solo se enuncia.</p></div><div class="enunciado enunciado-proposicion" id="c03-cuasipolinomio"><p class="enunciado-t"><b>Proposición 3.3</b> <span class="nombre">(la forma de los coeficientes de una serie racional)</span></p><p>Si <span class="math">F=P/Q</span> con <span class="math">Q(x)=\prod_{i=1}^{s}(1-\alpha_ix)^{m_i}</span> y los <span class="math">\alpha_i\in\mathbb C</span> distintos, existen polinomios <span class="math">P_i</span> con <span class="math">\deg P_i&lt;m_i</span> tales que <span class="math">a_n=\sum_{i=1}^sP_i(n)\,\alpha_i^n</span> para todo <span class="math">n&gt;\deg P-\deg Q</span>.</p></div><div class="prose"><p>Los <span class="math">\alpha_i</span> son los inversos de las raíces de <span class="math">Q</span>. Para <span class="math">\frac{1}{1-x-x^2}</span> son <span class="math">\varphi=\frac{1+\sqrt5}{2}</span> y <span class="math">-1/\varphi</span>, y sale la fórmula de Binet. Las series racionales aparecen cuando un objeto se arma con una memoria finita: palabras de un lenguaje regular, teselados de una tira de ancho fijo. La siguiente sección lo vuelve un método.</p></div></section>
+<section><h2>El método de la matriz de transferencia</h2><div class="prose"><p>¿Cuántas palabras de longitud <span class="math">n</span> en el alfabeto <span class="math">\{0,1\}</span> no tienen dos <span class="math">1</span> seguidos? Para escribir una palabra así, letra por letra, basta recordar una cosa: si la última letra fue un <span class="math">1</span>. Eso da un <b>autómata</b> (<i>automaton</i>) con dos estados, <span class="math">a</span> («la última no fue <span class="math">1</span>», o la palabra está vacía) y <span class="math">b</span> («la última fue <span class="math">1</span>»). Desde <span class="math">a</span> se puede escribir <span class="math">0</span> y quedarse en <span class="math">a</span>, o escribir <span class="math">1</span> y pasar a <span class="math">b</span>; desde <span class="math">b</span> solo se puede escribir <span class="math">0</span> y volver a <span class="math">a</span>. Cada palabra válida es un camino en ese grafo que sale de <span class="math">a</span>.</p></div><figure class="fig fig-esquema" id="03-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 360" style="min-width:560px" role="img" aria-label="Autómata de las palabras binarias sin dos unos seguidos. Dos estados: a, la última letra no fue uno, que es el estado inicial, y b, la última letra fue uno. De a sale un lazo con la letra cero y una flecha con la letra uno hacia b; de b sale una flecha con la letra cero de vuelta hacia a. Al centro, la matriz de adyacencia A con filas uno uno y uno cero, y sus potencias al cuadrado y al cubo; la suma de la primera fila de A a la n da uno, dos, tres, cinco, ocho, trece, veintiuno. A la derecha, las cinco palabras de longitud tres como caminos de estados: 000, 001, 010, 100 y 101. Abajo, la función generatriz uno más x sobre uno menos x menos x al cuadrado.">
+<defs><marker id="m03-d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m03-d1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">PALABRAS SIN «11»: CAMINOS EN UN AUTÓMATA</text>
+<path d="M30 150 L63 150" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m03-d1-muted)"/>
+<text x="30" y="142" class="t t-s t-m" text-anchor="start">inicio</text>
+<path d="M81 123 C51 55 139 55 109 123" style="stroke:var(--warm);stroke-width:1.8;fill:none;" marker-end="url(#m03-d1-warm)"/>
+<text x="95" y="70" class="t t-b t-mono k-red" text-anchor="middle">0</text>
+<path d="M119 132 Q170.0 88 221 132" style="stroke:var(--warm);stroke-width:1.8;fill:none;" marker-end="url(#m03-d1-warm)"/>
+<text x="170" y="104" class="t t-b t-mono k-red" text-anchor="middle">1</text>
+<path d="M221 168 Q170.0 212 119 168" style="stroke:var(--warm);stroke-width:1.8;fill:none;" marker-end="url(#m03-d1-warm)"/>
+<text x="170" y="208" class="t t-b t-mono k-red" text-anchor="middle">0</text>
+<circle cx="95" cy="150" r="30" style="fill:var(--c-red-s);stroke:var(--accent);stroke-width:2.2;"/>
+<text x="95" y="155" class="t t-b t-mono" text-anchor="middle">a</text>
+<circle cx="245" cy="150" r="30" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2;"/>
+<text x="245" y="155" class="t t-b t-mono" text-anchor="middle">b</text>
+<text x="95" y="200" class="t t-s t-m" text-anchor="middle">la última no fue 1</text>
+<text x="245" y="200" class="t t-s t-m" text-anchor="middle">la última fue 1</text>
+<text x="359" y="70" class="t t-b t-mono" text-anchor="middle">A</text>
+<path d="M331 80 L325 80 L325 134 L331 134" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<path d="M387 80 L393 80 L393 134 L387 134" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="343" y="101" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="375" y="101" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="343" y="127" class="t t-mono" text-anchor="middle">1</text>
+<text x="375" y="127" class="t t-mono" text-anchor="middle">0</text>
+<text x="449" y="70" class="t t-b t-mono" text-anchor="middle">A²</text>
+<path d="M421 80 L415 80 L415 134 L421 134" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<path d="M477 80 L483 80 L483 134 L477 134" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="433" y="101" class="t t-mono t-b" text-anchor="middle">2</text>
+<text x="465" y="101" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="433" y="127" class="t t-mono" text-anchor="middle">1</text>
+<text x="465" y="127" class="t t-mono" text-anchor="middle">1</text>
+<text x="539" y="70" class="t t-b t-mono" text-anchor="middle">A³</text>
+<path d="M511 80 L505 80 L505 134 L511 134" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<path d="M567 80 L573 80 L573 134 L567 134" style="stroke:var(--ink);stroke-width:1.4;fill:none;"/>
+<text x="523" y="101" class="t t-mono t-b" text-anchor="middle">3</text>
+<text x="555" y="101" class="t t-mono t-b" text-anchor="middle">2</text>
+<text x="523" y="127" class="t t-mono" text-anchor="middle">2</text>
+<text x="555" y="127" class="t t-mono" text-anchor="middle">1</text>
+<text x="325" y="172" class="t t-s t-m" text-anchor="start">fila de a sumada:</text>
+<text x="325" y="190" class="t t-s t-mono" text-anchor="start">A¹: 1+1 = 2   A²: 2+1 = 3   A³: 3+2 = 5</text>
+<rect x="325" y="205" width="250" height="34" rx="8" class="caja c-red"/>
+<text x="450" y="227" class="t t-s t-mono t-b" text-anchor="middle">n = 0,1,2,… : 1, 2, 3, 5, 8, 13, 21</text>
+<text x="600" y="70" class="t t-b t-s" text-anchor="start">Longitud 3: 5 palabras</text>
+<text x="600" y="96" class="t t-b t-mono" text-anchor="start">000</text>
+<text x="640" y="96" class="t t-s t-mono t-m" text-anchor="start">→ a→a→a→a</text>
+<text x="600" y="124" class="t t-b t-mono" text-anchor="start">001</text>
+<text x="640" y="124" class="t t-s t-mono t-m" text-anchor="start">→ a→a→a→b</text>
+<text x="600" y="152" class="t t-b t-mono" text-anchor="start">010</text>
+<text x="640" y="152" class="t t-s t-mono t-m" text-anchor="start">→ a→a→b→a</text>
+<text x="600" y="180" class="t t-b t-mono" text-anchor="start">100</text>
+<text x="640" y="180" class="t t-s t-mono t-m" text-anchor="start">→ a→b→a→a</text>
+<text x="600" y="208" class="t t-b t-mono" text-anchor="start">101</text>
+<text x="640" y="208" class="t t-s t-mono t-m" text-anchor="start">→ a→b→a→b</text>
+<rect x="20" y="300" width="720" height="44" rx="8" class="caja c-enl"/>
+<text x="380" y="327" class="t t-s t-b" text-anchor="middle">Σ (Aⁿ)ₐⱼ xⁿ = (1 + x) / (1 − x − x²)  ·  hay F(n+2) palabras de longitud n  ·  det(I − xA) = 1 − x − x²</text>
+</svg></div><figcaption><b>Palabras sin «11» como caminos.</b> El autómata de dos estados, su matriz de adyacencia <span class="math">A</span> y las potencias <span class="math">A^n</span>: la suma de la fila de <span class="math">a</span> cuenta las palabras de longitud <span class="math">n</span> y da los números de Fibonacci. A la derecha, las cinco palabras de longitud <span class="math">3</span> como caminos.</figcaption></figure><div class="enunciado enunciado-teorema" id="c03-transferencia"><p class="enunciado-t"><b>Teorema 3.4</b> <span class="nombre">(método de la matriz de transferencia)</span></p><p>Sea <span class="math">D</span> un grafo dirigido finito con vértices <span class="math">1,\dots,k</span> (se permiten lazos y aristas repetidas) y <span class="math">A</span> su <b>matriz de adyacencia</b> (<i>adjacency matrix</i>): <span class="math">A_{ij}</span> es el número de aristas de <span class="math">i</span> a <span class="math">j</span>. El número de caminos de longitud <span class="math">n</span> de <span class="math">i</span> a <span class="math">j</span> es <span class="math">(A^n)_{ij}</span>, y</p><div class="math-display" id="eq:c03-transferencia">\sum_{n\ge0}(A^n)_{ij}\,x^n=\bigl[(I-xA)^{-1}\bigr]_{ij}=(-1)^{i+j}\,\frac{\det(I-xA\,;\,j,i)}{\det(I-xA)},\tag{3.1}</div><p>donde <span class="math">\det(M;j,i)</span> es el determinante de <span class="math">M</span> sin la fila <span class="math">j</span> y la columna <span class="math">i</span>. En particular, la serie es racional y su denominador divide a <span class="math">\det(I-xA)</span>.</p></div><div class="prose"><p>La idea: un camino de longitud <span class="math">n</span> es uno de longitud <span class="math">n-1</span> más una arista, que es justo cómo se multiplican matrices; y la serie geométrica de matrices se suma como la de números.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-transferencia">Teorema 3.4</a></summary><p>Por inducción en <span class="math">n</span>: hay un camino de longitud <span class="math">0</span> de <span class="math">i</span> a <span class="math">i</span> y ninguno a otro vértice, que es <span class="math">I=A^0</span>. Un camino de longitud <span class="math">n</span> de <span class="math">i</span> a <span class="math">j</span> se parte en un camino de longitud <span class="math">n-1</span> de <span class="math">i</span> a algún <span class="math">l</span> y una arista de <span class="math">l</span> a <span class="math">j</span>, así que su número es <span class="math">\sum_l(A^{n-1})_{il}A_{lj}=(A^n)_{ij}</span>.</p><p>Ahora en el anillo de matrices <span class="math">k\times k</span> con entradas en <span class="math">K[[x]]</span>, la suma <span class="math">S=\sum_{n\ge0}x^nA^n</span> tiene sentido, porque <span class="math">x^nA^n</span> solo aporta a los coeficientes de grado <span class="math">n</span> (convergencia formal, <a href="01-series-formales.html">capítulo 1</a>). Se cumple <span class="math">(I-xA)S=S-xAS=I</span>, porque todos los términos de grado <span class="math">n\ge1</span> se cancelan. El determinante <span class="math">\det(I-xA)</span> tiene término constante <span class="math">\det I=1</span>, así que es invertible en <span class="math">K[[x]]</span>, la matriz <span class="math">I-xA</span> también lo es y <span class="math">S=(I-xA)^{-1}</span>. La fórmula de la entrada <span class="math">(i,j)</span> es la de la matriz adjunta (regla de Cramer). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para las palabras sin «11», con los estados en el orden <span class="math">a,b</span>,</p><div class="math-display">A=\begin{pmatrix}1&amp;1\\1&amp;0\end{pmatrix},\qquad \det(I-xA)=1-x-x^2,\qquad \sum_{n\ge0}\bigl((A^n)_{aa}+(A^n)_{ab}\bigr)x^n=\frac{1+x}{1-x-x^2}.</div><p>Los coeficientes son <span class="math">1,2,3,5,8,13,\dots</span>: hay <span class="math">F_{n+2}</span> palabras de longitud <span class="math">n</span>, con <span class="math">F_0=0,F_1=1</span>. El método no depende de que el patrón prohibido sea «11»: para cualquier patrón se construye el autómata que recuerda el prefijo más largo del patrón que la palabra acaba de escribir.</p></div><div class="lab" id="03-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La matriz de transferencia: dibuja un autómata de palabras sin «11» y mira la matriz, su potencia y los números de Fibonacci</h3></div><p class="hint">Escribe el patrón prohibido (de una a cuatro letras <span class="math">0</span> y <span class="math">1</span>) y mueve <span class="math">n</span>. El laboratorio arma el autómata que recuerda el prefijo del patrón ya escrito, muestra su matriz <span class="math">A</span> y la potencia <span class="math">A^n</span>, cuenta las palabras de dos maneras (con la matriz y recorriendo las <span class="math">2^n</span> palabras) y calcula la función generatriz con <span class="math">\det(I-xA)</span>.</p><style>
+[id="03-lab-1"] .cb3a-aut{width:100%;max-width:640px;display:block;margin:0 auto}
+[id="03-lab-1"] .cb3a-aut text{font-family:var(--f-mono);font-size:13px;fill:var(--ink)}
+[id="03-lab-1"] .cb3a-aut .st{fill:var(--card);stroke:var(--accent);stroke-width:2}
+[id="03-lab-1"] .cb3a-aut .ini{fill:var(--accent-soft)}
+[id="03-lab-1"] .cb3a-aut .ar{fill:none;stroke:var(--muted);stroke-width:1.5}
+[id="03-lab-1"] .cb3a-aut .lb{fill:var(--warm);font-weight:700}
+[id="03-lab-1"] .cb3a-mats{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:flex-start}
+[id="03-lab-1"] .cb3a-m{border-collapse:collapse;font:600 .86rem var(--f-mono)}
+[id="03-lab-1"] .cb3a-m td,[id="03-lab-1"] .cb3a-m th{padding:3px 8px;text-align:right;border:1px solid var(--line)}
+[id="03-lab-1"] .cb3a-m th{color:var(--muted);font-weight:600;background:var(--paper)}
+[id="03-lab-1"] .cb3a-m td.on{background:var(--accent-soft);color:var(--accent)}
+[id="03-lab-1"] .cb3a-cap{font:700 .82rem var(--f-display);color:var(--muted);margin:0 0 4px}
+[id="03-lab-1"] .cb3a-seq{font-family:var(--f-mono);font-size:.86rem;display:flex;flex-wrap:wrap;gap:4px}
+[id="03-lab-1"] .cb3a-seq span{padding:2px 6px;border-radius:5px;background:var(--paper);border:1px solid var(--line)}
+[id="03-lab-1"] .cb3a-seq span.on{background:var(--accent);color:var(--card);border-color:var(--accent)}
+[id="03-lab-1"] .cb3a-pal{font-family:var(--f-mono);font-size:.82rem;color:var(--muted);word-break:break-all}
+[id="03-lab-1"] input[type=text]{font:600 1rem var(--f-mono);width:7em;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="03-lab-1"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Patrón prohibido (1 a 4 letras 0 y 1)
+    <input type="text" id="cb3a-pat" value="11" maxlength="4" autocomplete="off" spellcheck="false"></label>
+</div>
+<div class="btns" id="cb3a-pre" role="group" aria-label="Patrones de ejemplo">
+  <button type="button" data-p="11">11</button>
+  <button type="button" data-p="10">10</button>
+  <button type="button" data-p="000">000</button>
+  <button type="button" data-p="101">101</button>
+  <button type="button" data-p="0110">0110</button>
+</div>
+<div class="ctls">
+  <div class="ctl"><label for="cb3a-n">Longitud n de las palabras</label><output id="cb3a-n-o">5</output>
+    <input type="range" id="cb3a-n" min="0" max="14" step="1" value="5"></div>
+</div>
+<svg class="cb3a-aut" id="cb3a-svg" role="img" aria-label="El autómata del patrón prohibido: un estado por cada prefijo del patrón ya escrito, con flechas rotuladas por la letra que se escribe."></svg>
+<p class="hint">El estado guarda el prefijo más largo del patrón con que termina la palabra. Una letra que completaría el patrón no tiene flecha: esa palabra se descarta.</p>
+<div class="cb3a-mats">
+  <div><p class="cb3a-cap">Matriz de transferencia A</p><table class="cb3a-m" id="cb3a-A"></table></div>
+  <div><p class="cb3a-cap" id="cb3a-capn">A<sup>n</sup></p><table class="cb3a-m" id="cb3a-An"></table></div>
+</div>
+<p class="cb3a-cap">Coeficientes de la función generatriz (el resaltado es n)</p>
+<div class="cb3a-seq" id="cb3a-seq"></div>
+<div class="readout texto" id="cb3a-out" aria-live="polite"></div>
+<p class="cb3a-pal" id="cb3a-pal"></p></div><div class="prose"><p>Como <span class="math">\det(I-xA)=x^k\chi_A(1/x)</span>, con <span class="math">\chi_A</span> el polinomio característico, las raíces del denominador son los inversos de los valores propios, y el crecimiento lo decide el valor propio más grande, real y positivo si <span class="math">A</span> no tiene entradas negativas (Perron-Frobenius, en <a href="https://aaramirez.github.io/mate-algebra-lineal/temario.html" target="_blank" rel="noopener">Álgebra lineal</a>). Para las palabras sin «11» es <span class="math">\varphi\approx1{,}618</span>.</p></div><figure class="fig fig-flujo" id="03-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 440" style="min-width:560px" role="img" aria-label="Diagrama de flujo del método de la matriz de transferencia en cinco pasos, con el ejemplo de los teselados con dominós de una tira de tres por n a la derecha. Paso uno: decidir qué hay que recordar; en el ejemplo, qué filas de la columna ya ocupa un dominó acostado que viene de atrás. Paso dos: un estado por cada cosa recordada y una flecha por cada manera de avanzar; ocho perfiles. Paso tres: la matriz A; los objetos de tamaño n son caminos de longitud n y se cuentan con la potencia; la entrada vacío vacío de T a la n da uno, cero, tres, cero, once. Paso cuatro: la serie es una entrada de la inversa de I menos x A, adjunta sobre determinante; uno menos x al cuadrado sobre uno menos cuatro x al cuadrado más x a la cuarta. Paso cinco: el denominador da la recurrencia y el crecimiento; t n igual a cuatro t n menos dos menos t n menos cuatro, que crece como raíz de dos más raíz de tres a la n.">
+<defs><marker id="m03-d2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m03-d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL MÉTODO DE LA MATRIZ DE TRANSFERENCIA</text>
+<rect x="20" y="44" width="420" height="56" rx="10" class="caja c-red"/>
+<circle cx="48" cy="72" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="77" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="72" y="77" class="t t-s" text-anchor="start">¿Qué hay que recordar para seguir armando?</text>
+<rect x="470" y="50" width="270" height="44" rx="10" class="caja"/>
+<text x="605" y="77" class="t t-s t-mono" text-anchor="middle">qué filas ya ocupa un dominó acostado</text>
+<path d="M450 72 L466 72" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m03-d2-muted)"/>
+<path d="M230 101 L230 119" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m03-d2-accent)"/>
+<rect x="20" y="120" width="420" height="56" rx="10" class="caja c-red"/>
+<circle cx="48" cy="148" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="153" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="72" y="153" class="t t-s" text-anchor="start">Estados y flechas: un grafo dirigido</text>
+<rect x="470" y="126" width="270" height="44" rx="10" class="caja"/>
+<text x="605" y="153" class="t t-s t-mono" text-anchor="middle">8 perfiles: subconjuntos de 3 filas</text>
+<path d="M450 148 L466 148" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m03-d2-muted)"/>
+<path d="M230 177 L230 195" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m03-d2-accent)"/>
+<rect x="20" y="196" width="420" height="56" rx="10" class="caja c-red"/>
+<circle cx="48" cy="224" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="229" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="72" y="229" class="t t-s" text-anchor="start">Matriz A: los objetos son caminos, (Aⁿ)ᵢⱼ</text>
+<rect x="470" y="202" width="270" height="44" rx="10" class="caja"/>
+<text x="605" y="229" class="t t-s t-mono" text-anchor="middle">(Tⁿ)∅∅ = 1, 0, 3, 0, 11, 0, 41, …</text>
+<path d="M450 224 L466 224" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m03-d2-muted)"/>
+<path d="M230 253 L230 271" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m03-d2-accent)"/>
+<rect x="20" y="272" width="420" height="56" rx="10" class="caja c-red"/>
+<circle cx="48" cy="300" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="305" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="72" y="305" class="t t-s" text-anchor="start">Serie = entrada de (I − xA)⁻¹ = adj / det</text>
+<rect x="470" y="278" width="270" height="44" rx="10" class="caja"/>
+<text x="605" y="305" class="t t-s t-mono" text-anchor="middle">(1 − x²) / (1 − 4x² + x⁴)</text>
+<path d="M450 300 L466 300" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m03-d2-muted)"/>
+<path d="M230 329 L230 347" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m03-d2-accent)"/>
+<rect x="20" y="348" width="420" height="56" rx="10" class="caja c-enl"/>
+<circle cx="48" cy="376" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="381" class="t t-b t-mono" text-anchor="middle">5</text>
+<text x="72" y="381" class="t t-s" text-anchor="start">El denominador da recurrencia y crecimiento</text>
+<rect x="470" y="354" width="270" height="44" rx="10" class="caja"/>
+<text x="605" y="381" class="t t-s t-mono" text-anchor="middle">tₙ = 4tₙ₋₂ − tₙ₋₄ ;  ≈ (2 + √3)^(n/2)</text>
+<path d="M450 376 L466 376" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m03-d2-muted)"/>
+</svg></div><figcaption><b>El método en cuatro pasos.</b> De los objetos a los estados (lo que hay que recordar), de los estados a la matriz, de la matriz a <span class="math">(I-xA)^{-1}</span> y de ahí a una función racional. A la derecha, cada paso para los teselados de una tira de <span class="math">3\times n</span> con dominós.</figcaption></figure><div class="prose"><p>El segundo ejemplo clásico es teselar un rectángulo de <span class="math">3\times n</span> con dominós de <span class="math">1\times2</span>, columna por columna. Una columna solo necesita saber qué celdas ya le ocupan los dominós acostados que vienen de atrás: un subconjunto de las tres filas, ocho estados. Completar las celdas libres con dominós de pie o acostados (que asoman a la siguiente) da la matriz de transferencia <span class="math">T</span> de <span class="math">8\times8</span>. Los teselados son los caminos de longitud <span class="math">n</span> del estado vacío al vacío, y la entrada <span class="math">(\varnothing,\varnothing)</span> de <span class="math">(I-xT)^{-1}</span> es</p><div class="math-display" id="eq:c03-domino3">\sum_{n\ge0}t_nx^n=\frac{1-x^2}{1-4x^2+x^4}=1+3x^2+11x^4+41x^6+153x^8+571x^{10}+\cdots\tag{3.2}</div><p>Los coeficientes impares son cero (el área <span class="math">3n</span> debe ser par) y los pares cumplen <span class="math">t_n=4t_{n-2}-t_{n-4}</span>.</p></div><figure class="fig fig-mapa" id="03-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 420" style="min-width:560px" role="img" aria-label="Los once teselados con dominós de un rectángulo de tres filas por cuatro columnas, dibujados en una cuadrícula de cuatro por tres. Los dominós acostados van en azul y los de pie en morado. Nueve de ellos tienen una línea punteada en el medio: se parten en dos teselados de tres por dos, tres por tres opciones. Los otros dos no tienen ningún corte vertical intermedio.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LOS 11 TESELADOS DE 3 × 4 CON DOMINÓS</text>
+<rect x="20" y="46" width="170" height="104" rx="10" class="caja"/>
+<rect x="49" y="61" width="46" height="20" rx="5" class="c-red"/>
+<rect x="49" y="87" width="46" height="20" rx="5" class="c-red"/>
+<rect x="49" y="113" width="46" height="20" rx="5" class="c-red"/>
+<rect x="101" y="61" width="46" height="20" rx="5" class="c-red"/>
+<rect x="101" y="87" width="46" height="20" rx="5" class="c-red"/>
+<rect x="101" y="113" width="46" height="20" rx="5" class="c-red"/>
+<path d="M98 52 L98 142" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:4 3;"/>
+<text x="178" y="142" class="t t-s t-m t-mono" text-anchor="end">1</text>
+<rect x="205" y="46" width="170" height="104" rx="10" class="caja"/>
+<rect x="234" y="61" width="46" height="20" rx="5" class="c-red"/>
+<rect x="234" y="87" width="46" height="20" rx="5" class="c-red"/>
+<rect x="234" y="113" width="46" height="20" rx="5" class="c-red"/>
+<rect x="286" y="61" width="46" height="20" rx="5" class="c-red"/>
+<rect x="286" y="87" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="312" y="87" width="20" height="46" rx="5" class="c-tra"/>
+<path d="M283 52 L283 142" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:4 3;"/>
+<text x="363" y="142" class="t t-s t-m t-mono" text-anchor="end">2</text>
+<rect x="390" y="46" width="170" height="104" rx="10" class="caja"/>
+<rect x="419" y="61" width="46" height="20" rx="5" class="c-red"/>
+<rect x="419" y="87" width="46" height="20" rx="5" class="c-red"/>
+<rect x="419" y="113" width="46" height="20" rx="5" class="c-red"/>
+<rect x="471" y="61" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="471" y="113" width="46" height="20" rx="5" class="c-red"/>
+<rect x="497" y="61" width="20" height="46" rx="5" class="c-tra"/>
+<path d="M468 52 L468 142" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:4 3;"/>
+<text x="548" y="142" class="t t-s t-m t-mono" text-anchor="end">3</text>
+<rect x="575" y="46" width="170" height="104" rx="10" class="caja"/>
+<rect x="604" y="61" width="46" height="20" rx="5" class="c-red"/>
+<rect x="604" y="87" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="630" y="87" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="656" y="61" width="46" height="20" rx="5" class="c-red"/>
+<rect x="656" y="87" width="46" height="20" rx="5" class="c-red"/>
+<rect x="656" y="113" width="46" height="20" rx="5" class="c-red"/>
+<path d="M653 52 L653 142" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:4 3;"/>
+<text x="733" y="142" class="t t-s t-m t-mono" text-anchor="end">4</text>
+<rect x="20" y="166" width="170" height="104" rx="10" class="caja"/>
+<rect x="49" y="181" width="46" height="20" rx="5" class="c-red"/>
+<rect x="49" y="207" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="75" y="207" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="101" y="181" width="46" height="20" rx="5" class="c-red"/>
+<rect x="101" y="207" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="127" y="207" width="20" height="46" rx="5" class="c-tra"/>
+<path d="M98 172 L98 262" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:4 3;"/>
+<text x="178" y="262" class="t t-s t-m t-mono" text-anchor="end">5</text>
+<rect x="205" y="166" width="170" height="104" rx="10" class="caja"/>
+<rect x="234" y="181" width="46" height="20" rx="5" class="c-red"/>
+<rect x="234" y="207" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="260" y="207" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="286" y="181" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="286" y="233" width="46" height="20" rx="5" class="c-red"/>
+<rect x="312" y="181" width="20" height="46" rx="5" class="c-tra"/>
+<path d="M283 172 L283 262" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:4 3;"/>
+<text x="363" y="262" class="t t-s t-m t-mono" text-anchor="end">6</text>
+<rect x="390" y="166" width="170" height="104" rx="10" class="caja"/>
+<rect x="419" y="181" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="419" y="233" width="46" height="20" rx="5" class="c-red"/>
+<rect x="445" y="181" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="471" y="181" width="46" height="20" rx="5" class="c-red"/>
+<rect x="471" y="207" width="46" height="20" rx="5" class="c-red"/>
+<rect x="471" y="233" width="46" height="20" rx="5" class="c-red"/>
+<path d="M468 172 L468 262" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:4 3;"/>
+<text x="548" y="262" class="t t-s t-m t-mono" text-anchor="end">7</text>
+<rect x="575" y="166" width="170" height="104" rx="10" class="caja"/>
+<rect x="604" y="181" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="604" y="233" width="46" height="20" rx="5" class="c-red"/>
+<rect x="630" y="181" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="656" y="181" width="46" height="20" rx="5" class="c-red"/>
+<rect x="656" y="207" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="682" y="207" width="20" height="46" rx="5" class="c-tra"/>
+<path d="M653 172 L653 262" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:4 3;"/>
+<text x="733" y="262" class="t t-s t-m t-mono" text-anchor="end">8</text>
+<rect x="20" y="286" width="170" height="104" rx="10" class="caja"/>
+<rect x="49" y="301" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="49" y="353" width="46" height="20" rx="5" class="c-red"/>
+<rect x="75" y="301" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="101" y="301" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="101" y="353" width="46" height="20" rx="5" class="c-red"/>
+<rect x="127" y="301" width="20" height="46" rx="5" class="c-tra"/>
+<path d="M98 292 L98 382" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:4 3;"/>
+<text x="178" y="382" class="t t-s t-m t-mono" text-anchor="end">9</text>
+<rect x="205" y="286" width="170" height="104" rx="10" class="caja"/>
+<rect x="234" y="301" width="46" height="20" rx="5" class="c-red"/>
+<rect x="234" y="327" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="260" y="327" width="46" height="20" rx="5" class="c-red"/>
+<rect x="260" y="353" width="46" height="20" rx="5" class="c-red"/>
+<rect x="286" y="301" width="46" height="20" rx="5" class="c-red"/>
+<rect x="312" y="327" width="20" height="46" rx="5" class="c-tra"/>
+<text x="363" y="382" class="t t-s t-m t-mono" text-anchor="end">10</text>
+<rect x="390" y="286" width="170" height="104" rx="10" class="caja"/>
+<rect x="419" y="301" width="20" height="46" rx="5" class="c-tra"/>
+<rect x="419" y="353" width="46" height="20" rx="5" class="c-red"/>
+<rect x="445" y="301" width="46" height="20" rx="5" class="c-red"/>
+<rect x="445" y="327" width="46" height="20" rx="5" class="c-red"/>
+<rect x="471" y="353" width="46" height="20" rx="5" class="c-red"/>
+<rect x="497" y="301" width="20" height="46" rx="5" class="c-tra"/>
+<text x="548" y="382" class="t t-s t-m t-mono" text-anchor="end">11</text>
+<rect x="575" y="286" width="170" height="104" rx="10" class="caja c-enl"/>
+<text x="660" y="316" class="t t-s t-b" text-anchor="middle">9 = 3 × 3 se parten</text>
+<text x="660" y="334" class="t t-s" text-anchor="middle">por la mitad (- - -)</text>
+<text x="660" y="356" class="t t-s t-b" text-anchor="middle">2 no se parten:</text>
+<text x="660" y="374" class="t t-s t-mono" text-anchor="middle">11 = 3·3 + 2</text>
+</svg></div><figcaption><b>Los 11 teselados de <span class="math">3\times4</span>.</b> Cada uno es un camino de longitud <span class="math">4</span> del estado vacío al estado vacío en el grafo de los ocho perfiles. Los dominós de pie van en un color y los acostados en otro; la línea punteada marca el único corte vertical por donde algunos teselados se parten en dos de <span class="math">3\times2</span>.</figcaption></figure><div class="lab" id="03-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Teselar una tira: elige fichas (dominós, monominós, L) y mira la función generatriz racional del número de teselados</h3></div><p class="hint">Elige la altura de la tira (<span class="math">2</span> o <span class="math">3</span>), las fichas permitidas y el largo <span class="math">n</span>. El laboratorio dibuja los teselados uno por uno, los cuenta columna por columna con la matriz de transferencia y muestra la función generatriz racional junto con sus primeros coeficientes.</p><style>
+[id="03-lab-2"] canvas{max-width:100%;display:block}
+[id="03-lab-2"] .cb3b-fichas{display:flex;flex-wrap:wrap;gap:6px 16px;font:500 .9rem var(--f-display)}
+[id="03-lab-2"] .cb3b-fichas label{display:flex;align-items:center;gap:6px}
+[id="03-lab-2"] .cb3b-fichas i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1.5px solid var(--ink)}
+[id="03-lab-2"] .cb3b-nav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+[id="03-lab-2"] .cb3b-nav b{font:600 .9rem var(--f-mono);margin-left:6px}
+[id="03-lab-2"] .cb3b-t{border-collapse:collapse;font:600 .82rem var(--f-mono);width:100%}
+[id="03-lab-2"] .cb3b-t td,[id="03-lab-2"] .cb3b-t th{padding:3px 6px;text-align:right;border-bottom:1px solid var(--line)}
+[id="03-lab-2"] .cb3b-t th{color:var(--muted);font-weight:600;text-align:left}
+[id="03-lab-2"] .cb3b-t td.on{background:var(--accent-soft);color:var(--accent)}
+[id="03-lab-2"] .cb3b-w{overflow-x:auto;max-width:100%}
+[id="03-lab-2"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Altura de la tira
+    <select id="cb3b-h"><option value="2">2</option><option value="3" selected>3</option></select></label>
+</div>
+<div class="cb3b-fichas" role="group" aria-label="Fichas permitidas">
+  <label><input type="checkbox" id="cb3b-m"> <i style="background:var(--good)"></i> monominó 1×1</label>
+  <label><input type="checkbox" id="cb3b-d" checked> <i style="background:var(--accent)"></i> dominó 1×2 (de pie o acostado)</label>
+  <label><input type="checkbox" id="cb3b-L"> <i style="background:var(--warm)"></i> L de tres celdas (4 giros)</label>
+</div>
+<div class="ctls">
+  <div class="ctl"><label for="cb3b-n">Largo n de la tira</label><output id="cb3b-n-o">4</output>
+    <input type="range" id="cb3b-n" min="1" max="10" step="1" value="4"></div>
+</div>
+<div class="cb3b-nav" role="group" aria-label="Recorrer los teselados">
+  <button type="button" id="cb3b-ant">◀ Anterior</button>
+  <button type="button" id="cb3b-sig">Siguiente ▶</button>
+  <button type="button" id="cb3b-az">Al azar</button>
+  <b id="cb3b-k"></b>
+</div>
+<canvas id="cb3b-cv" role="img" aria-label="Un teselado de la tira: cada ficha con su color; los dominós acostados en azul, los de pie con borde grueso, las L en rojo y los monominós en verde."></canvas>
+<div class="cb3b-w"><table class="cb3b-t" id="cb3b-tab"></table></div>
+<p class="hint">La fila «matriz» cuenta con la potencia de la matriz de transferencia entre perfiles de columna; la fila «serie» son los coeficientes de la función racional. El resaltado es el n elegido.</p>
+<div class="readout texto" id="cb3b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La matriz de transferencia de los dominós con SymPy</h3></div><p>Vas a construir la matriz <span class="math">T</span> de los ocho perfiles de una columna de altura <span class="math">3</span> y a obtener la función generatriz de los teselados con dominós. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una carpeta <code>combinatoria-algebraica</code> con un entorno virtual. Si aún no la tienes, créala con estas líneas; la última instala SymPy, NetworkX y NumPy:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy networkx numpy</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy networkx numpy</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Si ya la tienes, solo entra y activa el entorno.</p><ol class="steps"><li><span>Guarda este programa como <code>domino3.py</code> dentro de <code>combinatoria-algebraica</code>. Cada estado es un número de tres bits: el bit <span class="math">i</span> dice si la fila <span class="math">i</span> de la columna ya viene ocupada.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Teselados de una tira de 3 x n con dominós, por el método de la matriz de transferencia.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python domino3.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy import Matrix, eye, factor, series, symbols</span>
+<span class="ln"></span>
+<span class="ln">x = symbols("x")</span>
+<span class="ln">ALTO = 3</span>
+<span class="ln">ESTADOS = 2**ALTO  # qué celdas de la columna ya vienen ocupadas por dominós acostados</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def transiciones(ocupadas):</span>
+<span class="ln">    """Llena una columna que empieza con `ocupadas` y devuelve las columnas siguientes posibles."""</span>
+<span class="ln">    salidas = []</span>
+<span class="ln"></span>
+<span class="ln">    def llenar(fila, col, sig):</span>
+<span class="ln">        if fila == ALTO:</span>
+<span class="ln">            salidas.append(sig)</span>
+<span class="ln">        elif col &gt;&gt; fila &amp; 1:</span>
+<span class="ln">            llenar(fila + 1, col, sig)</span>
+<span class="ln">        else:</span>
+<span class="ln">            llenar(fila + 1, col | 1 &lt;&lt; fila, sig | 1 &lt;&lt; fila)  # dominó acostado</span>
+<span class="ln">            if fila + 1 &lt; ALTO and not col &gt;&gt; (fila + 1) &amp; 1:  # dominó de pie</span>
+<span class="ln">                llenar(fila + 2, col | 3 &lt;&lt; fila, sig)</span>
+<span class="ln"></span>
+<span class="ln">    llenar(0, ocupadas, 0)</span>
+<span class="ln">    return salidas</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">T = Matrix.zeros(ESTADOS, ESTADOS)</span>
+<span class="ln">for s in range(ESTADOS):</span>
+<span class="ln">    for t in transiciones(s):</span>
+<span class="ln">        T[s, t] += 1</span>
+<span class="ln">print(T)</span>
+<span class="ln">print("teselados de 3 x n:", [(T**n)[0, 0] for n in range(11)])</span>
+<span class="ln">F = factor(((eye(ESTADOS) - x * T).inv())[0, 0])</span>
+<span class="ln">print("generatriz:", F)</span>
+<span class="ln">print(series(F, x, 0, 13))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 38 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python domino3.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 domino3.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Matrix([[0, 1, 0, 0, 1, 0, 0, 1], [1, 0, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 1, 0, 0], [0, 0, 0, 0, 1, 0, 0, 0], [1, 0, 0, 1, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0, 0]])</span>
+<span class="ln">teselados de 3 x n: [1, 0, 3, 0, 11, 0, 41, 0, 153, 0, 571]</span>
+<span class="ln">generatriz: -(x - 1)*(x + 1)/(x**4 - 4*x**2 + 1)</span>
+<span class="ln">1 + 3*x**2 + 11*x**4 + 41*x**6 + 153*x**8 + 571*x**10 + 2131*x**12 + O(x**13)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> la entrada <span class="math">(0,0)</span> de <span class="math">T^n</span> cuenta los teselados, y la de <span class="math">(I-xT)^{-1}</span> es la función racional <span class="math">\frac{1-x^2}{1-4x^2+x^4}</span> de <a class="ref" href="#eq:c03-domino3">(3.2)</a>, aunque <span class="math">T</span> sea de <span class="math">8\times8</span>: muchos estados no se alcanzan desde el vacío y los factores sobrantes se cancelan. Cambia <code>ALTO = 3</code> por <code>ALTO = 2</code> y aparecerá <span class="math">\frac{1}{1-x-x^2}</span>, Fibonacci otra vez.</p></div></section>
+<section><h2>Funciones algebraicas: Catalan, Motzkin y los caminos de Dyck</h2><div class="prose"><p>Cuando un objeto se arma con otros del mismo tipo, como un árbol con subárboles, la memoria deja de ser finita y la ecuación deja de ser lineal.</p></div><div class="enunciado enunciado-definicion" id="c03-algebraica"><p class="enunciado-t"><b>Definición 3.5</b> <span class="nombre">(serie algebraica)</span></p><p>Una serie <span class="math">F\in K[[x]]</span> es <b>algebraica</b> (<i>algebraic</i>) si existe un polinomio no nulo <span class="math">P(x,y)\in K[x,y]</span> con <span class="math">P(x,F(x))=0</span>. El menor grado en <span class="math">y</span> de un tal <span class="math">P</span> es el <b>grado</b> de <span class="math">F</span>. Una serie que no es algebraica es <b>trascendente</b> (<i>transcendental</i>).</p></div><div class="prose"><p>Ejemplo: <span class="math">\sqrt{1-4x}</span> es algebraica de grado <span class="math">2</span>, porque anula a <span class="math">y^2-(1-4x)</span>. Contraejemplo: <span class="math">e^x=\sum x^n/n!</span> es trascendente (<a class="ref" href="#c03-exp-no-algebraica">Proposición 3.13</a>).</p><p>Un <b>camino de Dyck</b> (<i>Dyck path</i>) de semilongitud <span class="math">n</span> es una sucesión de <span class="math">n</span> pasos de subida <span class="math">U=(1,1)</span> y <span class="math">n</span> de bajada <span class="math">D=(1,-1)</span> que va de <span class="math">(0,0)</span> a <span class="math">(2n,0)</span> sin pasar nunca por debajo del eje. Sea <span class="math">C(x)=\sum C_nx^n</span> su serie, con <span class="math">C_0=1</span> por el camino vacío. Un camino no vacío vuelve al eje por primera vez en algún momento; antes de esa <b>primera vuelta</b> (<i>first return</i>) es <span class="math">U</span>, un camino de Dyck levantado un piso, y <span class="math">D</span>; después, otro camino de Dyck cualquiera.</p></div><figure class="fig fig-esquema" id="03-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 380" style="min-width:560px" role="img" aria-label="Un camino de Dyck de semilongitud seis dibujado en una cuadrícula: U, luego el tramo P1 igual a U D U D levantado un piso, luego D, que es la primera vuelta al eje, y luego el tramo P2 igual a U D U U D D. El primer paso y la primera vuelta van en rojo, P1 en azul y P2 en verde. Abajo, la lectura: U por P1 por D por P2 corresponde a x por C por C, y de ahí la ecuación C igual a uno más x C al cuadrado.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA PRIMERA VUELTA AL EJE PARTE CADA CAMINO DE DYCK</text>
+<path d="M80 260 L80 90" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M130 260 L130 90" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M180 260 L180 90" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M230 260 L230 90" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M280 260 L280 90" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M330 260 L330 90" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M380 260 L380 90" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M430 260 L430 90" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M480 260 L480 90" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M530 260 L530 90" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M580 260 L580 90" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M630 260 L630 90" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M680 260 L680 90" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M70 250 L690 250" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M70 200 L690 200" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M70 150 L690 150" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M70 100 L690 100" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<path d="M70 250 L690 250" style="stroke:var(--muted);stroke-width:2;fill:none;"/>
+<path d="M80 250 L130 200" style="stroke:var(--warm);stroke-width:5;fill:none;"/>
+<path d="M130 200 L180 150" style="stroke:var(--accent);stroke-width:5;fill:none;"/>
+<path d="M180 150 L230 200" style="stroke:var(--accent);stroke-width:5;fill:none;"/>
+<path d="M230 200 L280 150" style="stroke:var(--accent);stroke-width:5;fill:none;"/>
+<path d="M280 150 L330 200" style="stroke:var(--accent);stroke-width:5;fill:none;"/>
+<path d="M330 200 L380 250" style="stroke:var(--warm);stroke-width:5;fill:none;"/>
+<path d="M380 250 L430 200" style="stroke:var(--good);stroke-width:5;fill:none;"/>
+<path d="M430 200 L480 250" style="stroke:var(--good);stroke-width:5;fill:none;"/>
+<path d="M480 250 L530 200" style="stroke:var(--good);stroke-width:5;fill:none;"/>
+<path d="M530 200 L580 150" style="stroke:var(--good);stroke-width:5;fill:none;"/>
+<path d="M580 150 L630 200" style="stroke:var(--good);stroke-width:5;fill:none;"/>
+<path d="M630 200 L680 250" style="stroke:var(--good);stroke-width:5;fill:none;"/>
+<circle cx="80" cy="250" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="130" cy="200" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="180" cy="150" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="230" cy="200" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="280" cy="150" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="330" cy="200" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="380" cy="250" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="430" cy="200" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="480" cy="250" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="530" cy="200" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="580" cy="150" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="630" cy="200" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="680" cy="250" r="4.5" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="380" cy="250" r="9" style="fill:none;stroke:var(--warm);stroke-width:2.4;"/>
+<text x="380" y="280" class="t t-s t-b k-red" text-anchor="middle">primera vuelta</text>
+<rect x="126" y="128" width="208" height="106" rx="8" style="fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:5 4"/>
+<text x="230" y="120" class="t t-s t-b" text-anchor="middle">P₁ = UDUD (un piso más arriba)</text>
+<rect x="376" y="128" width="308" height="130" rx="8" style="fill:none;stroke:var(--good);stroke-width:1.4;stroke-dasharray:5 4"/>
+<text x="530" y="120" class="t t-s t-b" text-anchor="middle">P₂ = UDUUDD</text>
+<rect x="20" y="296" width="350" height="66" rx="10" class="caja c-red"/>
+<text x="195" y="322" class="t t-b t-mono" text-anchor="middle">U · P₁ · D · P₂   ⟷   x · C · C</text>
+<text x="195" y="346" class="t t-s t-m" text-anchor="middle">(un par U…D aporta una x)</text>
+<rect x="390" y="296" width="350" height="66" rx="10" class="caja c-enl"/>
+<text x="565" y="322" class="t t-b t-mono" text-anchor="middle">C = 1 + x C²</text>
+<text x="565" y="346" class="t t-s t-m" text-anchor="middle">el 1 es el camino vacío</text>
+</svg></div><figcaption><b>La descomposición por la primera vuelta.</b> Todo camino de Dyck no vacío se escribe de una sola manera como <span class="math">U\,P_1\,D\,P_2</span>, con <span class="math">P_1</span> y <span class="math">P_2</span> caminos de Dyck. El par <span class="math">U\ldots D</span> aporta un <span class="math">x</span> y cada pieza aporta un factor <span class="math">C</span>: de ahí <span class="math">C=1+xC^2</span>.</figcaption></figure><div class="enunciado enunciado-proposicion" id="c03-catalan"><p class="enunciado-t"><b>Proposición 3.6</b> <span class="nombre">(la serie de Catalan)</span></p><p>La serie de los caminos de Dyck cumple <span class="math">C=1+xC^2</span>, así que es algebraica de grado <span class="math">2</span>, y</p><div class="math-display" id="eq:c03-catalan">C(x)=\frac{1-\sqrt{1-4x}}{2x},\qquad C_n=\frac{1}{n+1}\binom{2n}{n}.\tag{3.3}</div></div><div class="prose"><p>La idea: la descomposición de la figura es una biyección, y la ecuación se resuelve con la fórmula de la cuadrática o, para los coeficientes, con la inversión de Lagrange del capítulo 1.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-catalan">Proposición 3.6</a></summary><p>La función <span class="math">(P_1,P_2)\mapsto U\,P_1\,D\,P_2</span> es una biyección entre pares de caminos de Dyck y caminos no vacíos: es inyectiva porque <span class="math">P_1</span> se recupera como lo que hay entre el primer paso y la primera vuelta al eje, y sobreyectiva por la descomposición. La semilongitud aumenta en <span class="math">1</span>, así que <span class="math">C=1+xC\cdot C</span>.</p><p>De <span class="math">xC^2-C+1=0</span> salen dos candidatas, <span class="math">\frac{1\pm\sqrt{1-4x}}{2x}</span>. Con el signo <span class="math">+</span> el numerador tiene término constante <span class="math">2</span> y la división por <span class="math">x</span> no da una serie; con el signo <span class="math">-</span> el numerador es <span class="math">1-(1-2x-\cdots)=2x+\cdots</span>, divisible por <span class="math">x</span>. Para los coeficientes, <span class="math">B=C-1</span> cumple <span class="math">B=x(1+B)^2</span>, que es la forma <span class="math">B=x\varphi(B)</span> con <span class="math">\varphi(t)=(1+t)^2</span>. La inversión de Lagrange (<a href="01-series-formales.html">capítulo 1</a>) da, para <span class="math">n\ge1</span>,</p><div class="math-display">[x^n]B=\frac1n[t^{n-1}](1+t)^{2n}=\frac1n\binom{2n}{n-1}=\frac{1}{n+1}\binom{2n}{n}. \qquad\blacksquare</div><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Los números <span class="math">1,1,2,5,14,42,132,429,1430,\dots</span> son los <b>números de Catalan</b> (<i>Catalan numbers</i>). También cuentan árboles binarios con <span class="math">n</span> nodos internos, paréntesis balanceados y triangulaciones de un polígono de <span class="math">n+2</span> lados, siempre con la misma ecuación.</p><p>Si además se permite un paso plano <span class="math">H=(1,0)</span>, salen los <b>caminos de Motzkin</b> (<i>Motzkin paths</i>) de longitud <span class="math">n</span>: de <span class="math">(0,0)</span> a <span class="math">(n,0)</span> con pasos <span class="math">U</span>, <span class="math">D</span>, <span class="math">H</span>, sin bajar del eje. Ahora se mira el primer paso. Si es <span class="math">H</span>, lo que sigue es un camino de Motzkin de longitud <span class="math">n-1</span>; si es <span class="math">U</span>, el camino es <span class="math">U\,P_1\,D\,P_2</span> como antes. Con <span class="math">M(x)=\sum M_nx^n</span>,</p><div class="math-display" id="eq:c03-motzkin">M=1+xM+x^2M^2,\qquad M(x)=\frac{1-x-\sqrt{1-2x-3x^2}}{2x^2},\tag{3.4}</div><p>y los <b>números de Motzkin</b> (<i>Motzkin numbers</i>) son <span class="math">1,1,2,4,9,21,51,127,323,835,\dots</span> (la sucesión A001006 de la enciclopedia de sucesiones en línea, la <b>OEIS</b>, <i>On-Line Encyclopedia of Integer Sequences</i>).</p></div><figure class="fig fig-comparacion" id="03-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 400" style="min-width:560px" role="img" aria-label="Los nueve caminos de Motzkin de longitud cuatro, en dos grupos. A la izquierda, los cuatro que empiezan con un paso plano: HHHH, HHUD, HUDH y HUHD; son el término x M, porque tras el paso plano queda un camino de longitud tres y hay M3 igual a cuatro. A la derecha, los cinco que empiezan subiendo, agrupados por la longitud de P1: con P1 vacío, UDHH y UDUD, dos; con P1 de longitud uno, UHDH, uno; con P1 de longitud dos, UHHD y UUDD, dos. Son el término x al cuadrado M al cuadrado: dos más uno más dos igual cinco.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">M₄ = 9: LOS CAMINOS DE MOTZKIN DE LONGITUD 4</text>
+<rect x="20" y="44" width="300" height="300" rx="10" class="caja"/>
+<text x="170" y="68" class="t t-b t-s" text-anchor="middle">Empiezan con H: término xM</text>
+<path d="M56 120 L136 120" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<path d="M60 120 L78 120" style="stroke:var(--warm);stroke-width:3.5;fill:none;"/>
+<path d="M78 120 L96 120" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M96 120 L114 120" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M114 120 L132 120" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<text x="160" y="116" class="t t-mono t-s" text-anchor="start">HHHH</text>
+<path d="M56 174 L136 174" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<path d="M60 174 L78 174" style="stroke:var(--warm);stroke-width:3.5;fill:none;"/>
+<path d="M78 174 L96 174" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M96 174 L114 156" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M114 156 L132 174" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<text x="160" y="170" class="t t-mono t-s" text-anchor="start">HHUD</text>
+<path d="M56 228 L136 228" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<path d="M60 228 L78 228" style="stroke:var(--warm);stroke-width:3.5;fill:none;"/>
+<path d="M78 228 L96 210" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M96 210 L114 228" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M114 228 L132 228" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<text x="160" y="224" class="t t-mono t-s" text-anchor="start">HUDH</text>
+<path d="M56 282 L136 282" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<path d="M60 282 L78 282" style="stroke:var(--warm);stroke-width:3.5;fill:none;"/>
+<path d="M78 282 L96 264" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M96 264 L114 264" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M114 264 L132 282" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<text x="160" y="278" class="t t-mono t-s" text-anchor="start">HUHD</text>
+<text x="170" y="332" class="t t-s t-m" text-anchor="middle">H + (Motzkin de long. 3): M₃ = 4</text>
+<rect x="340" y="44" width="400" height="300" rx="10" class="caja"/>
+<text x="540" y="68" class="t t-b t-s" text-anchor="middle">Empiezan con U: término x²M² = U·P₁·D·P₂</text>
+<text x="360" y="96" class="t t-s t-b k-red" text-anchor="start">P₁ vacío: M₀·M₂ = 2</text>
+<path d="M376 138 L456 138" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<path d="M380 138 L398 120" style="stroke:var(--warm);stroke-width:3.5;fill:none;"/>
+<path d="M398 120 L416 138" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M416 138 L434 138" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M434 138 L452 138" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<text x="470" y="134" class="t t-mono t-s" text-anchor="start">UDHH</text>
+<path d="M556 138 L636 138" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<path d="M560 138 L578 120" style="stroke:var(--warm);stroke-width:3.5;fill:none;"/>
+<path d="M578 120 L596 138" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M596 138 L614 120" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M614 120 L632 138" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<text x="650" y="134" class="t t-mono t-s" text-anchor="start">UDUD</text>
+<text x="360" y="176" class="t t-s t-b k-red" text-anchor="start">P₁ de long. 1: M₁·M₁ = 1</text>
+<path d="M376 218 L456 218" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<path d="M380 218 L398 200" style="stroke:var(--warm);stroke-width:3.5;fill:none;"/>
+<path d="M398 200 L416 200" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M416 200 L434 218" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M434 218 L452 218" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<text x="470" y="214" class="t t-mono t-s" text-anchor="start">UHDH</text>
+<text x="360" y="256" class="t t-s t-b k-red" text-anchor="start">P₁ de long. 2: M₂·M₀ = 2</text>
+<path d="M376 298 L456 298" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<path d="M380 298 L398 280" style="stroke:var(--warm);stroke-width:3.5;fill:none;"/>
+<path d="M398 280 L416 280" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M416 280 L434 280" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M434 280 L452 298" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<text x="470" y="294" class="t t-mono t-s" text-anchor="start">UHHD</text>
+<path d="M556 298 L636 298" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<path d="M560 298 L578 280" style="stroke:var(--warm);stroke-width:3.5;fill:none;"/>
+<path d="M578 280 L596 262" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M596 262 L614 280" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<path d="M614 280 L632 298" style="stroke:var(--accent);stroke-width:3.5;fill:none;"/>
+<text x="650" y="294" class="t t-mono t-s" text-anchor="start">UUDD</text>
+<rect x="20" y="356" width="720" height="34" rx="8" class="caja c-enl"/>
+<text x="380" y="378" class="t t-s t-b t-mono" text-anchor="middle">M₄ = M₃ + (M₀M₂ + M₁M₁ + M₂M₀) = 4 + (2 + 1 + 2) = 9</text>
+</svg></div><figcaption><b>Los 9 caminos de Motzkin de longitud 4, por su primer paso.</b> Los <span class="math">4</span> que empiezan con un paso plano son el término <span class="math">xM</span>: tras el paso queda un camino de longitud <span class="math">3</span>, y hay <span class="math">M_3=4</span>. Los <span class="math">5</span> que empiezan subiendo son el término <span class="math">x^2M^2</span>: <span class="math">M_0M_2+M_1M_1+M_2M_0=2+1+2</span>.</figcaption></figure><div class="lab" id="03-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Caminos de Motzkin y de Dyck: dibuja caminos con pasos arriba, abajo y planos y mira la ecuación algebraica de su serie</h3></div><p class="hint">Arma un camino paso a paso con los botones (o recorre todos los de una longitud). El laboratorio avisa si el camino es de Dyck, de Motzkin o ninguno, colorea su descomposición por el primer paso y señala qué término de la ecuación lo cuenta; la tabla compara el conteo con los coeficientes que salen de iterar la ecuación.</p><style>
+[id="03-lab-3"] canvas{max-width:100%;display:block}
+[id="03-lab-3"] .cb3c-pasos button{min-width:3.4em;font-family:var(--f-mono)}
+[id="03-lab-3"] .cb3c-eq{font-size:1.05rem;padding:6px 10px;background:var(--paper);border-radius:8px;overflow-x:auto}
+[id="03-lab-3"] .cb3c-t{border-collapse:collapse;font:600 .82rem var(--f-mono);width:100%}
+[id="03-lab-3"] .cb3c-t td,[id="03-lab-3"] .cb3c-t th{padding:3px 6px;text-align:right;border-bottom:1px solid var(--line)}
+[id="03-lab-3"] .cb3c-t th{color:var(--muted);font-weight:600;text-align:left}
+[id="03-lab-3"] .cb3c-t td.on{background:var(--accent-soft);color:var(--accent)}
+[id="03-lab-3"] .cb3c-w{overflow-x:auto;max-width:100%}
+[id="03-lab-3"] .cb3c-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .84rem var(--f-display);color:var(--muted)}
+[id="03-lab-3"] .cb3c-ley i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+[id="03-lab-3"] .readout .big{display:block}
+</style>
+<div class="btns cb3c-pasos" role="group" aria-label="Agregar un paso al camino">
+  <button type="button" data-s="U" aria-label="Paso hacia arriba">↗ U</button>
+  <button type="button" data-s="H" aria-label="Paso plano">→ H</button>
+  <button type="button" data-s="D" aria-label="Paso hacia abajo">↘ D</button>
+  <button type="button" id="cb3c-borra" aria-label="Borrar el último paso">⌫ Borrar</button>
+  <button type="button" id="cb3c-limpia">Limpiar</button>
+</div>
+<div class="opciones">
+  <label>Recorrer los caminos de longitud
+    <select id="cb3c-n"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+  <label>Tipo
+    <select id="cb3c-tipo"><option value="M" selected>Motzkin (U, H, D)</option><option value="C">Dyck (solo U y D)</option></select></label>
+</div>
+<div class="btns" role="group" aria-label="Recorrer los caminos">
+  <button type="button" id="cb3c-ant">◀ Anterior</button>
+  <button type="button" id="cb3c-sig">Siguiente ▶</button>
+  <button type="button" id="cb3c-az">Al azar</button>
+</div>
+<canvas id="cb3c-cv" role="img" aria-label="El camino dibujado en una cuadrícula, con el eje horizontal marcado. El primer paso y su paso de vuelta van en rojo, el tramo P1 en azul y el tramo P2 en verde."></canvas>
+<div class="cb3c-ley"><span><i style="background:var(--warm)"></i>primer paso y su vuelta</span><span><i style="background:var(--accent)"></i>P₁ (levantado un piso)</span><span><i style="background:var(--good)"></i>P₂ (el resto)</span></div>
+<div class="cb3c-eq" id="cb3c-eq"></div>
+<div class="readout texto" id="cb3c-out" aria-live="polite"></div>
+<div class="cb3c-w"><table class="cb3c-t" id="cb3c-tab"></table></div>
+<p class="hint">«Caminos» cuenta recorriéndolos todos; «serie» son los coeficientes que salen de iterar la ecuación de arriba. Los caminos de Dyck de longitud 2m son los C<sub>m</sub>.</p></div><div class="prose"><p>Las series algebraicas son las de las <b>gramáticas libres de contexto</b> (<i>context-free grammars</i>) no ambiguas: el teorema de Chomsky-Schützenberger dice que, si una gramática así genera un lenguaje, la serie que cuenta sus palabras por longitud es algebraica. Los caminos de Dyck son el lenguaje de los paréntesis balanceados, con la gramática <span class="math">S\to\varepsilon\mid(S)S</span>, que es literalmente <span class="math">C=1+xC^2</span>.</p></div></section>
+<section><h2>Funciones D-finitas y sucesiones P-recursivas</h2><div class="prose"><p>El tercer escalón abandona las ecuaciones polinomiales y pide solo una ecuación diferencial lineal. La derivada de una serie formal es la del <a href="01-series-formales.html">capítulo 1</a>: <span class="math">F'=\sum na_nx^{n-1}</span>.</p></div><div class="enunciado enunciado-definicion" id="c03-dfinita"><p class="enunciado-t"><b>Definición 3.7</b> <span class="nombre">(serie D-finita)</span></p><p>Una serie <span class="math">F\in K[[x]]</span> es <b>D-finita</b> (<i>D-finite</i>, también llamada <b>holonómica</b>, <i>holonomic</i>) si existen polinomios <span class="math">q_0,\dots,q_r\in K[x]</span>, no todos nulos, con</p><div class="math-display">q_r(x)F^{(r)}+\cdots+q_1(x)F'+q_0(x)F=0.</div></div><div class="prose"><p>Ejemplo: <span class="math">e^x</span> cumple <span class="math">F'-F=0</span>. Un ejemplo más raro: <span class="math">F=\sum_{n\ge0}n!\,x^n</span>, que no converge en ningún punto distinto de <span class="math">0</span>, cumple <span class="math">x^2F'+(x-1)F+1=0</span> (compara el coeficiente de <span class="math">x^n</span> a cada lado) y, derivando una vez para quitar el <span class="math">1</span>, la ecuación homogénea <span class="math">x^2F''+(3x-1)F'+F=0</span>. Las series D-finitas no necesitan converger. Contraejemplo: la serie de las particiones <span class="math">\prod_{k\ge1}\frac{1}{1-x^k}</span> del <a href="04-particiones.html">capítulo 4</a> no es D-finita (<a class="ref" href="#c03-singularidades">Teorema 3.15</a>).</p></div><div class="enunciado enunciado-definicion" id="c03-precursiva"><p class="enunciado-t"><b>Definición 3.8</b> <span class="nombre">(sucesión P-recursiva)</span></p><p>Una sucesión <span class="math">(a_n)_{n\ge0}</span> de <span class="math">K</span> es <b>P-recursiva</b> (<i>P-recursive</i>) si existen polinomios <span class="math">p_0,\dots,p_r\in K[n]</span>, con <span class="math">p_r\ne0</span>, tales que</p><div class="math-display">p_r(n)\,a_{n+r}+p_{r-1}(n)\,a_{n+r-1}+\cdots+p_0(n)\,a_n=0\quad\text{para todo }n\ge0.</div></div><div class="prose"><p>Ejemplos: <span class="math">a_n=n!</span> cumple <span class="math">a_{n+1}-(n+1)a_n=0</span>; los números de Catalan cumplen <span class="math">(n+2)C_{n+1}-(4n+2)C_n=0</span>, que sale de dividir <span class="math">C_{n+1}</span> entre <span class="math">C_n</span> con la fórmula <a class="ref" href="#eq:c03-catalan">(3.3)</a>; los de Motzkin, <span class="math">(n+4)M_{n+2}-(2n+5)M_{n+1}-3(n+1)M_n=0</span>. Si una recurrencia vale solo desde algún <span class="math">n_0</span>, se multiplica por <span class="math">n(n-1)\cdots(n-n_0+1)</span> y pasa a valer para todo <span class="math">n</span>. Contraejemplo: <span class="math">a_n=2^{2^n}</span>, porque despejando <span class="math">a_{n+r}</span> se ve que una sucesión P-recursiva crece a lo sumo como <span class="math">(n!)^cK^n</span>. Que una serie D-finita y una sucesión P-recursiva son la misma cosa vista de dos lados es un teorema de Stanley (1980).</p></div><div class="enunciado enunciado-teorema" id="c03-dfinita-precursiva"><p class="enunciado-t"><b>Teorema 3.9</b> <span class="nombre">(D-finita si y solo si P-recursiva)</span></p><p>Una serie <span class="math">F=\sum a_nx^n</span> es D-finita si y solo si la sucesión <span class="math">(a_n)</span> es P-recursiva.</p></div><div class="prose"><p>La idea: multiplicar por <span class="math">x</span> corre los índices y derivar multiplica por <span class="math">n</span> y los corre; así una ecuación diferencial con coeficientes polinomiales, leída coeficiente por coeficiente, es una recurrencia con coeficientes polinomiales, y al revés con el operador <span class="math">\theta=x\frac{d}{dx}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-dfinita-precursiva">Teorema 3.9</a></summary><p>Escribimos <span class="math">u^{\overline i}=u(u+1)\cdots(u+i-1)</span> (con <span class="math">u^{\overline0}=1</span>) y usamos <span class="math">a_m=0</span> para <span class="math">m&lt;0</span>.</p><p>(<span class="math">\Rightarrow</span>) Como <span class="math">F^{(i)}=\sum_m(m+1)^{\overline i}a_{m+i}x^m</span>, el coeficiente de <span class="math">x^n</span> en <span class="math">x^jF^{(i)}</span> es <span class="math">(n-j+1)^{\overline i}\,a_{n-j+i}</span> para todo <span class="math">n\ge0</span>: si <span class="math">n&lt;j</span> y el índice <span class="math">n-j+i</span> no es negativo, el producto <span class="math">(n-j+1)^{\overline i}</span> contiene el factor <span class="math">0</span>. Sea <span class="math">\sum_iq_iF^{(i)}=0</span> con <span class="math">q_i=\sum_jc_{ij}x^j</span>. Agrupando por <span class="math">k=i-j</span>, el coeficiente de <span class="math">x^n</span> da</p><div class="math-display">\sum_kP_k(n)\,a_{n+k}=0,\qquad P_k(n)=\sum_ic_{i,i-k}\,(n-i+k+1)^{\overline i}.</div><p>En <span class="math">P_k</span>, el sumando de índice <span class="math">i</span> es un polinomio de grado exactamente <span class="math">i</span> si <span class="math">c_{i,i-k}\ne0</span>; como los grados son distintos, <span class="math">P_k\ne0</span> en cuanto algún <span class="math">c_{i,i-k}\ne0</span>. Sean <span class="math">k_0&lt;k_1</span> el menor y el mayor <span class="math">k</span> con <span class="math">P_k\ne0</span> (si son iguales, <span class="math">P_{k_0}(n)a_{n+k_0}=0</span> y <span class="math">a_n=0</span> para <span class="math">n</span> grande, que también es P-recursiva). Cambiando <span class="math">n</span> por <span class="math">n-k_0</span> queda una recurrencia de orden <span class="math">k_1-k_0</span> con coeficiente principal <span class="math">P_{k_1}(n-k_0)\ne0</span>, válida para todo <span class="math">n\ge\max(0,k_0)</span>; se arregla para los primeros <span class="math">n</span> como se dijo antes de la definición.</p><p>(<span class="math">\Leftarrow</span>) Sea <span class="math">\sum_{k=0}^rp_k(n)a_{n+k}=0</span> con <span class="math">p_r\ne0</span>. El operador <span class="math">\theta G=xG'</span> cumple <span class="math">\theta\sum b_nx^n=\sum nb_nx^n</span>, así que <span class="math">\sum_np(n)b_nx^n=p(\theta)G</span>. Sea <span class="math">F_k=\sum_na_{n+k}x^n</span>; entonces <span class="math">x^kF_k=F-R_k</span> con <span class="math">R_k=a_0+\cdots+a_{k-1}x^{k-1}</span>, y la recurrencia dice <span class="math">\sum_kp_k(\theta)F_k=0</span>. De <span class="math">\theta(x^mG)=x^m(\theta+m)G</span> sale <span class="math">x^mp(\theta)G=p(\theta-m)(x^mG)</span>, y multiplicando por <span class="math">x^r</span>:</p><div class="math-display">0=\sum_kx^{r-k}\,p_k(\theta-k)\bigl(x^kF_k\bigr)=LF-S,\qquad L=\sum_{k=0}^rx^{r-k}p_k(\theta-k),\quad S=\sum_kx^{r-k}p_k(\theta-k)R_k.</div><p><span class="math">\theta</span> lleva polinomios en polinomios, así que <span class="math">S</span> es un polinomio, digamos de grado <span class="math">s</span>. Expandiendo <span class="math">\theta^j</span>, <span class="math">L</span> es un operador diferencial con coeficientes polinomiales. Si <span class="math">k'</span> es el menor <span class="math">k</span> con <span class="math">p_k\ne0</span>, <span class="math">L(x^m)</span> tiene grado <span class="math">m+r-k'</span> con coeficiente principal <span class="math">p_{k'}(m-k')</span>, que no se anula para <span class="math">m</span> grande; entonces para esos <span class="math">m</span>, <span class="math">\frac{d^{s+1}}{dx^{s+1}}L(x^m)\ne0</span>. El operador <span class="math">\frac{d^{s+1}}{dx^{s+1}}L</span> no es nulo, tiene coeficientes polinomiales y anula a <span class="math">F</span>, porque <span class="math">\frac{d^{s+1}}{dx^{s+1}}(LF)=\frac{d^{s+1}}{dx^{s+1}}S=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con la recurrencia, <span class="math">n</span> términos cuestan del orden de <span class="math">n</span> operaciones, sin expandir la serie. Y se puede «adivinar»: con bastantes términos, los coeficientes de los <span class="math">p_k</span> son las incógnitas de un sistema lineal homogéneo, y una solución que sobrevive a los términos de sobra es una recurrencia casi segura (después se demuestra).</p></div><div class="lab" id="03-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Adivinar la ecuación: da los primeros términos de una sucesión y el laboratorio busca una recurrencia P-recursiva que los produzca</h3></div><p class="hint">Elige una sucesión de la lista o escribe tus términos, y fija el orden <span class="math">r</span> y el grado <span class="math">d</span> de la recurrencia buscada. El laboratorio arma el sistema lineal con fracciones exactas, busca su núcleo, muestra la recurrencia que encontró y la comprueba con los términos que no usó.</p><style>
+[id="03-lab-5"] textarea{width:100%;box-sizing:border-box;font:500 .86rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-height:4.2em}
+[id="03-lab-5"] .cb3e-sec{font-family:var(--f-mono);font-size:.8rem;display:flex;flex-wrap:wrap;gap:3px}
+[id="03-lab-5"] .cb3e-sec span{padding:1px 5px;border-radius:4px;border:1px solid var(--line);background:var(--paper)}
+[id="03-lab-5"] .cb3e-sec span.ajuste{background:var(--accent-soft);border-color:var(--accent)}
+[id="03-lab-5"] .cb3e-sec span.prueba{background:var(--good-soft);border-color:var(--good)}
+[id="03-lab-5"] .cb3e-sec span.pred{background:var(--warm-soft);border-color:var(--warm);border-style:dashed}
+[id="03-lab-5"] .cb3e-rec{overflow-x:auto;padding:6px 0}
+[id="03-lab-5"] .cb3e-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .82rem var(--f-display);color:var(--muted)}
+[id="03-lab-5"] .cb3e-ley i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:5px;border:1px solid var(--line)}
+[id="03-lab-5"] .readout .big{display:block}
+[id="03-lab-5"] .readout span{overflow-wrap:anywhere}
+</style>
+<div class="opciones">
+  <label>Sucesión
+    <select id="cb3e-pre">
+      <option value="cat" selected>Catalan</option><option value="mot">Motzkin</option><option value="fac">n!</option>
+      <option value="fib">Fibonacci</option><option value="bin">binomial central C(2n, n)</option><option value="inv">involuciones</option>
+      <option value="ape">Apéry</option><option value="bel">Bell</option><option value="par">particiones p(n)</option><option value="mia">(escribe la tuya)</option>
+    </select></label>
+  <label>Orden máximo r
+    <select id="cb3e-r"><option>1</option><option selected>2</option><option>3</option></select></label>
+  <label>Grado máximo d
+    <select id="cb3e-d"><option>0</option><option selected>1</option><option>2</option><option>3</option></select></label>
+</div>
+<label class="cb3e-lab" for="cb3e-txt" style="font:600 .86rem var(--f-display)">Términos a₀, a₁, a₂, … separados por comas</label>
+<textarea id="cb3e-txt" spellcheck="false"></textarea>
+<div class="btns"><button type="button" id="cb3e-go">Buscar la recurrencia</button></div>
+<div class="cb3e-ley"><span><i style="background:var(--accent-soft)"></i>términos del ajuste</span><span><i style="background:var(--good-soft)"></i>reservados para comprobar</span><span><i style="background:var(--warm-soft)"></i>predichos por la recurrencia</span></div>
+<div class="cb3e-sec" id="cb3e-sec"></div>
+<div class="cb3e-rec" id="cb3e-rec"></div>
+<div class="readout texto" id="cb3e-out" aria-live="polite"></div>
+<p class="hint">Las incógnitas son los coeficientes de los polinomios p<sub>k</sub>(n); cada término da una ecuación lineal. Se resuelve con fracciones exactas, se buscan primero el orden y el grado más chicos y se reservan los cuatro últimos términos para comprobar.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>De la ecuación de Motzkin a su recurrencia</h3></div><p>Vas a calcular los números de Motzkin a partir de <span class="math">M=1+xM+x^2M^2</span> y a encontrar, con álgebra lineal, la recurrencia <span class="math">(n+2)M_n=(2n+1)M_{n-1}+3(n-1)M_{n-2}</span>. Usa la carpeta <code>combinatoria-algebraica</code> y su entorno de la práctica anterior.</p><ol class="steps"><li><span>Guarda este programa como <code>motzkin.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Motzkin: de la ecuación algebraica M = 1 + xM + x²M² a una recurrencia P-recursiva.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python motzkin.py</span>
+<span class="ln">"""</span>
+<span class="ln">from sympy import Matrix, O, factor, symbols</span>
+<span class="ln"></span>
+<span class="ln">x, n = symbols("x n")</span>
+<span class="ln">N = 20  # términos que se calculan</span>
+<span class="ln"></span>
+<span class="ln"># 1. Los términos, por iteración de punto fijo truncada: M &lt;- 1 + xM + x²M²</span>
+<span class="ln">M = 1</span>
+<span class="ln">for _ in range(N):</span>
+<span class="ln">    M = (1 + x * M + x**2 * M**2 + O(x**N)).expand().removeO()</span>
+<span class="ln">m = [M.coeff(x, k) for k in range(N)]</span>
+<span class="ln">print("M_n:", m[:12])</span>
+<span class="ln"></span>
+<span class="ln"># 2. Buscar (a0 + a1·n)·M_n + (b0 + b1·n)·M_(n-1) + (c0 + c1·n)·M_(n-2) = 0</span>
+<span class="ln">filas = [[t * k**j for t in (m[k], m[k - 1], m[k - 2]) for j in range(2)] for k in range(2, N)]</span>
+<span class="ln">nucleo = Matrix(filas).nullspace()</span>
+<span class="ln">print("soluciones independientes:", len(nucleo))</span>
+<span class="ln">v = nucleo[0] / nucleo[0][1]  # normaliza: el coeficiente de n·M_n vale 1</span>
+<span class="ln">p0, p1, p2 = (factor(v[2 * i] + v[2 * i + 1] * n) for i in range(3))</span>
+<span class="ln">print(f"({p0})*M_n + ({p1})*M_(n-1) + ({p2})*M_(n-2) = 0")</span>
+<span class="ln"></span>
+<span class="ln"># 3. Usar la recurrencia más allá de los términos con que se ajustó</span>
+<span class="ln">R = [1, 1]</span>
+<span class="ln">for k in range(2, 40):</span>
+<span class="ln">    R.append(((2 * k + 1) * R[-1] + 3 * (k - 1) * R[-2]) // (k + 2))</span>
+<span class="ln">print("coinciden los 20 primeros:", R[:N] == m)</span>
+<span class="ln">print("M_39 por la recurrencia:", R[39])</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 30 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python motzkin.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 motzkin.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">M_n: [1, 1, 2, 4, 9, 21, 51, 127, 323, 835, 2188, 5798]</span>
+<span class="ln">soluciones independientes: 1</span>
+<span class="ln">(n + 2)*M_n + (-2*n - 1)*M_(n-1) + (-3*(n - 1))*M_(n-2) = 0</span>
+<span class="ln">coinciden los 20 primeros: True</span>
+<span class="ln">M_39 por la recurrencia: 22944749046030949</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el sistema de <span class="math">18</span> ecuaciones y <span class="math">6</span> incógnitas tiene un núcleo de dimensión exactamente <span class="math">1</span>: la recurrencia de orden <span class="math">2</span> y grado <span class="math">1</span> es única salvo un factor, y es la del temario. La ecuación algebraica implica una recurrencia con coeficientes polinomiales, como garantizan <a class="ref" href="#c03-algebraica-dfinita">Teorema 3.11</a> y <a class="ref" href="#c03-dfinita-precursiva">Teorema 3.9</a>. La recurrencia, además, calcula <span class="math">M_{39}</span> con unas pocas multiplicaciones, sin expandir ninguna serie.</p></div></section>
+<section><h2>Las tres clases: racional ⊂ algebraica ⊂ D-finita</h2><div class="prose"><p>El primer escalón es inmediato.</p></div><div class="enunciado enunciado-proposicion" id="c03-racional-algebraica"><p class="enunciado-t"><b>Proposición 3.10</b> <span class="nombre">(toda racional es algebraica)</span></p><p>Si <span class="math">F=P/Q</span> es racional, <span class="math">F</span> es algebraica de grado <span class="math">1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-racional-algebraica">Proposición 3.10</a></summary><p><span class="math">F</span> anula al polinomio <span class="math">Q(x)\,y-P(x)</span>, que no es nulo porque <span class="math">Q\ne0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El segundo escalón es un resultado que se remonta a Abel y que Comtet volvió un método de cálculo en 1964.</p></div><div class="enunciado enunciado-teorema" id="c03-algebraica-dfinita"><p class="enunciado-t"><b>Teorema 3.11</b> <span class="nombre">(toda algebraica es D-finita)</span></p><p>Si <span class="math">F\in K[[x]]</span> es algebraica de grado <span class="math">d</span>, existen polinomios <span class="math">q_0,\dots,q_d</span>, no todos nulos, con <span class="math">\sum_{i=0}^dq_iF^{(i)}=0</span>. En particular, <span class="math">F</span> es D-finita y sus coeficientes son P-recursivos.</p></div><div class="prose"><p>La idea: todas las derivadas de <span class="math">F</span> viven en un mismo espacio vectorial de dimensión <span class="math">d</span> sobre las funciones racionales, y <span class="math">d+1</span> vectores en un espacio de dimensión <span class="math">d</span> son dependientes.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-algebraica-dfinita">Teorema 3.11</a></summary><p>Trabajamos en el cuerpo <span class="math">K((x))</span> de las series de Laurent formales, que contiene a <span class="math">K(x)</span> y a <span class="math">K[[x]]</span>, donde la derivada cumple las reglas del producto y del cociente. Sea <span class="math">P(x,y)</span> un polinomio de grado <span class="math">d</span> en <span class="math">y</span> con <span class="math">P(x,F)=0</span>, de grado mínimo; dividiendo por su coeficiente principal se puede ver como polinomio mónico en <span class="math">y</span> con coeficientes en <span class="math">K(x)</span>, y por la minimalidad es irreducible. Entonces <span class="math">V=K(x)[F]=K(x)+K(x)F+\cdots+K(x)F^{d-1}</span> es un cuerpo y un espacio vectorial de dimensión <span class="math">d</span> sobre <span class="math">K(x)</span>.</p><p>Derivando <span class="math">P(x,F(x))=0</span> con la regla de la cadena: <span class="math">P_x(x,F)+P_y(x,F)\,F'=0</span>, donde <span class="math">P_x</span> y <span class="math">P_y</span> son las derivadas parciales. <span class="math">P_y</span> tiene grado <span class="math">d-1</span> en <span class="math">y</span> y no es nulo (su coeficiente principal es <span class="math">d\ne0</span>, por la característica cero), así que por la minimalidad de <span class="math">d</span>, <span class="math">P_y(x,F)\ne0</span>, y <span class="math">F'=-P_x(x,F)/P_y(x,F)\in V</span>. Como <span class="math">V</span> es un cuerpo que contiene a <span class="math">F'</span> y a <span class="math">K(x)</span>, y la derivada de un polinomio en <span class="math">F</span> con coeficientes en <span class="math">K(x)</span> es otro polinomio en <span class="math">F</span> y <span class="math">F'</span>, <span class="math">V</span> es cerrado por derivación: <span class="math">F,F',\dots,F^{(d)}</span> están todas en <span class="math">V</span>. Son <span class="math">d+1</span> elementos de un espacio de dimensión <span class="math">d</span>, así que hay <span class="math">r_0,\dots,r_d\in K(x)</span> no todos nulos con <span class="math">\sum r_iF^{(i)}=0</span>. Multiplicando por un denominador común, los coeficientes son polinomios. La última frase es <a class="ref" href="#c03-dfinita-precursiva">Teorema 3.9</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para Catalan, <span class="math">d=2</span> y en realidad basta el orden <span class="math">1</span>: <span class="math">x(1-4x)C'+(1-2x)C=1</span>, y derivando una vez se obtiene una ecuación homogénea. De ahí sale <span class="math">(n+2)C_{n+1}=(4n+2)C_n</span>.</p></div><figure class="fig fig-flujo" id="03-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 440" style="min-width:560px" role="img" aria-label="Diagrama de flujo de la demostración de que toda serie algebraica es D-finita, con la serie de Catalan a la derecha. Paso uno: F anula un polinomio P de grado mínimo d; para Catalan, x C al cuadrado menos C más uno, con d igual a dos. Paso dos: derivar, P sub x más P sub y por F prima igual a cero; C al cuadrado más dos x C menos uno por C prima igual a cero. Paso tres: F prima igual a menos P sub x sobre P sub y está en el cuerpo K de x adjuntado F; C prima igual a C al cuadrado sobre uno menos dos x C. Paso cuatro: todas las derivadas viven en un espacio de dimensión d; V igual a K de x más K de x por C. Paso cinco: d más una derivadas son dependientes y eso es la ecuación diferencial; uno, C y C prima son dependientes: x por uno menos cuatro x por C prima más uno menos dos x por C igual a uno.">
+<defs><marker id="m03-d6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m03-d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">POR QUÉ TODA ALGEBRAICA ES D-FINITA</text>
+<rect x="20" y="44" width="430" height="56" rx="10" class="caja c-red"/>
+<circle cx="48" cy="72" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="77" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="72" y="77" class="t t-s" text-anchor="start">F anula P(x, y), de grado mínimo d en y</text>
+<rect x="480" y="50" width="260" height="44" rx="10" class="caja"/>
+<text x="610" y="77" class="t t-s t-mono" text-anchor="middle">xC² − C + 1 = 0,  d = 2</text>
+<path d="M458 72 L476 72" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m03-d6-muted)"/>
+<path d="M235 101 L235 119" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m03-d6-accent)"/>
+<rect x="20" y="120" width="430" height="56" rx="10" class="caja c-red"/>
+<circle cx="48" cy="148" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="153" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="72" y="153" class="t t-s" text-anchor="start">Derivar: Pₓ(x, F) + P_y(x, F)·F′ = 0</text>
+<rect x="480" y="126" width="260" height="44" rx="10" class="caja"/>
+<text x="610" y="153" class="t t-s t-mono" text-anchor="middle">C² + (2xC − 1)·C′ = 0</text>
+<path d="M458 148 L476 148" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m03-d6-muted)"/>
+<path d="M235 177 L235 195" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m03-d6-accent)"/>
+<rect x="20" y="196" width="430" height="56" rx="10" class="caja c-red"/>
+<circle cx="48" cy="224" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="229" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="72" y="229" class="t t-s" text-anchor="start">F′ = −Pₓ / P_y está en el cuerpo K(x)(F)</text>
+<rect x="480" y="202" width="260" height="44" rx="10" class="caja"/>
+<text x="610" y="229" class="t t-s t-mono" text-anchor="middle">C′ = C² / (1 − 2xC)</text>
+<path d="M458 224 L476 224" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m03-d6-muted)"/>
+<path d="M235 253 L235 271" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m03-d6-accent)"/>
+<rect x="20" y="272" width="430" height="56" rx="10" class="caja c-red"/>
+<circle cx="48" cy="300" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="305" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="72" y="305" class="t t-s" text-anchor="start">Todas las derivadas, en V: dimensión d</text>
+<rect x="480" y="278" width="260" height="44" rx="10" class="caja"/>
+<text x="610" y="305" class="t t-s t-mono" text-anchor="middle">V = K(x) + K(x)·C</text>
+<path d="M458 300 L476 300" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m03-d6-muted)"/>
+<path d="M235 329 L235 347" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m03-d6-accent)"/>
+<rect x="20" y="348" width="430" height="56" rx="10" class="caja c-enl"/>
+<circle cx="48" cy="376" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="381" class="t t-b t-mono" text-anchor="middle">5</text>
+<text x="72" y="381" class="t t-s" text-anchor="start">d + 1 de ellas son dependientes: la ecuación</text>
+<rect x="480" y="354" width="260" height="44" rx="10" class="caja"/>
+<text x="610" y="381" class="t t-s t-mono" text-anchor="middle">x(1 − 4x)C′ + (1 − 2x)C = 1</text>
+<path d="M458 376 L476 376" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m03-d6-muted)"/>
+</svg></div><figcaption><b>Por qué toda algebraica es D-finita.</b> De la ecuación polinomial a la derivada implícita, de ahí a que las derivadas viven en un espacio de dimensión <span class="math">d</span> y de ahí a la dependencia lineal. A la derecha, cada paso para la serie de Catalan.</figcaption></figure><div class="prose"><p>Las inclusiones son estrictas, como muestran dos ejemplos.</p></div><div class="enunciado enunciado-proposicion" id="c03-raiz-no-racional"><p class="enunciado-t"><b>Proposición 3.12</b> <span class="nombre">(la raíz cuadrada no es racional)</span></p><p><span class="math">\sqrt{1-4x}</span> no es racional. Por tanto la serie de Catalan <span class="math">C</span> es algebraica y no racional.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-raiz-no-racional">Proposición 3.12</a></summary><p>Supón <span class="math">\sqrt{1-4x}=P/Q</span> con <span class="math">P,Q</span> polinomios sin factores comunes. Entonces <span class="math">P^2=(1-4x)Q^2</span>. El polinomio <span class="math">1-4x</span> es irreducible y divide a <span class="math">P^2</span>, luego divide a <span class="math">P</span>; entonces <span class="math">(1-4x)^2</span> divide a <span class="math">P^2=(1-4x)Q^2</span>, y <span class="math">1-4x</span> divide a <span class="math">Q^2</span>, luego a <span class="math">Q</span>. Eso contradice que no tuvieran factores comunes. Si <span class="math">C</span> fuera racional, también lo sería <span class="math">\sqrt{1-4x}=1-2xC</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-proposicion" id="c03-exp-no-algebraica"><p class="enunciado-t"><b>Proposición 3.13</b> <span class="nombre">(la exponencial es trascendente)</span></p><p><span class="math">e^x</span> es D-finita pero no algebraica.</p></div><div class="prose"><p>La idea: si <span class="math">e^x</span> cumpliera una ecuación polinomial de grado mínimo, derivarla daría otra de grado menor, salvo que el término independiente cumpla <span class="math">p'=dp</span>, cosa que ninguna función racional no nula hace.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-exp-no-algebraica">Proposición 3.13</a></summary><p>Es D-finita por <span class="math">F'-F=0</span>. Sea <span class="math">E=e^x</span> y supón que <span class="math">y^d+p_{d-1}y^{d-1}+\cdots+p_0</span>, con <span class="math">p_i\in K(x)</span> y <span class="math">d\ge1</span> mínimo, se anula en <span class="math">E</span>. Como <span class="math">E'=E</span>, derivar da <span class="math">dE^d+\sum_{i&lt;d}(p_i'+ip_i)E^i=0</span>. Restando <span class="math">d</span> veces la ecuación original queda <span class="math">\sum_{i&lt;d}(p_i'+(i-d)p_i)E^i=0</span>, de grado menor que <span class="math">d</span>: por la minimalidad, todos sus coeficientes son cero, y en particular <span class="math">p_0'=d\,p_0</span>. Si <span class="math">p_0=A/B\ne0</span> con <span class="math">A,B</span> polinomios sin factores comunes, <span class="math">\frac{p_0'}{p_0}=\frac{A'B-AB'}{AB}</span> es una fracción cuyo numerador tiene grado menor que el denominador, así que no puede ser la constante <span class="math">d\ne0</span>. Entonces <span class="math">p_0=0</span>; si <span class="math">d=1</span> eso dice <span class="math">E=0</span>, absurdo, y si <span class="math">d&gt;1</span>, dividiendo por <span class="math">E\ne0</span> en el cuerpo <span class="math">K((x))</span> queda una ecuación de grado <span class="math">d-1</span>, contra la minimalidad. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por encima de las D-finitas están casi todas las series, por una razón de conteo y otra analítica.</p></div><div class="enunciado enunciado-observacion" id="c03-numerable"><p class="enunciado-t"><b>Observación 3.14</b> <span class="nombre">(casi ninguna serie es D-finita)</span></p><p>Una sucesión P-recursiva de números racionales queda determinada por los coeficientes de su recurrencia y por un número finito de valores iniciales (los <span class="math">n</span> donde <span class="math">p_r</span> se anula agregan solo finitos valores más). Eso es una cantidad finita de datos racionales, así que hay una cantidad numerable de series D-finitas en <span class="math">\mathbb Q[[x]]</span>, mientras que <span class="math">\mathbb Q[[x]]</span> no es numerable.</p></div><div class="enunciado enunciado-teorema" id="c03-singularidades"><p class="enunciado-t"><b>Teorema 3.15</b> <span class="nombre">(una D-finita tiene finitas singularidades)</span></p><p>Si <span class="math">F\in\mathbb C[[x]]</span> es D-finita, tiene radio de convergencia positivo y cumple <span class="math">\sum_{i=0}^rq_iF^{(i)}=0</span> con <span class="math">q_r\ne0</span>, entonces <span class="math">F</span> se extiende analíticamente a lo largo de cualquier camino del plano que evite las raíces de <span class="math">q_r</span>. En particular, solo puede tener un número finito de singularidades.</p></div><div class="prose"><p>Este teorema de la teoría de ecuaciones diferenciales en el plano complejo se usa sin demostración. Sus consecuencias son fuertes: la serie de las particiones <span class="math">\prod_k(1-x^k)^{-1}</span> explota al acercarse a cada raíz de la unidad, que son infinitas, así que no es D-finita y el número de particiones <span class="math">p(n)</span> no es P-recursivo. Lo mismo <span class="math">\sec x=1/\cos x</span>, con polos en todos los <span class="math">\frac\pi2+k\pi</span>, aunque <span class="math">\cos x</span> sí es D-finita (<span class="math">F''+F=0</span>).</p></div><figure class="fig fig-mapa" id="03-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 430" style="min-width:560px" role="img" aria-label="Cuatro regiones encajadas. La más grande son todas las series de K corchete x; adentro, las D-finitas; adentro, las algebraicas; y en el centro, las racionales. En las racionales: uno más x sobre uno menos x menos x al cuadrado, y uno menos x al cuadrado sobre uno menos cuatro x al cuadrado más x a la cuarta. En las algebraicas y no racionales: la serie de Catalan, la de Motzkin y la raíz de uno menos cuatro x. En las D-finitas y no algebraicas: e a la x, la suma de n factorial x a la n y la suma de los cuadrados de Catalan. Afuera de las D-finitas: el producto de las particiones, la secante y la serie lagunar suma de x a la dos a la n.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">RACIONAL ⊂ ALGEBRAICA ⊂ D-FINITA ⊂ K[[x]]</text>
+<rect x="20" y="40" width="720" height="376" rx="18" class="caja d-inet"/>
+<text x="36" y="64" class="t t-b k-inet" text-anchor="start">Todas las series K[[x]]</text>
+<rect x="50" y="76" width="470" height="326" rx="16" class="caja d-oper"/>
+<text x="66" y="100" class="t t-b k-oper" text-anchor="start">D-finitas (P-recursivas)</text>
+<rect x="80" y="112" width="300" height="276" rx="14" class="caja c-tra"/>
+<text x="96" y="136" class="t t-b k-tra" text-anchor="start">Algebraicas</text>
+<rect x="110" y="148" width="240" height="108" rx="12" class="caja c-enl"/>
+<text x="126" y="172" class="t t-b k-enl" text-anchor="start">Racionales</text>
+<text x="126" y="198" class="t t-s t-mono" text-anchor="start">(1 + x)/(1 − x − x²)</text>
+<text x="126" y="220" class="t t-s t-mono" text-anchor="start">(1 − x²)/(1 − 4x² + x⁴)</text>
+<text x="126" y="242" class="t t-s t-m" text-anchor="start">palabras, teselados, autómatas</text>
+<text x="110" y="284" class="t t-s t-mono" text-anchor="start">C = (1 − √(1 − 4x))/(2x)</text>
+<text x="110" y="306" class="t t-s t-mono" text-anchor="start">M: Motzkin,  √(1 − 4x)</text>
+<text x="110" y="328" class="t t-s t-m" text-anchor="start">árboles, caminos de Dyck,</text>
+<text x="110" y="346" class="t t-s t-m" text-anchor="start">gramáticas no ambiguas</text>
+<text x="396" y="160" class="t t-s t-mono" text-anchor="start">eˣ</text>
+<text x="396" y="184" class="t t-s t-mono" text-anchor="start">Σ n! xⁿ</text>
+<text x="396" y="208" class="t t-s t-mono" text-anchor="start">Σ Cₙ² xⁿ</text>
+<text x="396" y="232" class="t t-s t-mono" text-anchor="start">cos x</text>
+<text x="396" y="262" class="t t-s t-m" text-anchor="start">ecuación</text>
+<text x="396" y="280" class="t t-s t-m" text-anchor="start">diferencial</text>
+<text x="396" y="298" class="t t-s t-m" text-anchor="start">lineal</text>
+<text x="540" y="120" class="t t-s t-mono" text-anchor="start">∏ 1/(1 − xᵏ)</text>
+<text x="540" y="140" class="t t-s t-m" text-anchor="start">(particiones)</text>
+<text x="540" y="172" class="t t-s t-mono" text-anchor="start">sec x = 1/cos x</text>
+<text x="540" y="204" class="t t-s t-mono" text-anchor="start">Σ x^(2ⁿ)</text>
+<text x="540" y="240" class="t t-s t-m" text-anchor="start">infinitas</text>
+<text x="540" y="258" class="t t-s t-m" text-anchor="start">singularidades:</text>
+<text x="540" y="276" class="t t-s t-m" text-anchor="start">no son D-finitas</text>
+</svg></div><figcaption><b>La escalera de las tres clases.</b> Regiones encajadas: racionales dentro de algebraicas dentro de D-finitas dentro de todas las series. En cada región, ejemplos que no pertenecen a la de adentro: <span class="math">\frac{1+x}{1-x-x^2}</span>; Catalan, Motzkin y <span class="math">\sqrt{1-4x}</span>; <span class="math">e^x</span>, <span class="math">\sum n!x^n</span> y <span class="math">\sum C_n^2x^n</span>; afuera, las particiones y <span class="math">\sec x</span>.</figcaption></figure><div class="prose"><p>Las tres clases se comportan distinto con las operaciones. El <b>producto de Hadamard</b> (<i>Hadamard product</i>) de dos series es <span class="math">\sum a_nb_nx^n</span>, el producto coeficiente a coeficiente.</p><div class="tbl"><table><thead><tr><th>Operación</th><th>Racionales</th><th>Algebraicas</th><th>D-finitas</th></tr></thead><tbody><tr><td>Suma y producto</td><td>sí</td><td>sí</td><td>sí</td></tr><tr><td>Inversa <span class="math">1/F</span> (con <span class="math">F(0)\ne0</span>)</td><td>sí</td><td>sí</td><td>no (<span class="math">\sec x</span>)</td></tr><tr><td>Producto de Hadamard</td><td>sí</td><td>no</td><td>sí</td></tr><tr><td>Derivada</td><td>sí</td><td>sí</td><td>sí</td></tr></tbody></table></div><p>Las cerraduras de las D-finitas son teoremas de Stanley (1980); la de la suma es un ejercicio. El ejemplo que separa en la fila de Hadamard es <span class="math">\sum C_n^2x^n</span>: es D-finita, pero no algebraica, porque sus coeficientes crecen como <span class="math">\frac{16^n}{\pi n^3}</span> y un teorema de Flajolet prohíbe en las series algebraicas un exponente entero negativo como ese <span class="math">n^{-3}</span>.</p></div></section>
+<section><h2>De la singularidad a la asintótica: polos, raíces cuadradas y el exponente −3/2</h2><div class="prose"><p>Para saber cómo crecen los coeficientes conviene, cuando se puede, mirar las series como funciones de una variable compleja. Si los coeficientes son números complejos y la serie converge en un disco <span class="math">|x|&lt;\rho</span> de radio máximo, ese <b>radio de convergencia</b> (<i>radius of convergence</i>) cumple <span class="math">\limsup|a_n|^{1/n}=1/\rho</span>, y <span class="math">\rho</span> es la distancia del origen a la <b>singularidad</b> (<i>singularity</i>) más cercana de la función. Cuando los coeficientes no son negativos, el teorema de Pringsheim agrega que el punto <span class="math">x=\rho</span> mismo es una singularidad, la <b>dominante</b> (<i>dominant singularity</i>).</p></div><div class="analogia"><b>Imagínalo así</b><p>Una serie es como un vidrio que se puede estirar desde el centro hasta encontrar la primera grieta. Qué tan lejos está la grieta dice qué tan rápido crecen los números (la base exponencial <span class="math">1/\rho</span>), y la forma de la grieta (un polo, una raíz cuadrada) dice la corrección polinomial que los acompaña.</p></div><div class="prose"><p>Así, la regla general es <span class="math">a_n\approx\rho^{-n}\,\theta(n)</span>, con un factor <span class="math">\theta(n)</span> subexponencial que depende del tipo de singularidad. Para las racionales, el factor sale de las fracciones parciales.</p></div><div class="enunciado enunciado-proposicion" id="c03-polo"><p class="enunciado-t"><b>Proposición 3.16</b> <span class="nombre">(un polo simple dominante)</span></p><p>Sea <span class="math">F=P/Q</span> racional, en forma reducida, y supón que <span class="math">Q</span> tiene una única raíz <span class="math">\rho</span> de módulo mínimo y que es simple. Entonces</p><div class="math-display" id="eq:c03-polo">a_n\sim C\rho^{-n},\qquad C=-\frac{P(\rho)}{\rho\,Q'(\rho)}.\tag{3.5}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c03-polo">Proposición 3.16</a></summary><p>Por fracciones parciales, <span class="math">F=\frac{C}{1-x/\rho}+G</span>, con <span class="math">G</span> racional y sin polos en <span class="math">|x|\le|\rho|</span>. Por <a class="ref" href="#c03-cuasipolinomio">Proposición 3.3</a>, los coeficientes de <span class="math">G</span> son sumas de términos <span class="math">P_i(n)\alpha_i^n</span> con <span class="math">|\alpha_i|&lt;1/|\rho|</span>, así que <span class="math">[x^n]G/\rho^{-n}\to0</span>, mientras <span class="math">[x^n]\frac{C}{1-x/\rho}=C\rho^{-n}</span>. La constante es <span class="math">C=\lim_{x\to\rho}(1-x/\rho)F(x)=P(\rho)\lim_{x\to\rho}\frac{1-x/\rho}{Q(x)-Q(\rho)}=-\frac{P(\rho)}{\rho\,Q'(\rho)}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para las palabras sin «11», <span class="math">P=1+x</span>, <span class="math">Q=1-x-x^2</span>, <span class="math">\rho=1/\varphi\approx0{,}618</span> y <span class="math">Q'(\rho)=-1-2\rho=-\sqrt5</span>. Sale <span class="math">C=\varphi^2/\sqrt5\approx1{,}1708</span> y <span class="math">a_n\approx1{,}1708\cdot\varphi^n</span>; para <span class="math">n=10</span> da <span class="math">144{,}001</span>, y el valor exacto es <span class="math">F_{12}=144</span>. Un polo de orden <span class="math">m</span> da, del mismo modo, un factor <span class="math">n^{m-1}</span>.</p><p>Las algebraicas que vienen de árboles tienen otro tipo de grieta: la raíz cuadrada. Para Catalan la singularidad está en <span class="math">\rho=\frac14</span>, donde <span class="math">\sqrt{1-4x}</span> se anula; para Motzkin, <span class="math">1-2x-3x^2=(1-3x)(1+x)</span> y la dominante es <span class="math">\rho=\frac13</span>. El resultado general es parte del <b>análisis de singularidades</b> (<i>singularity analysis</i>) de Flajolet y Odlyzko, y aquí se enuncia en una mirada.</p></div><div class="enunciado enunciado-teorema" id="c03-raiz"><p class="enunciado-t"><b>Teorema 3.17</b> <span class="nombre">(la raíz cuadrada y el exponente −3/2)</span></p><p>Sea <span class="math">F</span> analítica en un disco algo mayor que <span class="math">|x|&lt;\rho</span> salvo en una ranura que sale de <span class="math">\rho</span> hacia afuera, con única singularidad en <span class="math">\rho</span>, y supón que cerca de <span class="math">\rho</span></p><div class="math-display">F(x)=A-B\sqrt{1-x/\rho}+O(1-x/\rho).</div><p>Entonces</p><div class="math-display" id="eq:c03-raiz">a_n\sim\frac{B}{2\sqrt\pi}\,\rho^{-n}\,n^{-3/2}.\tag{3.6}</div></div><div class="prose"><p>El <span class="math">-\tfrac32</span> viene de la propia raíz: por la serie binomial, <span class="math">[x^n]\sqrt{1-x}=-\frac{1}{2n-1}\binom{2n}{n}4^{-n}</span>, y con <span class="math">\binom{2n}{n}\sim4^n/\sqrt{\pi n}</span> eso es <span class="math">\sim-\frac{1}{2\sqrt\pi}n^{-3/2}</span>. El teorema dice que el resto del desarrollo no cambia el término principal. En general, <span class="math">(1-x/\rho)^{-\alpha}</span> aporta <span class="math">\rho^{-n}n^{\alpha-1}/\Gamma(\alpha)</span> (la tabla de abajo).</p></div><div class="enunciado enunciado-ejemplo" id="c03-ej-asintotica"><p class="enunciado-t"><b>Ejemplo 3.18</b> <span class="nombre">(Catalan y Motzkin)</span></p><p>Cerca de <span class="math">x=\frac14</span>, <span class="math">\frac1{2x}\approx2</span> y <span class="math">C(x)\approx2-2\sqrt{1-4x}</span>: <span class="math">B=2</span> y <span class="math">C_n\sim\frac{4^n}{\sqrt\pi\,n^{3/2}}</span>. El cociente entre <span class="math">C_n</span> y esa aproximación vale <span class="math">0{,}898</span> en <span class="math">n=10</span>, <span class="math">0{,}978</span> en <span class="math">n=50</span> y <span class="math">0{,}994</span> en <span class="math">n=200</span>. Para Motzkin, cerca de <span class="math">x=\frac13</span>, <span class="math">\sqrt{(1-3x)(1+x)}\approx\sqrt{4/3}\sqrt{1-3x}</span> y <span class="math">\frac{1}{2x^2}\approx\frac92</span>, así que <span class="math">B=\frac92\cdot\frac{2}{\sqrt3}=3\sqrt3</span> y <span class="math">M_n\sim\frac{3\sqrt3}{2\sqrt\pi}\,3^nn^{-3/2}\approx1{,}4658\cdot3^nn^{-3/2}</span>, con cocientes <span class="math">0{,}80</span>, <span class="math">0{,}953</span> y <span class="math">0{,}988</span> en <span class="math">n=10,50,200</span>.</p></div><figure class="fig fig-esquema" id="03-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:560px" role="img" aria-label="Tres planos complejos. En el primero, la serie uno más x sobre uno menos x menos x al cuadrado, con polos en 0,618 y en menos 1,618 y el círculo de radio 0,618: crece como phi a la n. En el segundo, la serie de Catalan, con una singularidad de raíz cuadrada en un cuarto, de la que sale una ranura hacia la derecha, y el círculo de radio un cuarto: crece como cuatro a la n. En el tercero, la de Motzkin, con raíces en un tercio y en menos uno y el círculo de radio un tercio: crece como tres a la n.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA SINGULARIDAD MÁS CERCANA FIJA LA BASE EXPONENCIAL</text>
+<rect x="20" y="40" width="230" height="280" rx="10" class="caja"/>
+<text x="135" y="62" class="t t-b t-s" text-anchor="middle">(1 + x)/(1 − x − x²)</text>
+<path d="M32 175 L238 175" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<path d="M135 72 L135 278" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="135" cy="175" r="29.4" style="fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 4"/>
+<path d="M158.355 169 L170.355 181" style="stroke:var(--warm);stroke-width:2.6;fill:none;"/>
+<path d="M158.355 181 L170.355 169" style="stroke:var(--warm);stroke-width:2.6;fill:none;"/>
+<text x="164.355" y="199" class="t t-s t-mono t-b" text-anchor="middle">0,618</text>
+<path d="M52.145 169 L64.145 181" style="stroke:var(--muted);stroke-width:2.6;fill:none;"/>
+<path d="M52.145 181 L64.145 169" style="stroke:var(--muted);stroke-width:2.6;fill:none;"/>
+<text x="58.145" y="161" class="t t-s t-mono t-m" text-anchor="middle">−1,618</text>
+<rect x="32" y="286" width="206" height="24" rx="6" class="caja c-red"/>
+<text x="135" y="303" class="t t-s t-b" text-anchor="middle">ρ = 0,618 → φⁿ ≈ 1,618ⁿ</text>
+<rect x="265" y="40" width="230" height="280" rx="10" class="caja"/>
+<text x="380" y="62" class="t t-b t-s" text-anchor="middle">Catalan C(x)</text>
+<path d="M277 175 L483 175" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<path d="M380 72 L380 278" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="380" cy="175" r="47.5" style="fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 4"/>
+<path d="M427.5 175 L481 175" style="stroke:var(--warm);stroke-width:2.4;fill:none;stroke-dasharray:3 3;"/>
+<path d="M421.5 169 L433.5 181" style="stroke:var(--warm);stroke-width:2.6;fill:none;"/>
+<path d="M421.5 181 L433.5 169" style="stroke:var(--warm);stroke-width:2.6;fill:none;"/>
+<text x="427.5" y="199" class="t t-s t-mono t-b" text-anchor="middle">1/4</text>
+<rect x="277" y="286" width="206" height="24" rx="6" class="caja c-red"/>
+<text x="380" y="303" class="t t-s t-b" text-anchor="middle">ρ = 1/4 → 4ⁿ</text>
+<rect x="510" y="40" width="230" height="280" rx="10" class="caja"/>
+<text x="625" y="62" class="t t-b t-s" text-anchor="middle">Motzkin M(x)</text>
+<path d="M522 175 L728 175" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<path d="M625 72 L625 278" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<circle cx="625" cy="175" r="25.3" style="fill:none;stroke:var(--accent);stroke-width:1.8;stroke-dasharray:6 4"/>
+<path d="M650.333 175 L726 175" style="stroke:var(--warm);stroke-width:2.4;fill:none;stroke-dasharray:3 3;"/>
+<path d="M644.333 169 L656.333 181" style="stroke:var(--warm);stroke-width:2.6;fill:none;"/>
+<path d="M644.333 181 L656.333 169" style="stroke:var(--warm);stroke-width:2.6;fill:none;"/>
+<text x="650.333" y="199" class="t t-s t-mono t-b" text-anchor="middle">1/3</text>
+<path d="M543 169 L555 181" style="stroke:var(--muted);stroke-width:2.6;fill:none;"/>
+<path d="M543 181 L555 169" style="stroke:var(--muted);stroke-width:2.6;fill:none;"/>
+<text x="549" y="161" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<rect x="522" y="286" width="206" height="24" rx="6" class="caja c-red"/>
+<text x="625" y="303" class="t t-s t-b" text-anchor="middle">ρ = 1/3 → 3ⁿ</text>
+</svg></div><figcaption><b>Las grietas en el plano complejo.</b> Para tres series, sus singularidades y el círculo de radio <span class="math">\rho</span> que pasa por la dominante: <span class="math">\frac{1+x}{1-x-x^2}</span> con polos en <span class="math">0{,}618</span> y <span class="math">-1{,}618</span>; Catalan con la raíz en <span class="math">\frac14</span>; Motzkin con raíces en <span class="math">\frac13</span> y en <span class="math">-1</span>.</figcaption></figure><figure class="fig fig-comparacion" id="03-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:600px" role="img" aria-label="Tabla de tipos de singularidad. Columnas: forma de la serie cerca de rho, lo que aporta al coeficiente, un ejemplo y su asintótica. Fila uno: polo simple, uno menos x sobre rho a la menos uno, aporta rho a la menos n; ejemplo palabras sin 11, a n aproximadamente 1,17 por phi a la n. Fila dos: polo doble, aporta n por rho a la menos n; ejemplo uno sobre uno menos x al cuadrado, n más uno. Fila tres: raíz inversa, exponente menos un medio, aporta rho a la menos n por n a la menos un medio sobre raíz de pi; ejemplo el binomial central, cuatro a la n sobre raíz de pi n. Fila cuatro: raíz cuadrada, exponente un medio, aporta menos rho a la menos n por n a la menos tres medios sobre dos raíz de pi; ejemplo Catalan, cuatro a la n sobre raíz de pi por n a la tres medios.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA FORMA DE LA GRIETA DA EL FACTOR POLINOMIAL</text>
+<rect x="20" y="40" width="720" height="34" rx="6" class="caja c-red"/>
+<text x="32" y="62" class="t t-b t-s" text-anchor="start">Cerca de ρ</text>
+<text x="222" y="62" class="t t-b t-s" text-anchor="start">Aporta a [xⁿ]</text>
+<text x="412" y="62" class="t t-b t-s" text-anchor="start">Ejemplo</text>
+<text x="582" y="62" class="t t-b t-s" text-anchor="start">Asintótica</text>
+<rect x="20" y="82" width="720" height="50" rx="6" class="caja"/>
+<text x="32" y="112" class="t t-s" text-anchor="start">polo simple (1 − x/ρ)⁻¹</text>
+<text x="222" y="112" class="t t-s t-mono" text-anchor="start">ρ⁻ⁿ</text>
+<text x="412" y="112" class="t t-s t-mono" text-anchor="start">sin «11»</text>
+<text x="582" y="112" class="t t-s t-mono t-b" text-anchor="start">≈ 1,17 · φⁿ</text>
+<rect x="20" y="140" width="720" height="50" rx="6" class="caja"/>
+<text x="32" y="170" class="t t-s" text-anchor="start">polo doble (1 − x/ρ)⁻²</text>
+<text x="222" y="170" class="t t-s t-mono" text-anchor="start">n · ρ⁻ⁿ</text>
+<text x="412" y="170" class="t t-s t-mono" text-anchor="start">1/(1 − x)²</text>
+<text x="582" y="170" class="t t-s t-mono t-b" text-anchor="start">n + 1</text>
+<rect x="20" y="198" width="720" height="50" rx="6" class="caja"/>
+<text x="32" y="228" class="t t-s" text-anchor="start">raíz inversa (1 − x/ρ)^(−1/2)</text>
+<text x="222" y="228" class="t t-s t-mono" text-anchor="start">ρ⁻ⁿ n^(−1/2) / √π</text>
+<text x="412" y="228" class="t t-s t-mono" text-anchor="start">C(2n, n)</text>
+<text x="582" y="228" class="t t-s t-mono t-b" text-anchor="start">4ⁿ / √(πn)</text>
+<rect x="20" y="256" width="720" height="50" rx="6" class="caja c-enl"/>
+<text x="32" y="286" class="t t-s" text-anchor="start">raíz (1 − x/ρ)^(1/2)</text>
+<text x="222" y="286" class="t t-s t-mono" text-anchor="start">−ρ⁻ⁿ n^(−3/2) / (2√π)</text>
+<text x="412" y="286" class="t t-s t-mono" text-anchor="start">Catalan</text>
+<text x="582" y="286" class="t t-s t-mono t-b" text-anchor="start">4ⁿ / (√π n^(3/2))</text>
+<text x="20" y="324" class="t t-s t-m" text-anchor="start">En general (1 − x/ρ)^(−α) aporta ρ⁻ⁿ n^(α−1) / Γ(α): el exponente sale del tipo de singularidad.</text>
+</svg></div><figcaption><b>Tipo de singularidad y forma de los coeficientes.</b> Cada fila: la forma local de la serie cerca de <span class="math">\rho</span>, el factor que aporta, un ejemplo y su asintótica. El exponente de <span class="math">n</span> sale del tipo de grieta; la base <span class="math">\rho^{-1}</span>, de su posición.</figcaption></figure><figure class="fig fig-comparacion" id="03-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 380" style="min-width:560px" role="img" aria-label="Gráfica del cociente entre el valor exacto y la aproximación asintótica, para n de 1 a 60. La curva de Catalan empieza en 0,44 y sube hasta 0.982 en n igual a 60; la de Motzkin empieza en 0,23 y sube hasta 0.961. Las dos se acercan a la recta horizontal en uno, la de Motzkin más despacio.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EXACTO ENTRE APROXIMACIÓN: LAS DOS CURVAS TIENDEN A 1</text>
+<path d="M70 340 L720 340" style="stroke:var(--grid);stroke-width:1;fill:none;"/>
+<text x="62" y="344" class="t t-s t-mono t-m" text-anchor="end">0,0</text>
+<path d="M70 287.273 L720 287.273" style="stroke:var(--grid);stroke-width:1;fill:none;"/>
+<text x="62" y="291.273" class="t t-s t-mono t-m" text-anchor="end">0,2</text>
+<path d="M70 234.545 L720 234.545" style="stroke:var(--grid);stroke-width:1;fill:none;"/>
+<text x="62" y="238.545" class="t t-s t-mono t-m" text-anchor="end">0,4</text>
+<path d="M70 181.818 L720 181.818" style="stroke:var(--grid);stroke-width:1;fill:none;"/>
+<text x="62" y="185.818" class="t t-s t-mono t-m" text-anchor="end">0,6</text>
+<path d="M70 129.091 L720 129.091" style="stroke:var(--grid);stroke-width:1;fill:none;"/>
+<text x="62" y="133.091" class="t t-s t-mono t-m" text-anchor="end">0,8</text>
+<path d="M70 76.3636 L720 76.3636" style="stroke:var(--grid);stroke-width:1;fill:none;"/>
+<text x="62" y="80.3636" class="t t-s t-mono t-m" text-anchor="end">1,0</text>
+<path d="M70 340 L70 50" style="stroke:var(--grid);stroke-width:1;fill:none;"/>
+<text x="70" y="358" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M178.333 340 L178.333 50" style="stroke:var(--grid);stroke-width:1;fill:none;"/>
+<text x="178.333" y="358" class="t t-s t-mono t-m" text-anchor="middle">10</text>
+<path d="M286.667 340 L286.667 50" style="stroke:var(--grid);stroke-width:1;fill:none;"/>
+<text x="286.667" y="358" class="t t-s t-mono t-m" text-anchor="middle">20</text>
+<path d="M395 340 L395 50" style="stroke:var(--grid);stroke-width:1;fill:none;"/>
+<text x="395" y="358" class="t t-s t-mono t-m" text-anchor="middle">30</text>
+<path d="M503.333 340 L503.333 50" style="stroke:var(--grid);stroke-width:1;fill:none;"/>
+<text x="503.333" y="358" class="t t-s t-mono t-m" text-anchor="middle">40</text>
+<path d="M611.667 340 L611.667 50" style="stroke:var(--grid);stroke-width:1;fill:none;"/>
+<text x="611.667" y="358" class="t t-s t-mono t-m" text-anchor="middle">50</text>
+<path d="M720 340 L720 50" style="stroke:var(--grid);stroke-width:1;fill:none;"/>
+<text x="720" y="358" class="t t-s t-mono t-m" text-anchor="middle">60</text>
+<path d="M70 76.3636 L720 76.3636" style="stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:6 4;"/>
+<text x="720" y="374" class="t t-s t-b" text-anchor="end">n</text>
+<path d="M80.8 223.2 L91.7 174.8 L102.5 150.3 L113.3 135.6 L124.2 125.7 L135.0 118.7 L145.8 113.4 L156.7 109.3 L167.5 106.0 L178.3 103.3 L189.2 101.1 L200.0 99.2 L210.8 97.5 L221.7 96.1 L232.5 94.9 L243.3 93.8 L254.2 92.8 L265.0 92.0 L275.8 91.2 L286.7 90.5 L297.5 89.8 L308.3 89.3 L319.2 88.7 L330.0 88.2 L340.8 87.8 L351.7 87.3 L362.5 87.0 L373.3 86.6 L384.2 86.2 L395.0 85.9 L405.8 85.6 L416.7 85.3 L427.5 85.1 L438.3 84.8 L449.2 84.6 L460.0 84.4 L470.8 84.2 L481.7 84.0 L492.5 83.8 L503.3 83.6 L514.2 83.4 L525.0 83.3 L535.8 83.1 L546.7 83.0 L557.5 82.8 L568.3 82.7 L579.2 82.5 L590.0 82.4 L600.8 82.3 L611.7 82.2 L622.5 82.1 L633.3 82.0 L644.2 81.9 L655.0 81.8 L665.8 81.7 L676.7 81.6 L687.5 81.5 L698.3 81.4 L709.2 81.3 L720.0 81.2" style="stroke:var(--accent);stroke-width:2.6;fill:none;"/>
+<path d="M80.8 280.0 L91.7 227.0 L102.5 201.5 L113.3 180.1 L124.2 166.2 L135.0 155.1 L145.8 146.6 L156.7 139.6 L167.5 134.0 L178.3 129.3 L189.2 125.2 L200.0 121.8 L210.8 118.8 L221.7 116.2 L232.5 113.8 L243.3 111.8 L254.2 109.9 L265.0 108.3 L275.8 106.8 L286.7 105.4 L297.5 104.1 L308.3 103.0 L319.2 101.9 L330.0 100.9 L340.8 100.0 L351.7 99.2 L362.5 98.4 L373.3 97.7 L384.2 97.0 L395.0 96.4 L405.8 95.8 L416.7 95.2 L427.5 94.7 L438.3 94.1 L449.2 93.7 L460.0 93.2 L470.8 92.8 L481.7 92.4 L492.5 92.0 L503.3 91.6 L514.2 91.3 L525.0 90.9 L535.8 90.6 L546.7 90.3 L557.5 90.0 L568.3 89.7 L579.2 89.4 L590.0 89.2 L600.8 88.9 L611.7 88.7 L622.5 88.5 L633.3 88.2 L644.2 88.0 L655.0 87.8 L665.8 87.6 L676.7 87.4 L687.5 87.2 L698.3 87.0 L709.2 86.9 L720.0 86.7" style="stroke:var(--warm);stroke-width:2.6;fill:none;"/>
+<text x="460" y="72.378" class="t t-s t-b" text-anchor="middle">Catalan: Cₙ / (4ⁿ / (√π n^(3/2)))</text>
+<text x="503.333" y="117.613" class="t t-s t-b" text-anchor="middle">Motzkin: Mₙ / (1,4658 · 3ⁿ n^(−3/2))</text>
+</svg></div><figcaption><b>La asintótica en números.</b> El cociente entre el valor exacto y la aproximación, para Catalan y Motzkin, de <span class="math">n=1</span> a <span class="math">n=60</span>. Las dos curvas suben hacia <span class="math">1</span>, la de Motzkin más despacio: sus correcciones de orden <span class="math">1/n</span> son más grandes.</figcaption></figure><div class="prose"><p>El <span class="math">n^{-3/2}</span> es casi universal en los árboles: toda familia de árboles definida por <span class="math">T=x\varphi(T)</span>, como en la inversión de Lagrange, con <span class="math">\varphi</span> razonable, tiene una singularidad de raíz cuadrada y coeficientes <span class="math">\sim c\,\rho^{-n}n^{-3/2}</span> (Meir y Moon). Por eso el mismo exponente aparece en árboles binarios, en caminos de Motzkin y en las estructuras secundarias del <b>ARN</b> (ácido ribonucleico, <i>RNA</i>).</p></div><div class="lab" id="03-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La singularidad dominante: mueve los parámetros y mira cómo la singularidad más cercana al origen fija el crecimiento</h3></div><p class="hint">Elige una familia: la racional <span class="math">1/(1-ax-bx^2)</span> o la algebraica de los caminos de Motzkin con <span class="math">c</span> colores de paso plano, <span class="math">M=1+cxM+x^2M^2</span>. Mueve los parámetros: el plano complejo muestra las singularidades y el círculo de radio <span class="math">\rho</span>, y la gráfica de la derecha muestra cómo el cociente <span class="math">a_n/a_{n-1}</span> se acerca a <span class="math">1/\rho</span> y, en la algebraica, cómo <span class="math">a_n\rho^nn^{3/2}</span> se estabiliza.</p><style>
+[id="03-lab-4"] canvas{max-width:100%;display:block}
+[id="03-lab-4"] .cb3d-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+[id="03-lab-4"] .cb3d-cap{font:700 .82rem var(--f-display);color:var(--muted);margin:0 0 4px}
+[id="03-lab-4"] .cb3d-oculto{display:none}
+[id="03-lab-4"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Familia
+    <select id="cb3d-f"><option value="r" selected>Racional: 1 / (1 − a x − b x²)</option><option value="m">Algebraica: M = 1 + c x M + x² M²</option></select></label>
+</div>
+<div class="ctls" id="cb3d-rat">
+  <div class="ctl"><label for="cb3d-a">a</label><output id="cb3d-a-o">1</output>
+    <input type="range" id="cb3d-a" min="-3" max="3" step="0.1" value="1"></div>
+  <div class="ctl"><label for="cb3d-b">b</label><output id="cb3d-b-o">1</output>
+    <input type="range" id="cb3d-b" min="-2" max="2" step="0.1" value="1"></div>
+</div>
+<div class="ctls cb3d-oculto" id="cb3d-alg">
+  <div class="ctl"><label for="cb3d-c">c (colores del paso plano)</label><output id="cb3d-c-o">1</output>
+    <input type="range" id="cb3d-c" min="0" max="4" step="0.1" value="1"></div>
+</div>
+<div class="cb3d-g">
+  <div><p class="cb3d-cap">Plano complejo: singularidades (×) y círculo de radio ρ</p>
+    <canvas id="cb3d-pl" role="img" aria-label="El plano complejo con las singularidades de la serie marcadas con cruces y el círculo de radio igual a la distancia del origen a la más cercana."></canvas></div>
+  <div><p class="cb3d-cap" id="cb3d-cap2">Cociente a<sub>n</sub>/a<sub>n−1</sub> contra n, y la recta 1/ρ</p>
+    <canvas id="cb3d-gr" role="img" aria-label="Gráfica del cociente entre coeficientes consecutivos para n de 1 a 60, con una recta horizontal en uno sobre rho; en la familia algebraica, también el coeficiente normalizado por rho a la n y n a la tres medios."></canvas></div>
+</div>
+<div class="readout texto" id="cb3d-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>Programas que reconocen y usan estas clases.</b> El paquete <b>gfun</b> de Maple (Salvy y Zimmermann, 1994) y <b>ore_algebra</b> de SageMath (Kauers, Jaroschek y Johansson) adivinan recurrencias y ecuaciones diferenciales a partir de términos y pasan de una a otra; en SymPy, <code>sympy.holonomic</code> hace lo mismo con expresiones y <code>sequence(...).find_linear_recurrence</code> busca recurrencias con coeficientes constantes. La matriz de transferencia cuenta las palabras que acepta un autómata (lenguajes regulares), resuelve el modelo de Ising unidimensional y los modelos de dímeros de la física estadística, y mide la capacidad de los códigos con restricciones que usan discos y memorias. Las series algebraicas cuentan estructuras secundarias del ARN (Waterman, 1978) y los árboles del análisis de algoritmos. El algoritmo de Zeilberger, que demuestra identidades con sumatorias por computadora, trabaja con sucesiones P-recursivas.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c03-ejr-1"><p class="enunciado-t"><b>Ejercicio 3.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Cuenta las palabras de longitud <span class="math">n</span> en el alfabeto <span class="math">\{a,b,c\}</span> que no tienen dos <span class="math">a</span> seguidas, con el método de la matriz de transferencia. Da la función generatriz y los primeros cinco términos.</p></div><details class="pista"><summary>Pista</summary><p>Usa dos estados: «la última letra no fue <span class="math">a</span>» (el inicial) y «la última fue <span class="math">a</span>». Desde el primero hay dos letras que no cambian de estado.</p></details><details class="solucion"><summary>Solución</summary><p>Con los estados <span class="math">N</span> («la última no fue <span class="math">a</span>») y <span class="math">A</span>, la matriz es <span class="math">\begin{pmatrix}2&amp;1\\2&amp;0\end{pmatrix}</span> y <span class="math">\det(I-xA)=1-2x-2x^2</span>. La fila de <span class="math">N</span> de la adjunta es <span class="math">(1,\ x)</span>, así que la serie es <span class="math">\frac{1+x}{1-2x-2x^2}=1+3x+8x^2+22x^3+60x^4+\cdots</span>. Comprobación: de las <span class="math">9</span> palabras de longitud <span class="math">2</span> solo <span class="math">aa</span> sobra.</p></details><div class="ejercicio" id="c03-ejr-2"><p class="enunciado-t"><b>Ejercicio 3.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Comprueba que <span class="math">F=\sum_{n\ge0}n!\,x^n</span> cumple <span class="math">x^2F'+(x-1)F+1=0</span> y deduce de esta ecuación la recurrencia <span class="math">a_n=n\,a_{n-1}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Calcula el coeficiente de <span class="math">x^n</span> en cada término: <span class="math">[x^n]x^2F'=(n-1)a_{n-1}</span> y <span class="math">[x^n]xF=a_{n-1}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Para <span class="math">n\ge1</span> el coeficiente de <span class="math">x^n</span> es <span class="math">(n-1)a_{n-1}+a_{n-1}-a_n=na_{n-1}-a_n</span>, y para <span class="math">n=0</span> es <span class="math">1-a_0</span>. Que todos se anulen es exactamente <span class="math">a_0=1</span> y <span class="math">a_n=na_{n-1}</span>, que cumple <span class="math">n!</span>.</p></details><div class="ejercicio" id="c03-ejr-3"><p class="enunciado-t"><b>Ejercicio 3.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que el número de triangulaciones de un polígono convexo de <span class="math">n+2</span> lados (con diagonales que no se cruzan) es <span class="math">C_n</span>, encontrando una descomposición que dé <span class="math">T=1+xT^2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Fija un lado del polígono. En toda triangulación hay exactamente un triángulo que lo contiene; su tercer vértice parte el resto en dos polígonos más chicos.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">t_n</span> el número de triangulaciones del polígono de <span class="math">n+2</span> lados, con <span class="math">t_0=1</span> (un segmento). Si el tercer vértice del triángulo del lado fijo deja <span class="math">i+1</span> lados de un lado y <span class="math">j+1</span> del otro, con <span class="math">i+j=n-1</span>, quedan dos polígonos de <span class="math">i+2</span> y <span class="math">j+2</span> lados que se triangulan por separado: <span class="math">t_n=\sum_{i+j=n-1}t_it_j</span>, es decir, <span class="math">T=1+xT^2</span>. Esa ecuación determina los coeficientes uno a uno, así que <span class="math">t_n=C_n</span>.</p></details><div class="ejercicio" id="c03-ejr-4"><p class="enunciado-t"><b>Ejercicio 3.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Prueba que <span class="math">[x^n]\sqrt{1-x}=-\frac{1}{2n-1}\binom{2n}{n}4^{-n}</span> para <span class="math">n\ge0</span> y deduce de nuevo la fórmula <span class="math">C_n=\frac{1}{n+1}\binom{2n}{n}</span> a partir de <a class="ref" href="#eq:c03-catalan">(3.3)</a>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">[x^n](1-x)^{1/2}=(-1)^n\binom{1/2}{n}</span>. Escribe <span class="math">\binom{1/2}{n}=\frac{\frac12(\frac12-1)\cdots(\frac12-n+1)}{n!}</span> y saca los factores <span class="math">\frac12</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\binom{1/2}{n}(-1)^n=-\frac{1\cdot1\cdot3\cdot5\cdots(2n-3)}{2^nn!}</span> para <span class="math">n\ge1</span>. Como <span class="math">1\cdot3\cdots(2n-3)=\frac{(2n-2)!}{2^{n-1}(n-1)!}</span>, el coeficiente es <span class="math">-\frac{(2n-2)!}{2^{2n-1}n!(n-1)!}=-\frac{1}{2n-1}\binom{2n}{n}4^{-n}</span> (multiplica arriba y abajo por <span class="math">2n(2n-1)</span>). Entonces <span class="math">[x^{n+1}]\sqrt{1-4x}=-\frac{1}{2n+1}\binom{2n+2}{n+1}</span> y <span class="math">C_n=-\frac12[x^{n+1}]\sqrt{1-4x}=\frac{1}{2(2n+1)}\binom{2n+2}{n+1}=\frac{1}{n+1}\binom{2n}{n}</span>.</p></details><div class="ejercicio" id="c03-ejr-5"><p class="enunciado-t"><b>Ejercicio 3.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Los caminos de Motzkin con <span class="math">c</span> colores de paso plano tienen serie <span class="math">M_c=1+cxM_c+x^2M_c^2</span>. Resuelve la ecuación, encuentra la singularidad dominante para <span class="math">c\ge1</span> y la base exponencial del crecimiento. ¿Qué pasa con <span class="math">c=0</span>?</p></div><details class="pista"><summary>Pista</summary><p>El discriminante es <span class="math">(1-cx)^2-4x^2=(1-(c+2)x)(1-(c-2)x)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">M_c=\frac{1-cx-\sqrt{(1-(c+2)x)(1-(c-2)x)}}{2x^2}</span>. Las raíces del discriminante son <span class="math">\frac{1}{c+2}</span> y <span class="math">\frac{1}{c-2}</span> (esta última no existe si <span class="math">c=2</span>); para <span class="math">c\ge1</span> la más cercana al origen es <span class="math">\rho=\frac{1}{c+2}</span>, así que <span class="math">[x^n]M_c</span> crece como <span class="math">(c+2)^n</span> por una potencia <span class="math">n^{-3/2}</span>. Con <span class="math">c=0</span> quedan los caminos de Dyck contados por longitud: hay dos singularidades de igual módulo, <span class="math">\pm\frac12</span>, y los coeficientes impares son cero; esa oscilación es lo que dos singularidades dominantes producen.</p></details><div class="ejercicio" id="c03-ejr-6"><p class="enunciado-t"><b>Ejercicio 3.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Partiendo de <span class="math">(n+2)C_{n+1}=(4n+2)C_n</span>, encuentra una ecuación diferencial para <span class="math">C(x)</span> y comprueba que coincide con <span class="math">x(1-4x)C'+(1-2x)C=1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Multiplica por <span class="math">x^{n+1}</span> y suma sobre <span class="math">n\ge0</span>. Usa <span class="math">\sum(n+1)C_{n+1}x^{n+1}=xC'</span> y <span class="math">\sum nC_nx^{n+1}=x^2C'</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\sum_{n\ge0}(n+2)C_{n+1}x^{n+1}=xC'+(C-1)</span> y <span class="math">\sum_{n\ge0}(4n+2)C_nx^{n+1}=4x^2C'+2xC</span>. Igualando, <span class="math">xC'+C-1=4x^2C'+2xC</span>, es decir, <span class="math">x(1-4x)C'+(1-2x)C=1</span>.</p></details><div class="ejercicio" id="c03-ejr-7"><p class="enunciado-t"><b>Ejercicio 3.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que la suma de dos series D-finitas es D-finita.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">F</span> cumple una ecuación de orden <span class="math">r</span> con <span class="math">q_r\ne0</span>, todas sus derivadas están en el espacio sobre <span class="math">K(x)</span> generado por <span class="math">F,\dots,F^{(r-1)}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">\sum_{i\le r}q_iF^{(i)}=0</span> con <span class="math">q_r\ne0</span> (se toma el mayor <span class="math">i</span> con <span class="math">q_i\ne0</span>). Despejando, <span class="math">F^{(r)}</span> está en <span class="math">V_F=\langle F,\dots,F^{(r-1)}\rangle_{K(x)}</span>, y derivando esa igualdad, cada derivada siguiente también, porque la derivada de <span class="math">\sum r_iF^{(i)}</span> es <span class="math">\sum(r_i'F^{(i)}+r_iF^{(i+1)})</span>. Lo mismo con <span class="math">G</span> y un espacio <span class="math">V_G</span> de dimensión <span class="math">\le s</span>. Todas las derivadas de <span class="math">F+G</span> están en <span class="math">V_F+V_G</span>, de dimensión <span class="math">\le r+s</span>, así que <span class="math">F+G,\dots,(F+G)^{(r+s)}</span> son dependientes sobre <span class="math">K(x)</span>; quitando denominadores sale la ecuación.</p></details><div class="ejercicio" id="c03-ejr-8"><p class="enunciado-t"><b>Ejercicio 3.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que el producto de Hadamard de dos series racionales es racional.</p></div><details class="pista"><summary>Pista</summary><p>Una serie racional con <span class="math">\deg P&lt;\deg Q</span> y <span class="math">Q(0)=1</span> se escribe <span class="math">a_n=u^{\mathsf T}A^nv</span> con la matriz compañera de <span class="math">Q</span>. Usa el producto de Kronecker: <span class="math">(A\otimes B)^n=A^n\otimes B^n</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Toda racional es un polinomio más una racional propia (<span class="math">\deg P&lt;\deg Q</span>), y el producto de Hadamard con un polinomio es un polinomio, así que basta el caso propio. Si <span class="math">a_n</span> cumple la recurrencia de <a class="ref" href="#c03-racional-recurrencia">Teorema 3.2</a> de orden <span class="math">d</span> para todo <span class="math">n\ge d</span>, el vector <span class="math">(a_n,\dots,a_{n+d-1})</span> se obtiene del inicial multiplicando por la matriz compañera <span class="math">A</span>: <span class="math">a_n=u^{\mathsf T}A^nv</span>. Del mismo modo <span class="math">b_n=u'^{\mathsf T}B^nv'</span>. Entonces <span class="math">a_nb_n=(u\otimes u')^{\mathsf T}(A\otimes B)^n(v\otimes v')</span>, y <span class="math">\sum_n(A\otimes B)^nx^n=(I-x\,A\otimes B)^{-1}</span> tiene entradas racionales por <a class="ref" href="#c03-transferencia">Teorema 3.4</a>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Mi propio autómata</h3></div><div class="code-copia"><pre><code>Quiero contar las palabras binarias de longitud $n$ sin el patrón «0110». No me des la respuesta: guíame a construir el autómata de prefijos, pregúntame cada transición, revisa mi matriz y ayúdame a calcular $\det(I-xA)$ y a comparar con un conteo por fuerza bruta.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Racional, algebraica o D-finita?</h3></div><div class="code-copia"><pre><code>Dame cinco sucesiones conocidas sin decirme la clase de su función generatriz. Para cada una, pídeme decidir si es racional, algebraica, D-finita o ninguna, con una ecuación o un argumento de singularidades, y corrígeme.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>El tipo de la función generatriz (racional, algebraica, D-finita) dice qué recurrencia cumple y cómo crece la sucesión.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuándo es racional una serie de <span class="math">K[[x]]</span>?</summary><p>Cuando es <span class="math">P/Q</span> con <span class="math">Q(0)\ne0</span>; equivale a que sus coeficientes cumplan, desde algún lugar, una recurrencia lineal con coeficientes constantes.</p></details><details><summary>¿Qué cuenta la entrada <span class="math">(i,j)</span> de <span class="math">A^n</span>?</summary><p>Los caminos de longitud <span class="math">n</span> de <span class="math">i</span> a <span class="math">j</span> en el grafo de matriz <span class="math">A</span>; su serie es la entrada <span class="math">(i,j)</span> de <span class="math">(I-xA)^{-1}</span>.</p></details><details><summary>¿Qué ecuación cumple la serie de los caminos de Dyck y por qué?</summary><p><span class="math">C=1+xC^2</span>, por la descomposición <span class="math">U\,P_1\,D\,P_2</span> en la primera vuelta al eje.</p></details><details><summary>¿Qué es una sucesión P-recursiva?</summary><p>Una que cumple <span class="math">\sum_{k=0}^rp_k(n)a_{n+k}=0</span> con polinomios <span class="math">p_k</span> y <span class="math">p_r\ne0</span>; son los coeficientes de las series D-finitas.</p></details><details><summary>Da una serie D-finita que no sea algebraica y una que no sea D-finita.</summary><p><span class="math">e^x</span> (o <span class="math">\sum n!x^n</span>); la serie de las particiones <span class="math">\prod(1-x^k)^{-1}</span>, que tiene infinitas singularidades.</p></details><details><summary>¿Cómo crecen los números de Catalan?</summary><p>Como <span class="math">\frac{4^n}{\sqrt\pi\,n^{3/2}}</span>: la base <span class="math">4</span> viene de la singularidad en <span class="math">\frac14</span> y el <span class="math">n^{-3/2}</span>, de que es una raíz cuadrada.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el polinomio de autocorrelación de un patrón y cómo da, según Guibas y Odlyzko, la función generatriz de las palabras que lo evitan sin construir el autómata?<small>Pista: busca «Guibas Odlyzko autocorrelation polynomial pattern avoidance».</small></li><li>¿Por qué el teorema de Perron-Frobenius asegura que una matriz con entradas no negativas tiene un valor propio real que domina a los demás, y cuándo es único?<small>Pista: busca «Perron–Frobenius theorem irreducible primitive matrix».</small></li><li>¿Qué es una gramática inherentemente ambigua y cómo usó Flajolet la trascendencia de una serie para probar que ciertos lenguajes lo son?<small>Pista: busca «Flajolet inherent ambiguity context-free languages analytic».</small></li><li>¿Qué es la telescopía creativa (<i>creative telescoping</i>) y cómo demuestra el algoritmo de Zeilberger identidades como <span class="math">\sum_k\binom nk^2=\binom{2n}n</span>?<small>Pista: busca «Zeilberger algorithm creative telescoping A=B».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://algo.inria.fr/flajolet/Publications/book.pdf" target="_blank" rel="noopener">Analytic Combinatorics <small>el libro de Flajolet y Sedgewick, con el método simbólico, las clases de series y el análisis de singularidades, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Holonomic_function" target="_blank" rel="noopener">Holonomic function <small>funciones D-finitas, sucesiones P-recursivas y sus propiedades de cerradura, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Catalan_number" target="_blank" rel="noopener">Catalan number <small>las muchas cosas que cuentan los números de Catalan y sus demostraciones, en inglés</small></a><a class="vid" href="https://oeis.org/A001006" target="_blank" rel="noopener">A001006: números de Motzkin <small>términos, fórmulas, recurrencias y referencias en la OEIS, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/holonomic/index.html" target="_blank" rel="noopener">Funciones holonómicas en SymPy <small>el módulo <code>sympy.holonomic</code>, para pasar de expresiones a ecuaciones diferenciales y recurrencias, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  let pat='11',n=5;
+  // autómata: estado s = longitud del prefijo del patrón con que termina la palabra
+  function automata(p){
+    const k=p.length,A=[],tr=[];
+    for(let s=0;s<k;s++){A.push(new Array(k).fill(0));tr.push({});
+      for(const c of '01'){const w=p.slice(0,s)+c;let t=w.length;while(t>0&&w.slice(-t)!==p.slice(0,t))t--;
+        if(t<k){A[s][t]++;tr[s][c]=t;}}}
+    return {A,tr,k};
+  }
+  const mul=(X,Y)=>X.map((f,i)=>Y[0].map((_,j)=>f.reduce((s,v,l)=>s+v*Y[l][j],0)));
+  const pot=(A,m)=>{let R=A.map((f,i)=>f.map((_,j)=>i===j?1:0));for(let i=0;i<m;i++)R=mul(R,A);return R;};
+  // polinomios como arreglos de enteros: p[i] es el coeficiente de x^i
+  const padd=(a,b)=>{const r=new Array(Math.max(a.length,b.length)).fill(0);a.forEach((v,i)=>r[i]+=v);b.forEach((v,i)=>r[i]+=v);return r;};
+  const pmul=(a,b)=>{const r=new Array(a.length+b.length-1).fill(0);a.forEach((u,i)=>b.forEach((v,j)=>r[i+j]+=u*v));return r;};
+  const pneg=a=>a.map(v=>-v);
+  function pdet(M){const k=M.length;if(k===0)return [1];if(k===1)return M[0][0];
+    let r=[0];for(let j=0;j<k;j++){const menor=M.slice(1).map(f=>f.filter((_,c)=>c!==j));const t=pmul(M[0][j],pdet(menor));r=padd(r,j%2?pneg(t):t);}return r;}
+  const recorta=a=>{a=a.slice();while(a.length>1&&a[a.length-1]===0)a.pop();return a;};
+  function ptex(a){const t=[];a.forEach((v,i)=>{if(!v)return;const ab=Math.abs(v),m=i===0?String(ab):(ab===1?'':ab)+(i===1?'x':'x^{'+i+'}');t.push({s:v<0?'-':'+',m});});
+    if(!t.length)return '0';return t.map((u,i)=>i===0?(u.s==='-'?'-':'')+u.m:u.s+u.m).join('');}
+  const Y0H=k=>100+28+26*Math.max(1,k-1)+50;
+  function svg(au){
+    const {k,tr}=au,W=150*k+80,H=Y0H(k),X=s=>100+150*s,Y=100;let h='';
+    h+='<defs><marker id="cb3a-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>';
+    const arcos=[];
+    for(let s=0;s<k;s++)for(const c of '01'){if(!(c in tr[s]))continue;arcos.push([s,tr[s][c],c]);}
+    // agrupa las letras de las flechas iguales
+    const g={};arcos.forEach(([s,t,c])=>{const kk=s+'-'+t;g[kk]=(g[kk]?g[kk]+',':'')+c;});
+    Object.keys(g).forEach(kk=>{const [s,t]=kk.split('-').map(Number),lab=g[kk];
+      if(s===t){h+='<path class="ar" d="M'+(X(s)-12)+' '+(Y-24)+' C'+(X(s)-34)+' '+(Y-80)+' '+(X(s)+34)+' '+(Y-80)+' '+(X(s)+12)+' '+(Y-24)+'" marker-end="url(#cb3a-fl)"/><text class="lb" x="'+X(s)+'" y="'+(Y-72)+'" text-anchor="middle">'+lab+'</text>';}
+      else if(t===s+1){h+='<path class="ar" d="M'+(X(s)+27)+' '+Y+' L'+(X(t)-27)+' '+Y+'" marker-end="url(#cb3a-fl)"/><text class="lb" x="'+(X(s)+75)+'" y="'+(Y-8)+'" text-anchor="middle">'+lab+'</text>';}
+      else{const d=Math.abs(t-s),bajo=28+26*d,x1=X(s),x2=X(t);
+        h+='<path class="ar" d="M'+x1+' '+(Y+26)+' C'+x1+' '+(Y+bajo+20)+' '+x2+' '+(Y+bajo+20)+' '+x2+' '+(Y+26)+'" marker-end="url(#cb3a-fl)"/><text class="lb" x="'+((x1+x2)/2)+'" y="'+(Y+bajo+12)+'" text-anchor="middle">'+lab+'</text>';}});
+    for(let s=0;s<k;s++){h+='<circle class="st'+(s===0?' ini':'')+'" cx="'+X(s)+'" cy="'+Y+'" r="25"/><text x="'+X(s)+'" y="'+(Y+5)+'" text-anchor="middle">'+(s?pat.slice(0,s):'ε')+'</text>';}
+    h+='<path class="ar" d="M18 '+Y+' L'+(X(0)-28)+' '+Y+'" marker-end="url(#cb3a-fl)"/><text x="22" y="'+(Y-8)+'" style="fill:var(--muted);font-size:11px">inicio</text>';
+    const s=el('cb3a-svg');s.setAttribute('viewBox','0 0 '+W+' '+H);s.style.maxWidth=Math.round(W*1.05)+'px';s.innerHTML=h;
+    s.setAttribute('aria-label','Autómata de las palabras sin «'+pat+'»: '+k+' estados, uno por prefijo ('+Array.from({length:k},(_,i)=>i?pat.slice(0,i):'vacío').join(', ')+'), y '+arcos.length+' flechas rotuladas con la letra escrita.');
+  }
+  function tabla(id,M,resaltar){
+    const k=M.length,nom=i=>i?pat.slice(0,i):'ε';
+    let h='<tr><th></th>'+M.map((_,j)=>'<th>'+nom(j)+'</th>').join('')+'</tr>';
+    M.forEach((f,i)=>{h+='<tr><th>'+nom(i)+'</th>'+f.map(v=>'<td'+(resaltar&&i===0?' class="on"':'')+'>'+v+'</td>').join('')+'</tr>';});
+    el(id).innerHTML=h;
+  }
+  function leer(){
+    const au=automata(pat),k=au.k;
+    svg(au);tabla('cb3a-A',au.A,false);
+    const An=pot(au.A,n);tabla('cb3a-An',An,true);
+    el('cb3a-capn').innerHTML='A<sup>'+n+'</sup> (la fila de ε suma las palabras)';
+    const porMatriz=An[0].reduce((s,v)=>s+v,0);
+    let bruta=0;const ej=[];
+    for(let w=0;w<(1<<n);w++){let s='';for(let i=n-1;i>=0;i--)s+=(w>>i&1);if(n===0)s='';if(s.indexOf(pat)<0){bruta++;if(ej.length<16)ej.push(s||'ε');}}
+    // generatriz: N/D con D = det(I - xA) y N = suma de la fila de ε de la adjunta
+    const M=au.A.map((f,i)=>f.map((v,j)=>[i===j?1:0,-v]));
+    const D=recorta(pdet(M));
+    let N=[0];for(let j=0;j<k;j++){const menor=M.filter((_,r)=>r!==j).map(f=>f.filter((_,c)=>c!==0));const t=pdet(menor);N=padd(N,j%2?pneg(t):t);}
+    N=recorta(N);
+    const co=[];for(let m=0;m<=14;m++){let v=N[m]||0;for(let i=1;i<D.length&&i<=m;i++)v-=D[i]*co[m-i];co.push(v);}
+    el('cb3a-seq').innerHTML=co.map((v,m)=>'<span'+(m===n?' class="on"':'')+' title="n = '+m+'">'+v+'</span>').join('');
+    const ok=porMatriz===bruta&&bruta===co[n];
+    const L=[];
+    L.push('<span class="big">Palabras de longitud '+n+' sin «'+pat+'»: '+porMatriz+' con la matriz, '+bruta+' recorriendo las '+Math.pow(2,n)+' palabras.'+(ok?' Coinciden.':' ¡No coinciden!')+'</span>');
+    L.push('<span>Función generatriz: <span class="math">\\displaystyle\\sum_{n\\ge0}a_nx^n=\\frac{'+ptex(N)+'}{'+ptex(D)+'}</span>, con <span class="math">\\det(I-xA)='+ptex(D)+'</span>.</span>');
+    const rec=[];for(let i=1;i<D.length;i++){const c=-D[i];if(!c)continue;const ab=Math.abs(c);rec.push({s:c<0?'-':'+',m:(ab===1?'':ab)+'a_{n-'+i+'}'});}
+    const rtex=rec.length?rec.map((u,i)=>i===0?(u.s==='-'?'-':'')+u.m:u.s+u.m).join(''):'0';
+    L.push('<span>El denominador da la recurrencia <span class="math">a_n='+rtex+'</span>, válida para n ≥ '+Math.max(N.length,D.length-1)+'.</span>');
+    el('cb3a-out').innerHTML=L.join('');
+    el('cb3a-pal').textContent='Algunas palabras válidas de longitud '+n+': '+ej.join(' · ')+(bruta>ej.length?' …':'');
+    window.Lab.renderMath(el('cb3a-out'));
+  }
+  function poner(p){p=(p||'').replace(/[^01]/g,'').slice(0,4);if(!p)p='1';pat=p;el('cb3a-pat').value=p;leer();}
+  el('cb3a-pat').addEventListener('input',()=>{const v=el('cb3a-pat').value.replace(/[^01]/g,'').slice(0,4);if(v){pat=v;leer();}});
+  el('cb3a-pat').addEventListener('change',()=>poner(el('cb3a-pat').value));
+  el('cb3a-pre').addEventListener('click',ev=>{const b=ev.target.closest('button[data-p]');if(b)poner(b.dataset.p);});
+  el('cb3a-n').addEventListener('input',()=>{n=+el('cb3a-n').value;el('cb3a-n-o').textContent=n;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  // funciones generatrices calculadas y verificadas con SymPy hasta n = 25: [numerador, denominador]
+  const GF={"2m":[[1],[1,-1]],"2d":[[1],[1,-1,-1]],"2L":[[1],[1,0,0,-2]],"2md":[[1,-1],[1,-3,-1,1]],"2mL":[[1],[1,-1,-4,-2]],"2dL":[[1,-1],[1,-2,0,-1]],"2mdL":[[1,-1],[1,-3,-5,-1]],"3m":[[1],[1,-1]],"3d":[[1,0,-1],[1,0,-4,0,1]],"3L":[[1],[1,0,-2]],"3md":[[1,-1,-4,1,1],[1,-4,-14,0,10,0,-1]],"3mL":[[1,-2,1],[1,-3,-7,1,-2]],"3dL":[[1,-2,-1,2,-2],[1,-2,-6,4,-11,-2]],"3mdL":[[1,-3,-7,3,-2],[1,-6,-33,-3,40,-15]]};
+  const caja=[[0,0],[0,1],[1,0],[1,1]];
+  const FORMAS={m:[[[0,0]]],d:[[[0,0],[1,0]],[[0,0],[0,1]]],L:caja.map(f=>caja.filter(c=>c!==f))};
+  let h=3,n=4,tipos=['d'],formas=[],memo=new Map(),k=0,total=0;
+  function armarFormas(){formas=[];tipos.forEach(t=>FORMAS[t].forEach(f=>{const s=f.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const a=s[0];
+    const tipo=t==='d'?(s[0][0]===s[1][0]?'dv':'dh'):t;formas.push({tipo,c:s.map(([c,r])=>[c-a[0],r-a[1]])});}));}
+  // celdas numeradas por columnas: pos = col*h + fila
+  function colocar(mask,pos,f){const c=Math.floor(pos/h),r=pos%h;let m=mask;const celdas=[];
+    for(const [dc,dr] of f.c){const cc=c+dc,rr=r+dr;if(cc>=n||rr<0||rr>=h)return null;const b=cc*h+rr;if(m&(1<<b))return null;m|=1<<b;celdas.push([cc,rr]);}
+    return {m,celdas};}
+  function cuenta(mask,pos){
+    while(pos<n*h&&(mask&(1<<pos)))pos++;
+    if(pos===n*h)return 1;
+    const key=pos+':'+(mask>>>pos);if(memo.has(key))return memo.get(key);
+    let t=0;for(const f of formas){const r=colocar(mask,pos,f);if(r)t+=cuenta(r.m,pos);}
+    memo.set(key,t);return t;}
+  function desranquear(idx){const piezas=[];let mask=0,pos=0;
+    while(true){while(pos<n*h&&(mask&(1<<pos)))pos++;if(pos===n*h)break;
+      for(const f of formas){const r=colocar(mask,pos,f);if(!r)continue;const c=cuenta(r.m,pos);if(idx<c){piezas.push({tipo:f.tipo,celdas:r.celdas});mask=r.m;break;}idx-=c;}}
+    return piezas;}
+  // matriz de transferencia entre perfiles de columna (qué celdas ya vienen ocupadas)
+  function transferencia(){const E=1<<h,T=Array.from({length:E},()=>new Array(E).fill(0));
+    for(let s=0;s<E;s++){const llenar=(cur,sig)=>{let r=0;while(r<h&&(cur>>r&1))r++;if(r===h){T[s][sig]++;return;}
+      for(const f of formas){let c2=cur,s2=sig,ok=true;for(const [dc,dr] of f.c){const rr=r+dr;if(rr<0||rr>=h||dc>1){ok=false;break;}
+        if(dc===0){if(c2>>rr&1){ok=false;break;}c2|=1<<rr;}else{if(s2>>rr&1){ok=false;break;}s2|=1<<rr;}}
+        if(ok)llenar(c2,s2);}};llenar(s,0);}
+    return T;}
+  const mul=(X,Y)=>X.map(f=>Y[0].map((_,j)=>f.reduce((s,v,l)=>s+v*Y[l][j],0)));
+  function serie(P,Q,N){const a=[];for(let m=0;m<=N;m++){let v=P[m]||0;for(let i=1;i<Q.length&&i<=m;i++)v-=Q[i]*a[m-i];a.push(v);}return a;}
+  function ptex(a){const t=[];a.forEach((v,i)=>{if(!v)return;const ab=Math.abs(v),m=i===0?String(ab):(ab===1?'':ab)+(i===1?'x':'x^{'+i+'}');t.push({s:v<0?'-':'+',m});});
+    return t.length?t.map((u,i)=>i===0?(u.s==='-'?'-':'')+u.m:u.s+u.m).join(''):'0';}
+  let piezas=[];
+  const COL={m:'--good',dh:'--accent',dv:'--c-tra',L:'--warm'};
+  const ladoDe=w=>Math.min(56,(w-20)/n);
+  const dib=canvasWidget($('#cb3b-cv'),w=>(h*ladoDe(w)+24)/w,(ctx,w,hh)=>{
+    ctx.clearRect(0,0,w,hh);
+    const lado=ladoDe(w),x0=(w-lado*n)/2,y0=(hh-lado*h)/2;
+    ctx.strokeStyle=tok('--line');ctx.lineWidth=1;
+    for(let c=0;c<n;c++)for(let r=0;r<h;r++)ctx.strokeRect(x0+c*lado,y0+r*lado,lado,lado);
+    if(!total){ctx.fillStyle=tok('--muted');ctx.font='600 14px '+tok('--f-display');ctx.textAlign='center';ctx.fillText('No hay teselados con estas fichas',w/2,hh/2);return;}
+    piezas.forEach(p=>{const set=new Set(p.celdas.map(([c,r])=>c+','+r));
+      ctx.fillStyle=tok(COL[p.tipo]);ctx.globalAlpha=0.85;
+      p.celdas.forEach(([c,r])=>ctx.fillRect(x0+c*lado+3,y0+r*lado+3,lado-6,lado-6));
+      // une las celdas de la misma ficha
+      p.celdas.forEach(([c,r])=>{if(set.has((c+1)+','+r))ctx.fillRect(x0+c*lado+lado-4,y0+r*lado+3,8,lado-6);if(set.has(c+','+(r+1)))ctx.fillRect(x0+c*lado+3,y0+r*lado+lado-4,lado-6,8);});
+      ctx.globalAlpha=1;
+      // contorno de la ficha: los lados de sus celdas que no tocan otra celda de la misma ficha
+      ctx.strokeStyle=tok('--ink');ctx.lineWidth=2;ctx.beginPath();
+      p.celdas.forEach(([c,r])=>{const a=x0+c*lado+3,b=y0+r*lado+3,e=lado-6;
+        if(!set.has(c+','+(r-1))){ctx.moveTo(a,b);ctx.lineTo(a+e,b);}
+        if(!set.has(c+','+(r+1))){ctx.moveTo(a,b+e);ctx.lineTo(a+e,b+e);}
+        if(!set.has((c-1)+','+r)){ctx.moveTo(a,b);ctx.lineTo(a,b+e);}
+        if(!set.has((c+1)+','+r)){ctx.moveTo(a+e,b);ctx.lineTo(a+e,b+e);}});
+      ctx.stroke();});
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=2;ctx.strokeRect(x0,y0,lado*n,lado*h);
+  });
+  function leer(){
+    memo=new Map();armarFormas();
+    if(!formas.length){total=0;piezas=[];}
+    else{total=cuenta(0,0);if(k>=total)k=0;piezas=total?desranquear(k):[];}
+    el('cb3b-k').textContent=total?('teselado '+(k+1)+' de '+total):'0 teselados';
+    const clave=h+tipos.join('');
+    const T=formas.length?transferencia():null;
+    const porT=[];if(T){let R=T.map((f,i)=>f.map((_,j)=>i===j?1:0));for(let m=0;m<=10;m++){porT.push(R[0][0]);R=mul(R,T);}}
+    const gf=GF[clave],co=gf?serie(gf[0],gf[1],10):[];
+    let tb='<tr><th>n</th>'+Array.from({length:11},(_,m)=>'<td'+(m===n?' class="on"':'')+'>'+m+'</td>').join('')+'</tr>';
+    tb+='<tr><th>matriz</th>'+porT.map((v,m)=>'<td'+(m===n?' class="on"':'')+'>'+v+'</td>').join('')+'</tr>';
+    tb+='<tr><th>serie</th>'+co.map((v,m)=>'<td'+(m===n?' class="on"':'')+'>'+v+'</td>').join('')+'</tr>';
+    el('cb3b-tab').innerHTML=formas.length?tb:'';
+    const L=[];
+    if(!formas.length)L.push('<span class="warn">Elige al menos una ficha.</span>');
+    else{
+      const ok=porT[n]===total&&co[n]===total;
+      L.push('<span class="big">Teselados de '+h+' × '+n+': '+total+(ok?' (la matriz y la serie dan lo mismo)':' (¡no coinciden!)')+'</span>');
+      L.push('<span>Función generatriz: <span class="math">\\displaystyle\\sum_{n\\ge0}t_nx^n=\\frac{'+ptex(gf[0])+'}{'+ptex(gf[1])+'}</span></span>');
+      const nz=T.reduce((s,f)=>s+f.filter(v=>v).length,0);
+      L.push('<span>Matriz de transferencia: '+T.length+' × '+T.length+' (un estado por cada subconjunto de las '+h+' filas), con '+nz+' entradas no nulas. Los teselados son la entrada (vacío, vacío) de Tⁿ.</span>');
+      if(h%2===1&&tipos.length===1&&tipos[0]==='d')L.push('<span>Con altura impar y fichas de área par, los n impares dan 0: el área '+h+'n tendría que ser par.</span>');
+    }
+    el('cb3b-out').innerHTML=L.join('');
+    window.Lab.renderMath(el('cb3b-out'));
+    dib();
+  }
+  function leerTipos(){tipos=['m','d','L'].filter(t=>el('cb3b-'+t).checked);k=0;leer();}
+  ['m','d','L'].forEach(t=>el('cb3b-'+t).addEventListener('change',leerTipos));
+  el('cb3b-h').addEventListener('change',()=>{h=+el('cb3b-h').value;k=0;leer();});
+  el('cb3b-n').addEventListener('input',()=>{n=+el('cb3b-n').value;el('cb3b-n-o').textContent=n;k=0;leer();});
+  el('cb3b-ant').addEventListener('click',()=>{if(total){k=(k-1+total)%total;leer();}});
+  el('cb3b-sig').addEventListener('click',()=>{if(total){k=(k+1)%total;leer();}});
+  el('cb3b-az').addEventListener('click',()=>{if(total){k=Math.floor(Math.random()*total);leer();}});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  let pasos=['U','U','D','H','D'],lista=[],idx=-1,aviso='';
+  const MAX=16;
+  function todos(n,tipo){const r=[],a=[];const rec=(i,h)=>{if(h>n-i)return;if(i===n){if(h===0)r.push(a.join(''));return;}
+    a.push('U');rec(i+1,h+1);a.pop();if(tipo==='M'){a.push('H');rec(i+1,h);a.pop();}if(h>0){a.push('D');rec(i+1,h-1);a.pop();}};rec(0,0);return r;}
+  // M = 1 + xM + x²M², iterada coeficiente a coeficiente
+  const serieM=N=>{const m=[1];for(let n=1;n<=N;n++){let v=m[n-1];for(let i=0;i<=n-2;i++)v+=m[i]*m[n-2-i];m.push(v);}return m;};
+  const serieC=N=>{const c=[1];for(let n=1;n<=N;n++){let v=0;for(let i=0;i<=n-1;i++)v+=c[i]*c[n-1-i];c.push(v);}return c;};
+  function analiza(p){let h=0,abajo=-1;const alt=[0];p.forEach((s,i)=>{h+=s==='U'?1:s==='D'?-1:0;alt.push(h);if(h<0&&abajo<0)abajo=i;});
+    const res={alt,abajo,final:h,valido:abajo<0&&h===0,dyck:!p.includes('H')};
+    // descomposición por el primer paso
+    res.rol=p.map(()=> 'g');
+    if(res.valido&&p.length){if(p[0]==='H'){res.rol[0]='w';res.term='H';res.p2=p.slice(1);}
+      else{let r=-1;for(let i=1;i<alt.length;i++)if(alt[i]===0){r=i;break;}
+        res.rol[0]='w';res.rol[r-1]='w';for(let i=1;i<r-1;i++)res.rol[i]='a';res.term='U';res.p1=p.slice(1,r-1);res.p2=p.slice(r);}}
+    return res;}
+  const dib=canvasWidget($('#cb3c-cv'),w=>w<520?0.62:0.36,(ctx,w,hh)=>{
+    ctx.clearRect(0,0,w,hh);const A=analiza(pasos),L=Math.max(pasos.length,4);
+    const hmax=Math.max(2,...A.alt),hmin=Math.min(0,...A.alt);
+    const lado=Math.min((w-30)/L,(hh-30)/(hmax-hmin+0.6)),x0=15,y0=hh-15-(0-hmin+0.3)*lado;
+    const X=i=>x0+i*lado,Y=v=>y0-v*lado;
+    ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;
+    for(let i=0;i<=L;i++){ctx.beginPath();ctx.moveTo(X(i),Y(hmax+0.3));ctx.lineTo(X(i),Y(hmin-0.3));ctx.stroke();}
+    for(let v=hmin;v<=hmax;v++){ctx.beginPath();ctx.moveTo(X(0),Y(v));ctx.lineTo(X(L),Y(v));ctx.stroke();}
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(L),Y(0));ctx.stroke();
+    const C={w:tok('--warm'),a:tok('--accent'),g:tok('--good')};
+    pasos.forEach((s,i)=>{ctx.strokeStyle=A.valido?C[A.rol[i]]:(A.abajo>=0&&i>=A.abajo?tok('--warm'):tok('--ink'));ctx.lineWidth=4;ctx.lineCap='round';
+      ctx.beginPath();ctx.moveTo(X(i),Y(A.alt[i]));ctx.lineTo(X(i+1),Y(A.alt[i+1]));ctx.stroke();});
+    A.alt.forEach((v,i)=>{if(i>pasos.length)return;ctx.beginPath();ctx.arc(X(i),Y(v),3.5,0,7);ctx.fillStyle=tok('--ink');ctx.fill();});
+  });
+  function texEq(term,dyck){
+    const a=term==='H'?'\\boxed{xM}':'xM',b=term==='U'?'\\boxed{x^2M^2}':'x^2M^2',c=(term===undefined)?'\\boxed{1}':'1';
+    let s='M='+c+'+'+a+'+'+b;
+    if(dyck){s+='\\qquad C='+c+'+'+(term==='U'?'\\boxed{xC^2}':'xC^2');}
+    return s;}
+  function leer(){
+    const A=analiza(pasos),n=pasos.length,tipo=el('cb3c-tipo').value;
+    const ms=serieM(10),cs=serieC(5);
+    const L=[];const w=pasos.join('')||'(vacío)';
+    if(A.abajo>=0)L.push('<span class="warn">'+w+' baja del eje en el paso '+(A.abajo+1)+': no es un camino de Motzkin.</span>');
+    else if(A.final>0)L.push('<span>'+w+' todavía no vuelve al eje: le '+(A.final===1?'falta una bajada':'faltan '+A.final+' bajadas')+'.</span>');
+    else{
+      const nombre=A.dyck?(n?'de Dyck (y de Motzkin)':'vacío: el término 1'):'de Motzkin';
+      L.push('<span class="big">'+w+' es un camino '+nombre+' de longitud '+n+'.</span>');
+      if(n&&A.term==='H')L.push('<span>Empieza con un paso plano: es H seguido de P₂ = '+(A.p2.join('')||'vacío')+', un camino de longitud '+(n-1)+'. Lo cuenta el término xM, y hay M_'+(n-1)+' = '+ms[n-1]+' caminos así.</span>');
+      if(n&&A.term==='U')L.push('<span>Empieza subiendo: es U · P₁ · D · P₂ con P₁ = '+(A.p1.join('')||'vacío')+' (longitud '+A.p1.length+') y P₂ = '+(A.p2.join('')||'vacío')+' (longitud '+A.p2.length+'). Lo cuenta el término x²M², en el sumando M_'+A.p1.length+' · M_'+A.p2.length+' = '+ms[A.p1.length]*ms[A.p2.length]+'.</span>');
+      if(A.dyck&&n)L.push('<span>Como camino de Dyck tiene semilongitud '+n/2+'; en C = 1 + xC² su par U…D aporta la x.</span>');
+    }
+    if(lista.length&&idx>=0)L.push('<span>Recorriendo: camino '+(idx+1)+' de '+lista.length+' '+(tipo==='M'?'de Motzkin':'de Dyck')+' de longitud '+el('cb3c-n').value+'.</span>');
+    if(aviso)L.unshift('<span class="warn">'+aviso+'</span>');
+    el('cb3c-out').innerHTML=L.join('');
+    el('cb3c-eq').innerHTML='<span class="math">'+texEq(A.valido?(n?A.term:undefined):'none',A.valido&&A.dyck)+'</span>';
+    window.Lab.renderMath(el('cb3c-eq'));
+    let tb='<tr><th>n</th>';for(let m=0;m<=10;m++)tb+='<td'+(m===n?' class="on"':'')+'>'+m+'</td>';tb+='</tr><tr><th>caminos</th>';
+    for(let m=0;m<=10;m++)tb+='<td'+(m===n?' class="on"':'')+'>'+todos(m,'M').length+'</td>';tb+='</tr><tr><th>serie M</th>';
+    for(let m=0;m<=10;m++)tb+='<td'+(m===n?' class="on"':'')+'>'+ms[m]+'</td>';tb+='</tr><tr><th>Dyck</th>';
+    for(let m=0;m<=10;m++)tb+='<td'+(m===n?' class="on"':'')+'>'+(m%2?0:cs[m/2])+'</td>';tb+='</tr>';
+    el('cb3c-tab').innerHTML=tb;
+    dib();
+  }
+  document.querySelectorAll('[id="03-lab-3"] .cb3c-pasos button[data-s]').forEach(b=>b.addEventListener('click',()=>{if(pasos.length<MAX){pasos.push(b.dataset.s);idx=-1;lista=[];leer();}}));
+  el('cb3c-borra').addEventListener('click',()=>{pasos.pop();idx=-1;lista=[];leer();});
+  el('cb3c-limpia').addEventListener('click',()=>{pasos=[];idx=-1;lista=[];leer();});
+  const cargar=()=>{lista=todos(+el('cb3c-n').value,el('cb3c-tipo').value);};
+  const ir=i=>{cargar();aviso='';if(!lista.length){pasos=[];idx=-1;aviso='No hay caminos de Dyck de longitud impar: cada subida necesita su bajada.';leer();aviso='';return;}idx=(i+lista.length)%lista.length;pasos=lista[idx].split('');leer();};
+  el('cb3c-sig').addEventListener('click',()=>ir(idx+1));
+  el('cb3c-ant').addEventListener('click',()=>ir(idx-1));
+  el('cb3c-az').addEventListener('click',()=>{cargar();ir(Math.floor(Math.random()*Math.max(1,lista.length)));});
+  el('cb3c-n').addEventListener('change',()=>ir(0));
+  el('cb3c-tipo').addEventListener('change',()=>ir(0));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const B=v=>BigInt(v);
+  const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b];}return a;};
+  const fr=(n,d=1n)=>{if(d<0n){n=-n;d=-d;}const g=gcd(n,d)||1n;return [n/g,d/g];};
+  const fadd=(x,y)=>fr(x[0]*y[1]+y[0]*x[1],x[1]*y[1]),fsub=(x,y)=>fr(x[0]*y[1]-y[0]*x[1],x[1]*y[1]),fmul=(x,y)=>fr(x[0]*y[0],x[1]*y[1]),fdiv=(x,y)=>fr(x[0]*y[1],x[1]*y[0]);
+  const T=30;
+  function generar(k){const a=[];
+    if(k==='cat'){let c=1n;for(let n=0;n<T;n++){a.push(c);c=c*B(4*n+2)/B(n+2);}}
+    else if(k==='mot'){a.push(1n,1n);for(let n=2;n<T;n++)a.push((B(2*n+1)*a[n-1]+B(3*(n-1))*a[n-2])/B(n+2));}
+    else if(k==='fac'){let f=1n;for(let n=0;n<T;n++){a.push(f);f*=B(n+1);}}
+    else if(k==='fib'){a.push(0n,1n);for(let n=2;n<T;n++)a.push(a[n-1]+a[n-2]);}
+    else if(k==='bin'){let c=1n;for(let n=0;n<T;n++){a.push(c);c=c*B(4*n+2)/B(n+1);}}
+    else if(k==='inv'){a.push(1n,1n);for(let n=2;n<T;n++)a.push(a[n-1]+B(n-1)*a[n-2]);}
+    else if(k==='ape'){const bin=(n,r)=>{let v=1n;for(let i=0;i<r;i++)v=v*B(n-i)/B(i+1);return v;};for(let n=0;n<T;n++){let s=0n;for(let j=0;j<=n;j++){const u=bin(n,j)*bin(n+j,j);s+=u*u;}a.push(s);}}
+    else if(k==='bel'){let fila=[1n];a.push(1n);for(let n=1;n<T;n++){const nf=[fila[fila.length-1]];for(const v of fila)nf.push(nf[nf.length-1]+v);fila=nf;a.push(fila[0]);}}
+    else if(k==='par'){const p=new Array(T).fill(0n);p[0]=1n;for(let m=1;m<T;m++)for(let n=m;n<T;n++)p[n]+=p[n-m];return p;}
+    return a;}
+  function nucleo(M,U){ // RREF con fracciones; devuelve una base del núcleo
+    const R=M.map(f=>f.map(v=>fr(v)));let fila=0;const piv=[];
+    for(let col=0;col<U&&fila<R.length;col++){let p=-1;for(let i=fila;i<R.length;i++)if(R[i][col][0]!==0n){p=i;break;}if(p<0)continue;
+      [R[fila],R[p]]=[R[p],R[fila]];const inv=fdiv(fr(1n),R[fila][col]);R[fila]=R[fila].map(v=>fmul(v,inv));
+      for(let i=0;i<R.length;i++){if(i===fila||R[i][col][0]===0n)continue;const f=R[i][col];R[i]=R[i].map((v,j)=>fsub(v,fmul(f,R[fila][j])));}
+      piv.push(col);fila++;}
+    const libres=[];for(let c=0;c<U;c++)if(!piv.includes(c))libres.push(c);
+    return libres.map(lc=>{const v=new Array(U).fill(null).map(()=>fr(0n));v[lc]=fr(1n);piv.forEach((pc,i)=>{v[pc]=fr(-R[i][lc][0],R[i][lc][1]);});return v;});
+  }
+  function ptex(c,var_){const t=[];c.forEach((v,i)=>{if(v===0n)return;const ab=v<0n?-v:v;const m=i===0?ab.toString():(ab===1n?'':ab.toString())+(i===1?var_:var_+'^{'+i+'}');t.push({s:v<0n?'-':'+',m});});
+    t.reverse();return t.length?t.map((u,i)=>i===0?(u.s==='-'?'-':'')+u.m:u.s+u.m).join(''):'0';}
+  const ev=(c,n)=>c.reduce((s,v,j)=>s+v*B(n)**B(j),0n);
+  function buscar(a,rmax,dmax){
+    for(let r=1;r<=rmax;r++)for(let d=0;d<=dmax;d++){
+      const U=(r+1)*(d+1),E=a.length-r,Efit=E-4;if(Efit<U+1)return {faltan:U+5+r};
+      const fila=n=>{const f=[];for(let k=0;k<=r;k++)for(let j=0;j<=d;j++)f.push(B(n)**B(j)*a[n+k]);return f;};
+      const M=[];for(let n=0;n<Efit;n++)M.push(fila(n));
+      const base=nucleo(M,U);if(!base.length)continue;
+      let v=base[0];let den=1n;v.forEach(x=>{den=den/gcd(den,x[1])*x[1];});let ints=v.map(x=>x[0]*(den/x[1]));
+      let g=0n;ints.forEach(x=>{g=gcd(g,x);});if(g)ints=ints.map(x=>x/g);
+      const P=[];for(let k=0;k<=r;k++)P.push(ints.slice(k*(d+1),(k+1)*(d+1)));
+      // signo: el coeficiente principal de p_r positivo
+      const lead=P[r].slice().reverse().find(x=>x!==0n);if(lead!==undefined&&lead<0n)for(const p of P)for(let j=0;j<p.length;j++)p[j]=-p[j];
+      if(P[r].every(x=>x===0n))continue;
+      let ok=true;for(let n=Efit;n<E;n++){let s=0n;for(let k=0;k<=r;k++)s+=ev(P[k],n)*a[n+k];if(s!==0n)ok=false;}
+      return {r,d,P,ok,dim:base.length,Efit,E,U};
+    }
+    return null;
+  }
+  function leer(){
+    const txt=el('cb3e-txt').value;const a=[];let malo=false;
+    txt.split(/[\s,;]+/).filter(s=>s).forEach(s=>{if(/^-?\d+$/.test(s))a.push(BigInt(s));else malo=true;});
+    const rmax=+el('cb3e-r').value,dmax=+el('cb3e-d').value,L=[];
+    let res=null;
+    if(malo)L.push('<span class="warn">Solo se aceptan enteros separados por comas.</span>');
+    else if(a.length<8)L.push('<span class="warn">Escribe al menos 8 términos (mejor 20 o más).</span>');
+    else res=buscar(a,rmax,dmax);
+    let sec='';const pred=[];
+    if(res&&res.P){const {r,P}=res;const ext=a.slice();
+      for(let t=0;t<5;t++){const n=ext.length-r;const pr=ev(P[r],n);if(pr===0n)break;let s=fr(0n);for(let k=0;k<r;k++)s=fadd(s,fr(ev(P[k],n)*ext[n+k]));const val=fdiv(fr(-s[0],s[1]),fr(pr));
+        pred.push(val[1]===1n?val[0].toString():val[0]+'/'+val[1]);if(val[1]!==1n)break;ext.push(val[0]);}}
+    a.forEach((v,i)=>{let cl='';if(res&&res.P){const usadoHasta=res.Efit+res.r;cl=i<usadoHasta?'ajuste':'prueba';}const s=v.toString();sec+='<span class="'+cl+'" title="a_'+i+'">'+(s.length>14?s.slice(0,6)+'…'+s.slice(-5):s)+'</span>';});
+    pred.forEach(p=>{sec+='<span class="pred">'+(p.length>14?p.slice(0,6)+'…'+p.slice(-5):p)+'</span>';});
+    el('cb3e-sec').innerHTML=sec;el('cb3e-rec').innerHTML='';
+    if(res&&res.faltan)L.push('<span class="warn">Con orden y grado tan altos hacen falta al menos '+res.faltan+' términos.</span>');
+    else if(res===null&&a.length>=8&&!malo)L.push('<span class="big">No hay recurrencia de orden ≤ '+rmax+' y grado ≤ '+dmax+' que produzca estos términos.</span><span>Sube el orden o el grado. Si la sucesión no es P-recursiva (Bell, particiones), ninguna búsqueda la encontrará: las incógnitas crecen y los términos nunca alcanzan.</span>');
+    else if(res&&res.P){
+      const {r,d,P,ok,Efit,U}=res;const terms=[];
+      for(let k=r;k>=0;k--){if(P[k].every(x=>x===0n))continue;
+        const ld=P[k].slice().reverse().find(x=>x!==0n),neg=ld<0n,q=neg?P[k].map(x=>-x):P[k];
+        const pt=ptex(q,'n'),nz=q.filter(x=>x!==0n).length,idx=k===0?'a_n':'a_{n+'+k+'}';
+        terms.push({neg,t:(nz>1?'('+pt+')':(pt==='1'?'':pt))+idx});}
+      const tex=terms.map((u,i)=>(u.neg?'-':(i?'+':''))+u.t).join('');
+      el('cb3e-rec').innerHTML='<span class="math-display">'+tex+'=0</span>';
+      window.Lab.renderMath(el('cb3e-rec'));
+      L.push('<span class="big">Encontrada: orden '+r+', grado '+d+'.</span>');
+      L.push('<span>Sistema: '+Efit+' ecuaciones (una por término usado) y '+U+' incógnitas; el núcleo tiene dimensión '+res.dim+'.</span>');
+      L.push(ok?'<span class="ok">Comprobada con los 4 términos reservados: se cumple.</span>':'<span class="warn">Falla en los términos reservados: probablemente es una coincidencia; sube el orden o el grado.</span>');
+      if(pred.length)L.push('<span>Siguientes términos que predice: '+pred.join(', ')+'.</span>');
+    }
+    el('cb3e-out').innerHTML=L.join('');
+  }
+  function preset(){const k=el('cb3e-pre').value;if(k!=='mia'){el('cb3e-txt').value=generar(k).join(', ');}
+    if(k==='ape'){el('cb3e-r').value='2';el('cb3e-d').value='3';}
+    leer();}
+  el('cb3e-pre').addEventListener('change',preset);
+  el('cb3e-r').addEventListener('change',leer);el('cb3e-d').addEventListener('change',leer);
+  el('cb3e-go').addEventListener('click',leer);
+  el('cb3e-txt').addEventListener('input',()=>{el('cb3e-pre').value='mia';});
+  preset();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const N=60;
+  let fam='r',a=1,b=1,c=1,est=null;
+  const f2=v=>(Math.round(v*1000)/1000).toString().replace('.',',');
+  function calcular(){
+    const r={sing:[],coef:[],nota:''};
+    if(fam==='r'){
+      const co=[1,a];for(let n=2;n<=N;n++)co.push(a*co[n-1]+b*co[n-2]);r.coef=co;
+      if(Math.abs(b)<1e-9){if(Math.abs(a)>1e-9)r.sing.push([1/a,0]);}
+      else{const D=a*a+4*b;
+        if(D>=0){const s=Math.sqrt(D);r.sing.push([(-a+s)/(2*b),0],[(-a-s)/(2*b),0]);}
+        else{const s=Math.sqrt(-D);r.sing.push([-a/(2*b),s/(2*b)],[-a/(2*b),-s/(2*b)]);}}
+    }else{
+      const m=[1];for(let n=1;n<=N;n++){let v=c*m[n-1];for(let i=0;i<=n-2;i++)v+=m[i]*m[n-2-i];m.push(v);}r.coef=m;
+      r.sing.push([1/(c+2),0]);if(Math.abs(c-2)>1e-9)r.sing.push([1/(c-2),0]);
+    }
+    const mods=r.sing.map(([x,y])=>Math.hypot(x,y));
+    r.rho=mods.length?Math.min(...mods):Infinity;
+    r.dom=r.sing.filter((_,i)=>Math.abs(mods[i]-r.rho)<1e-9);
+    return r;
+  }
+  const dibPl=canvasWidget($('#cb3d-pl'),1,(ctx,w,h)=>{
+    if(!est)return;const mx=est.sing.reduce((m,[x,y])=>Math.max(m,Math.hypot(x,y)),0);const L=Math.min(4,Math.max(1.2,mx*1.15,isFinite(est.rho)?est.rho*1.3:0));
+    const F=frame(ctx,w,h,{x0:-L,x1:L,y0:-L,y1:L,equal:true});
+    if(isFinite(est.rho)){ctx.strokeStyle=tok('--accent');ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.arc(F.X(0),F.Y(0),Math.abs(F.X(est.rho)-F.X(0)),0,7);ctx.stroke();ctx.setLineDash([]);}
+    est.sing.forEach(([x,y])=>{const px=F.X(x),py=F.Y(y),dm=est.dom.some(d=>d[0]===x&&d[1]===y);const col=dm?tok('--warm'):tok('--muted');
+      if(Math.abs(x)>L*1.05||Math.abs(y)>L*1.05)return;
+      ctx.strokeStyle=col;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(px-7,py-7);ctx.lineTo(px+7,py+7);ctx.moveTo(px+7,py-7);ctx.lineTo(px-7,py+7);ctx.stroke();});
+    dot(ctx,F.X(0),F.Y(0),tok('--ink'),3.5);
+  });
+  const dibGr=canvasWidget($('#cb3d-gr'),w=>w<520?0.85:0.75,(ctx,w,h)=>{
+    if(!est)return;const co=est.coef,rat=[];
+    for(let n=1;n<=N;n++){if(Math.abs(co[n-1])>1e-300)rat.push([n,co[n]/co[n-1]]);}
+    const obj=isFinite(est.rho)?1/est.rho:0;
+    if(fam==='m'){
+      const K=Math.pow(c+2,1.5)/(2*Math.sqrt(Math.PI));
+      const pts=[];for(let n=1;n<=N;n++){const v=co[n]*Math.pow(est.rho,n)*Math.pow(n,1.5);pts.push([n,v/K]);}
+      const ys=pts.map(p=>p[1]).filter(isFinite);const top=Math.max(2.2,...ys.map(v=>Math.min(v,6)));
+      const F=frame(ctx,w,h,{x0:0,x1:N,y0:0,y1:top});
+      ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(F.X(0),F.Y(1));ctx.lineTo(F.X(N),F.Y(1));ctx.stroke();ctx.setLineDash([]);
+      pts.forEach(([n,v])=>{if(isFinite(v)&&v<=top)dot(ctx,F.X(n),F.Y(v),tok('--accent'),2.8);});
+      return;
+    }
+    const vals=rat.map(p=>p[1]).filter(isFinite);
+    let lo=Math.min(obj,...vals.slice(5)),hi=Math.max(obj,...vals.slice(5));
+    if(!isFinite(lo)||!isFinite(hi)){lo=-1;hi=1;}
+    const pad=Math.max(0.5,(hi-lo)*0.15);lo=Math.max(lo-pad,-8);hi=Math.min(hi+pad,8);
+    const F=frame(ctx,w,h,{x0:0,x1:N,y0:lo,y1:hi});
+    if(obj){ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(F.X(0),F.Y(obj));ctx.lineTo(F.X(N),F.Y(obj));ctx.stroke();ctx.setLineDash([]);}
+    rat.forEach(([n,v])=>{if(v>=lo&&v<=hi)dot(ctx,F.X(n),F.Y(v),tok('--accent'),2.8);});
+  });
+  function leer(){
+    est=calcular();
+    el('cb3d-rat').classList.toggle('cb3d-oculto',fam!=='r');el('cb3d-alg').classList.toggle('cb3d-oculto',fam!=='m');
+    el('cb3d-cap2').innerHTML=fam==='r'?'Cociente a<sub>n</sub>/a<sub>n−1</sub> contra n; la recta es 1/ρ':'a<sub>n</sub> ρ<sup>n</sup> n<sup>3/2</sup> dividido entre la constante B/(2√π); la recta es 1';
+    const co=est.coef,L=[];
+    const lista=co.slice(0,9).map(v=>Math.abs(v)<1e6?String(Math.round(v*1000)/1000).replace('.',','):v.toExponential(2)).join(', ');
+    if(!isFinite(est.rho)){L.push('<span class="big">Sin singularidades: la serie es el polinomio 1 y no crece.</span>');}
+    else{
+      const r1=co[N]/co[N-1];
+      L.push('<span class="big">ρ = '+f2(est.rho)+', así que el crecimiento exponencial es (1/ρ)ⁿ = '+f2(1/est.rho)+'ⁿ.</span>');
+      L.push('<span>Primeros coeficientes: '+lista+', …</span>');
+      if(est.dom.length>1){L.push('<span class="warn">Hay '+est.dom.length+' singularidades a la misma distancia del origen: sus aportes se mezclan y el cociente a_n/a_(n−1) no converge (oscila o se anula).</span>');}
+      else if(fam==='r'){L.push('<span>Una sola singularidad dominante, un polo simple en '+f2(est.dom[0][0])+': a_n/a_(n−1) se acerca a 1/ρ = '+f2(1/est.rho)+'. En n = '+N+' vale '+f2(r1)+'.</span>');}
+      if(fam==='m'){const K=Math.pow(c+2,1.5)/(2*Math.sqrt(Math.PI));const v=co[N]*Math.pow(est.rho,N)*Math.pow(N,1.5);
+        L.push('<span>Singularidad de raíz cuadrada en ρ = 1/(c + 2). Teorema: a_n ∼ B/(2√π) ρ^(−n) n^(−3/2) con B = (c + 2)^(3/2), es decir, B/(2√π) = '+f2(K)+'.</span>');
+        if(est.dom.length===1)L.push('<span>En n = '+N+', a_n ρⁿ n^(3/2) = '+f2(v)+' y el cociente con la constante es '+f2(v/K)+': se acerca a 1 despacio, con correcciones de orden 1/n.</span>');
+        else L.push('<span>Con c = 0 son los caminos de Dyck por longitud: hay singularidades en ±1/2 y los coeficientes impares son 0, por eso los puntos saltan entre 0 y 2.</span>');}
+    }
+    el('cb3d-out').innerHTML=L.join('');
+    dibPl();dibGr();
+  }
+  const leerCtl=(id,set)=>el(id).addEventListener('input',()=>{const v=+el(id).value;set(v);el(id+'-o').textContent=String(v).replace('.',',');leer();});
+  leerCtl('cb3d-a',v=>a=v);leerCtl('cb3d-b',v=>b=v);leerCtl('cb3d-c',v=>c=v);
+  el('cb3d-f').addEventListener('change',()=>{fam=el('cb3d-f').value;leer();});
+  leer();
+})();
+</script>
+</body>
+</html>

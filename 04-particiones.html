@@ -1,0 +1,1144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Particiones · Combinatoria algebraica · Combinatoria algebraica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Contar con álgebra: el anillo de series formales, el método simbólico, particiones y q-análogos, la enumeración de Pólya, funciones simétricas y de Schur, tablas de Young, RSK y la fórmula del gancho, la función de Möbius de un orden parcial, matroides y polinomios de grafos, con las demostraciones completas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="particiones">
+<header class="topbar"><a class="brand" href="index.html">Combinatoria <b>algebraica</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 12</span><h1>Particiones y diagramas de Young</h1><p class="lede">¿De cuántas maneras se escribe un número como suma de enteros positivos, sin importar el orden? La pregunta parece de aritmética escolar y abre uno de los temas más ricos de la matemática. Su herramienta es un dibujo: el diagrama de Young, una escalera de cajas que convierte cada partición en una figura que se puede reflejar, recortar y deslizar. Con esas maniobras, las identidades de Euler, Franklin y Jacobi entre productos infinitos y series dejan de ser cuentas y se vuelven biyecciones que se ven. El diagrama de Young acompaña el resto del curso: aquí cuenta particiones, después guardará simetrías, se llenará de números y será un orden parcial.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Particiones y la función generatriz ∏ 1/(1 − xᵏ)</h2><div class="prose"><p>¿De cuántas maneras se paga <span class="math">5</span> con monedas de <span class="math">1,2,3,4</span> y <span class="math">5</span>, si solo importa cuántas monedas de cada valor se usan? Hay siete: <span class="math">5</span>, <span class="math">4+1</span>, <span class="math">3+2</span>, <span class="math">3+1+1</span>, <span class="math">2+2+1</span>, <span class="math">2+1+1+1</span> y <span class="math">1+1+1+1+1</span>. El producto de las «monedas» como funciones generadoras ya está en Matemáticas discretas (<a href="https://aaramirez.github.io/matematicas-discretas/05-funciones-generadoras.html" target="_blank" rel="noopener">funciones generadoras</a>); este capítulo lo toma como punto de partida y lo lleva a las identidades que solo se ven con dibujos.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una partición es un montón de monedas sobre la mesa: importa cuántas hay de cada valor, no en qué orden se pusieron. Para no contar dos veces el mismo montón, se ordenan siempre de la más grande a la más chica.</p></div><div class="enunciado enunciado-definicion" id="c04-particion"><p class="enunciado-t"><b>Definición 4.1</b> <span class="nombre">(partición de un entero)</span></p><p>Una <b>partición</b> (<i>partition</i>) de un entero <span class="math">n\ge0</span> es una sucesión finita <span class="math">\lambda=(\lambda_1,\lambda_2,\dots,\lambda_\ell)</span> de enteros positivos con <span class="math">\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_\ell</span> y <span class="math">\lambda_1+\cdots+\lambda_\ell=n</span>. Los <span class="math">\lambda_i</span> son las <b>partes</b> (<i>parts</i>), <span class="math">\ell=\ell(\lambda)</span> es la <b>longitud</b> (<i>length</i>) y <span class="math">|\lambda|=n</span> es el <b>tamaño</b>; se escribe <span class="math">\lambda\vdash n</span>. El número de particiones de <span class="math">n</span> es <span class="math">p(n)</span>, con <span class="math">p(0)=1</span> por la partición vacía. A veces se usa la notación con multiplicidades: <span class="math">(3,3,1)=3^21^1</span>.</p></div><div class="prose"><p>Ejemplo: <span class="math">(3,1,1)\vdash5</span>, con <span class="math">\ell=3</span>. Contraejemplo: <span class="math">(1,3,1)</span> no es una partición, porque sus partes no están en orden decreciente; es una <b>composición</b> (<i>composition</i>), una suma donde el orden importa. Hay <span class="math">2^{n-1}</span> composiciones de <span class="math">n</span> y muchísimas menos particiones: <span class="math">p(1),\dots,p(10)</span> son <span class="math">1,2,3,5,7,11,15,22,30,42</span>.</p></div><div class="enunciado enunciado-teorema" id="c04-euler-producto"><p class="enunciado-t"><b>Teorema 4.2</b> <span class="nombre">(la función generatriz de las particiones)</span></p><p>En <span class="math">K[[x]]</span>,</p><div class="math-display" id="eq:c04-producto">\sum_{n\ge0}p(n)\,x^n=\prod_{k\ge1}\frac{1}{1-x^k}.\tag{4.1}</div></div><div class="prose"><p>La idea: el factor <span class="math">k</span> decide cuántas veces aparece la parte <span class="math">k</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-euler-producto">Teorema 4.2</a></summary><p>El factor <span class="math">\frac{1}{1-x^k}=\sum_{m\ge0}x^{km}</span> tiene término constante <span class="math">1</span> y empieza a aportar en grado <span class="math">k</span>, así que el producto infinito converge en <span class="math">K[[x]]</span>: el coeficiente de <span class="math">x^n</span> solo depende de los factores con <span class="math">k\le n</span> (<a href="01-series-formales.html">capítulo 1</a>). Ese coeficiente es el número de maneras de elegir un término <span class="math">x^{km_k}</span> en cada factor con <span class="math">\sum_kkm_k=n</span>, es decir, de sucesiones <span class="math">(m_1,m_2,\dots)</span> de enteros no negativos con <span class="math">\sum km_k=n</span>. Cada una es la partición <span class="math">k^{m_k}\cdots2^{m_2}1^{m_1}</span>, y cada partición sale de una sola. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:560px" role="img" aria-label="La partición cuatro, dos, dos, uno de nueve como elección de un término en cada factor del producto. Cuatro cajas, de los factores k igual a cuatro, tres, dos y uno. Del factor uno sobre uno menos x a la cuatro se elige x a la cuatro: una parte cuatro. Del factor k igual a tres se elige uno: ninguna parte tres. Del factor k igual a dos se elige x a la cuatro, que es dos veces la parte dos. Del factor k igual a uno se elige x: una parte uno. Abajo, el diagrama de Young de la partición, con cada fila del color del factor que la aportó, y el producto x a la nueve.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UNA PARTICIÓN ES UNA ELECCIÓN EN CADA FACTOR</text>
+<rect x="20" y="44" width="170" height="132" rx="10" class="caja"/>
+<text x="105" y="70" class="t t-b t-mono" text-anchor="middle">1/(1 − x⁴)</text>
+<text x="105" y="92" class="t t-s t-m" text-anchor="middle">factor k = 4</text>
+<rect x="45" y="104" width="120" height="30" rx="8" class="c-red"/>
+<text x="105" y="124" class="t t-s t-mono t-b" text-anchor="middle">elige x⁴</text>
+<text x="105" y="160" class="t t-s" text-anchor="middle">una parte 4</text>
+<rect x="202" y="44" width="170" height="132" rx="10" class="caja"/>
+<text x="287" y="70" class="t t-b t-mono" text-anchor="middle">1/(1 − x³)</text>
+<text x="287" y="92" class="t t-s t-m" text-anchor="middle">factor k = 3</text>
+<rect x="227" y="104" width="120" height="30" rx="8" class="caja"/>
+<text x="287" y="124" class="t t-s t-mono t-b" text-anchor="middle">elige 1</text>
+<text x="287" y="160" class="t t-s" text-anchor="middle">ninguna parte 3</text>
+<rect x="384" y="44" width="170" height="132" rx="10" class="caja"/>
+<text x="469" y="70" class="t t-b t-mono" text-anchor="middle">1/(1 − x²)</text>
+<text x="469" y="92" class="t t-s t-m" text-anchor="middle">factor k = 2</text>
+<rect x="409" y="104" width="120" height="30" rx="8" class="c-tra"/>
+<text x="469" y="124" class="t t-s t-mono t-b" text-anchor="middle">elige x⁴ = (x²)²</text>
+<text x="469" y="160" class="t t-s" text-anchor="middle">dos partes 2</text>
+<rect x="566" y="44" width="170" height="132" rx="10" class="caja"/>
+<text x="651" y="70" class="t t-b t-mono" text-anchor="middle">1/(1 − x)</text>
+<text x="651" y="92" class="t t-s t-m" text-anchor="middle">factor k = 1</text>
+<rect x="591" y="104" width="120" height="30" rx="8" class="c-enl"/>
+<text x="651" y="124" class="t t-s t-mono t-b" text-anchor="middle">elige x¹</text>
+<text x="651" y="160" class="t t-s" text-anchor="middle">una parte 1</text>
+<text x="20" y="214" class="t t-b t-mono" text-anchor="start">λ = (4, 2, 2, 1)</text>
+<rect x="200" y="196" width="24" height="24" rx="2" class="c-red"/>
+<rect x="224" y="196" width="24" height="24" rx="2" class="c-red"/>
+<rect x="248" y="196" width="24" height="24" rx="2" class="c-red"/>
+<rect x="272" y="196" width="24" height="24" rx="2" class="c-red"/>
+<rect x="200" y="220" width="24" height="24" rx="2" class="c-tra"/>
+<rect x="224" y="220" width="24" height="24" rx="2" class="c-tra"/>
+<rect x="200" y="244" width="24" height="24" rx="2" class="c-tra"/>
+<rect x="224" y="244" width="24" height="24" rx="2" class="c-tra"/>
+<rect x="200" y="268" width="24" height="24" rx="2" class="c-enl"/>
+<rect x="360" y="214" width="380" height="60" rx="10" class="caja c-enl"/>
+<text x="550" y="240" class="t t-b t-mono" text-anchor="middle">x⁴ · 1 · x⁴ · x¹ = x⁹</text>
+<text x="550" y="262" class="t t-s" text-anchor="middle">un término de x⁹ por cada partición de 9</text>
+</svg></div><figcaption><b>Una partición es una elección en cada factor.</b> Para <span class="math">(4,2,2,1)\vdash9</span> se toma <span class="math">x^4</span> del factor <span class="math">k=4</span>, <span class="math">1</span> del factor <span class="math">k=3</span>, <span class="math">x^{2\cdot2}</span> del factor <span class="math">k=2</span> y <span class="math">x^1</span> del factor <span class="math">k=1</span>; el producto es <span class="math">x^9</span>. Cada término así elegido es una partición, y cada partición sale una sola vez.</figcaption></figure><div class="prose"><p>Con la misma idea se cuentan particiones restringidas cambiando los factores: con partes en un conjunto <span class="math">S</span>, <span class="math">\prod_{k\in S}(1-x^k)^{-1}</span>; con <b>partes distintas</b> (<i>distinct parts</i>), <span class="math">\prod_k(1+x^k)</span>, porque cada parte se usa cero o una vez; y con un peso <span class="math">y</span> por cada parte, <span class="math">\prod_k(1-yx^k)^{-1}</span> cuenta por tamaño y longitud a la vez. En el <a href="03-generatrices-racionales-y-algebraicas.html">capítulo 3</a> vimos que el producto <a class="ref" href="#eq:c04-producto">(4.1)</a> no es D-finita: tiene una singularidad en cada raíz de la unidad.</p></div></section>
+<section><h2>Diagramas de Young y de Ferrers; la conjugación</h2><div class="prose"><p>El objeto que acompaña todo el curso es un dibujo de la partición.</p></div><div class="enunciado enunciado-definicion" id="c04-diagrama"><p class="enunciado-t"><b>Definición 4.3</b> <span class="nombre">(diagrama de Young)</span></p><p>El <b>diagrama de Young</b> (<i>Young diagram</i>) de <span class="math">\lambda\vdash n</span> es el conjunto de cajas <span class="math">\{(i,j):1\le i\le\ell(\lambda),\ 1\le j\le\lambda_i\}</span>, dibujado con la fila <span class="math">i</span> de <span class="math">\lambda_i</span> cajas, las filas de arriba abajo de mayor a menor y todas justificadas a la izquierda. Es la <b>notación inglesa</b> (<i>English notation</i>), la del curso: la caja <span class="math">(i,j)</span> está en la fila <span class="math">i</span> contando desde arriba y en la columna <span class="math">j</span> contando desde la izquierda. Si las cajas se cambian por puntos, es el <b>diagrama de Ferrers</b> (<i>Ferrers diagram</i>).</p></div><div class="prose"><p>Ejemplo: el diagrama de <span class="math">(5,3,3,1)</span> tiene una fila de <span class="math">5</span> cajas arriba, dos de <span class="math">3</span> y una de <span class="math">1</span> abajo, <span class="math">12</span> cajas en total. Contraejemplo: una figura con filas de <span class="math">2</span>, <span class="math">3</span> y <span class="math">1</span> cajas no es un diagrama de Young, porque la segunda fila sobresale de la primera. En la <b>notación francesa</b> (<i>French notation</i>) el mismo diagrama se dibuja reflejado de arriba abajo, con la fila más larga en el piso; es la misma partición, con otro dibujo.</p></div><figure class="fig fig-esquema" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:560px" role="img" aria-label="Diagrama de Young de la partición cinco, tres, tres, uno en notación inglesa: filas de cinco, tres, tres y una cajas, de arriba abajo, justificadas a la izquierda. Los índices de fila uno a cuatro a la izquierda y de columna uno a cinco arriba. La caja fila dos columna tres resaltada. Una llave vertical marca la longitud cuatro y una horizontal la parte mayor cinco. A la derecha, la misma partición en notación francesa, con la fila larga abajo, y como diagrama de Ferrers de puntos.">
+<defs><marker id="m04-d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">ANATOMÍA DE UN DIAGRAMA DE YOUNG (NOTACIÓN INGLESA)</text>
+<rect x="70" y="80" width="34" height="34" rx="2" class="c-red"/>
+<rect x="104" y="80" width="34" height="34" rx="2" class="c-red"/>
+<rect x="138" y="80" width="34" height="34" rx="2" class="c-red"/>
+<rect x="172" y="80" width="34" height="34" rx="2" class="c-red"/>
+<rect x="206" y="80" width="34" height="34" rx="2" class="c-red"/>
+<rect x="70" y="114" width="34" height="34" rx="2" class="c-red"/>
+<rect x="104" y="114" width="34" height="34" rx="2" class="c-red"/>
+<rect x="138" y="114" width="34" height="34" rx="2" class="c-tra"/>
+<rect x="70" y="148" width="34" height="34" rx="2" class="c-red"/>
+<rect x="104" y="148" width="34" height="34" rx="2" class="c-red"/>
+<rect x="138" y="148" width="34" height="34" rx="2" class="c-red"/>
+<rect x="70" y="182" width="34" height="34" rx="2" class="c-red"/>
+<text x="87" y="72" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<text x="121" y="72" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<text x="155" y="72" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<text x="189" y="72" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<text x="223" y="72" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<text x="60" y="101" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<text x="60" y="135" class="t t-s t-mono t-m" text-anchor="end">2</text>
+<text x="60" y="169" class="t t-s t-mono t-m" text-anchor="end">3</text>
+<text x="60" y="203" class="t t-s t-mono t-m" text-anchor="end">4</text>
+<text x="155" y="50" class="t t-xs t-m" text-anchor="middle">columna j →</text>
+<text x="28" y="152" class="t t-xs t-m" text-anchor="middle" style="writing-mode:vertical-rl">fila i</text>
+<text x="155" y="135" class="t t-xs t-mono t-b" text-anchor="middle">(2,3)</text>
+<path d="M254 80 L260 80 L260 216 L254 216" style="stroke:var(--warm);stroke-width:1.6;fill:none;"/>
+<text x="268" y="144" class="t t-s t-b k-red" text-anchor="start">ℓ(λ) = 4</text>
+<text x="268" y="162" class="t t-xs t-m" text-anchor="start">filas</text>
+<path d="M70 230 L70 236 L240 236 L240 230" style="stroke:var(--warm);stroke-width:1.6;fill:none;"/>
+<text x="155" y="256" class="t t-s t-b k-red" text-anchor="middle">λ₁ = 5 (la parte mayor)</text>
+<text x="155" y="274" class="t t-s t-mono" text-anchor="middle">|λ| = 5 + 3 + 3 + 1 = 12</text>
+<text x="420" y="52" class="t t-s t-b" text-anchor="start">Notación francesa</text>
+<rect x="420" y="64" width="22" height="22" rx="2" class="caja"/>
+<rect x="420" y="86" width="22" height="22" rx="2" class="caja"/>
+<rect x="442" y="86" width="22" height="22" rx="2" class="caja"/>
+<rect x="464" y="86" width="22" height="22" rx="2" class="caja"/>
+<rect x="420" y="108" width="22" height="22" rx="2" class="caja"/>
+<rect x="442" y="108" width="22" height="22" rx="2" class="caja"/>
+<rect x="464" y="108" width="22" height="22" rx="2" class="caja"/>
+<rect x="420" y="130" width="22" height="22" rx="2" class="caja"/>
+<rect x="442" y="130" width="22" height="22" rx="2" class="caja"/>
+<rect x="464" y="130" width="22" height="22" rx="2" class="caja"/>
+<rect x="486" y="130" width="22" height="22" rx="2" class="caja"/>
+<rect x="508" y="130" width="22" height="22" rx="2" class="caja"/>
+<text x="420" y="170" class="t t-xs t-m" text-anchor="start">la fila larga en el piso</text>
+<text x="600" y="52" class="t t-s t-b" text-anchor="start">Diagrama de Ferrers</text>
+<circle cx="610" cy="75" r="6" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="634" cy="75" r="6" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="658" cy="75" r="6" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="682" cy="75" r="6" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="706" cy="75" r="6" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="610" cy="99" r="6" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="634" cy="99" r="6" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="658" cy="99" r="6" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="610" cy="123" r="6" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="634" cy="123" r="6" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="658" cy="123" r="6" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<circle cx="610" cy="147" r="6" style="fill:var(--ink);stroke:none;stroke-width:0;"/>
+<text x="600" y="178" class="t t-xs t-m" text-anchor="start">puntos en lugar de cajas</text>
+<rect x="420" y="220" width="320" height="72" rx="10" class="caja c-enl"/>
+<text x="580" y="246" class="t t-s t-b" text-anchor="middle">Convenio del curso: notación inglesa</text>
+<text x="580" y="268" class="t t-s" text-anchor="middle">fila 1 arriba, columnas desde la izquierda</text>
+</svg></div><figcaption><b>Anatomía de un diagrama de Young.</b> La partición <span class="math">\lambda=(5,3,3,1)\vdash12</span> en notación inglesa: filas, columnas, la caja <span class="math">(2,3)</span>, la longitud <span class="math">\ell(\lambda)=4</span> y la parte mayor <span class="math">\lambda_1=5</span>. A la derecha, la misma partición en notación francesa y como diagrama de Ferrers de puntos.</figcaption></figure><div class="enunciado enunciado-definicion" id="c04-conjugada"><p class="enunciado-t"><b>Definición 4.4</b> <span class="nombre">(partición conjugada)</span></p><p>La <b>conjugada</b> (<i>conjugate</i>) de <span class="math">\lambda</span> es la partición <span class="math">\lambda'</span> cuyo diagrama es el de <span class="math">\lambda</span> reflejado por la diagonal principal: <span class="math">\lambda'_j=\#\{i:\lambda_i\ge j\}</span> es la longitud de la columna <span class="math">j</span> de <span class="math">\lambda</span>. Si <span class="math">\lambda'=\lambda</span>, la partición es <b>autoconjugada</b> (<i>self-conjugate</i>).</p></div><div class="prose"><p>Ejemplo: <span class="math">(5,3,3,1)'=(4,3,3,1,1)</span>, porque las columnas de <span class="math">(5,3,3,1)</span> miden <span class="math">4,3,3,1,1</span>. Contraejemplo de autoconjugada: <span class="math">(2)</span>, cuya conjugada es <span class="math">(1,1)</span>; en cambio, <span class="math">(3,2,1)</span> es autoconjugada.</p></div><div class="enunciado enunciado-proposicion" id="c04-conjugacion"><p class="enunciado-t"><b>Proposición 4.5</b> <span class="nombre">(la conjugación)</span></p><p>La conjugación es una involución de las particiones de <span class="math">n</span> que intercambia la longitud con la parte mayor: <span class="math">\ell(\lambda')=\lambda_1</span> y <span class="math">\lambda'_1=\ell(\lambda)</span>. En consecuencia, hay tantas particiones de <span class="math">n</span> con a lo sumo <span class="math">m</span> partes como con todas las partes <span class="math">\le m</span>, y su función generatriz es <span class="math">\prod_{k=1}^m(1-x^k)^{-1}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-conjugacion">Proposición 4.5</a></summary><p>Reflejar por la diagonal manda la caja <span class="math">(i,j)</span> a <span class="math">(j,i)</span>; el conjunto reflejado sigue siendo un diagrama de Young, conserva el número de cajas y reflejar dos veces es la identidad. Las filas de <span class="math">\lambda'</span> son las columnas de <span class="math">\lambda</span>: hay <span class="math">\lambda_1</span> columnas, la más larga de largo <span class="math">\ell(\lambda)</span>. Por tanto <span class="math">\lambda\mapsto\lambda'</span> es una biyección entre las particiones con <span class="math">\ell(\lambda)\le m</span> y las con <span class="math">\lambda_1\le m</span>, y estas últimas tienen la función generatriz del producto restringido a <span class="math">k\le m</span>, como en <a class="ref" href="#c04-euler-producto">Teorema 4.2</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El cuadrado más grande que cabe en la esquina superior izquierda del diagrama es el <b>cuadrado de Durfee</b> (<i>Durfee square</i>); su lado es <span class="math">d(\lambda)=\max\{i:\lambda_i\ge i\}</span>. En <span class="math">(5,3,3,1)</span> es <span class="math">d=3</span>. Las cajas de la diagonal, <span class="math">(i,i)</span> con <span class="math">i\le d</span>, organizan una biyección muy limpia.</p></div><div class="enunciado enunciado-proposicion" id="c04-autoconjugadas"><p class="enunciado-t"><b>Proposición 4.6</b> <span class="nombre">(autoconjugadas y partes impares distintas)</span></p><p>El número de particiones autoconjugadas de <span class="math">n</span> es igual al número de particiones de <span class="math">n</span> en partes impares y distintas.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-autoconjugadas">Proposición 4.6</a></summary><p>Para cada caja <span class="math">(i,i)</span> de la diagonal, su <b>gancho</b> (<i>hook</i>) diagonal es la caja, las de su fila a la derecha y las de su columna hacia abajo, sin contar las de ganchos anteriores. Si <span class="math">\lambda=\lambda'</span>, el gancho <span class="math">i</span> tiene tantas cajas a la derecha como abajo, <span class="math">\lambda_i-i</span>, y mide <span class="math">2(\lambda_i-i)+1</span>: un número impar. Como <span class="math">\lambda_i-i</span> decrece estrictamente con <span class="math">i</span>, las longitudes son impares distintas y suman <span class="math">n</span>. Al revés, dadas partes impares distintas <span class="math">h_1&gt;h_2&gt;\cdots&gt;h_d</span>, se dobla cada <span class="math">h_i=2a_i+1</span> por la mitad en un gancho con brazo y pierna de largo <span class="math">a_i</span>, y se encajan uno dentro de otro sobre la diagonal; como <span class="math">a_1&gt;a_2&gt;\cdots</span>, la figura es un diagrama de Young autoconjugado. Las dos construcciones son inversas. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 420" style="min-width:560px" role="img" aria-label="Arriba a la izquierda, la partición cinco, tres, tres, uno con su cuadrado de Durfee de lado tres sombreado y la diagonal punteada. Una flecha que dice reflejar por la diagonal lleva a su conjugada cuatro, tres, tres, uno, uno, con el mismo cuadrado de Durfee. Abajo, la partición autoconjugada cinco, tres, tres, uno, uno, partida en tres ganchos diagonales de colores: el primero de nueve cajas, el segundo de tres y el tercero de una. Al lado, los ganchos estirados como filas: la partición nueve, tres, uno en partes impares y distintas.">
+<defs><marker id="m04-d3-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CONJUGAR ES REFLEJAR POR LA DIAGONAL</text>
+<rect x="40" y="56" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="66" y="56" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="92" y="56" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="118" y="56" width="26" height="26" rx="2" class="c-red"/>
+<rect x="144" y="56" width="26" height="26" rx="2" class="c-red"/>
+<rect x="40" y="82" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="66" y="82" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="92" y="82" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="40" y="108" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="66" y="108" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="92" y="108" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="40" y="134" width="26" height="26" rx="2" class="c-red"/>
+<path d="M40 56 L133.6 149.6" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:4 3;"/>
+<text x="40" y="182" class="t t-s t-b t-mono" text-anchor="start">λ = (5, 3, 3, 1)</text>
+<path d="M200 110 L300 110" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m04-d3-accent)"/>
+<text x="250" y="100" class="t t-s t-b" text-anchor="middle">reflejar</text>
+<text x="250" y="130" class="t t-xs t-mono t-m" text-anchor="middle">(i, j) ↦ (j, i)</text>
+<rect x="320" y="56" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="346" y="56" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="372" y="56" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="398" y="56" width="26" height="26" rx="2" class="c-red"/>
+<rect x="320" y="82" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="346" y="82" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="372" y="82" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="320" y="108" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="346" y="108" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="372" y="108" width="26" height="26" rx="2" class="c-enl"/>
+<rect x="320" y="134" width="26" height="26" rx="2" class="c-red"/>
+<rect x="320" y="160" width="26" height="26" rx="2" class="c-red"/>
+<path d="M320 56 L413.6 149.6" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:4 3;"/>
+<text x="320" y="208" class="t t-s t-b t-mono" text-anchor="start">λ′ = (4, 3, 3, 1, 1)</text>
+<rect x="480" y="56" width="260" height="118" rx="10" class="caja c-enl"/>
+<text x="496" y="80" class="t t-s t-b" text-anchor="start">Cuadrado de Durfee: lado 3</text>
+<text x="496" y="102" class="t t-s t-mono" text-anchor="start">d(λ) = máx { i : λᵢ ≥ i }</text>
+<text x="496" y="124" class="t t-s" text-anchor="start">filas de λ  =  columnas de λ′</text>
+<text x="496" y="146" class="t t-s t-mono" text-anchor="start">ℓ(λ′) = λ₁ = 5,  λ′₁ = ℓ(λ) = 4</text>
+<path d="M20 236 L740 236" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="20" y="262" class="t t-xs t-b k-red" text-anchor="start">AUTOCONJUGADA ↔ PARTES IMPARES DISTINTAS</text>
+<rect x="40" y="276" width="24" height="24" rx="2" class="c-red"/>
+<rect x="64" y="276" width="24" height="24" rx="2" class="c-red"/>
+<rect x="88" y="276" width="24" height="24" rx="2" class="c-red"/>
+<rect x="112" y="276" width="24" height="24" rx="2" class="c-red"/>
+<rect x="136" y="276" width="24" height="24" rx="2" class="c-red"/>
+<rect x="40" y="300" width="24" height="24" rx="2" class="c-red"/>
+<rect x="64" y="300" width="24" height="24" rx="2" class="c-tra"/>
+<rect x="88" y="300" width="24" height="24" rx="2" class="c-tra"/>
+<rect x="40" y="324" width="24" height="24" rx="2" class="c-red"/>
+<rect x="64" y="324" width="24" height="24" rx="2" class="c-tra"/>
+<rect x="88" y="324" width="24" height="24" rx="2" class="c-apl"/>
+<rect x="40" y="348" width="24" height="24" rx="2" class="c-red"/>
+<rect x="40" y="372" width="24" height="24" rx="2" class="c-red"/>
+<text x="190" y="300" class="t t-s t-b t-mono" text-anchor="start">μ = μ′ = (5, 3, 3, 1, 1)</text>
+<text x="190" y="322" class="t t-s t-m" text-anchor="start">ganchos diagonales:</text>
+<text x="190" y="344" class="t t-s t-mono" text-anchor="start">2(5−1)+1 = 9,  2(3−2)+1 = 3,  2(3−3)+1 = 1</text>
+<rect x="190" y="360" width="22" height="22" rx="2" class="c-red"/>
+<rect x="212" y="360" width="22" height="22" rx="2" class="c-red"/>
+<rect x="234" y="360" width="22" height="22" rx="2" class="c-red"/>
+<rect x="256" y="360" width="22" height="22" rx="2" class="c-red"/>
+<rect x="278" y="360" width="22" height="22" rx="2" class="c-red"/>
+<rect x="300" y="360" width="22" height="22" rx="2" class="c-red"/>
+<rect x="322" y="360" width="22" height="22" rx="2" class="c-red"/>
+<rect x="344" y="360" width="22" height="22" rx="2" class="c-red"/>
+<rect x="366" y="360" width="22" height="22" rx="2" class="c-red"/>
+<rect x="402" y="360" width="22" height="22" rx="2" class="c-tra"/>
+<rect x="424" y="360" width="22" height="22" rx="2" class="c-tra"/>
+<rect x="446" y="360" width="22" height="22" rx="2" class="c-tra"/>
+<rect x="482" y="360" width="22" height="22" rx="2" class="c-apl"/>
+<text x="740" y="376" class="t t-s t-b t-mono" text-anchor="end">(9, 3, 1) ⊢ 13</text>
+</svg></div><figcaption><b>Conjugar es reflejar por la diagonal.</b> <span class="math">\lambda=(5,3,3,1)</span> y <span class="math">\lambda'=(4,3,3,1,1)</span>, con el cuadrado de Durfee de lado <span class="math">3</span> sombreado. Abajo, la autoconjugada <span class="math">(5,3,3,1,1)</span> partida en sus ganchos diagonales de <span class="math">9</span>, <span class="math">3</span> y <span class="math">1</span> cajas, que dan la partición <span class="math">(9,3,1)</span> en partes impares distintas.</figcaption></figure><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El diagrama de Young: escribe una partición y mira su diagrama, su conjugada (reflejada por la diagonal) y su cuadrado de Durfee</h3></div><p class="hint">Escribe las partes separadas por comas (o pide una al azar). El laboratorio ordena las partes, dibuja el diagrama en notación inglesa junto a su conjugada, marca el cuadrado de Durfee y los ganchos diagonales y lee el tamaño, la longitud, la parte mayor y si la partición es autoconjugada.</p><style>
+[id="04-lab-1"] .cb4a-in{font:600 1rem var(--f-mono);padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);width:100%;max-width:320px}
+[id="04-lab-1"] .cb4a-par{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+[id="04-lab-1"] .cb4a-par figure{margin:0;flex:1 1 160px;min-width:0}
+[id="04-lab-1"] .cb4a-par figcaption{font:600 .85rem var(--f-mono);color:var(--muted);margin-bottom:4px}
+[id="04-lab-1"] .cb4a-par svg{width:100%;height:auto;max-width:300px;display:block}
+[id="04-lab-1"] .cb4a-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .84rem var(--f-display);color:var(--muted)}
+[id="04-lab-1"] .cb4a-ley i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:middle;margin-right:5px}
+[id="04-lab-1"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Partes (separadas por comas)
+    <input class="cb4a-in" id="cb4a-in" value="5,3,3,1" aria-label="Partes de la partición separadas por comas"></label>
+</div>
+<div class="btns" role="group" aria-label="Elegir una partición">
+  <button type="button" data-p="5,3,3,1">(5,3,3,1)</button>
+  <button type="button" data-p="5,3,3,1,1">(5,3,3,1,1)</button>
+  <button type="button" data-p="6,5,4,2">(6,5,4,2)</button>
+  <button type="button" data-p="4,4,4,4">(4,4,4,4)</button>
+  <button type="button" id="cb4a-az">Al azar</button>
+  <button type="button" id="cb4a-conj">Cambiar por λ′</button>
+</div>
+<div class="opciones">
+  <label><input type="checkbox" id="cb4a-durf" checked> Cuadrado de Durfee</label>
+  <label><input type="checkbox" id="cb4a-gan"> Ganchos diagonales</label>
+</div>
+<div class="cb4a-par">
+  <figure><figcaption id="cb4a-c1">λ</figcaption><div id="cb4a-d1" role="img" aria-label="Diagrama de Young de la partición en notación inglesa"></div></figure>
+  <figure><figcaption id="cb4a-c2">λ′</figcaption><div id="cb4a-d2" role="img" aria-label="Diagrama de Young de la partición conjugada, reflejada por la diagonal"></div></figure>
+</div>
+<div class="cb4a-ley" id="cb4a-ley"></div>
+<div class="readout texto" id="cb4a-out" aria-live="polite"></div>
+<p class="hint">El diagrama va en notación inglesa: la fila 1 arriba y todas justificadas a la izquierda. La línea punteada es la diagonal por la que se refleja.</p></div></section>
+<section><h2>Particiones en partes impares y en partes distintas: Euler, con la biyección de Glaisher</h2><div class="prose"><p>En 1748 Euler observó que <span class="math">6</span> tiene cuatro particiones en partes impares, <span class="math">(5,1)</span>, <span class="math">(3,3)</span>, <span class="math">(3,1,1,1)</span> y <span class="math">(1^6)</span>, y cuatro en partes distintas, <span class="math">(6)</span>, <span class="math">(5,1)</span>, <span class="math">(4,2)</span> y <span class="math">(3,2,1)</span>, y que eso no era casualidad.</p></div><div class="enunciado enunciado-teorema" id="c04-euler-impares"><p class="enunciado-t"><b>Teorema 4.7</b> <span class="nombre">(Euler: impares y distintas)</span></p><p>Para todo <span class="math">n\ge0</span>, el número de particiones de <span class="math">n</span> en partes impares es igual al número de particiones de <span class="math">n</span> en partes distintas.</p></div><div class="prose"><p>La primera demostración es una cuenta con series; la segunda, debida a Glaisher (1883), es la biyección que esa cuenta esconde.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-euler-impares">Teorema 4.7</a></summary><p><b>Con funciones generatrices.</b> En <span class="math">K[[x]]</span>, <span class="math">1+x^k=\frac{1-x^{2k}}{1-x^k}</span>. Multiplicando sobre <span class="math">k\ge1</span> (todos los productos convergen), el numerador <span class="math">\prod_k(1-x^{2k})</span> cancela los factores pares del denominador y queda</p><div class="math-display">\prod_{k\ge1}(1+x^k)=\prod_{k\ge1}\frac{1-x^{2k}}{1-x^k}=\prod_{k\ge1}\frac{1}{1-x^{2k-1}}.</div><p>El lado izquierdo cuenta particiones en partes distintas y el derecho, en partes impares.</p><p><b>Con la biyección de Glaisher.</b> Todo entero positivo se escribe de una sola manera como <span class="math">c=k\cdot2^e</span> con <span class="math">k</span> impar y <span class="math">e\ge0</span>. Dada una partición en partes impares, para cada parte <span class="math">k</span> con multiplicidad <span class="math">m</span> se escribe <span class="math">m</span> en binario, <span class="math">m=2^{e_1}+2^{e_2}+\cdots</span> con exponentes distintos, y las <span class="math">m</span> copias de <span class="math">k</span> se cambian por las partes <span class="math">k2^{e_1},k2^{e_2},\dots</span>. Las partes resultantes son distintas: dos de la misma base impar <span class="math">k</span> tienen exponentes distintos, y dos de bases distintas no pueden coincidir por la unicidad de <span class="math">c=k2^e</span>. La suma no cambia. La inversa toma cada parte distinta <span class="math">c=k2^e</span> y la parte en <span class="math">2^e</span> copias de <span class="math">k</span>; agrupar luego por <span class="math">k</span> y leer las multiplicidades en binario devuelve la partición original. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En la práctica la biyección es un proceso: mientras haya dos partes iguales, se funden en una de valor doble. Con <span class="math">(5,5,5,3,1,1,1,1)\vdash22</span>: los dos primeros <span class="math">5</span> se funden en <span class="math">10</span>, los cuatro <span class="math">1</span> en dos <span class="math">2</span> y estos en un <span class="math">4</span>; queda <span class="math">(10,5,4,3)</span>, en partes distintas. El orden de las fusiones no importa, porque una fusión nunca mezcla bases impares distintas.</p></div><figure class="fig fig-flujo" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 400" style="min-width:560px" role="img" aria-label="Diagrama de flujo de la biyección de Glaisher. Se parte de la partición cinco, cinco, cinco, tres, uno, uno, uno, uno de veintidós. Paso uno: se funden dos cincos en un diez. Paso dos: se funden dos unos en un dos, dos veces. Paso tres: se funden los dos doses en un cuatro. Resultado: diez, cinco, cuatro, tres, en partes distintas. A la derecha, la tabla por base impar: el cinco aparece tres veces, tres es dos más uno, da diez y cinco; el tres aparece una vez, da tres; el uno aparece cuatro veces, cuatro es cuatro, da cuatro.">
+<defs><marker id="m04-d4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">GLAISHER: FUNDIR PARTES IGUALES</text>
+<rect x="20" y="52" width="440" height="64" rx="10" class="caja"/>
+<text x="34" y="74" class="t t-s t-b" text-anchor="start">impares: (5, 5, 5, 3, 1, 1, 1, 1)</text>
+<rect x="34" y="84" width="68" height="20" rx="4" class="c-red"/>
+<text x="68" y="98" class="t t-xs t-mono t-b" text-anchor="middle">5</text>
+<rect x="106" y="84" width="68" height="20" rx="4" class="c-red"/>
+<text x="140" y="98" class="t t-xs t-mono t-b" text-anchor="middle">5</text>
+<rect x="178" y="84" width="68" height="20" rx="4" class="c-red"/>
+<text x="212" y="98" class="t t-xs t-mono t-b" text-anchor="middle">5</text>
+<rect x="250" y="84" width="40" height="20" rx="4" class="c-tra"/>
+<text x="270" y="98" class="t t-xs t-mono t-b" text-anchor="middle">3</text>
+<rect x="294" y="84" width="12" height="20" rx="4" class="c-enl"/>
+<text x="300" y="98" class="t t-xs t-mono t-b" text-anchor="middle">1</text>
+<rect x="310" y="84" width="12" height="20" rx="4" class="c-enl"/>
+<text x="316" y="98" class="t t-xs t-mono t-b" text-anchor="middle">1</text>
+<rect x="326" y="84" width="12" height="20" rx="4" class="c-enl"/>
+<text x="332" y="98" class="t t-xs t-mono t-b" text-anchor="middle">1</text>
+<rect x="342" y="84" width="12" height="20" rx="4" class="c-enl"/>
+<text x="348" y="98" class="t t-xs t-mono t-b" text-anchor="middle">1</text>
+<path d="M240 117 L240 135" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m04-d4-accent)"/>
+<rect x="20" y="136" width="440" height="64" rx="10" class="caja"/>
+<text x="34" y="158" class="t t-s t-b" text-anchor="start">5 + 5 → 10</text>
+<rect x="34" y="168" width="138" height="20" rx="4" class="c-red"/>
+<text x="103" y="182" class="t t-xs t-mono t-b" text-anchor="middle">10</text>
+<rect x="176" y="168" width="68" height="20" rx="4" class="c-red"/>
+<text x="210" y="182" class="t t-xs t-mono t-b" text-anchor="middle">5</text>
+<rect x="248" y="168" width="40" height="20" rx="4" class="c-tra"/>
+<text x="268" y="182" class="t t-xs t-mono t-b" text-anchor="middle">3</text>
+<rect x="292" y="168" width="12" height="20" rx="4" class="c-enl"/>
+<text x="298" y="182" class="t t-xs t-mono t-b" text-anchor="middle">1</text>
+<rect x="308" y="168" width="12" height="20" rx="4" class="c-enl"/>
+<text x="314" y="182" class="t t-xs t-mono t-b" text-anchor="middle">1</text>
+<rect x="324" y="168" width="12" height="20" rx="4" class="c-enl"/>
+<text x="330" y="182" class="t t-xs t-mono t-b" text-anchor="middle">1</text>
+<rect x="340" y="168" width="12" height="20" rx="4" class="c-enl"/>
+<text x="346" y="182" class="t t-xs t-mono t-b" text-anchor="middle">1</text>
+<path d="M240 201 L240 219" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m04-d4-accent)"/>
+<rect x="20" y="220" width="440" height="64" rx="10" class="caja"/>
+<text x="34" y="242" class="t t-s t-b" text-anchor="start">1 + 1 → 2, dos veces</text>
+<rect x="34" y="252" width="138" height="20" rx="4" class="c-red"/>
+<text x="103" y="266" class="t t-xs t-mono t-b" text-anchor="middle">10</text>
+<rect x="176" y="252" width="68" height="20" rx="4" class="c-red"/>
+<text x="210" y="266" class="t t-xs t-mono t-b" text-anchor="middle">5</text>
+<rect x="248" y="252" width="40" height="20" rx="4" class="c-tra"/>
+<text x="268" y="266" class="t t-xs t-mono t-b" text-anchor="middle">3</text>
+<rect x="292" y="252" width="26" height="20" rx="4" class="c-enl"/>
+<text x="305" y="266" class="t t-xs t-mono t-b" text-anchor="middle">2</text>
+<rect x="322" y="252" width="26" height="20" rx="4" class="c-enl"/>
+<text x="335" y="266" class="t t-xs t-mono t-b" text-anchor="middle">2</text>
+<path d="M240 285 L240 303" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m04-d4-accent)"/>
+<rect x="20" y="304" width="440" height="64" rx="10" class="caja c-enl"/>
+<text x="34" y="326" class="t t-s t-b" text-anchor="start">2 + 2 → 4: distintas (10, 5, 4, 3)</text>
+<rect x="34" y="336" width="138" height="20" rx="4" class="c-red"/>
+<text x="103" y="350" class="t t-xs t-mono t-b" text-anchor="middle">10</text>
+<rect x="176" y="336" width="68" height="20" rx="4" class="c-red"/>
+<text x="210" y="350" class="t t-xs t-mono t-b" text-anchor="middle">5</text>
+<rect x="248" y="336" width="54" height="20" rx="4" class="c-enl"/>
+<text x="275" y="350" class="t t-xs t-mono t-b" text-anchor="middle">4</text>
+<rect x="306" y="336" width="40" height="20" rx="4" class="c-tra"/>
+<text x="326" y="350" class="t t-xs t-mono t-b" text-anchor="middle">3</text>
+<rect x="490" y="52" width="250" height="316" rx="10" class="caja"/>
+<text x="615" y="78" class="t t-s t-b" text-anchor="middle">Por base impar k</text>
+<rect x="504" y="96" width="222" height="70" rx="8" class="c-red"/>
+<text x="516" y="118" class="t t-s t-b" text-anchor="start">k = 5: 3 veces</text>
+<text x="516" y="138" class="t t-s t-mono" text-anchor="start">binario: 3 = 2 + 1</text>
+<text x="516" y="156" class="t t-s t-mono" text-anchor="start">partes k·2ᵉ: 10, 5</text>
+<rect x="504" y="180" width="222" height="70" rx="8" class="c-tra"/>
+<text x="516" y="202" class="t t-s t-b" text-anchor="start">k = 3: 1 vez</text>
+<text x="516" y="222" class="t t-s t-mono" text-anchor="start">binario: 1 = 1</text>
+<text x="516" y="240" class="t t-s t-mono" text-anchor="start">partes k·2ᵉ: 3</text>
+<rect x="504" y="264" width="222" height="70" rx="8" class="c-enl"/>
+<text x="516" y="286" class="t t-s t-b" text-anchor="start">k = 1: 4 veces</text>
+<text x="516" y="306" class="t t-s t-mono" text-anchor="start">binario: 4 = 4</text>
+<text x="516" y="324" class="t t-s t-mono" text-anchor="start">partes k·2ᵉ: 4</text>
+</svg></div><figcaption><b>Glaisher paso a paso.</b> De <span class="math">(5,5,5,3,1,1,1,1)</span> a <span class="math">(10,5,4,3)</span> fundiendo pares de partes iguales: cada fusión duplica una parte y conserva su base impar. A la derecha, la cuenta en binario de cada multiplicidad: <span class="math">3=2+1</span> para el <span class="math">5</span> y <span class="math">4=4</span> para el <span class="math">1</span>.</figcaption></figure><figure class="fig fig-comparacion" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 300" style="min-width:560px" role="img" aria-label="Las cuatro particiones de seis en partes impares, cada una con su imagen por Glaisher en partes distintas. Cinco, uno va a cinco, uno, porque cada parte aparece una vez. Tres, tres va a seis, porque el tres aparece dos veces, que es dos a la uno. Tres, uno, uno, uno va a tres, dos, uno, porque el uno aparece tres veces, dos más uno. Uno seis veces va a cuatro, dos, porque seis es cuatro más dos.">
+<defs><marker id="m04-d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LAS CUATRO PAREJAS DE n = 6</text>
+<rect x="20" y="44" width="170" height="236" rx="10" class="caja"/>
+<rect x="34" y="56" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="48" y="56" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="62" y="56" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="76" y="56" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="90" y="56" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="34" y="70" width="14" height="14" rx="2" class="c-tra"/>
+<text x="176" y="70" class="t t-xs t-mono t-b" text-anchor="end">(5, 1)</text>
+<path d="M105 150 L105 176" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m04-d5-muted)"/>
+<text x="112" y="168" class="t t-xs t-mono t-m" text-anchor="start">1 = 1, 1 = 1</text>
+<rect x="34" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="48" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="62" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="76" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="90" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="34" y="200" width="14" height="14" rx="2" class="c-red"/>
+<text x="176" y="200" class="t t-xs t-mono t-b" text-anchor="end">(5, 1)</text>
+<rect x="202" y="44" width="170" height="236" rx="10" class="caja"/>
+<rect x="216" y="56" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="230" y="56" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="244" y="56" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="216" y="70" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="230" y="70" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="244" y="70" width="14" height="14" rx="2" class="c-tra"/>
+<text x="358" y="70" class="t t-xs t-mono t-b" text-anchor="end">(3, 3)</text>
+<path d="M287 150 L287 176" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m04-d5-muted)"/>
+<text x="294" y="168" class="t t-xs t-mono t-m" text-anchor="start">2 = 2</text>
+<rect x="216" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="230" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="244" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="258" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="272" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="286" y="186" width="14" height="14" rx="2" class="c-red"/>
+<text x="358" y="200" class="t t-xs t-mono t-b" text-anchor="end">(6)</text>
+<rect x="384" y="44" width="170" height="236" rx="10" class="caja"/>
+<rect x="398" y="56" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="412" y="56" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="426" y="56" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="398" y="70" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="398" y="84" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="398" y="98" width="14" height="14" rx="2" class="c-tra"/>
+<text x="540" y="70" class="t t-xs t-mono t-b" text-anchor="end">(3, 1, 1, 1)</text>
+<path d="M469 150 L469 176" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m04-d5-muted)"/>
+<text x="476" y="168" class="t t-xs t-mono t-m" text-anchor="start">3 = 2 + 1</text>
+<rect x="398" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="412" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="426" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="398" y="200" width="14" height="14" rx="2" class="c-red"/>
+<rect x="412" y="200" width="14" height="14" rx="2" class="c-red"/>
+<rect x="398" y="214" width="14" height="14" rx="2" class="c-red"/>
+<text x="540" y="200" class="t t-xs t-mono t-b" text-anchor="end">(3, 2, 1)</text>
+<rect x="566" y="44" width="170" height="236" rx="10" class="caja"/>
+<rect x="580" y="56" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="580" y="70" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="580" y="84" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="580" y="98" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="580" y="112" width="14" height="14" rx="2" class="c-tra"/>
+<rect x="580" y="126" width="14" height="14" rx="2" class="c-tra"/>
+<text x="722" y="70" class="t t-xs t-mono t-b" text-anchor="end">(1⁶)</text>
+<path d="M651 150 L651 176" style="stroke:var(--muted);stroke-width:1.4;fill:none;" marker-end="url(#m04-d5-muted)"/>
+<text x="658" y="168" class="t t-xs t-mono t-m" text-anchor="start">6 = 4 + 2</text>
+<rect x="580" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="594" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="608" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="622" y="186" width="14" height="14" rx="2" class="c-red"/>
+<rect x="580" y="200" width="14" height="14" rx="2" class="c-red"/>
+<rect x="594" y="200" width="14" height="14" rx="2" class="c-red"/>
+<text x="722" y="200" class="t t-xs t-mono t-b" text-anchor="end">(4, 2)</text>
+</svg></div><figcaption><b>Las cuatro parejas de <span class="math">n=6</span>.</b> Cada partición de <span class="math">6</span> en partes impares junto a su imagen por Glaisher: <span class="math">(5,1)\mapsto(5,1)</span>, <span class="math">(3,3)\mapsto(6)</span>, <span class="math">(3,1,1,1)\mapsto(3,2,1)</span> y <span class="math">(1^6)\mapsto(4,2)</span>, con la escritura binaria de cada multiplicidad.</figcaption></figure><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La biyección de Glaisher: elige una partición en partes impares y mira cómo se funden las partes iguales hasta quedar distintas</h3></div><p class="hint">Elige <span class="math">n</span> y una partición en partes impares (o una en partes distintas). Cada clic en «Fundir un par» junta dos partes iguales en una del doble; «Partir» hace el camino inverso desde una partición en partes distintas. La tabla muestra cada base impar con su multiplicidad en binario.</p><style>
+[id="04-lab-2"] .cb4b-barras{display:flex;flex-direction:column;gap:4px;margin:6px 0}
+[id="04-lab-2"] .cb4b-fila{display:flex;align-items:center;gap:8px;min-height:24px}
+[id="04-lab-2"] .cb4b-fila b{font:700 .8rem var(--f-mono);min-width:2.2em;text-align:right;color:var(--muted)}
+[id="04-lab-2"] .cb4b-bar{height:20px;border-radius:4px;display:flex;align-items:center;justify-content:center;font:700 .78rem var(--f-mono);color:var(--ink);transition:width .3s}
+[id="04-lab-2"] .cb4b-t{border-collapse:collapse;font:600 .82rem var(--f-mono);width:100%}
+[id="04-lab-2"] .cb4b-t td,[id="04-lab-2"] .cb4b-t th{padding:3px 6px;text-align:left;border-bottom:1px solid var(--line)}
+[id="04-lab-2"] .cb4b-t th{color:var(--muted)}
+[id="04-lab-2"] .cb4b-w{overflow-x:auto;max-width:100%}
+[id="04-lab-2"] select{max-width:100%}
+[id="04-lab-2"] .readout .big{display:block}
+</style>
+<div class="ctls">
+  <div class="ctl"><label for="cb4b-n">n</label><input type="range" id="cb4b-n" min="1" max="24" value="22" step="1"><output id="cb4b-nv">22</output></div>
+</div>
+<div class="opciones">
+  <label>Partición inicial
+    <select id="cb4b-ini" aria-label="Partición inicial"></select></label>
+</div>
+<div class="btns" role="group" aria-label="Pasos de la biyección">
+  <button type="button" id="cb4b-fun">Fundir un par</button>
+  <button type="button" id="cb4b-par">Partir una parte par</button>
+  <button type="button" id="cb4b-todo-f">Fundir todo</button>
+  <button type="button" id="cb4b-todo-p">Partir todo</button>
+  <button type="button" id="cb4b-re">Reiniciar</button>
+</div>
+<div class="cb4b-barras" id="cb4b-bar" role="img" aria-label="Las partes actuales como barras, de largo proporcional a su valor y coloreadas por su base impar"></div>
+<div class="readout texto" id="cb4b-out" aria-live="polite"></div>
+<div class="cb4b-w"><table class="cb4b-t" id="cb4b-tab"></table></div>
+<p class="hint">Cada parte es k·2<sup>e</sup> con k impar: el color es la base k. Fundir nunca mezcla colores, por eso el resultado no depende del orden.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Impares contra distintas hasta n = 40</h3></div><p>Vas a generar todas las particiones de <span class="math">n</span> con SymPy, contar las de partes impares y las de partes distintas y medir cuánto tarda. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una carpeta <code>combinatoria-algebraica</code> con un entorno virtual. Si aún no la tienes, créala con estas líneas; la última instala SymPy, NetworkX y NumPy:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy networkx numpy</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy networkx numpy</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Si ya la tienes, solo entra y activa el entorno.</p><ol class="steps"><li><span>Guarda este programa como <code>impares_distintas.py</code>. La función <code>partitions</code> de SymPy entrega cada partición como un diccionario <code>{parte: multiplicidad}</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Euler: particiones en partes impares contra particiones en partes distintas.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python impares_distintas.py</span>
+<span class="ln">"""</span>
+<span class="ln">from time import perf_counter</span>
+<span class="ln"></span>
+<span class="ln">from sympy.utilities.iterables import partitions</span>
+<span class="ln"></span>
+<span class="ln">print(" n   impares  distintas   p(n)   segundos")</span>
+<span class="ln">for n in range(5, 41, 5):</span>
+<span class="ln">    t0 = perf_counter()</span>
+<span class="ln">    impares = distintas = total = 0</span>
+<span class="ln">    for p in partitions(n):  # p es un diccionario {parte: multiplicidad}</span>
+<span class="ln">        total += 1</span>
+<span class="ln">        if all(parte % 2 == 1 for parte in p):</span>
+<span class="ln">            impares += 1</span>
+<span class="ln">        if all(m == 1 for m in p.values()):</span>
+<span class="ln">            distintas += 1</span>
+<span class="ln">    dt = perf_counter() - t0</span>
+<span class="ln">    print(f"{n:2d} {impares:9d} {distintas:10d} {total:6d}   {dt:.3f}")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python impares_distintas.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 impares_distintas.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue (los segundos cambian de una computadora a otra):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln"> n   impares  distintas   p(n)   segundos</span>
+<span class="ln"> 5         3          3      7   0.000</span>
+<span class="ln">10        10         10     42   0.000</span>
+<span class="ln">15        27         27    176   0.000</span>
+<span class="ln">20        64         64    627   0.001</span>
+<span class="ln">25       142        142   1958   0.003</span>
+<span class="ln">30       296        296   5604   0.010</span>
+<span class="ln">35       585        585  14883   0.027</span>
+<span class="ln">40      1113       1113  37338   0.075</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> las columnas de impares y distintas coinciden en todas las filas, como dice <a class="ref" href="#c04-euler-impares">Teorema 4.7</a>. El tiempo crece al ritmo de la columna <span class="math">p(n)</span>, que se multiplica por casi <span class="math">2{,}5</span> cada cinco pasos: generar todas las particiones es caro, y por eso la siguiente sección calcula <span class="math">p(n)</span> sin generarlas.</p></div></section>
+<section><h2>El teorema del número pentagonal de Euler, con la involución de Franklin</h2><div class="prose"><p>Si en lugar de <span class="math">\prod(1+x^k)</span> se expande <span class="math">\prod(1-x^k)</span>, cada partición en partes distintas aporta <span class="math">(-1)^{\ell(\lambda)}</span>, y casi todo se cancela. Euler demostró hacia 1750 que solo sobreviven los exponentes <b>pentagonales</b> (<i>pentagonal numbers</i>) <span class="math">\frac{j(3j-1)}{2}</span>, con <span class="math">j\in\mathbb Z</span>: <span class="math">0,1,2,5,7,12,15,22,26,\dots</span></p></div><div class="enunciado enunciado-teorema" id="c04-pentagonal"><p class="enunciado-t"><b>Teorema 4.8</b> <span class="nombre">(teorema del número pentagonal)</span></p><p>En <span class="math">K[[x]]</span>,</p><div class="math-display" id="eq:c04-pentagonal">\prod_{k\ge1}(1-x^k)=\sum_{j\in\mathbb Z}(-1)^jx^{j(3j-1)/2}=1-x-x^2+x^5+x^7-x^{12}-x^{15}+\cdots\tag{4.2}</div></div><div class="prose"><p>El coeficiente de <span class="math">x^n</span> a la izquierda es <span class="math">D_{\text{par}}(n)-D_{\text{impar}}(n)</span>, la diferencia entre las particiones de <span class="math">n</span> en partes distintas con un número par y con un número impar de partes. La demostración de Franklin (1881) es una involución que empareja casi todas esas particiones con otra de paridad opuesta. Sea <span class="math">\lambda</span> en partes distintas con <span class="math">\ell</span> partes. Su <b>base</b> es la última fila, de <span class="math">s(\lambda)=\lambda_\ell</span> cajas. Su <b>pendiente</b> es la diagonal de cajas finales de las filas <span class="math">1,2,\dots,\sigma</span> mientras las partes bajan de a uno: <span class="math">\sigma(\lambda)</span> es el mayor <span class="math">j</span> con <span class="math">\lambda_j=\lambda_1-j+1</span>.</p><ul><li><b>Operación A</b> (bajar la base a la pendiente): se borra la última fila y se agrega una caja al final de cada una de las primeras <span class="math">s</span> filas.</li><li><b>Operación B</b> (subir la pendiente a la base): se quita la última caja de cada una de las primeras <span class="math">\sigma</span> filas y con esas <span class="math">\sigma</span> cajas se forma una nueva última fila.</li></ul></div><figure class="fig fig-esquema" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:560px" role="img" aria-label="La involución de Franklin en dos particiones de diecisiete. A la izquierda, siete, seis, cuatro: la base, la última fila de cuatro cajas, en verde; la pendiente, las cajas finales de las filas uno y dos, en naranja. Como la base, cuatro, es mayor que la pendiente, dos, se quita la pendiente y se forma con ella una nueva última fila: seis, cinco, cuatro, dos. A la derecha, seis, cinco, cuatro, dos: la base tiene dos cajas y la pendiente tres; como dos es menor o igual que tres, la base se reparte sobre las dos primeras filas y vuelve siete, seis, cuatro.">
+<defs><marker id="m04-d6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA INVOLUCIÓN DE FRANKLIN</text>
+<rect x="30" y="60" width="24" height="24" rx="2" class="caja"/>
+<rect x="54" y="60" width="24" height="24" rx="2" class="caja"/>
+<rect x="78" y="60" width="24" height="24" rx="2" class="caja"/>
+<rect x="102" y="60" width="24" height="24" rx="2" class="caja"/>
+<rect x="126" y="60" width="24" height="24" rx="2" class="caja"/>
+<rect x="150" y="60" width="24" height="24" rx="2" class="caja"/>
+<rect x="174" y="60" width="24" height="24" rx="2" class="c-apl"/>
+<rect x="30" y="84" width="24" height="24" rx="2" class="caja"/>
+<rect x="54" y="84" width="24" height="24" rx="2" class="caja"/>
+<rect x="78" y="84" width="24" height="24" rx="2" class="caja"/>
+<rect x="102" y="84" width="24" height="24" rx="2" class="caja"/>
+<rect x="126" y="84" width="24" height="24" rx="2" class="caja"/>
+<rect x="150" y="84" width="24" height="24" rx="2" class="c-apl"/>
+<rect x="30" y="108" width="24" height="24" rx="2" class="c-enl"/>
+<rect x="54" y="108" width="24" height="24" rx="2" class="c-enl"/>
+<rect x="78" y="108" width="24" height="24" rx="2" class="c-enl"/>
+<rect x="102" y="108" width="24" height="24" rx="2" class="c-enl"/>
+<text x="30" y="50" class="t t-s t-b t-mono" text-anchor="start">λ = (7, 6, 4): 3 partes</text>
+<text x="30" y="158" class="t t-s t-mono" text-anchor="start">base s = 4,  pendiente σ = 2</text>
+<text x="30" y="178" class="t t-s t-b k-red" text-anchor="start">s &gt; σ: operación B</text>
+<path d="M210 110 Q290 70 370 110" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m04-d6-accent)"/>
+<text x="290" y="74" class="t t-s t-b" text-anchor="middle">B: la pendiente baja</text>
+<path d="M370 140 Q290 180 210 140" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m04-d6-accent)"/>
+<text x="290" y="192" class="t t-s t-b" text-anchor="middle">A: la base sube</text>
+<rect x="390" y="60" width="24" height="24" rx="2" class="caja"/>
+<rect x="414" y="60" width="24" height="24" rx="2" class="caja"/>
+<rect x="438" y="60" width="24" height="24" rx="2" class="caja"/>
+<rect x="462" y="60" width="24" height="24" rx="2" class="caja"/>
+<rect x="486" y="60" width="24" height="24" rx="2" class="caja"/>
+<rect x="510" y="60" width="24" height="24" rx="2" class="c-apl"/>
+<rect x="390" y="84" width="24" height="24" rx="2" class="caja"/>
+<rect x="414" y="84" width="24" height="24" rx="2" class="caja"/>
+<rect x="438" y="84" width="24" height="24" rx="2" class="caja"/>
+<rect x="462" y="84" width="24" height="24" rx="2" class="caja"/>
+<rect x="486" y="84" width="24" height="24" rx="2" class="c-apl"/>
+<rect x="390" y="108" width="24" height="24" rx="2" class="caja"/>
+<rect x="414" y="108" width="24" height="24" rx="2" class="caja"/>
+<rect x="438" y="108" width="24" height="24" rx="2" class="caja"/>
+<rect x="462" y="108" width="24" height="24" rx="2" class="c-apl"/>
+<rect x="390" y="132" width="24" height="24" rx="2" class="c-enl"/>
+<rect x="414" y="132" width="24" height="24" rx="2" class="c-enl"/>
+<text x="390" y="50" class="t t-s t-b t-mono" text-anchor="start">μ = (6, 5, 4, 2): 4 partes</text>
+<text x="390" y="182" class="t t-s t-mono" text-anchor="start">base s = 2,  pendiente σ = 3</text>
+<text x="390" y="202" class="t t-s t-b k-red" text-anchor="start">s ≤ σ: operación A</text>
+<rect x="20" y="226" width="720" height="86" rx="10" class="caja c-enl"/>
+<rect x="40" y="244" width="16" height="16" rx="2" class="c-enl"/>
+<text x="62" y="257" class="t t-s" text-anchor="start">base: la última fila, s cajas</text>
+<rect x="300" y="244" width="16" height="16" rx="2" class="c-apl"/>
+<text x="322" y="257" class="t t-s" text-anchor="start">pendiente: últimas cajas de las filas que bajan de a uno, σ cajas</text>
+<text x="380" y="292" class="t t-s t-b" text-anchor="middle">el número de partes cambia en 1: los signos (−1)^ℓ se cancelan de a pares</text>
+</svg></div><figcaption><b>La involución de Franklin.</b> A la izquierda, <span class="math">(7,6,4)</span>: la base tiene <span class="math">s=4</span> cajas y la pendiente <span class="math">\sigma=2</span>; como <span class="math">s&gt;\sigma</span>, la pendiente baja y forma la nueva base, y queda <span class="math">(6,5,4,2)</span>. A la derecha, el camino inverso: en <span class="math">(6,5,4,2)</span>, <span class="math">s=2\le\sigma=3</span>, y la base sube a la pendiente. Una partición tiene <span class="math">3</span> partes y la otra <span class="math">4</span>.</figcaption></figure><div class="enunciado enunciado-lema" id="c04-franklin"><p class="enunciado-t"><b>Lema 4.9</b> <span class="nombre">(la involución de Franklin)</span></p><p>Sea <span class="math">\lambda</span> una partición de <span class="math">n</span> en partes distintas. Se aplica A si <span class="math">s\le\sigma</span> y B si <span class="math">s&gt;\sigma</span>, salvo en dos casos en que la pendiente toca la base (<span class="math">\sigma=\ell</span>): si <span class="math">s=\sigma=\ell</span>, es decir <span class="math">\lambda=(2\ell-1,\dots,\ell)</span>, o si <span class="math">s=\sigma+1</span> con <span class="math">\sigma=\ell</span>, es decir <span class="math">\lambda=(2\ell,\dots,\ell+1)</span>. Fuera de esos dos casos, el resultado es una partición de <span class="math">n</span> en partes distintas, con una parte más o una menos, y aplicar la regla otra vez devuelve <span class="math">\lambda</span>.</p></div><div class="prose"><p>La idea: A y B son operaciones inversas, y la condición <span class="math">s\le\sigma</span> o <span class="math">s&gt;\sigma</span> decide cuál se puede hacer sin romper el orden estricto de las partes.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-franklin">Lema 4.9</a></summary><p>Caso A con <span class="math">s\le\sigma</span>, sin excepción. Si <span class="math">\sigma&lt;\ell</span>, la última fila no está en la pendiente; al borrarla y sumar <span class="math">1</span> a las primeras <span class="math">s\le\sigma</span> filas, esas filas siguen estrictamente decrecientes (eran consecutivas y todas suben uno) y la fila <span class="math">s</span> sigue mayor que la <span class="math">s+1</span>. Si <span class="math">\sigma=\ell</span>, borrar la última fila acorta la pendiente a <span class="math">\ell-1</span>, y la regla exige <span class="math">s\le\ell-1</span>, que es justo lo que excluye la excepción <span class="math">s=\sigma=\ell</span>. En el resultado <span class="math">\mu</span>, la nueva base es la antigua fila <span class="math">\ell-1</span>, de más de <span class="math">s</span> cajas, y la nueva pendiente tiene exactamente <span class="math">s</span> cajas: si <span class="math">s&lt;\sigma</span>, las filas <span class="math">s</span> y <span class="math">s+1</span> de <span class="math">\mu</span> difieren en <span class="math">2</span>; si <span class="math">s=\sigma</span>, la pendiente ya terminaba en la fila <span class="math">\sigma</span>. Así <span class="math">s(\mu)&gt;\sigma(\mu)=s</span> y a <span class="math">\mu</span> le toca B, que quita esas <span class="math">s</span> cajas y rehace la fila de <span class="math">s</span>: vuelve <span class="math">\lambda</span>. (<span class="math">\mu</span> no es una excepción: las excepciones son justo los casos en que la operación rompe el orden estricto, y aquí B produce <span class="math">\lambda</span>, que no lo rompe.)</p><p>Caso B con <span class="math">s&gt;\sigma</span>, sin excepción. Quitar una caja de las primeras <span class="math">\sigma</span> filas las deja estrictamente decrecientes, y la nueva última fila de <span class="math">\sigma</span> cajas es menor que la anterior base, que tenía <span class="math">s&gt;\sigma</span> cajas (o <span class="math">s-1&gt;\sigma</span> si la base estaba en la pendiente, que es donde entra la excepción <span class="math">s=\sigma+1</span>, <span class="math">\sigma=\ell</span>). En el resultado <span class="math">\mu</span>, <span class="math">s(\mu)=\sigma</span> y la pendiente tiene al menos <span class="math">\sigma</span> cajas, así que a <span class="math">\mu</span> le toca A, que devuelve las cajas: vuelve <span class="math">\lambda</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-pentagonal">Teorema 4.8</a></summary><p>La involución de <a class="ref" href="#c04-franklin">Lema 4.9</a> cambia la paridad del número de partes, así que las particiones que no son excepcionales se cancelan de a pares en <span class="math">D_{\text{par}}(n)-D_{\text{impar}}(n)</span>. Quedan las excepciones: <span class="math">(2\ell-1,\dots,\ell)</span>, de tamaño <span class="math">\frac{\ell(3\ell-1)}{2}</span>, y <span class="math">(2\ell,\dots,\ell+1)</span>, de tamaño <span class="math">\frac{\ell(3\ell+1)}{2}</span>, ambas con <span class="math">\ell</span> partes y signo <span class="math">(-1)^\ell</span>, más la partición vacía para <span class="math">n=0</span>. Con <span class="math">j=\ell</span> y <span class="math">j=-\ell</span> esos tamaños son <span class="math">\frac{j(3j-1)}{2}</span>, y el coeficiente de <span class="math">x^n</span> es <span class="math">(-1)^j</span> si <span class="math">n=\frac{j(3j-1)}{2}</span> y <span class="math">0</span> si no. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-mapa" id="04-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 340" style="min-width:560px" role="img" aria-label="Las seis particiones excepcionales de Franklin hasta quince: uno; dos; tres, dos; cuatro, tres; cinco, cuatro, tres; y seis, cinco, cuatro. En cada una la base, en verde, y la pendiente, en naranja, comparten la última caja, en morado. Debajo de cada una, su tamaño: uno, dos, cinco, siete, doce y quince, los números pentagonales generalizados j por tres j menos uno sobre dos, con su signo menos uno a la j. Las de la forma dos ele menos uno hasta ele tienen tamaño ele por tres ele menos uno sobre dos, y las de la forma dos ele hasta ele más uno, ele por tres ele más uno sobre dos.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LAS EXCEPCIONES DE FRANKLIN SON PENTÁGONOS</text>
+<rect x="20" y="44" width="112" height="200" rx="10" class="caja"/>
+<rect x="30" y="58" width="18" height="18" rx="2" class="c-tra"/>
+<text x="76" y="196" class="t t-b t-mono" text-anchor="middle">n = 1</text>
+<text x="76" y="216" class="t t-xs t-mono t-m" text-anchor="middle">j = 1,  signo −</text>
+<text x="76" y="234" class="t t-xs t-m" text-anchor="middle">s = σ = ℓ</text>
+<rect x="142" y="44" width="112" height="200" rx="10" class="caja"/>
+<rect x="152" y="58" width="18" height="18" rx="2" class="c-enl"/>
+<rect x="170" y="58" width="18" height="18" rx="2" class="c-tra"/>
+<text x="198" y="196" class="t t-b t-mono" text-anchor="middle">n = 2</text>
+<text x="198" y="216" class="t t-xs t-mono t-m" text-anchor="middle">j = −1,  signo −</text>
+<text x="198" y="234" class="t t-xs t-m" text-anchor="middle">s = σ + 1 = ℓ + 1</text>
+<rect x="264" y="44" width="112" height="200" rx="10" class="caja"/>
+<rect x="274" y="58" width="18" height="18" rx="2" class="caja"/>
+<rect x="292" y="58" width="18" height="18" rx="2" class="caja"/>
+<rect x="310" y="58" width="18" height="18" rx="2" class="c-apl"/>
+<rect x="274" y="76" width="18" height="18" rx="2" class="c-enl"/>
+<rect x="292" y="76" width="18" height="18" rx="2" class="c-tra"/>
+<text x="320" y="196" class="t t-b t-mono" text-anchor="middle">n = 5</text>
+<text x="320" y="216" class="t t-xs t-mono t-m" text-anchor="middle">j = 2,  signo +</text>
+<text x="320" y="234" class="t t-xs t-m" text-anchor="middle">s = σ = ℓ</text>
+<rect x="386" y="44" width="112" height="200" rx="10" class="caja"/>
+<rect x="396" y="58" width="18" height="18" rx="2" class="caja"/>
+<rect x="414" y="58" width="18" height="18" rx="2" class="caja"/>
+<rect x="432" y="58" width="18" height="18" rx="2" class="caja"/>
+<rect x="450" y="58" width="18" height="18" rx="2" class="c-apl"/>
+<rect x="396" y="76" width="18" height="18" rx="2" class="c-enl"/>
+<rect x="414" y="76" width="18" height="18" rx="2" class="c-enl"/>
+<rect x="432" y="76" width="18" height="18" rx="2" class="c-tra"/>
+<text x="442" y="196" class="t t-b t-mono" text-anchor="middle">n = 7</text>
+<text x="442" y="216" class="t t-xs t-mono t-m" text-anchor="middle">j = −2,  signo +</text>
+<text x="442" y="234" class="t t-xs t-m" text-anchor="middle">s = σ + 1 = ℓ + 1</text>
+<rect x="508" y="44" width="112" height="200" rx="10" class="caja"/>
+<rect x="518" y="58" width="18" height="18" rx="2" class="caja"/>
+<rect x="536" y="58" width="18" height="18" rx="2" class="caja"/>
+<rect x="554" y="58" width="18" height="18" rx="2" class="caja"/>
+<rect x="572" y="58" width="18" height="18" rx="2" class="caja"/>
+<rect x="590" y="58" width="18" height="18" rx="2" class="c-apl"/>
+<rect x="518" y="76" width="18" height="18" rx="2" class="caja"/>
+<rect x="536" y="76" width="18" height="18" rx="2" class="caja"/>
+<rect x="554" y="76" width="18" height="18" rx="2" class="caja"/>
+<rect x="572" y="76" width="18" height="18" rx="2" class="c-apl"/>
+<rect x="518" y="94" width="18" height="18" rx="2" class="c-enl"/>
+<rect x="536" y="94" width="18" height="18" rx="2" class="c-enl"/>
+<rect x="554" y="94" width="18" height="18" rx="2" class="c-tra"/>
+<text x="564" y="196" class="t t-b t-mono" text-anchor="middle">n = 12</text>
+<text x="564" y="216" class="t t-xs t-mono t-m" text-anchor="middle">j = 3,  signo −</text>
+<text x="564" y="234" class="t t-xs t-m" text-anchor="middle">s = σ = ℓ</text>
+<rect x="630" y="44" width="112" height="200" rx="10" class="caja"/>
+<rect x="640" y="58" width="18" height="18" rx="2" class="caja"/>
+<rect x="658" y="58" width="18" height="18" rx="2" class="caja"/>
+<rect x="676" y="58" width="18" height="18" rx="2" class="caja"/>
+<rect x="694" y="58" width="18" height="18" rx="2" class="caja"/>
+<rect x="712" y="58" width="18" height="18" rx="2" class="caja"/>
+<rect x="730" y="58" width="18" height="18" rx="2" class="c-apl"/>
+<rect x="640" y="76" width="18" height="18" rx="2" class="caja"/>
+<rect x="658" y="76" width="18" height="18" rx="2" class="caja"/>
+<rect x="676" y="76" width="18" height="18" rx="2" class="caja"/>
+<rect x="694" y="76" width="18" height="18" rx="2" class="caja"/>
+<rect x="712" y="76" width="18" height="18" rx="2" class="c-apl"/>
+<rect x="640" y="94" width="18" height="18" rx="2" class="c-enl"/>
+<rect x="658" y="94" width="18" height="18" rx="2" class="c-enl"/>
+<rect x="676" y="94" width="18" height="18" rx="2" class="c-enl"/>
+<rect x="694" y="94" width="18" height="18" rx="2" class="c-tra"/>
+<text x="686" y="196" class="t t-b t-mono" text-anchor="middle">n = 15</text>
+<text x="686" y="216" class="t t-xs t-mono t-m" text-anchor="middle">j = −3,  signo −</text>
+<text x="686" y="234" class="t t-xs t-m" text-anchor="middle">s = σ + 1 = ℓ + 1</text>
+<rect x="20" y="258" width="720" height="66" rx="10" class="caja c-enl"/>
+<text x="380" y="284" class="t t-b t-mono" text-anchor="middle">1 − x − x² + x⁵ + x⁷ − x¹² − x¹⁵ + x²² + x²⁶ − …</text>
+<text x="380" y="306" class="t t-s" text-anchor="middle">exponentes j(3j − 1)/2: (2ℓ−1, …, ℓ) mide ℓ(3ℓ−1)/2 y (2ℓ, …, ℓ+1) mide ℓ(3ℓ+1)/2</text>
+</svg></div><figcaption><b>Las excepciones son pentágonos.</b> Las particiones que Franklin no puede mover: <span class="math">(1)</span>, <span class="math">(2)</span>, <span class="math">(3,2)</span>, <span class="math">(4,3)</span>, <span class="math">(5,4,3)</span> y <span class="math">(6,5,4)</span>, de tamaños <span class="math">1,2,5,7,12,15</span>. La base y la pendiente se tocan en la última caja. Dibujadas como puntos, son los números pentagonales.</figcaption></figure><div class="lab" id="04-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La involución de Franklin: mueve la última fila a la diagonal (o al revés) y mira cómo se cancelan las particiones de signos opuestos</h3></div><p class="hint">Elige <span class="math">n</span> y recorre sus particiones en partes distintas. El laboratorio marca la base y la pendiente, dice qué operación toca y dibuja el resultado. Abajo, todas las parejas que forma la involución y la cuenta <span class="math">D_{\text{par}}(n)-D_{\text{impar}}(n)</span>, que da <span class="math">\pm1</span> en los números pentagonales y <span class="math">0</span> en los demás.</p><style>
+[id="04-lab-3"] .cb4c-par{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+[id="04-lab-3"] .cb4c-par figure{margin:0;min-width:0;flex:0 1 auto}
+[id="04-lab-3"] .cb4c-par figcaption{font:600 .85rem var(--f-mono);color:var(--muted);margin-bottom:4px}
+[id="04-lab-3"] .cb4c-par svg{height:auto;display:block;max-width:100%}
+[id="04-lab-3"] .cb4c-fl{font:700 1.3rem var(--f-display);color:var(--accent)}
+[id="04-lab-3"] .cb4c-ley{display:flex;flex-wrap:wrap;gap:4px 14px;font:500 .84rem var(--f-display);color:var(--muted)}
+[id="04-lab-3"] .cb4c-ley i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:middle;margin-right:5px}
+[id="04-lab-3"] .cb4c-lista{display:flex;flex-wrap:wrap;gap:4px 8px;font:600 .78rem var(--f-mono);max-height:220px;overflow-y:auto;padding:6px;background:var(--paper);border-radius:8px}
+[id="04-lab-3"] .cb4c-lista span{padding:2px 6px;border-radius:6px;background:var(--card);border:1px solid var(--line);cursor:pointer}
+[id="04-lab-3"] .cb4c-lista span.on{border-color:var(--accent);background:var(--accent-soft)}
+[id="04-lab-3"] .cb4c-lista span.ex{border-color:var(--warm);background:var(--warm-soft)}
+[id="04-lab-3"] .readout .big{display:block}
+</style>
+<div class="ctls">
+  <div class="ctl"><label for="cb4c-n">n</label><input type="range" id="cb4c-n" min="1" max="30" value="17" step="1"><output id="cb4c-nv">17</output></div>
+</div>
+<div class="btns" role="group" aria-label="Recorrer las particiones en partes distintas">
+  <button type="button" id="cb4c-ant">◀ Anterior</button>
+  <button type="button" id="cb4c-sig">Siguiente ▶</button>
+  <button type="button" id="cb4c-ir">Ir a la imagen</button>
+</div>
+<div class="cb4c-par">
+  <figure><figcaption id="cb4c-c1">λ</figcaption><div id="cb4c-d1" role="img" aria-label="La partición con su base y su pendiente coloreadas"></div></figure>
+  <div class="cb4c-fl" id="cb4c-op" aria-hidden="true">→</div>
+  <figure><figcaption id="cb4c-c2">imagen</figcaption><div id="cb4c-d2" role="img" aria-label="La imagen por la involución de Franklin, con su base y su pendiente coloreadas"></div></figure>
+</div>
+<div class="cb4c-ley"><span><i style="background:var(--c-enl-s);border:1px solid var(--c-enl)"></i>base (última fila)</span><span><i style="background:var(--c-apl-s);border:1px solid var(--c-apl)"></i>pendiente</span><span><i style="background:var(--c-tra-s);border:1px solid var(--c-tra)"></i>caja de las dos</span></div>
+<div class="readout texto" id="cb4c-out" aria-live="polite"></div>
+<div class="cb4c-lista" id="cb4c-lista" aria-label="Todas las parejas de la involución; toca una para verla"></div>
+<p class="hint">En naranja, las excepciones: solo existen cuando n es pentagonal (1, 2, 5, 7, 12, 15, 22, 26, …).</p></div></section>
+<section><h2>La recurrencia de Euler para p(n)</h2><div class="prose"><p>Multiplicar <a class="ref" href="#eq:c04-producto">(4.1)</a> por <a class="ref" href="#eq:c04-pentagonal">(4.2)</a> da <span class="math">1</span>: las dos series son inversas. Leer esa igualdad coeficiente a coeficiente es un algoritmo.</p></div><div class="enunciado enunciado-corolario" id="c04-recurrencia"><p class="enunciado-t"><b>Corolario 4.10</b> <span class="nombre">(la recurrencia de Euler)</span></p><p>Para <span class="math">n\ge1</span>, con <span class="math">p(m)=0</span> si <span class="math">m&lt;0</span>,</p><div class="math-display">p(n)=\sum_{j\ge1}(-1)^{j+1}\Bigl[p\bigl(n-\tfrac{j(3j-1)}{2}\bigr)+p\bigl(n-\tfrac{j(3j+1)}{2}\bigr)\Bigr],</div><p>es decir, <span class="math">p(n)=p(n-1)+p(n-2)-p(n-5)-p(n-7)+p(n-12)+p(n-15)-\cdots</span></p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-recurrencia">Corolario 4.10</a></summary><p>Por <a class="ref" href="#c04-euler-producto">Teorema 4.2</a> y <a class="ref" href="#c04-pentagonal">Teorema 4.8</a>, <span class="math">\bigl(\sum_mp(m)x^m\bigr)\bigl(\sum_j(-1)^jx^{j(3j-1)/2}\bigr)=\prod_k\frac{1}{1-x^k}\prod_k(1-x^k)=1</span>. Para <span class="math">n\ge1</span> el coeficiente de <span class="math">x^n</span> del producto es <span class="math">0</span>: <span class="math">\sum_j(-1)^jp\bigl(n-\frac{j(3j-1)}{2}\bigr)=0</span>. El término <span class="math">j=0</span> es <span class="math">p(n)</span>; se despeja y se juntan los términos <span class="math">j</span> y <span class="math">-j</span>, cuyos exponentes son <span class="math">\frac{j(3j-1)}{2}</span> y <span class="math">\frac{j(3j+1)}{2}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ejemplo: <span class="math">p(12)=p(11)+p(10)-p(7)-p(5)=56+42-15-7=77</span>. Como los números pentagonales crecen como <span class="math">\frac32j^2</span>, la suma tiene unos <span class="math">2\sqrt{2n/3}</span> términos, y calcular <span class="math">p(1),\dots,p(n)</span> cuesta del orden de <span class="math">n^{3/2}</span> sumas. Con esta recurrencia MacMahon calculó a mano en 1918 la tabla hasta <span class="math">p(200)=3\,972\,999\,029\,388</span> que usaron Hardy y Ramanujan para probar su fórmula asintótica. Es una recurrencia lineal con coeficientes constantes pero de orden que crece con <span class="math">n</span>: no contradice que <span class="math">p(n)</span> no sea P-recursiva.</p></div><figure class="fig fig-comparacion" id="04-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 390" style="min-width:560px" role="img" aria-label="Gráfico de barras de p de cero a p de doce. Las barras de p de once, cincuenta y seis, y p de diez, cuarenta y dos, en azul con un signo más; las de p de siete, quince, y p de cinco, siete, en naranja con un signo menos; las demás en gris. La barra de p de doce, setenta y siete, en verde. Abajo la cuenta: cincuenta y seis más cuarenta y dos menos quince menos siete igual a setenta y siete; los saltos uno, dos, cinco y siete son números pentagonales.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA RECURRENCIA DE EULER PARA p(12)</text>
+<path d="M50 290 L736 290" style="stroke:var(--muted);stroke-width:1.2;fill:none;"/>
+<rect x="60" y="287" width="48" height="3" rx="3" style="fill:var(--grid);opacity:0.6"/>
+<text x="84" y="281" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="84" y="306" class="t t-xs t-mono t-m" text-anchor="middle">p(0)</text>
+<rect x="112" y="287" width="48" height="3" rx="3" style="fill:var(--grid);opacity:0.6"/>
+<text x="136" y="281" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="136" y="306" class="t t-xs t-mono t-m" text-anchor="middle">p(1)</text>
+<rect x="164" y="284" width="48" height="6" rx="3" style="fill:var(--grid);opacity:0.6"/>
+<text x="188" y="278" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="188" y="306" class="t t-xs t-mono t-m" text-anchor="middle">p(2)</text>
+<rect x="216" y="281" width="48" height="9" rx="3" style="fill:var(--grid);opacity:0.6"/>
+<text x="240" y="275" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="240" y="306" class="t t-xs t-mono t-m" text-anchor="middle">p(3)</text>
+<rect x="268" y="275" width="48" height="15" rx="3" style="fill:var(--grid);opacity:0.6"/>
+<text x="292" y="269" class="t t-s t-mono" text-anchor="middle">5</text>
+<text x="292" y="306" class="t t-xs t-mono t-m" text-anchor="middle">p(4)</text>
+<rect x="320" y="269" width="48" height="21" rx="3" style="fill:var(--warm);opacity:0.9"/>
+<text x="344" y="263" class="t t-s t-mono t-b" text-anchor="middle">7</text>
+<text x="344" y="306" class="t t-xs t-mono t-m" text-anchor="middle">p(5)</text>
+<text x="344" y="324" class="t t-xs t-b" text-anchor="middle">− salto 7</text>
+<rect x="372" y="257" width="48" height="33" rx="3" style="fill:var(--grid);opacity:0.6"/>
+<text x="396" y="251" class="t t-s t-mono" text-anchor="middle">11</text>
+<text x="396" y="306" class="t t-xs t-mono t-m" text-anchor="middle">p(6)</text>
+<rect x="424" y="245" width="48" height="45" rx="3" style="fill:var(--warm);opacity:0.9"/>
+<text x="448" y="239" class="t t-s t-mono t-b" text-anchor="middle">15</text>
+<text x="448" y="306" class="t t-xs t-mono t-m" text-anchor="middle">p(7)</text>
+<text x="448" y="324" class="t t-xs t-b" text-anchor="middle">− salto 5</text>
+<rect x="476" y="224" width="48" height="66" rx="3" style="fill:var(--grid);opacity:0.6"/>
+<text x="500" y="218" class="t t-s t-mono" text-anchor="middle">22</text>
+<text x="500" y="306" class="t t-xs t-mono t-m" text-anchor="middle">p(8)</text>
+<rect x="528" y="200" width="48" height="90" rx="3" style="fill:var(--grid);opacity:0.6"/>
+<text x="552" y="194" class="t t-s t-mono" text-anchor="middle">30</text>
+<text x="552" y="306" class="t t-xs t-mono t-m" text-anchor="middle">p(9)</text>
+<rect x="580" y="164" width="48" height="126" rx="3" style="fill:var(--accent);opacity:0.9"/>
+<text x="604" y="158" class="t t-s t-mono t-b" text-anchor="middle">42</text>
+<text x="604" y="306" class="t t-xs t-mono t-m" text-anchor="middle">p(10)</text>
+<text x="604" y="324" class="t t-xs t-b" text-anchor="middle">+ salto 2</text>
+<rect x="632" y="122" width="48" height="168" rx="3" style="fill:var(--accent);opacity:0.9"/>
+<text x="656" y="116" class="t t-s t-mono t-b" text-anchor="middle">56</text>
+<text x="656" y="306" class="t t-xs t-mono t-m" text-anchor="middle">p(11)</text>
+<text x="656" y="324" class="t t-xs t-b" text-anchor="middle">+ salto 1</text>
+<rect x="684" y="59" width="48" height="231" rx="3" style="fill:var(--good);opacity:0.9"/>
+<text x="708" y="53" class="t t-s t-mono t-b" text-anchor="middle">77</text>
+<text x="708" y="306" class="t t-xs t-mono t-m" text-anchor="middle">p(12)</text>
+<rect x="60" y="344" width="380" height="30" rx="8" class="caja c-enl"/>
+<text x="250" y="364" class="t t-s t-b t-mono" text-anchor="middle">p(12) = 56 + 42 − 15 − 7 = 77</text>
+<text x="460" y="364" class="t t-s t-m" text-anchor="start">saltos 1, 2, 5, 7: pentagonales</text>
+</svg></div><figcaption><b>La recurrencia en acción para <span class="math">p(12)</span>.</b> Las barras de <span class="math">p(0),\dots,p(11)</span>, con las que usa la recurrencia marcadas: suman <span class="math">p(11)</span> y <span class="math">p(10)</span>, restan <span class="math">p(7)</span> y <span class="math">p(5)</span>. La cuenta <span class="math">56+42-15-7=77</span>.</figcaption></figure><div class="lab" id="04-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Todas las particiones de n: elige n hasta 20 y recórrelas ordenadas, con p(n) calculado por la recurrencia pentagonal</h3></div><p class="hint">Mueve <span class="math">n</span>. El laboratorio genera todas las particiones de <span class="math">n</span> en orden lexicográfico inverso, dibuja sus diagramas (o las lista, si son muchas), las agrupa por longitud y calcula <span class="math">p(n)</span> con la recurrencia, término a término y con sus signos.</p><style>
+[id="04-lab-4"] .cb4d-grid{display:flex;flex-wrap:wrap;gap:8px;max-height:420px;overflow-y:auto;padding:6px;background:var(--paper);border-radius:8px}
+[id="04-lab-4"] .cb4d-grid figure{margin:0;padding:4px 6px;background:var(--card);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+[id="04-lab-4"] .cb4d-grid figure.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+[id="04-lab-4"] .cb4d-grid figcaption{font:600 .7rem var(--f-mono);color:var(--muted);text-align:center}
+[id="04-lab-4"] .cb4d-grid svg{display:block}
+[id="04-lab-4"] .cb4d-txt{font:600 .78rem var(--f-mono);line-height:1.7}
+[id="04-lab-4"] .cb4d-txt b{color:var(--accent)}
+[id="04-lab-4"] .cb4d-rec{font:600 .85rem var(--f-mono);overflow-x:auto;padding:6px 10px;background:var(--paper);border-radius:8px;white-space:nowrap}
+[id="04-lab-4"] .cb4d-rec .mas{color:var(--accent)}
+[id="04-lab-4"] .cb4d-rec .menos{color:var(--warm)}
+[id="04-lab-4"] .readout .big{display:block}
+</style>
+<div class="ctls">
+  <div class="ctl"><label for="cb4d-n">n</label><input type="range" id="cb4d-n" min="0" max="20" value="6" step="1"><output id="cb4d-nv">6</output></div>
+</div>
+<div class="opciones">
+  <label>Mostrar
+    <select id="cb4d-modo"><option value="d">diagramas (n ≤ 12)</option><option value="t">lista por longitud</option></select></label>
+</div>
+<div class="readout texto" id="cb4d-out" aria-live="polite"></div>
+<div id="cb4d-vista" role="img" aria-label="Todas las particiones de n en orden lexicográfico inverso"></div>
+<div class="cb4d-rec" id="cb4d-rec"></div>
+<p class="hint">Orden lexicográfico inverso: primero la de parte mayor más grande; a igual primera parte, decide la segunda, y así. Toca un diagrama para ver sus datos.</p></div></section>
+<section><h2>El producto triple de Jacobi, con demostración combinatoria</h2><div class="prose"><p>El teorema pentagonal es un caso de una identidad de dos variables que Jacobi publicó en 1829. Trabajamos en el anillo <span class="math">K[z,z^{-1}][[q]]</span> de series en <span class="math">q</span> cuyos coeficientes son polinomios de Laurent en <span class="math">z</span>.</p></div><div class="enunciado enunciado-teorema" id="c04-jacobi"><p class="enunciado-t"><b>Teorema 4.11</b> <span class="nombre">(producto triple de Jacobi)</span></p><div class="math-display" id="eq:c04-jacobi">\prod_{n\ge1}\bigl(1-q^{2n}\bigr)\bigl(1+zq^{2n-1}\bigr)\bigl(1+z^{-1}q^{2n-1}\bigr)=\sum_{m\in\mathbb Z}z^mq^{m^2}.\tag{4.3}</div></div><div class="prose"><p>Basta probar la forma equivalente</p><div class="math-display">\prod_{n\ge1}\bigl(1+zq^{2n-1}\bigr)\bigl(1+z^{-1}q^{2n-1}\bigr)=\sum_{m\in\mathbb Z}z^mq^{m^2}\cdot\prod_{n\ge1}\frac{1}{1-q^{2n}},</div><p>y leerla como un conteo. A la izquierda, un término es un par <span class="math">(A,B)</span> de conjuntos finitos de impares positivos, con peso <span class="math">z^{|A|-|B|}q^{\sum A+\sum B}</span>. A la derecha, un par <span class="math">(m,\lambda)</span> con <span class="math">m\in\mathbb Z</span> y <span class="math">\lambda</span> una partición, con peso <span class="math">z^mq^{m^2+2|\lambda|}</span>. La idea es un <b>diagrama de Maya</b> (<i>Maya diagram</i>): una fila infinita de posiciones impares <span class="math">\dots,-3,-1,1,3,\dots</span> con cuentas que llenan casi todas las negativas y unas pocas positivas, como los electrones del mar de Dirac.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-jacobi">Teorema 4.11</a></summary><p>Dado <span class="math">(A,B)</span>, sea <span class="math">S</span> el conjunto de impares formado por <span class="math">A</span> y por los negativos <span class="math">-b</span> con <span class="math">b</span> impar positivo que <b>no</b> está en <span class="math">B</span>. <span class="math">S</span> contiene todos los impares menores que algún <span class="math">-(2K+1)</span>, y llamamos <b>carga</b> a <span class="math">m=|A|-|B|</span>. Se ordena <span class="math">S</span> de mayor a menor, <span class="math">s_1&gt;s_2&gt;\cdots</span>, y se define</p><div class="math-display">\lambda_i=\frac{s_i-(2m-2i+1)}{2}.</div><p>Es un entero porque <span class="math">s_i</span> y <span class="math">2m-2i+1</span> son impares, y <span class="math">\lambda_i-\lambda_{i+1}=\frac{s_i-s_{i+1}-2}{2}\ge0</span> porque dos impares distintos difieren en al menos <span class="math">2</span>. Tomemos <span class="math">K</span> tan grande que <span class="math">B\subset\{1,3,\dots,2K-1\}</span>. Por encima de <span class="math">-(2K+1)</span>, <span class="math">S</span> tiene <span class="math">|A|+(K-|B|)=K+m</span> elementos, así que <span class="math">s_{K+m+1}=-(2K+1)=2m-2(K+m+1)+1</span> y desde ahí los <span class="math">s_i</span> son impares consecutivos: <span class="math">\lambda_i=0</span> para <span class="math">i&gt;K+m</span>, y como la sucesión decrece, todos los <span class="math">\lambda_i\ge0</span>. Entonces <span class="math">\lambda</span> es una partición. Su tamaño: <span class="math">\sum_{i\le K+m}s_i=\sum A-\bigl(K^2-\sum B\bigr)</span>, porque los negativos de <span class="math">-1</span> a <span class="math">-(2K-1)</span> suman <span class="math">-K^2</span>, y <span class="math">\sum_{i\le K+m}(2m-2i+1)=m^2-K^2</span>. Restando y dividiendo por <span class="math">2</span>, <span class="math">|\lambda|=\frac{\sum A+\sum B-m^2}{2}</span>, es decir, <span class="math">q^{\sum A+\sum B}=q^{m^2+2|\lambda|}</span>.</p><p>La construcción se invierte: dados <span class="math">m</span> y <span class="math">\lambda</span>, los <span class="math">s_i=2\lambda_i+2m-2i+1</span> son impares estrictamente decrecientes que coinciden con <span class="math">2m-2i+1</span> para <span class="math">i</span> grande; <span class="math">A</span> son los <span class="math">s_i</span> positivos y <span class="math">B</span> los impares positivos <span class="math">b</span> con <span class="math">-b</span> fuera de la lista. Así <span class="math">(A,B)\mapsto(m,\lambda)</span> es una biyección que respeta los pesos, las dos series son iguales y, multiplicando por <span class="math">\prod(1-q^{2n})</span>, sale <a class="ref" href="#eq:c04-jacobi">(4.3)</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="04-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 360" style="min-width:560px" role="img" aria-label="Diagrama de Maya para el par A igual a uno y cinco, B igual a tres. Una recta con las posiciones impares de menos nueve a nueve. Fila de arriba: el conjunto S, con cuentas negras en cinco, uno, menos uno, menos cinco, menos siete, menos nueve y todas las de la izquierda; menos tres está vacía porque tres está en B. Fila de abajo: el estado base de carga uno, con cuentas en uno, menos uno, menos tres, menos cinco y todas las de la izquierda. Flechas desde cada cuenta base a la cuenta correspondiente de S: la primera se corre cuatro lugares, la segunda dos, la tercera dos, las demás cero. Las mitades de esos corrimientos son la partición dos, uno, uno.">
+<defs><marker id="m04-d9-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL DIAGRAMA DE MAYA DE (A, B) = ({1, 5}, {3})</text>
+<text x="20" y="74" class="t t-s t-b" text-anchor="start">S: A y los −b con b ∉ B</text>
+<path d="M23 110 L737 110" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<circle cx="74" cy="110" r="11" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.5;"/>
+<text x="74" y="140" class="t t-xs t-mono t-m" text-anchor="middle">-9</text>
+<circle cx="142" cy="110" r="11" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.5;"/>
+<text x="142" y="140" class="t t-xs t-mono t-m" text-anchor="middle">-7</text>
+<circle cx="210" cy="110" r="11" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.5;"/>
+<text x="210" y="140" class="t t-xs t-mono t-m" text-anchor="middle">-5</text>
+<circle cx="278" cy="110" r="11" style="fill:var(--card);stroke:var(--muted);stroke-width:1.5;"/>
+<text x="278" y="140" class="t t-xs t-mono t-m" text-anchor="middle">-3</text>
+<circle cx="346" cy="110" r="11" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.5;"/>
+<text x="346" y="140" class="t t-xs t-mono t-m" text-anchor="middle">-1</text>
+<circle cx="414" cy="110" r="11" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.5;"/>
+<text x="414" y="140" class="t t-xs t-mono t-m" text-anchor="middle">1</text>
+<circle cx="482" cy="110" r="11" style="fill:var(--card);stroke:var(--muted);stroke-width:1.5;"/>
+<text x="482" y="140" class="t t-xs t-mono t-m" text-anchor="middle">3</text>
+<circle cx="550" cy="110" r="11" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.5;"/>
+<text x="550" y="140" class="t t-xs t-mono t-m" text-anchor="middle">5</text>
+<circle cx="618" cy="110" r="11" style="fill:var(--card);stroke:var(--muted);stroke-width:1.5;"/>
+<text x="618" y="140" class="t t-xs t-mono t-m" text-anchor="middle">7</text>
+<circle cx="686" cy="110" r="11" style="fill:var(--card);stroke:var(--muted);stroke-width:1.5;"/>
+<text x="686" y="140" class="t t-xs t-mono t-m" text-anchor="middle">9</text>
+<text x="19" y="115" class="t t-b" text-anchor="end">…</text>
+<text x="20" y="194" class="t t-s t-b" text-anchor="start">base de carga m = 1</text>
+<path d="M23 230 L737 230" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<circle cx="74" cy="230" r="11" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.5;"/>
+<text x="74" y="260" class="t t-xs t-mono t-m" text-anchor="middle">-9</text>
+<circle cx="142" cy="230" r="11" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.5;"/>
+<text x="142" y="260" class="t t-xs t-mono t-m" text-anchor="middle">-7</text>
+<circle cx="210" cy="230" r="11" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.5;"/>
+<text x="210" y="260" class="t t-xs t-mono t-m" text-anchor="middle">-5</text>
+<circle cx="278" cy="230" r="11" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.5;"/>
+<text x="278" y="260" class="t t-xs t-mono t-m" text-anchor="middle">-3</text>
+<circle cx="346" cy="230" r="11" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.5;"/>
+<text x="346" y="260" class="t t-xs t-mono t-m" text-anchor="middle">-1</text>
+<circle cx="414" cy="230" r="11" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.5;"/>
+<text x="414" y="260" class="t t-xs t-mono t-m" text-anchor="middle">1</text>
+<circle cx="482" cy="230" r="11" style="fill:var(--card);stroke:var(--muted);stroke-width:1.5;"/>
+<text x="482" y="260" class="t t-xs t-mono t-m" text-anchor="middle">3</text>
+<circle cx="550" cy="230" r="11" style="fill:var(--card);stroke:var(--muted);stroke-width:1.5;"/>
+<text x="550" y="260" class="t t-xs t-mono t-m" text-anchor="middle">5</text>
+<circle cx="618" cy="230" r="11" style="fill:var(--card);stroke:var(--muted);stroke-width:1.5;"/>
+<text x="618" y="260" class="t t-xs t-mono t-m" text-anchor="middle">7</text>
+<circle cx="686" cy="230" r="11" style="fill:var(--card);stroke:var(--muted);stroke-width:1.5;"/>
+<text x="686" y="260" class="t t-xs t-mono t-m" text-anchor="middle">9</text>
+<text x="19" y="235" class="t t-b" text-anchor="end">…</text>
+<text x="550" y="82" class="t t-xs t-b k-red" text-anchor="middle">A</text>
+<text x="414" y="82" class="t t-xs t-b k-red" text-anchor="middle">A</text>
+<text x="278" y="82" class="t t-xs t-b k-red" text-anchor="middle">3 ∈ B</text>
+<path d="M414 218 L550 124" style="stroke:var(--warm);stroke-width:1.6;fill:none;" marker-end="url(#m04-d9-warm)"/>
+<path d="M346 218 L414 124" style="stroke:var(--warm);stroke-width:1.6;fill:none;" marker-end="url(#m04-d9-warm)"/>
+<path d="M278 218 L346 124" style="stroke:var(--warm);stroke-width:1.6;fill:none;" marker-end="url(#m04-d9-warm)"/>
+<rect x="20" y="286" width="720" height="60" rx="10" class="caja c-enl"/>
+<text x="380" y="310" class="t t-s t-b t-mono" text-anchor="middle">corrimientos 4, 2, 2, 0, 0, … = 2λᵢ  →  λ = (2, 1, 1)</text>
+<text x="380" y="332" class="t t-s t-mono" text-anchor="middle">z^(|A|−|B|) q^(ΣA+ΣB) = z¹ q⁹ = z^m q^(m² + 2|λ|) = z q^(1 + 8)</text>
+</svg></div><figcaption><b>El diagrama de Maya de un par <span class="math">(A,B)</span>.</b> Con <span class="math">A=\{1,5\}</span> y <span class="math">B=\{3\}</span>, la carga es <span class="math">m=1</span>. Las cuentas negras son el conjunto <span class="math">S</span>; la fila de abajo es el estado de menor energía de carga <span class="math">1</span> (todas las posiciones menores que <span class="math">2</span>). La cuenta <span class="math">i</span> quedó <span class="math">2\lambda_i</span> lugares a la derecha de su posición base, y eso da <span class="math">\lambda=(2,1,1)</span>: <span class="math">\sum A+\sum B=9=1^2+2\cdot4</span>.</figcaption></figure><div class="enunciado enunciado-corolario" id="c04-pentagonal-jacobi"><p class="enunciado-t"><b>Corolario 4.12</b> <span class="nombre">(Euler como caso de Jacobi)</span></p><p>El teorema del número pentagonal sale de <a class="ref" href="#eq:c04-jacobi">(4.3)</a> con <span class="math">q=x^{3/2}</span> y <span class="math">z=-x^{1/2}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-pentagonal-jacobi">Corolario 4.12</a></summary><p>Los factores quedan <span class="math">(1-x^{3n})(1-x^{3n-1})(1-x^{3n-2})</span>, que juntos recorren todos los <span class="math">1-x^k</span>; y el término <span class="math">m</span> es <span class="math">(-1)^mx^{m/2}x^{3m^2/2}=(-1)^mx^{m(3m+1)/2}</span>. Cambiar <span class="math">m</span> por <span class="math">-m</span> da <a class="ref" href="#eq:c04-pentagonal">(4.2)</a>. Las potencias fraccionarias son solo una sustitución: todos los exponentes que quedan son enteros. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">z=1</span> sale la serie theta de Jacobi, <span class="math">\sum_mq^{m^2}=\prod(1-q^{2n})(1+q^{2n-1})^2</span>, que cuenta las representaciones de un número como suma de cuadrados cuando se eleva a potencias; con otras sustituciones salen identidades de Gauss (ejercicios).</p></div></section>
+<section><h2>Las congruencias de Ramanujan y el rango de Dyson</h2><div class="prose"><p>Mirando la tabla de <span class="math">p(n)</span> de MacMahon, Ramanujan notó en 1919 que <span class="math">p(4)=5</span>, <span class="math">p(9)=30</span>, <span class="math">p(14)=135</span>, <span class="math">p(19)=490</span> y <span class="math">p(24)=1575</span> son todos múltiplos de <span class="math">5</span>.</p></div><div class="enunciado enunciado-teorema" id="c04-ramanujan"><p class="enunciado-t"><b>Teorema 4.13</b> <span class="nombre">(congruencias de Ramanujan)</span></p><p>Para todo <span class="math">k\ge0</span>:</p><div class="math-display">p(5k+4)\equiv0\pmod5,\qquad p(7k+5)\equiv0\pmod7,\qquad p(11k+6)\equiv0\pmod{11}.</div></div><div class="prose"><p>Ramanujan dio demostraciones con funciones modulares y series como las de este capítulo; aquí lo enunciamos y lo comprobamos con los números. Ejemplos: <span class="math">p(5)=7</span>, <span class="math">p(12)=77=7\cdot11</span>, <span class="math">p(19)=490=7\cdot70</span>; <span class="math">p(6)=11</span>, <span class="math">p(17)=297=11\cdot27</span>, <span class="math">p(28)=3718=11\cdot338</span>. Las demostraciones explican que <span class="math">5\mid p(5k+4)</span>, pero no dicen cómo repartir las particiones de <span class="math">5k+4</span> en cinco montones iguales. Freeman Dyson, todavía estudiante, propuso en 1944 una estadística para hacerlo.</p></div><div class="enunciado enunciado-definicion" id="c04-rango"><p class="enunciado-t"><b>Definición 4.14</b> <span class="nombre">(rango de Dyson)</span></p><p>El <b>rango</b> (<i>rank</i>) de una partición <span class="math">\lambda</span> es <span class="math">\operatorname{rango}(\lambda)=\lambda_1-\ell(\lambda)</span>, la parte mayor menos el número de partes.</p></div><div class="prose"><p>Ejemplo: las cinco particiones de <span class="math">4</span> tienen rangos <span class="math">3,1,0,-1,-3</span>, es decir, <span class="math">3,1,0,4,2</span> módulo <span class="math">5</span>: una en cada clase. Como <span class="math">\lambda'_1=\ell(\lambda)</span> y <span class="math">\ell(\lambda')=\lambda_1</span>, la conjugación cambia el signo del rango; en el diagrama, el rango es el ancho menos la altura.</p></div><div class="enunciado enunciado-teorema" id="c04-dyson"><p class="enunciado-t"><b>Teorema 4.15</b> <span class="nombre">(Atkin y Swinnerton-Dyer)</span></p><p>Las particiones de <span class="math">5k+4</span> se reparten en cinco clases del mismo tamaño según su rango módulo <span class="math">5</span>, y las de <span class="math">7k+5</span> en siete clases iguales según su rango módulo <span class="math">7</span>.</p></div><div class="prose"><p>Dyson lo conjeturó y Atkin y Swinnerton-Dyer lo demostraron en 1954. Con <span class="math">n=9</span> hay <span class="math">6</span> particiones en cada clase; con <span class="math">n=24</span>, <span class="math">315</span>. Para el módulo <span class="math">11</span> el rango no sirve: con <span class="math">n=6</span> las clases tienen tamaños distintos. Dyson pidió entonces una estadística hipotética, la <b>manivela</b> (<i>crank</i>), que Andrews y Garvan encontraron en 1988 y que reparte las tres congruencias a la vez. La forma de crecer de <span class="math">p(n)</span>, <span class="math">p(n)\sim\frac{1}{4n\sqrt3}e^{\pi\sqrt{2n/3}}</span> (Hardy y Ramanujan, 1918), es un tema de análisis y está en <a href="https://aaramirez.github.io/mate-teoria-de-numeros-analitica/temario.html" target="_blank" rel="noopener">Teoría de números analítica</a>.</p></div><figure class="fig fig-comparacion" id="04-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 380" style="min-width:560px" role="img" aria-label="Tabla de p de n para n de cero a treinta y cuatro en cinco columnas según n módulo cinco. La columna n congruente con cuatro, con cinco, treinta, ciento treinta y cinco, cuatrocientos noventa, mil quinientos setenta y cinco, cuatro mil quinientos sesenta y cinco y doce mil trescientos diez, está resaltada: todos múltiplos de cinco. Abajo, las cinco particiones de cuatro con su rango: cuatro tiene rango tres; tres, uno tiene rango uno; dos, dos tiene rango cero; dos, uno, uno tiene rango menos uno, que es cuatro módulo cinco; y uno, uno, uno, uno tiene rango menos tres, que es dos módulo cinco. Una en cada clase.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">RAMANUJAN MÓDULO 5 Y EL RANGO DE DYSON</text>
+<text x="210" y="64" class="t t-s t-b" text-anchor="middle">n ≡ 0</text>
+<text x="310" y="64" class="t t-s t-b" text-anchor="middle">n ≡ 1</text>
+<text x="410" y="64" class="t t-s t-b" text-anchor="middle">n ≡ 2</text>
+<text x="510" y="64" class="t t-s t-b" text-anchor="middle">n ≡ 3</text>
+<text x="610" y="64" class="t t-s t-b" text-anchor="middle">n ≡ 4</text>
+<rect x="564" y="70" width="92" height="174" rx="8" class="caja c-enl"/>
+<text x="210" y="88" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="310" y="88" class="t t-s t-mono" text-anchor="middle">1</text>
+<text x="410" y="88" class="t t-s t-mono" text-anchor="middle">2</text>
+<text x="510" y="88" class="t t-s t-mono" text-anchor="middle">3</text>
+<text x="610" y="88" class="t t-s t-mono t-b" text-anchor="middle">5</text>
+<text x="210" y="112" class="t t-s t-mono" text-anchor="middle">7</text>
+<text x="310" y="112" class="t t-s t-mono" text-anchor="middle">11</text>
+<text x="410" y="112" class="t t-s t-mono" text-anchor="middle">15</text>
+<text x="510" y="112" class="t t-s t-mono" text-anchor="middle">22</text>
+<text x="610" y="112" class="t t-s t-mono t-b" text-anchor="middle">30</text>
+<text x="210" y="136" class="t t-s t-mono" text-anchor="middle">42</text>
+<text x="310" y="136" class="t t-s t-mono" text-anchor="middle">56</text>
+<text x="410" y="136" class="t t-s t-mono" text-anchor="middle">77</text>
+<text x="510" y="136" class="t t-s t-mono" text-anchor="middle">101</text>
+<text x="610" y="136" class="t t-s t-mono t-b" text-anchor="middle">135</text>
+<text x="210" y="160" class="t t-s t-mono" text-anchor="middle">176</text>
+<text x="310" y="160" class="t t-s t-mono" text-anchor="middle">231</text>
+<text x="410" y="160" class="t t-s t-mono" text-anchor="middle">297</text>
+<text x="510" y="160" class="t t-s t-mono" text-anchor="middle">385</text>
+<text x="610" y="160" class="t t-s t-mono t-b" text-anchor="middle">490</text>
+<text x="210" y="184" class="t t-s t-mono" text-anchor="middle">627</text>
+<text x="310" y="184" class="t t-s t-mono" text-anchor="middle">792</text>
+<text x="410" y="184" class="t t-s t-mono" text-anchor="middle">1002</text>
+<text x="510" y="184" class="t t-s t-mono" text-anchor="middle">1255</text>
+<text x="610" y="184" class="t t-s t-mono t-b" text-anchor="middle">1575</text>
+<text x="210" y="208" class="t t-s t-mono" text-anchor="middle">1958</text>
+<text x="310" y="208" class="t t-s t-mono" text-anchor="middle">2436</text>
+<text x="410" y="208" class="t t-s t-mono" text-anchor="middle">3010</text>
+<text x="510" y="208" class="t t-s t-mono" text-anchor="middle">3718</text>
+<text x="610" y="208" class="t t-s t-mono t-b" text-anchor="middle">4565</text>
+<text x="210" y="232" class="t t-s t-mono" text-anchor="middle">5604</text>
+<text x="310" y="232" class="t t-s t-mono" text-anchor="middle">6842</text>
+<text x="410" y="232" class="t t-s t-mono" text-anchor="middle">8349</text>
+<text x="510" y="232" class="t t-s t-mono" text-anchor="middle">10143</text>
+<text x="610" y="232" class="t t-s t-mono t-b" text-anchor="middle">12310</text>
+<text x="148" y="88" class="t t-xs t-mono t-m" text-anchor="end">n = 0…4</text>
+<text x="148" y="112" class="t t-xs t-mono t-m" text-anchor="end">n = 5…9</text>
+<text x="148" y="136" class="t t-xs t-mono t-m" text-anchor="end">n = 10…14</text>
+<text x="148" y="160" class="t t-xs t-mono t-m" text-anchor="end">n = 15…19</text>
+<text x="148" y="184" class="t t-xs t-mono t-m" text-anchor="end">n = 20…24</text>
+<text x="148" y="208" class="t t-xs t-mono t-m" text-anchor="end">n = 25…29</text>
+<text x="148" y="232" class="t t-xs t-mono t-m" text-anchor="end">n = 30…34</text>
+<text x="666" y="160" class="t t-b k-red" text-anchor="start">÷ 5</text>
+<path d="M20 246 L740 246" style="stroke:var(--line);stroke-width:1;fill:none;"/>
+<text x="20" y="266" class="t t-s t-b" text-anchor="start">Las 5 particiones de 4 por su rango λ₁ − ℓ(λ)</text>
+<rect x="20" y="278" width="136" height="96" rx="10" class="caja"/>
+<rect x="32" y="288" width="14" height="14" rx="2" class="c-red"/>
+<rect x="46" y="288" width="14" height="14" rx="2" class="c-red"/>
+<rect x="60" y="288" width="14" height="14" rx="2" class="c-red"/>
+<rect x="74" y="288" width="14" height="14" rx="2" class="c-red"/>
+<text x="144" y="344" class="t t-xs t-mono" text-anchor="end">rango 3</text>
+<text x="144" y="364" class="t t-s t-b t-mono" text-anchor="end">≡ 3 (mod 5)</text>
+<rect x="166" y="278" width="136" height="96" rx="10" class="caja"/>
+<rect x="178" y="288" width="14" height="14" rx="2" class="c-red"/>
+<rect x="192" y="288" width="14" height="14" rx="2" class="c-red"/>
+<rect x="206" y="288" width="14" height="14" rx="2" class="c-red"/>
+<rect x="178" y="302" width="14" height="14" rx="2" class="c-red"/>
+<text x="290" y="344" class="t t-xs t-mono" text-anchor="end">rango 1</text>
+<text x="290" y="364" class="t t-s t-b t-mono" text-anchor="end">≡ 1 (mod 5)</text>
+<rect x="312" y="278" width="136" height="96" rx="10" class="caja"/>
+<rect x="324" y="288" width="14" height="14" rx="2" class="c-red"/>
+<rect x="338" y="288" width="14" height="14" rx="2" class="c-red"/>
+<rect x="324" y="302" width="14" height="14" rx="2" class="c-red"/>
+<rect x="338" y="302" width="14" height="14" rx="2" class="c-red"/>
+<text x="436" y="344" class="t t-xs t-mono" text-anchor="end">rango 0</text>
+<text x="436" y="364" class="t t-s t-b t-mono" text-anchor="end">≡ 0 (mod 5)</text>
+<rect x="458" y="278" width="136" height="96" rx="10" class="caja"/>
+<rect x="470" y="288" width="14" height="14" rx="2" class="c-red"/>
+<rect x="484" y="288" width="14" height="14" rx="2" class="c-red"/>
+<rect x="470" y="302" width="14" height="14" rx="2" class="c-red"/>
+<rect x="470" y="316" width="14" height="14" rx="2" class="c-red"/>
+<text x="582" y="344" class="t t-xs t-mono" text-anchor="end">rango -1</text>
+<text x="582" y="364" class="t t-s t-b t-mono" text-anchor="end">≡ 4 (mod 5)</text>
+<rect x="604" y="278" width="136" height="96" rx="10" class="caja"/>
+<rect x="616" y="288" width="14" height="14" rx="2" class="c-red"/>
+<rect x="616" y="302" width="14" height="14" rx="2" class="c-red"/>
+<rect x="616" y="316" width="14" height="14" rx="2" class="c-red"/>
+<rect x="616" y="330" width="14" height="14" rx="2" class="c-red"/>
+<text x="728" y="344" class="t t-xs t-mono" text-anchor="end">rango -3</text>
+<text x="728" y="364" class="t t-s t-b t-mono" text-anchor="end">≡ 2 (mod 5)</text>
+</svg></div><figcaption><b>Ramanujan módulo 5 y el rango.</b> Arriba, <span class="math">p(0),\dots,p(34)</span> en cinco columnas según <span class="math">n</span> módulo <span class="math">5</span>; la columna <span class="math">n\equiv4</span> es toda múltiplo de <span class="math">5</span>. Abajo, las cinco particiones de <span class="math">4</span> con su rango, una en cada clase módulo <span class="math">5</span>.</figcaption></figure><div class="lab" id="04-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Ramanujan módulo 5: pon p(n) en columnas según n módulo 5 y mira la columna de múltiplos en n ≡ 4</h3></div><p class="hint">Elige el módulo (<span class="math">5</span>, <span class="math">7</span> u <span class="math">11</span>) y hasta qué <span class="math">n</span> mirar. La tabla pone <span class="math">p(n)</span> en tantas columnas como el módulo, con su resto, y marca en verde los múltiplos; la columna de Ramanujan sale toda verde. Abajo, elige un <span class="math">n</span> de esa columna y mira las particiones repartidas por su rango.</p><style>
+[id="04-lab-5"] .cb4e-w{overflow-x:auto;max-width:100%;max-height:360px;overflow-y:auto}
+[id="04-lab-5"] .cb4e-t{border-collapse:collapse;font:600 .78rem var(--f-mono);width:100%}
+[id="04-lab-5"] .cb4e-t td,[id="04-lab-5"] .cb4e-t th{padding:2px 5px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+[id="04-lab-5"] .cb4e-t th{color:var(--muted);position:sticky;top:0;background:var(--card)}
+[id="04-lab-5"] .cb4e-t td.z{background:var(--good-soft);color:var(--good)}
+[id="04-lab-5"] .cb4e-t td.col{outline:1.5px solid var(--good);outline-offset:-1.5px}
+[id="04-lab-5"] .cb4e-t td small{color:var(--muted);font-weight:500}
+[id="04-lab-5"] canvas{max-width:100%;display:block}
+[id="04-lab-5"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Módulo
+    <select id="cb4e-m"><option value="5" selected>5 (n ≡ 4)</option><option value="7">7 (n ≡ 5)</option><option value="11">11 (n ≡ 6)</option></select></label>
+  <label>Hasta n =
+    <select id="cb4e-N"><option>49</option><option selected>99</option><option>199</option></select></label>
+</div>
+<div class="cb4e-w"><table class="cb4e-t" id="cb4e-tab" aria-label="p(n) por columnas según n módulo m; las celdas verdes son múltiplos de m"></table></div>
+<div class="readout texto" id="cb4e-out" aria-live="polite"></div>
+<div class="opciones">
+  <label>Repartir por rango las particiones de n =
+    <select id="cb4e-r"></select></label>
+</div>
+<canvas id="cb4e-cv" role="img" aria-label="Barras con el número de particiones de n en cada clase de rango módulo m"></canvas>
+<div class="readout texto" id="cb4e-out2" aria-live="polite"></div>
+<p class="hint">Cada celda muestra p(n) y, abajo, su resto módulo m. El rango de Dyson es la parte mayor menos el número de partes.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Las congruencias y el rango, con números</h3></div><p>Vas a calcular <span class="math">p(n)</span> hasta <span class="math">1000</span> con la recurrencia de Euler, comprobar las tres congruencias y contar las particiones por su rango módulo <span class="math">5</span>. Usa la carpeta <code>combinatoria-algebraica</code> y su entorno.</p><ol class="steps"><li><span>Guarda este programa como <code>ramanujan.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""p(n) con la recurrencia pentagonal de Euler, las congruencias de Ramanujan y el rango de Dyson.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python ramanujan.py</span>
+<span class="ln">"""</span>
+<span class="ln">from collections import Counter</span>
+<span class="ln"></span>
+<span class="ln">from sympy.utilities.iterables import partitions</span>
+<span class="ln"></span>
+<span class="ln">N = 1000</span>
+<span class="ln">p = [1] + [0] * N</span>
+<span class="ln">for n in range(1, N + 1):</span>
+<span class="ln">    j, s = 1, 0</span>
+<span class="ln">    while j * (3 * j - 1) // 2 &lt;= n:</span>
+<span class="ln">        signo = 1 if j % 2 else -1</span>
+<span class="ln">        s += signo * p[n - j * (3 * j - 1) // 2]</span>
+<span class="ln">        if j * (3 * j + 1) // 2 &lt;= n:</span>
+<span class="ln">            s += signo * p[n - j * (3 * j + 1) // 2]</span>
+<span class="ln">        j += 1</span>
+<span class="ln">    p[n] = s</span>
+<span class="ln"></span>
+<span class="ln">print("p(100) =", p[100])</span>
+<span class="ln">print("p(1000) =", p[1000])</span>
+<span class="ln">for m, r in [(5, 4), (7, 5), (11, 6)]:</span>
+<span class="ln">    ok = all(p[n] % m == 0 for n in range(r, N + 1, m))</span>
+<span class="ln">    print(f"p({m}k + {r}) divisible entre {m} para todo {m}k + {r} &lt;= {N}: {ok}")</span>
+<span class="ln"></span>
+<span class="ln"># El rango de Dyson: parte mayor menos número de partes, módulo 5</span>
+<span class="ln">for n in (4, 9, 14, 19, 24):</span>
+<span class="ln">    rangos = Counter()</span>
+<span class="ln">    for q in partitions(n):</span>
+<span class="ln">        mayor, partes = max(q), sum(q.values())</span>
+<span class="ln">        rangos[(mayor - partes) % 5] += 1</span>
+<span class="ln">    print(f"n = {n}: p(n) = {p[n]}, rangos mod 5 -&gt;", [rangos[i] for i in range(5)])</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 33 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python ramanujan.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 ramanujan.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">p(100) = 190569292</span>
+<span class="ln">p(1000) = 24061467864032622473692149727991</span>
+<span class="ln">p(5k + 4) divisible entre 5 para todo 5k + 4 &lt;= 1000: True</span>
+<span class="ln">p(7k + 5) divisible entre 7 para todo 7k + 5 &lt;= 1000: True</span>
+<span class="ln">p(11k + 6) divisible entre 11 para todo 11k + 6 &lt;= 1000: True</span>
+<span class="ln">n = 4: p(n) = 5, rangos mod 5 -&gt; [1, 1, 1, 1, 1]</span>
+<span class="ln">n = 9: p(n) = 30, rangos mod 5 -&gt; [6, 6, 6, 6, 6]</span>
+<span class="ln">n = 14: p(n) = 135, rangos mod 5 -&gt; [27, 27, 27, 27, 27]</span>
+<span class="ln">n = 19: p(n) = 490, rangos mod 5 -&gt; [98, 98, 98, 98, 98]</span>
+<span class="ln">n = 24: p(n) = 1575, rangos mod 5 -&gt; [315, 315, 315, 315, 315]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> la recurrencia calcula <span class="math">p(1000)</span>, un número de <span class="math">32</span> cifras, en un instante, sin generar ninguna partición. Las congruencias se cumplen en los <span class="math">200</span>, <span class="math">143</span> y <span class="math">91</span> casos revisados, y en cada <span class="math">n\equiv4\pmod5</span> las cinco clases de rango tienen exactamente <span class="math">p(n)/5</span> particiones. Cambia el <code>5</code> del rango por <code>7</code> y prueba con <span class="math">n=5,12,19,26</span>.</p></div><div class="ml"><b>En la práctica</b><p><b>Particiones en el software y en la física.</b> SymPy genera particiones con <code>partitions</code> y calcula <span class="math">p(n)</span> con <code>sympy.functions.combinatorial.numbers.partition</code>, que usa la fórmula de Hardy-Ramanujan-Rademacher; SageMath tiene <code>Partitions(n)</code> con diagramas, conjugadas y rangos; y la biblioteca <b>FLINT</b> (<i>Fast Library for Number Theory</i>) implementa esa fórmula de modo que Fredrik Johansson (2012) calculó <span class="math">p(n)</span> para <span class="math">n=10^{19}</span> y encontró una enorme cantidad de congruencias nuevas. La sucesión es la A000041 de la <b>OEIS</b> (<i>On-Line Encyclopedia of Integer Sequences</i>). En física, <span class="math">p(n)</span> cuenta los estados de energía <span class="math">n</span> de un oscilador cuántico con infinitos modos (el gas de bosones en una dimensión y la cuerda bosónica), y la fórmula asintótica da su entropía. Y los diagramas de Young son los índices de las representaciones irreducibles del grupo simétrico, que en el <a href="09-rsk.html">capítulo 9</a> se cuentan con tablas, y de las funciones de Schur del <a href="08-funciones-de-schur.html">capítulo 8</a>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c04-ejr-1"><p class="enunciado-t"><b>Ejercicio 4.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe las <span class="math">11</span> particiones de <span class="math">6</span>, calcula la conjugada de cada una y encuentra las autoconjugadas. Comprueba <a class="ref" href="#c04-autoconjugadas">Proposición 4.6</a>.</p></div><details class="pista"><summary>Pista</summary><p>Ordénalas de mayor a menor parte. La conjugada se lee por columnas.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(6)\leftrightarrow(1^6)</span>, <span class="math">(5,1)\leftrightarrow(2,1^4)</span>, <span class="math">(4,2)\leftrightarrow(2,2,1,1)</span>, <span class="math">(4,1,1)\leftrightarrow(3,1,1,1)</span>, <span class="math">(3,3)\leftrightarrow(2,2,2)</span> y <span class="math">(3,2,1)</span>, que es la única autoconjugada. Las particiones de <span class="math">6</span> en partes impares distintas son solo <span class="math">(5,1)</span>, y los ganchos diagonales de <span class="math">(3,2,1)</span> miden <span class="math">5</span> y <span class="math">1</span>.</p></details><div class="ejercicio" id="c04-ejr-2"><p class="enunciado-t"><b>Ejercicio 4.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Aplica la biyección de Glaisher a <span class="math">(7,3,3,3,1,1)</span> y la inversa a <span class="math">(12,6,5)</span>.</p></div><details class="pista"><summary>Pista</summary><p>El <span class="math">3</span> aparece <span class="math">3=2+1</span> veces; <span class="math">12=3\cdot2^2</span> y <span class="math">6=3\cdot2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(7,3,3,3,1,1)\mapsto(7,6,3,2)</span>: el <span class="math">7</span> queda, los tres <span class="math">3</span> dan <span class="math">6</span> y <span class="math">3</span>, los dos <span class="math">1</span> dan <span class="math">2</span>; ambas suman <span class="math">18</span>. La inversa de <span class="math">(12,6,5)</span> parte <span class="math">12</span> en cuatro <span class="math">3</span> y <span class="math">6</span> en dos <span class="math">3</span>: <span class="math">(5,3,3,3,3,3,3)</span>, que suma <span class="math">23</span>.</p></details><div class="ejercicio" id="c04-ejr-3"><p class="enunciado-t"><b>Ejercicio 4.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con la recurrencia de <a class="ref" href="#c04-recurrencia">Corolario 4.10</a> y los valores <span class="math">p(0),\dots,p(10)</span>, calcula <span class="math">p(11),\dots,p(15)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para <span class="math">n\le15</span> intervienen los pentagonales <span class="math">1,2,5,7,12,15</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">p(11)=42+30-11-5=56</span>; <span class="math">p(12)=56+42-15-7=77</span>, como en el texto; <span class="math">p(13)=77+56-22-11+1=101</span>; <span class="math">p(14)=101+77-30-15+2=135</span>; <span class="math">p(15)=135+101-42-22+3+1=176</span>.</p></details><div class="ejercicio" id="c04-ejr-4"><p class="enunciado-t"><b>Ejercicio 4.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Generaliza a Glaisher: demuestra con funciones generatrices que, para <span class="math">d\ge2</span>, hay tantas particiones de <span class="math">n</span> en las que ninguna parte se repite <span class="math">d</span> o más veces como particiones de <span class="math">n</span> sin partes divisibles entre <span class="math">d</span>. ¿Qué da <span class="math">d=2</span>?</p></div><details class="pista"><summary>Pista</summary><p>Una parte <span class="math">k</span> usada a lo sumo <span class="math">d-1</span> veces aporta <span class="math">1+x^k+\cdots+x^{(d-1)k}=\frac{1-x^{dk}}{1-x^k}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\prod_k\frac{1-x^{dk}}{1-x^k}</span>: el numerador cancela en el denominador los factores con <span class="math">k</span> múltiplo de <span class="math">d</span>, y queda <span class="math">\prod_{d\nmid k}\frac{1}{1-x^k}</span>, que cuenta las particiones sin partes divisibles entre <span class="math">d</span>. Con <span class="math">d=2</span> es <a class="ref" href="#c04-euler-impares">Teorema 4.7</a>.</p></details><div class="ejercicio" id="c04-ejr-5"><p class="enunciado-t"><b>Ejercicio 4.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Cuenta las particiones de <span class="math">10</span> con a lo sumo <span class="math">3</span> partes y comprueba el resultado con el coeficiente de <span class="math">x^{10}</span> en <span class="math">\frac{1}{(1-x)(1-x^2)(1-x^3)}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Por <a class="ref" href="#c04-conjugacion">Proposición 4.5</a>, también son las particiones de <span class="math">10</span> con partes <span class="math">1</span>, <span class="math">2</span> y <span class="math">3</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Son <span class="math">14</span>: <span class="math">(10)</span>, <span class="math">(9,1)</span>, <span class="math">(8,2)</span>, <span class="math">(7,3)</span>, <span class="math">(6,4)</span>, <span class="math">(5,5)</span>, <span class="math">(8,1,1)</span>, <span class="math">(7,2,1)</span>, <span class="math">(6,3,1)</span>, <span class="math">(5,4,1)</span>, <span class="math">(6,2,2)</span>, <span class="math">(5,3,2)</span>, <span class="math">(4,4,2)</span> y <span class="math">(4,3,3)</span>. Las soluciones de <span class="math">a+2b+3c=10</span> con <span class="math">c=0,1,2,3</span> son <span class="math">6+4+3+1=14</span>.</p></details><div class="ejercicio" id="c04-ejr-6"><p class="enunciado-t"><b>Ejercicio 4.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usa el cuadrado de Durfee para demostrar que <span class="math">\displaystyle\sum_{n\ge0}p(n)x^n=\sum_{d\ge0}\frac{x^{d^2}}{(1-x)^2(1-x^2)^2\cdots(1-x^d)^2}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Quita el cuadrado de lado <span class="math">d</span>: a su derecha queda una partición con a lo sumo <span class="math">d</span> partes y debajo, una con partes <span class="math">\le d</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">d=d(\lambda)</span>, el diagrama es el cuadrado de <span class="math">d^2</span> cajas, la partición <span class="math">(\lambda_1-d,\dots,\lambda_d-d)</span> a la derecha, con a lo sumo <span class="math">d</span> partes, y la partición <span class="math">(\lambda_{d+1},\lambda_{d+2},\dots)</span> debajo, con partes <span class="math">\le d</span> porque <span class="math">\lambda_{d+1}\le d</span>. Al revés, cualquier par así, pegado al cuadrado, da una partición con cuadrado de Durfee de lado exactamente <span class="math">d</span>. Por <a class="ref" href="#c04-conjugacion">Proposición 4.5</a> cada una de las dos piezas tiene función generatriz <span class="math">\prod_{k\le d}(1-x^k)^{-1}</span>; se suma sobre <span class="math">d</span>.</p></details><div class="ejercicio" id="c04-ejr-7"><p class="enunciado-t"><b>Ejercicio 4.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Pon <span class="math">z=-1</span> en <a class="ref" href="#eq:c04-jacobi">(4.3)</a> y deduce la identidad de Gauss <span class="math">\displaystyle\sum_{m\in\mathbb Z}(-1)^mq^{m^2}=\prod_{n\ge1}\frac{1-q^n}{1+q^n}</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\prod(1-q^{2n})(1-q^{2n-1})=\prod(1-q^n)</span>, y por Euler <span class="math">\prod(1-q^{2n-1})=\prod(1+q^n)^{-1}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">z=-1</span> el lado izquierdo es <span class="math">\prod(1-q^{2n})(1-q^{2n-1})^2=\prod(1-q^n)\cdot\prod(1-q^{2n-1})</span>. La identidad de <a class="ref" href="#c04-euler-impares">Teorema 4.7</a> en forma de series, <span class="math">\prod(1+q^n)=\prod(1-q^{2n-1})^{-1}</span>, da <span class="math">\prod(1-q^{2n-1})=\prod(1+q^n)^{-1}</span>, y queda <span class="math">\prod\frac{1-q^n}{1+q^n}</span>.</p></details><div class="ejercicio" id="c04-ejr-8"><p class="enunciado-t"><b>Ejercicio 4.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Pon <span class="math">z=q</span> en <a class="ref" href="#eq:c04-jacobi">(4.3)</a> y, con <span class="math">x=q^2</span>, deduce la otra identidad de Gauss: <span class="math">\displaystyle\sum_{m\ge0}x^{m(m+1)/2}=\prod_{n\ge1}\frac{1-x^{2n}}{1-x^{2n-1}}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Con <span class="math">z=q</span>, el factor <span class="math">1+z^{-1}q^{2n-1}</span> es <span class="math">1+q^{2n-2}</span>, que vale <span class="math">2</span> para <span class="math">n=1</span>. Del otro lado, <span class="math">m^2+m</span> toma cada valor dos veces (<span class="math">m</span> y <span class="math">-1-m</span>).</p></details><details class="solucion"><summary>Solución</summary><p>El lado derecho es <span class="math">\sum_mq^{m^2+m}=2\sum_{m\ge0}x^{m(m+1)/2}</span>. El izquierdo es <span class="math">\prod(1-q^{2n})(1+q^{2n})(1+q^{2n-2})=2\prod_{n\ge1}(1-x^n)(1+x^n)^2=2\prod(1-x^{2n})(1+x^n)</span>. Dividiendo por <span class="math">2</span> y usando <span class="math">\prod(1+x^n)=\prod(1-x^{2n-1})^{-1}</span> queda <span class="math">\sum_{m\ge0}x^{m(m+1)/2}=\prod\frac{1-x^{2n}}{1-x^{2n-1}}</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Una biyección para dibujar</h3></div><div class="code-copia"><pre><code>Dame una identidad de particiones parecida a la de Euler (por ejemplo, una de Glaisher con $d=3$, o una sobre partes que difieren en al menos $2$) sin la demostración. Pídeme que encuentre una biyección dibujando diagramas de Young y revisa mi propuesta con un ejemplo de $n$ entre $8$ y $12$: dime si mi función es inyectiva y sobreyectiva y, si falla, muéstrame la partición donde se rompe.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Franklin a mano</h3></div><div class="code-copia"><pre><code>Elige una partición de $n$ entre $15$ y $25$ en partes distintas y pídeme aplicarle la involución de Franklin. No me digas el resultado: pregúntame primero cuánto miden la base y la pendiente, qué operación toca y por qué, y corrígeme en cada paso.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una identidad entre funciones generatrices es, casi siempre, una biyección esperando ser dibujada.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es una partición de <span class="math">n</span> y en qué se distingue de una composición?</summary><p>Una suma de enteros positivos en orden decreciente; en una composición el orden importa.</p></details><details><summary>¿Cuál es la función generatriz de <span class="math">p(n)</span>?</summary><p><span class="math">\prod_{k\ge1}(1-x^k)^{-1}</span>, porque el factor <span class="math">k</span> elige cuántas veces aparece la parte <span class="math">k</span>.</p></details><details><summary>¿Qué hace la conjugación en el diagrama de Young?</summary><p>Lo refleja por la diagonal; intercambia la longitud con la parte mayor.</p></details><details><summary>¿Qué hace la biyección de Glaisher?</summary><p>Escribe la multiplicidad de cada parte impar en binario y funde las copias en partes <span class="math">k2^e</span> distintas.</p></details><details><summary>¿Qué exponentes sobreviven en <span class="math">\prod(1-x^k)</span> y por qué?</summary><p>Los pentagonales <span class="math">j(3j-1)/2</span>: la involución de Franklin cancela el resto de a pares.</p></details><details><summary>¿Cuánto vale <span class="math">p(12)</span> por la recurrencia de Euler?</summary><p><span class="math">p(11)+p(10)-p(7)-p(5)=56+42-15-7=77</span>.</p></details><details><summary>¿Qué es el rango de Dyson y qué explica?</summary><p>La parte mayor menos el número de partes; reparte las particiones de <span class="math">5k+4</span> y <span class="math">7k+5</span> en clases iguales.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué dicen las identidades de Rogers-Ramanujan y por qué sus demostraciones biyectivas fueron tan difíciles de encontrar?<small>Pista: busca «Rogers–Ramanujan identities bijective proof Garsia Milne».</small></li><li>¿Qué es la fórmula de Hardy-Ramanujan-Rademacher y cómo una serie convergente da el valor exacto de <span class="math">p(n)</span>?<small>Pista: busca «Rademacher formula partition function exact».</small></li><li>¿Qué es la manivela (<i>crank</i>) de Andrews y Garvan y cómo explica la congruencia módulo <span class="math">11</span>?<small>Pista: busca «Andrews Garvan crank partitions».</small></li><li>¿Qué probaron Ono y sus colaboradores sobre la existencia de infinitas congruencias de Ramanujan para todo primo mayor que <span class="math">3</span>?<small>Pista: busca «Ono distribution of the partition function modulo m».</small></li><li>¿Qué son las particiones planas y por qué MacMahon encontró para ellas el producto <span class="math">\prod_k(1-x^k)^{-k}</span>?<small>Pista: busca «plane partitions MacMahon generating function».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Partition_(number_theory)" target="_blank" rel="noopener">Partition (number theory) <small>diagramas de Young y de Ferrers, conjugación, funciones generatrices y congruencias, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Pentagonal_number_theorem" target="_blank" rel="noopener">Pentagonal number theorem <small>el teorema de Euler, la demostración de Franklin y la recurrencia para p(n), en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Jacobi_triple_product" target="_blank" rel="noopener">Jacobi triple product <small>enunciado, demostraciones y consecuencias, en inglés</small></a><a class="vid" href="https://oeis.org/A000041" target="_blank" rel="noopener">A000041: el número de particiones <small>p(n), fórmulas y referencias en la OEIS, en inglés</small></a><a class="vid" href="https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/partition.html" target="_blank" rel="noopener">Particiones en SageMath <small>la clase <code>Partition</code>, con diagramas, conjugadas, ganchos y rangos, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const COL=['--c-red','--c-tra','--c-apl','--c-enl','--c-fis'];
+  let lam=[5,3,3,1],aviso='';
+  const conj=l=>{const r=[];for(let j=1;j<=(l[0]||0);j++)r.push(l.filter(x=>x>=j).length);return r;};
+  const durfee=l=>{let d=0;while(d<l.length&&l[d]>=d+1)d++;return d;};
+  function leerTexto(t){
+    const v=t.split(/[\s,;]+/).filter(s=>s!=='').map(Number);
+    if(!v.length)return {err:'Escribe al menos una parte.'};
+    if(v.some(x=>!Number.isInteger(x)||x<1))return {err:'Las partes deben ser enteros positivos.'};
+    if(v.length>14||Math.max(...v)>14)return {err:'Para que el dibujo quepa, usa a lo sumo 14 partes de tamaño a lo sumo 14.'};
+    const o=v.slice().sort((a,b)=>b-a);
+    return {l:o,ord:o.join()!==v.join()};
+  }
+  function svg(l,d,gan){
+    const n=Math.max(l[0]||1,l.length,1),s=Math.min(30,Math.floor(280/n)),W=(l[0]||1)*s+2,H=l.length*s+2;
+    let h='<svg viewBox="-1 -1 '+(W+2)+' '+(H+2)+'" style="max-width:'+Math.max(W+2,60)+'px">';
+    l.forEach((r,i)=>{for(let j=0;j<r;j++){
+      let c='--c-red';
+      if(gan){c=COL[Math.min(i,j)%COL.length];}
+      else if(d&&i<d&&j<d)c='--c-enl';
+      h+='<rect x="'+(j*s)+'" y="'+(i*s)+'" width="'+s+'" height="'+s+'" rx="2" style="fill:var('+c+'-s);stroke:var('+c+');stroke-width:1.3"/>';
+    }});
+    const m=Math.min(l[0]||0,l.length)*s;
+    h+='<path d="M0 0 L'+m+' '+m+'" style="stroke:var(--warm);stroke-width:1.4;stroke-dasharray:4 3;fill:none"/>';
+    return h+'</svg>';
+  }
+  function dib(){
+    const lc=conj(lam),d=el('cb4a-durf').checked?durfee(lam):0,gan=el('cb4a-gan').checked;
+    el('cb4a-d1').innerHTML=svg(lam,d,gan);el('cb4a-d2').innerHTML=svg(lc,d,gan);
+    el('cb4a-c1').textContent='λ = ('+lam.join(', ')+')';el('cb4a-c2').textContent='λ′ = ('+lc.join(', ')+')';
+    el('cb4a-ley').innerHTML=gan?'<span>Cada color es un gancho diagonal: la caja (i, i), su brazo a la derecha y su pierna hacia abajo.</span>':(d?'<span><i style="background:var(--c-enl-s);border:1px solid var(--c-enl)"></i>cuadrado de Durfee</span><span><i style="background:var(--c-red-s);border:1px solid var(--c-red)"></i>el resto</span>':'');
+    const n=lam.reduce((a,b)=>a+b,0),dd=durfee(lam),auto=lc.join()===lam.join();
+    const gs=[];for(let i=0;i<dd;i++)gs.push((lam[i]-i-1)+(lc[i]-i-1)+1);
+    let t='';
+    if(aviso)t+='<span class="warn">'+aviso+'</span>';
+    t+='<span class="big">λ ⊢ '+n+': tamaño |λ| = '+n+', longitud ℓ(λ) = '+lam.length+', parte mayor λ₁ = '+lam[0]+'</span>';
+    t+='<span>La conjugada intercambia los dos últimos: ℓ(λ′) = '+lc.length+' y λ′₁ = '+lc[0]+'. Cuadrado de Durfee de lado '+dd+'. Rango de Dyson λ₁ − ℓ(λ) = '+(lam[0]-lam.length)+' (el de λ′ es '+(lc[0]-lc.length)+').</span>';
+    t+='<span>Ganchos diagonales: '+gs.join(' + ')+' = '+n+'.</span>';
+    t+=auto?'<span class="ok">λ es autoconjugada: sus ganchos son impares y distintos, y dan la partición ('+gs.join(', ')+') en partes impares distintas.</span>':'<span>λ no es autoconjugada: λ′ ≠ λ.</span>';
+    el('cb4a-out').innerHTML=t;
+  }
+  function cargar(){const r=leerTexto(el('cb4a-in').value);aviso='';if(r.err){aviso=r.err;}else{lam=r.l;if(r.ord){aviso='Ordené las partes de mayor a menor: así se escribe una partición.';}}dib();}
+  el('cb4a-in').addEventListener('input',cargar);
+  document.querySelectorAll('[id="04-lab-1"] button[data-p]').forEach(b=>b.addEventListener('click',()=>{el('cb4a-in').value=b.dataset.p;cargar();}));
+  el('cb4a-conj').addEventListener('click',()=>{lam=conj(lam);el('cb4a-in').value=lam.join(',');aviso='';dib();});
+  el('cb4a-az').addEventListener('click',()=>{
+    const n=6+Math.floor(Math.random()*15);let r=n;const l=[];
+    while(r>0){const mx=Math.min(r,l.length?l[l.length-1]:Math.min(r,9));const x=1+Math.floor(Math.random()*mx);l.push(x);r-=x;}
+    lam=l;el('cb4a-in').value=l.join(',');aviso='';dib();});
+  el('cb4a-durf').addEventListener('change',dib);el('cb4a-gan').addEventListener('change',dib);
+  dib();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const COL=['--c-red','--c-tra','--c-apl','--c-enl','--c-fis'];
+  const base=c=>{while(c%2===0)c/=2;return c;};
+  const colDe=c=>COL[((base(c)-1)/2)%COL.length];
+  let n=22,ini=[],cur=[],hist=0;
+  el('cb4b-n').max=24;el('cb4b-n').value=22;
+  function particiones(n,mx,f){const r=[],a=[];const rec=(rest,m)=>{if(rest===0){if(f(a))r.push(a.slice());return;}for(let k=Math.min(rest,m);k>=1;k--){a.push(k);rec(rest-k,k);a.pop();}};rec(n,mx);return r;}
+  function opciones(){
+    const imp=particiones(n,n,a=>a.every(x=>x%2===1)),dis=particiones(n,n,a=>a.every((x,i)=>i===0||a[i-1]>x));
+    let h='<optgroup label="En partes impares ('+imp.length+')">';
+    imp.forEach(p=>{h+='<option value="'+p.join()+'">('+p.join(', ')+')</option>';});
+    h+='</optgroup><optgroup label="En partes distintas ('+dis.length+')">';
+    dis.forEach(p=>{h+='<option value="'+p.join()+'">('+p.join(', ')+')</option>';});
+    el('cb4b-ini').innerHTML=h+'</optgroup>';
+    const pre=n===22?'5,5,5,3,1,1,1,1':imp[Math.min(imp.length-1,Math.floor(imp.length/2))].join();
+    el('cb4b-ini').value=pre;
+  }
+  const orden=a=>a.sort((x,y)=>y-x);
+  function fundir(){const c={};for(const x of cur)c[x]=(c[x]||0)+1;
+    const rep=Object.keys(c).map(Number).filter(k=>c[k]>=2).sort((a,b)=>a-b);
+    if(!rep.length)return false;const k=rep[0];
+    cur.splice(cur.indexOf(k),1);cur.splice(cur.indexOf(k),1);cur.push(2*k);orden(cur);return 'Fundí '+k+' + '+k+' → '+(2*k)+'.';}
+  function partir(){const pares=cur.filter(x=>x%2===0);if(!pares.length)return false;const k=Math.max(...pares);
+    cur.splice(cur.indexOf(k),1);cur.push(k/2,k/2);orden(cur);return 'Partí '+k+' → '+(k/2)+' + '+(k/2)+'.';}
+  let msg='';
+  function dib(){
+    const mx=Math.max(...cur,1);
+    el('cb4b-bar').innerHTML=cur.map(x=>{const c=colDe(x);return '<div class="cb4b-fila"><b>'+x+'</b><div class="cb4b-bar" style="width:'+(100*x/mx).toFixed(1)+'%;min-width:22px;background:var('+c+'-s);border:1.5px solid var('+c+')">'+(x/base(x)>1?base(x)+'·'+(x/base(x)):'')+'</div></div>';}).join('');
+    const dist=cur.every((x,i)=>i===0||cur[i-1]>x),imp=cur.every(x=>x%2===1);
+    let t='';if(msg)t+='<span>'+msg+'</span>';
+    t+='<span class="big">('+cur.join(', ')+') ⊢ '+cur.reduce((a,b)=>a+b,0)+'</span>';
+    t+=dist&&imp?'<span class="ok">Partes impares y distintas a la vez: es un punto fijo, la biyección la deja igual.</span>':dist?'<span class="ok">Todas las partes son distintas: ya no hay nada que fundir.</span>':imp?'<span class="ok">Todas las partes son impares: ya no hay nada que partir.</span>':'<span>Hay partes repetidas y partes pares: sigue fundiendo o partiendo.</span>';
+    el('cb4b-out').innerHTML=t;
+    const bs={};for(const x of cur){const k=base(x);(bs[k]=bs[k]||[]).push(x);}
+    let tb='<tr><th>base k</th><th>copias de k en total</th><th>en binario</th><th>partes actuales</th></tr>';
+    Object.keys(bs).map(Number).sort((a,b)=>b-a).forEach(k=>{const m=bs[k].reduce((a,x)=>a+x/k,0);
+      tb+='<tr><td style="color:var('+colDe(k)+')">'+k+'</td><td>'+m+'</td><td>'+m.toString(2)+' = '+bitsDe(m)+'</td><td>'+bs[k].join(', ')+'</td></tr>';});
+    el('cb4b-tab').innerHTML=tb;
+  }
+  const bitsDe=m=>{const r=[];for(let e=0;(1<<e)<=m;e++)if(m&(1<<e))r.unshift(1<<e);return r.join(' + ');};
+  function reini(){cur=el('cb4b-ini').value.split(',').map(Number);msg='';dib();}
+  el('cb4b-n').addEventListener('input',()=>{n=+el('cb4b-n').value;el('cb4b-nv').textContent=n;opciones();reini();});
+  el('cb4b-ini').addEventListener('change',reini);
+  el('cb4b-re').addEventListener('click',reini);
+  el('cb4b-fun').addEventListener('click',()=>{msg=fundir()||'No hay dos partes iguales: la partición ya es en partes distintas.';dib();});
+  el('cb4b-par').addEventListener('click',()=>{msg=partir()||'No hay partes pares: la partición ya es en partes impares.';dib();});
+  el('cb4b-todo-f').addEventListener('click',()=>{let k=0;while(fundir())k++;msg=k?'Hice '+k+' fusiones.':'No había nada que fundir.';dib();});
+  el('cb4b-todo-p').addEventListener('click',()=>{let k=0;while(partir())k++;msg=k?'Hice '+k+' particiones de partes pares.':'No había nada que partir.';dib();});
+  opciones();reini();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  let n=17,lista=[],idx=0;
+  function distintas(n){const r=[],a=[];const rec=(rest,m)=>{if(rest===0){r.push(a.slice());return;}for(let k=Math.min(rest,m);k>=1;k--){a.push(k);rec(rest-k,k-1);a.pop();}};rec(n,n);return r;}
+  const sigma=l=>{let s=1;while(s<l.length&&l[s]===l[s-1]-1)s++;return s;};
+  function franklin(l){
+    const L=l.length;if(!L)return {ex:true,why:'la partición vacía'};
+    const s=l[L-1],g=sigma(l);
+    if(g===L&&s===g)return {ex:true,why:'s = σ = ℓ = '+L};
+    if(g===L&&s===g+1)return {ex:true,why:'s = σ + 1 y σ = ℓ = '+L};
+    if(s<=g){const r=l.slice(0,L-1);for(let i=0;i<s;i++)r[i]++;return {mu:r,op:'A',s,g};}
+    const r=l.map((x,i)=>i<g?x-1:x);r.push(g);return {mu:r,op:'B',s,g};
+  }
+  function svg(l){
+    const L=l.length,g=L?sigma(l):0,sz=Math.max(12,Math.min(26,Math.floor(220/Math.max(l[0]||1,L||1))));
+    let h='<svg viewBox="-1 -1 '+((l[0]||1)*sz+2)+' '+(Math.max(L,1)*sz+2)+'" width="'+((l[0]||1)*sz+2)+'">';
+    l.forEach((r,i)=>{for(let j=0;j<r;j++){const p=i<g&&j===r-1,b=i===L-1;const c=p&&b?'--c-tra':p?'--c-apl':b?'--c-enl':'--line';
+      h+='<rect x="'+(j*sz)+'" y="'+(i*sz)+'" width="'+sz+'" height="'+sz+'" rx="2" style="fill:var('+(c==='--line'?'--card':c+'-s')+');stroke:var('+(c==='--line'?'--muted':c)+');stroke-width:1.2"/>';}});
+    return h+'</svg>';
+  }
+  const fmt=l=>'('+l.join(', ')+')';
+  function dib(){
+    const l=lista[idx],f=franklin(l);
+    el('cb4c-d1').innerHTML=svg(l);el('cb4c-c1').textContent='λ = '+fmt(l)+', ℓ = '+l.length;
+    let t='<span class="big">'+(idx+1)+' de '+lista.length+': λ = '+fmt(l)+'</span>';
+    if(f.ex){el('cb4c-d2').innerHTML='';el('cb4c-c2').textContent='sin imagen';el('cb4c-op').textContent='✕';
+      t+='<span class="warn">Excepción ('+f.why+'): la base y la pendiente comparten la última caja y ninguna operación deja partes distintas. Tamaño '+n+' = ℓ(3ℓ ∓ 1)/2, un número pentagonal.</span>';}
+    else{el('cb4c-d2').innerHTML=svg(f.mu);el('cb4c-c2').textContent='μ = '+fmt(f.mu)+', ℓ = '+f.mu.length;el('cb4c-op').textContent=f.op==='A'?'A →':'B →';
+      t+='<span>Base s = '+f.s+', pendiente σ = '+f.g+'. '+(f.op==='A'?'Como s ≤ σ, operación A: la última fila se reparte, una caja al final de cada una de las primeras '+f.s+' filas.':'Como s > σ, operación B: las '+f.g+' cajas de la pendiente bajan a formar una nueva última fila.')+' El número de partes pasa de '+l.length+' a '+f.mu.length+': el signo cambia.</span>';}
+    let par=0,imp=0;lista.forEach(q=>{if(q.length%2)imp++;else par++;});
+    t+='<span>Con n = '+n+': '+par+' con un número par de partes y '+imp+' con un número impar; D<sub>par</sub> − D<sub>impar</sub> = <b>'+(par-imp)+'</b>, el coeficiente de x<sup>'+n+'</sup> en ∏(1 − x<sup>k</sup>).</span>';
+    el('cb4c-out').innerHTML=t;
+    const vis=new Set();let h='';
+    lista.forEach((q,i)=>{const k=q.join();if(vis.has(k))return;const g=franklin(q);vis.add(k);
+      if(g.ex){h+='<span class="ex'+(i===idx?' on':'')+'" data-i="'+i+'">'+fmt(q)+' fija</span>';return;}
+      const j=lista.findIndex(x=>x.join()===g.mu.join());vis.add(g.mu.join());
+      h+='<span data-i="'+i+'"'+(i===idx||j===idx?' class="on"':'')+'>'+fmt(q)+' ↔ '+fmt(g.mu)+'</span>';});
+    el('cb4c-lista').innerHTML=h;
+    el('cb4c-lista').querySelectorAll('span').forEach(s=>s.addEventListener('click',()=>{idx=+s.dataset.i;dib();}));
+  }
+  function cargar(){lista=distintas(n);idx=0;const k=lista.findIndex(x=>x.join()==='7,6,4');if(k>=0)idx=k;dib();}
+  el('cb4c-n').addEventListener('input',()=>{n=+el('cb4c-n').value;el('cb4c-nv').textContent=n;cargar();});
+  el('cb4c-sig').addEventListener('click',()=>{idx=(idx+1)%lista.length;dib();});
+  el('cb4c-ant').addEventListener('click',()=>{idx=(idx-1+lista.length)%lista.length;dib();});
+  el('cb4c-ir').addEventListener('click',()=>{const f=franklin(lista[idx]);if(f.ex)return;idx=lista.findIndex(x=>x.join()===f.mu.join());dib();});
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const P=[1];for(let n=1;n<=60;n++){let s=0;for(let j=1;j*(3*j-1)/2<=n;j++){const sg=j%2?1:-1;s+=sg*P[n-j*(3*j-1)/2];if(j*(3*j+1)/2<=n)s+=sg*P[n-j*(3*j+1)/2];}P.push(s);}
+  let n=6,sel=-1,todas=[];
+  function gen(n){const r=[],a=[];const rec=(rest,m)=>{if(rest===0){r.push(a.slice());return;}for(let k=Math.min(rest,m);k>=1;k--){a.push(k);rec(rest-k,k);a.pop();}};rec(n,n);return r;}
+  function mini(l,s){if(!l.length)return '<svg width="20" height="20" viewBox="0 0 20 20"><text x="10" y="14" text-anchor="middle" style="font:600 11px var(--f-mono);fill:var(--muted)">∅</text></svg>';
+    let h='<svg width="'+(l[0]*s+2)+'" height="'+(l.length*s+2)+'" viewBox="-1 -1 '+(l[0]*s+2)+' '+(l.length*s+2)+'">';
+    l.forEach((r,i)=>{for(let j=0;j<r;j++)h+='<rect x="'+j*s+'" y="'+i*s+'" width="'+s+'" height="'+s+'" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:1"/>';});return h+'</svg>';}
+  function dib(){
+    todas=gen(n);const modo=el('cb4d-modo').value;
+    const porL={};todas.forEach(l=>{porL[l.length]=(porL[l.length]||0)+1;});
+    let t='<span class="big">p('+n+') = '+todas.length+' particiones</span><span>Por longitud ℓ: '+Object.keys(porL).map(k=>'ℓ = '+k+': '+porL[k]).join(' · ')+'.</span>';
+    if(sel>=0&&sel<todas.length){const l=todas[sel];const c=[];for(let j=1;j<=l[0];j++)c.push(l.filter(x=>x>=j).length);
+      t+='<span>Elegida: ('+l.join(', ')+'), número '+(sel+1)+' de la lista; su conjugada es ('+c.join(', ')+'), número '+(todas.findIndex(x=>x.join()===c.join())+1)+'.</span>';}
+    el('cb4d-out').innerHTML=t;
+    if(modo==='d'&&n<=12){const s=n<=8?12:9;
+      el('cb4d-vista').innerHTML='<div class="cb4d-grid">'+todas.map((l,i)=>'<figure data-i="'+i+'"'+(i===sel?' class="on"':'')+'>'+mini(l,s)+'<figcaption>'+(l.length?l.join(','):'∅')+'</figcaption></figure>').join('')+'</div>';
+      el('cb4d-vista').querySelectorAll('figure').forEach(f=>f.addEventListener('click',()=>{sel=+f.dataset.i;dib();}));}
+    else{let h='<div class="cb4d-grid cb4d-txt" style="display:block">';
+      if(modo==='d')h+='<i>Con n > 12 los diagramas no caben: va la lista.</i><br>';
+      Object.keys(porL).map(Number).forEach(L=>{h+='<b>ℓ = '+L+' ('+porL[L]+')</b>: '+todas.filter(l=>l.length===L).map(l=>'('+l.join(',')+')').join(' ')+'<br>';});
+      el('cb4d-vista').innerHTML=h+'</div>';}
+    // recurrencia
+    if(n===0){el('cb4d-rec').innerHTML='p(0) = 1: la partición vacía.';return;}
+    const ts=[];for(let j=1;j*(3*j-1)/2<=n;j++){const sg=j%2?'+':'−';[j*(3*j-1)/2,j*(3*j+1)/2].forEach(g=>{if(g<=n)ts.push([sg,n-g,g]);});}
+    let r='p('+n+') = ';r+=ts.map((x,i)=>'<span class="'+(x[0]==='+'?'mas':'menos')+'">'+(i?' '+x[0]+' ':(x[0]==='−'?'−':''))+'p('+x[1]+')</span>').join('');
+    r+='<br>&nbsp;&nbsp;&nbsp;&nbsp;= '+ts.map((x,i)=>(i?' '+x[0]+' ':(x[0]==='−'?'−':''))+P[x[1]]).join('')+' = <b>'+P[n]+'</b>';
+    r+='<br><span style="color:var(--muted)">saltos pentagonales: '+ts.map(x=>x[2]).join(', ')+'</span>';
+    el('cb4d-rec').innerHTML=r;
+  }
+  el('cb4d-n').addEventListener('input',()=>{n=+el('cb4d-n').value;el('cb4d-nv').textContent=n;sel=-1;dib();});
+  el('cb4d-modo').addEventListener('change',dib);
+  dib();
+})();
+</script>
+<script>
+(function(){
+  const {canvasWidget,tok}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const P=[1];for(let n=1;n<=199;n++){let s=0;for(let j=1;j*(3*j-1)/2<=n;j++){const sg=j%2?1:-1;s+=sg*P[n-j*(3*j-1)/2];if(j*(3*j+1)/2<=n)s+=sg*P[n-j*(3*j+1)/2];}P.push(s);}
+  const R={5:4,7:5,11:6};
+  let m=5,N=99,cuentas=[],nr=24;
+  function rangos(n,m){const c=new Array(m).fill(0);const a=[];
+    const rec=(rest,mx,len,first)=>{if(rest===0){c[(((first-len)%m)+m)%m]++;return;}for(let k=Math.min(rest,mx);k>=1;k--)rec(rest-k,k,len+1,len?first:k);};
+    rec(n,n,0,0);return c;}
+  const fmtN=x=>String(x);
+  function tabla(){
+    let h='<tr><th>n</th>';for(let r=0;r<m;r++)h+='<th>≡ '+r+'</th>';h+='</tr>';
+    let todos=true;
+    for(let q=0;q*m<=N;q++){h+='<tr><th>'+(q*m)+'</th>';for(let r=0;r<m;r++){const n=q*m+r;if(n>N){h+='<td></td>';continue;}
+      const z=P[n]%m===0;if(r===R[m]&&!z)todos=false;
+      h+='<td class="'+(z?'z':'')+(r===R[m]?' col':'')+'">'+fmtN(P[n])+'<br><small>resto '+(P[n]%m)+'</small></td>';}
+      h+='</tr>';}
+    el('cb4e-tab').innerHTML=h;
+    let ceros=0,tot=0;for(let n=0;n<=N;n++){if(n%m!==R[m]&&P[n]%m===0)ceros++;if(n%m!==R[m])tot++;}
+    el('cb4e-out').innerHTML='<span class="big">p('+m+'k + '+R[m]+') ≡ 0 (mod '+m+'): '+(todos?'se cumple en toda la columna hasta '+N:'falla')+'</span><span>En las otras columnas, solo '+ceros+' de '+tot+' valores son múltiplos de '+m+': la columna de Ramanujan no es casualidad.</span>';
+    let o='';for(let n=R[m];n<=Math.min(N,R[m]+m*6)&&n<=45;n+=m)o+='<option'+(n===nr?' selected':'')+'>'+n+'</option>';
+    el('cb4e-r').innerHTML=o;if(![...el('cb4e-r').options].some(x=>+x.value===nr))nr=+el('cb4e-r').options[Math.min(2,el('cb4e-r').options.length-1)].value;el('cb4e-r').value=nr;
+    rango();
+  }
+  const cw=canvasWidget(el('cb4e-cv'),w=>w<500?0.62:0.4,(ctx,w,h)=>{
+    const v=tok;
+    ctx.clearRect(0,0,w,h);if(!cuentas.length)return;
+    const mx=Math.max(...cuentas),pad=30,bw=(w-2*pad)/cuentas.length;
+    ctx.strokeStyle=v('--line');ctx.beginPath();ctx.moveTo(pad,h-pad);ctx.lineTo(w-pad,h-pad);ctx.stroke();
+    const igual=cuentas.every(x=>x===cuentas[0]);
+    cuentas.forEach((c,i)=>{const bh=(h-2*pad-10)*c/mx,x=pad+i*bw+bw*0.15;
+      ctx.fillStyle=igual?v('--good'):v('--accent');ctx.globalAlpha=.8;ctx.fillRect(x,h-pad-bh,bw*0.7,bh);ctx.globalAlpha=1;
+      ctx.fillStyle=v('--ink');ctx.font='600 11px '+v('--f-mono');ctx.textAlign='center';
+      ctx.fillText(String(c),x+bw*0.35,h-pad-bh-4);ctx.fillStyle=v('--muted');ctx.fillText(String(i),x+bw*0.35,h-pad+14);});
+    ctx.fillStyle=v('--muted');ctx.textAlign='left';ctx.font='500 11px '+v('--f-display');ctx.fillText('rango mod '+m,pad,12);
+  });
+  function rango(){
+    nr=+el('cb4e-r').value;cuentas=rangos(nr,m);cw();
+    const igual=cuentas.every(x=>x===cuentas[0]);
+    el('cb4e-out2').innerHTML='<span class="big">p('+nr+') = '+fmtN(P[nr])+' particiones, por rango módulo '+m+': '+cuentas.join(', ')+'</span>'+(igual?'<span class="ok">Las '+m+' clases tienen '+fmtN(P[nr]/m)+' cada una: el rango de Dyson explica la congruencia.</span>':'<span class="warn">Las clases no son iguales: el rango no sirve para el módulo 11; hace falta la manivela de Andrews y Garvan.</span>');
+  }
+  el('cb4e-m').addEventListener('change',()=>{m=+el('cb4e-m').value;nr=-1;tabla();});
+  el('cb4e-N').addEventListener('change',()=>{N=+el('cb4e-N').value;tabla();});
+  el('cb4e-r').addEventListener('change',rango);
+  tabla();
+})();
+</script>
+</body>
+</html>

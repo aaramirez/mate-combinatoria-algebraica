@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El método simbólico · Combinatoria algebraica · Combinatoria algebraica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Contar con álgebra: el anillo de series formales, el método simbólico, particiones y q-análogos, la enumeración de Pólya, funciones simétricas y de Schur, tablas de Young, RSK y la fórmula del gancho, la función de Möbius de un orden parcial, matroides y polinomios de grafos, con las demostraciones completas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="metodo-simbolico">
+<header class="topbar"><a class="brand" href="index.html">Combinatoria <b>algebraica</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 12</span><h1>El método simbólico: clases combinatorias y funciones generatrices</h1><p class="lede">Para contar las composiciones de un número, las particiones, los collares, las permutaciones o los grafos conexos no hace falta inventar un argumento distinto cada vez. Basta describir cómo se arma cada objeto con piezas más simples: una sucesión de partes, un conjunto de ciclos, un conjunto de componentes conexas. Cada construcción tiene su operación de series, y la descripción se traduce sola en una ecuación. Este capítulo arma ese diccionario, con etiquetas y sin ellas, y lo usa para contar permutaciones por ciclos, particiones de conjuntos y grafos conexos con un logaritmo.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Clases combinatorias: objetos con tamaño</h2><div class="prose"><p>El <a href="01-series-formales.html">capítulo 1</a> construyó el anillo de las series formales. Este capítulo responde a la pregunta de cómo se llega a la serie desde los objetos. En Matemáticas discretas cada función generadora salía de un argumento propio: una recurrencia, un producto de monedas, una ecuación para Catalan. El <b>método simbólico</b> (<i>symbolic method</i>), sistematizado por Philippe Flajolet y Robert Sedgewick en <i>Analytic Combinatorics</i> (2009) a partir de ideas de Pólya, Joyal y la escuela francesa, cambia el orden: primero se describe <b>cómo está hecho</b> cada objeto y después la descripción se traduce en una ecuación, sin pensar.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una especificación es una receta escrita con pocos verbos: «una sucesión de», «un conjunto de», «un ciclo de», «una cosa o la otra», «una cosa y luego la otra». Cada verbo tiene su equivalente en el álgebra de series, como cada palabra de un idioma tiene su traducción en un diccionario. Quien escribe la receta en el idioma de los objetos obtiene, palabra por palabra, la ecuación en el idioma de las series.</p></div><div class="enunciado enunciado-definicion" id="c02-clase"><p class="enunciado-t"><b>Definición 2.1</b> <span class="nombre">(clase combinatoria)</span></p><p>Una <b>clase combinatoria</b> (<i>combinatorial class</i>) es un conjunto <span class="math">\mathcal A</span> con una función <b>tamaño</b> (<i>size</i>) <span class="math">|\cdot|\colon\mathcal A\to\mathbb N</span> tal que, para cada <span class="math">n</span>, el conjunto <span class="math">\mathcal A_n</span> de objetos de tamaño <span class="math">n</span> es finito. Su <b>sucesión de conteo</b> es <span class="math">a_n=|\mathcal A_n|</span> y su <b>función generatriz ordinaria</b> (<i>ordinary generating function</i>, OGF) es</p><div class="math-display" id="eq:c02-ogf">A(x)=\sum_{\alpha\in\mathcal A}x^{|\alpha|}=\sum_{n\ge0}a_nx^n.\tag{2.1}</div><p>Dos clases con la misma sucesión de conteo son <b>combinatoriamente isomorfas</b> (<i>combinatorially isomorphic</i>), <span class="math">\mathcal A\cong\mathcal B</span>.</p></div><div class="prose"><p>La primera forma de la serie, la suma sobre los objetos, es la que hace funcionar el método: cada objeto aporta un monomio, y las operaciones sobre objetos se vuelven operaciones sobre monomios.</p><p>Ejemplos: las palabras binarias con tamaño igual a su longitud (<span class="math">a_n=2^n</span>); las <b>composiciones</b> (<i>compositions</i>) de <span class="math">n</span>, sumas ordenadas de enteros positivos como <span class="math">3=2+1=1+2=1+1+1</span>, con tamaño igual a la suma (<span class="math">a_n=2^{n-1}</span> para <span class="math">n\ge1</span>); los árboles planos con tamaño igual al número de nodos. Contraejemplo: los grafos finitos con tamaño igual al número de aristas no forman una clase, porque hay infinitos grafos sin aristas (uno por cada número de vértices). Las dos clases mínimas son la <b>clase neutra</b> <span class="math">\mathcal E</span>, un solo objeto de tamaño <span class="math">0</span> (<span class="math">E(x)=1</span>), y la <b>clase atómica</b> <span class="math">\mathcal Z</span>, un solo objeto de tamaño <span class="math">1</span> (<span class="math">Z(x)=x</span>).</p></div><figure class="fig fig-esquema" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 420" style="min-width:560px" role="img" aria-label="Esquema de una clase combinatoria como estantería por tamaños. Cuatro estantes con las composiciones de uno, dos, tres y cuatro dibujadas como filas de bloques separadas en partes: una de tamaño uno, dos de tamaño dos, cuatro de tamaño tres y ocho de tamaño cuatro. A la derecha de cada estante, el coeficiente: uno, dos, cuatro, ocho. Abajo, la serie uno más x más dos x cuadrado más cuatro x al cubo más ocho x a la cuarta.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UNA CLASE ES UNA ESTANTERÍA POR TAMAÑOS</text>
+<rect x="20" y="48" width="720" height="64" rx="10" class="caja"/>
+<text x="36" y="70" class="t t-s t-b" text-anchor="start">tamaño 1</text>
+<text x="724" y="70" class="t t-b t-mono" text-anchor="end">a₁ = 1</text>
+<rect x="110" y="62" width="14" height="26" rx="4" style="fill:var(--accent);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="117" y="80" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="20" y="122" width="720" height="64" rx="10" class="caja"/>
+<text x="36" y="144" class="t t-s t-b" text-anchor="start">tamaño 2</text>
+<text x="724" y="144" class="t t-b t-mono" text-anchor="end">a₂ = 2</text>
+<rect x="110" y="136" width="14" height="26" rx="4" style="fill:var(--accent);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="117" y="154" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="127" y="136" width="14" height="26" rx="4" style="fill:var(--warm);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="134" y="154" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="167" y="136" width="28" height="26" rx="4" style="fill:var(--accent);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="181" y="154" class="t t-s t-b" text-anchor="middle">2</text>
+<rect x="20" y="196" width="720" height="64" rx="10" class="caja"/>
+<text x="36" y="218" class="t t-s t-b" text-anchor="start">tamaño 3</text>
+<text x="724" y="218" class="t t-b t-mono" text-anchor="end">a₃ = 4</text>
+<rect x="110" y="210" width="14" height="26" rx="4" style="fill:var(--accent);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="117" y="228" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="127" y="210" width="14" height="26" rx="4" style="fill:var(--warm);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="134" y="228" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="144" y="210" width="14" height="26" rx="4" style="fill:var(--good);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="151" y="228" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="184" y="210" width="14" height="26" rx="4" style="fill:var(--accent);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="191" y="228" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="201" y="210" width="28" height="26" rx="4" style="fill:var(--warm);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="215" y="228" class="t t-s t-b" text-anchor="middle">2</text>
+<rect x="255" y="210" width="28" height="26" rx="4" style="fill:var(--accent);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="269" y="228" class="t t-s t-b" text-anchor="middle">2</text>
+<rect x="286" y="210" width="14" height="26" rx="4" style="fill:var(--warm);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="293" y="228" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="326" y="210" width="42" height="26" rx="4" style="fill:var(--accent);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="347" y="228" class="t t-s t-b" text-anchor="middle">3</text>
+<rect x="20" y="270" width="720" height="108" rx="10" class="caja"/>
+<text x="36" y="292" class="t t-s t-b" text-anchor="start">tamaño 4</text>
+<text x="724" y="292" class="t t-b t-mono" text-anchor="end">a₄ = 8</text>
+<rect x="110" y="284" width="14" height="26" rx="4" style="fill:var(--accent);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="117" y="302" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="127" y="284" width="14" height="26" rx="4" style="fill:var(--warm);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="134" y="302" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="144" y="284" width="14" height="26" rx="4" style="fill:var(--good);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="151" y="302" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="161" y="284" width="14" height="26" rx="4" style="fill:var(--c-apl);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="168" y="302" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="201" y="284" width="14" height="26" rx="4" style="fill:var(--accent);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="208" y="302" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="218" y="284" width="14" height="26" rx="4" style="fill:var(--warm);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="225" y="302" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="235" y="284" width="28" height="26" rx="4" style="fill:var(--good);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="249" y="302" class="t t-s t-b" text-anchor="middle">2</text>
+<rect x="289" y="284" width="14" height="26" rx="4" style="fill:var(--accent);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="296" y="302" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="306" y="284" width="28" height="26" rx="4" style="fill:var(--warm);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="320" y="302" class="t t-s t-b" text-anchor="middle">2</text>
+<rect x="337" y="284" width="14" height="26" rx="4" style="fill:var(--good);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="344" y="302" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="377" y="284" width="14" height="26" rx="4" style="fill:var(--accent);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="384" y="302" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="394" y="284" width="42" height="26" rx="4" style="fill:var(--warm);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="415" y="302" class="t t-s t-b" text-anchor="middle">3</text>
+<rect x="462" y="284" width="28" height="26" rx="4" style="fill:var(--accent);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="476" y="302" class="t t-s t-b" text-anchor="middle">2</text>
+<rect x="493" y="284" width="14" height="26" rx="4" style="fill:var(--warm);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="500" y="302" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="510" y="284" width="14" height="26" rx="4" style="fill:var(--good);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="517" y="302" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="550" y="284" width="28" height="26" rx="4" style="fill:var(--accent);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="564" y="302" class="t t-s t-b" text-anchor="middle">2</text>
+<rect x="581" y="284" width="28" height="26" rx="4" style="fill:var(--warm);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="595" y="302" class="t t-s t-b" text-anchor="middle">2</text>
+<rect x="110" y="328" width="42" height="26" rx="4" style="fill:var(--accent);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="131" y="346" class="t t-s t-b" text-anchor="middle">3</text>
+<rect x="155" y="328" width="14" height="26" rx="4" style="fill:var(--warm);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="162" y="346" class="t t-s t-b" text-anchor="middle">1</text>
+<rect x="195" y="328" width="56" height="26" rx="4" style="fill:var(--accent);stroke:var(--ink);stroke-width:1;opacity:.85"/>
+<text x="223" y="346" class="t t-s t-b" text-anchor="middle">4</text>
+<text x="380" y="404" class="t t-b t-mono" text-anchor="middle">A(x) = 1 + x + 2x² + 4x³ + 8x⁴ + …  =  (1 − x)/(1 − 2x)</text>
+</svg></div><figcaption><b>Una clase es una estantería por tamaños.</b> Las composiciones de <span class="math">1</span>, <span class="math">2</span>, <span class="math">3</span> y <span class="math">4</span> dibujadas como filas de bloques: cada estante guarda los objetos de un tamaño y su número es el coeficiente de la serie, <span class="math">1+x+2x^2+4x^3+8x^4+\cdots</span>.</figcaption></figure></section>
+<section><h2>Construcciones sin etiquetas: suma, producto, sucesión, multiconjunto y conjunto</h2><div class="prose"><p>Una <b>construcción</b> (<i>construction</i>) arma una clase nueva a partir de otras. Las cinco básicas, más los ciclos, son estas. Si <span class="math">\mathcal A</span> y <span class="math">\mathcal B</span> son clases:</p><ul><li><b>Suma</b> <span class="math">\mathcal A+\mathcal B</span>: la unión disjunta, cada objeto con su tamaño. (Si comparten objetos, se colorean: una copia de cada.)</li><li><b>Producto</b> <span class="math">\mathcal A\times\mathcal B</span>: los pares <span class="math">(\alpha,\beta)</span> con tamaño <span class="math">|\alpha|+|\beta|</span>.</li><li><b>Sucesión</b> <span class="math">\operatorname{SEQ}(\mathcal A)</span> (SEQ, de <i>sequence</i>): las sucesiones finitas <span class="math">(\alpha_1,\dots,\alpha_k)</span>, <span class="math">k\ge0</span>, con tamaño <span class="math">\sum|\alpha_i|</span>. Se pide <span class="math">\mathcal A_0=\varnothing</span>; si no, habría infinitas sucesiones de tamaño <span class="math">0</span>.</li><li><b>Multiconjunto</b> <span class="math">\operatorname{MSET}(\mathcal A)</span> (MSET, de <i>multiset</i>): las colecciones finitas sin orden en las que un objeto puede repetirse.</li><li><b>Conjunto</b> <span class="math">\operatorname{PSET}(\mathcal A)</span> (PSET, de <i>powerset</i>): las colecciones finitas sin orden y sin repeticiones.</li><li><b>Ciclo</b> <span class="math">\operatorname{CYC}(\mathcal A)</span>: las sucesiones no vacías salvo rotación.</li></ul></div><div class="enunciado enunciado-teorema" id="c02-dicc-sin"><p class="enunciado-t"><b>Teorema 2.2</b> <span class="nombre">(el diccionario sin etiquetas)</span></p><p>Sean <span class="math">\mathcal A,\mathcal B</span> clases con series <span class="math">A(x),B(x)</span>, y <span class="math">A(0)=0</span> en las construcciones <span class="math">\operatorname{SEQ}</span>, <span class="math">\operatorname{MSET}</span>, <span class="math">\operatorname{PSET}</span> y <span class="math">\operatorname{CYC}</span>. Entonces:</p><div class="math-display">\begin{aligned}
+\mathcal A+\mathcal B&amp;\ \mapsto\ A+B,\qquad \mathcal A\times\mathcal B\ \mapsto\ A\cdot B,\qquad \operatorname{SEQ}(\mathcal A)\ \mapsto\ \frac1{1-A},\\
+\operatorname{MSET}(\mathcal A)&amp;\ \mapsto\ \prod_{n\ge1}(1-x^n)^{-a_n}=\exp\Big(\sum_{k\ge1}\frac{A(x^k)}k\Big),\\
+\operatorname{PSET}(\mathcal A)&amp;\ \mapsto\ \prod_{n\ge1}(1+x^n)^{a_n}=\exp\Big(\sum_{k\ge1}\frac{(-1)^{k-1}A(x^k)}k\Big),
+\end{aligned}</div><div class="math-display" id="eq:c02-cyc">\operatorname{CYC}(\mathcal A)\ \mapsto\ \sum_{k\ge1}\frac{\varphi(k)}k\log\frac1{1-A(x^k)},\tag{2.2}</div><p>donde <span class="math">\varphi</span> es la función de Euler (<a href="https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html" target="_blank" rel="noopener">Matemáticas discretas</a>).</p></div><div class="prose"><p>La idea: la serie es la suma de <span class="math">x^{|\alpha|}</span> sobre los objetos, y el tamaño de un par es la suma de los tamaños, así que <span class="math">x^{|\alpha|+|\beta|}=x^{|\alpha|}x^{|\beta|}</span> convierte pares en productos. Todo lo demás se arma con sumas y productos, y los ciclos con el lema de Burnside.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-dicc-sin">Teorema 2.2</a></summary><p><i>Suma y producto.</i> <span class="math">\sum_{\gamma\in\mathcal A+\mathcal B}x^{|\gamma|}=\sum_\alpha x^{|\alpha|}+\sum_\beta x^{|\beta|}</span>, y <span class="math">\sum_{(\alpha,\beta)}x^{|\alpha|+|\beta|}=\big(\sum_\alpha x^{|\alpha|}\big)\big(\sum_\beta x^{|\beta|}\big)</span>.</p><p><i>Sucesión.</i> <span class="math">\operatorname{SEQ}(\mathcal A)=\mathcal E+\mathcal A+\mathcal A^2+\cdots</span>, una unión disjunta según el número de componentes, con serie <span class="math">\sum_kA^k</span>. Como <span class="math">\operatorname{ord}A^k\ge k</span>, la suma converge (<a href="01-series-formales.html">capítulo 1</a>) y vale <span class="math">1/(1-A)</span>.</p><p><i>Multiconjunto.</i> Un multiconjunto queda determinado por la multiplicidad <span class="math">m_\alpha\ge0</span> de cada <span class="math">\alpha\in\mathcal A</span>, con finitas no nulas. Elegir la multiplicidad de un objeto de tamaño <span class="math">n</span> tiene serie <span class="math">1+x^n+x^{2n}+\cdots=1/(1-x^n)</span>, y las elecciones son independientes, así que la serie es el producto (convergente, porque los factores de los objetos de tamaño <span class="math">n</span> empiezan en <span class="math">x^n</span>) <span class="math">\prod_\alpha(1-x^{|\alpha|})^{-1}=\prod_n(1-x^n)^{-a_n}</span>. Su logaritmo es <span class="math">\sum_na_n\log\frac1{1-x^n}=\sum_na_n\sum_k\frac{x^{nk}}k=\sum_k\frac{A(x^k)}k</span>.</p><p><i>Conjunto.</i> Igual, con multiplicidad <span class="math">0</span> o <span class="math">1</span>: factor <span class="math">1+x^n</span>, y <span class="math">\log(1+x^n)=\sum_k(-1)^{k-1}x^{nk}/k</span>.</p><p><i>Ciclo.</i> Los ciclos de <span class="math">k</span> componentes son las órbitas de las sucesiones de largo <span class="math">k</span> bajo el grupo de rotaciones <span class="math">\mathbb Z/k\mathbb Z</span>. Por el lema de Burnside (<a href="https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html" target="_blank" rel="noopener">Álgebra abstracta</a>), contado con el peso <span class="math">x^{\text{tamaño}}</span>, que las rotaciones conservan, su serie es el promedio de las series de puntos fijos. La rotación de <span class="math">j</span> lugares, con <span class="math">g=\operatorname{mcd}(j,k)</span>, fija exactamente las sucesiones que repiten <span class="math">k/g</span> veces un bloque de <span class="math">g</span> componentes; si <span class="math">d=k/g</span>, esas sucesiones tienen serie <span class="math">A(x^d)^{k/d}</span>, y hay <span class="math">\varphi(d)</span> valores de <span class="math">j</span> con <span class="math">k/\operatorname{mcd}(j,k)=d</span>. Así, los ciclos de <span class="math">k</span> componentes tienen serie <span class="math">\frac1k\sum_{d\mid k}\varphi(d)A(x^d)^{k/d}</span>. Sumando sobre <span class="math">k</span> y escribiendo <span class="math">k=dm</span>:</p><div class="math-display">\sum_{d\ge1}\varphi(d)\sum_{m\ge1}\frac{A(x^d)^m}{dm}=\sum_{d\ge1}\frac{\varphi(d)}d\log\frac1{1-A(x^d)}.\qquad\blacksquare</div><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 420" style="min-width:560px" role="img" aria-label="Tabla del diccionario sin etiquetas. Columnas: construcción, qué arma, operación de series y ejemplo con los enteros positivos I de serie x sobre uno menos x. Suma: unión disjunta, A más B. Producto: pares, A por B. Sucesión: listas ordenadas, uno sobre uno menos A; con I da las composiciones, dos a la n menos uno. Multiconjunto: colecciones con repetición, producto de uno menos x a la n elevado a menos a n; con I da las particiones de enteros, uno, uno, dos, tres, cinco, siete. Conjunto: colecciones sin repetición, producto de uno más x a la n elevado a a n; con I, particiones en partes distintas, uno, uno, uno, dos, dos, tres. Ciclo: listas salvo rotación, suma de phi de k sobre k por logaritmo de uno sobre uno menos A de x a la k; con I, composiciones cíclicas, uno, dos, tres, cinco, siete, trece.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL DICCIONARIO SIN ETIQUETAS</text>
+<text x="28" y="56" class="t t-xs t-b t-m" text-anchor="start">construcción</text>
+<text x="148" y="56" class="t t-xs t-b t-m" text-anchor="start">qué arma</text>
+<text x="308" y="56" class="t t-xs t-b t-m" text-anchor="start">serie</text>
+<text x="538" y="56" class="t t-xs t-b t-m" text-anchor="start">con I = enteros ≥ 1</text>
+<rect x="20" y="66" width="720" height="48" rx="8" class="caja c-fis"/>
+<text x="28" y="95" class="t t-b t-mono" text-anchor="start">A + B</text>
+<text x="148" y="95" class="t t-s" text-anchor="start">unión disjunta</text>
+<text x="308" y="95" class="t t-s t-mono" text-anchor="start">A + B</text>
+<text x="538" y="95" class="t t-s" text-anchor="start">—</text>
+<rect x="20" y="122" width="720" height="48" rx="8" class="caja c-fis"/>
+<text x="28" y="151" class="t t-b t-mono" text-anchor="start">A × B</text>
+<text x="148" y="151" class="t t-s" text-anchor="start">pares (α, β)</text>
+<text x="308" y="151" class="t t-s t-mono" text-anchor="start">A · B</text>
+<text x="538" y="151" class="t t-s" text-anchor="start">—</text>
+<rect x="20" y="178" width="720" height="48" rx="8" class="caja c-red"/>
+<text x="28" y="207" class="t t-b t-mono" text-anchor="start">SEQ(A)</text>
+<text x="148" y="207" class="t t-s" text-anchor="start">listas ordenadas</text>
+<text x="308" y="207" class="t t-s t-mono" text-anchor="start">1/(1 − A)</text>
+<text x="538" y="207" class="t t-s" text-anchor="start">composiciones: 2ⁿ⁻¹</text>
+<rect x="20" y="234" width="720" height="48" rx="8" class="caja c-enl"/>
+<text x="28" y="263" class="t t-b t-mono" text-anchor="start">MSET(A)</text>
+<text x="148" y="263" class="t t-s" text-anchor="start">con repetición, sin orden</text>
+<text x="308" y="263" class="t t-s t-mono" text-anchor="start">∏ (1 − xⁿ)^(−aₙ)</text>
+<text x="538" y="263" class="t t-s" text-anchor="start">particiones: 1,1,2,3,5,7</text>
+<rect x="20" y="290" width="720" height="48" rx="8" class="caja c-tra"/>
+<text x="28" y="319" class="t t-b t-mono" text-anchor="start">PSET(A)</text>
+<text x="148" y="319" class="t t-s" text-anchor="start">sin repetición, sin orden</text>
+<text x="308" y="319" class="t t-s t-mono" text-anchor="start">∏ (1 + xⁿ)^(aₙ)</text>
+<text x="538" y="319" class="t t-s" text-anchor="start">partes distintas: 1,1,1,2,2,3</text>
+<rect x="20" y="346" width="720" height="48" rx="8" class="caja c-apl"/>
+<text x="28" y="375" class="t t-b t-mono" text-anchor="start">CYC(A)</text>
+<text x="148" y="375" class="t t-s" text-anchor="start">listas salvo rotación</text>
+<text x="308" y="375" class="t t-s t-mono" text-anchor="start">Σ φ(k)/k · log 1/(1 − A(xᵏ))</text>
+<text x="538" y="375" class="t t-s" text-anchor="start">cíclicas: 1,2,3,5,7,13</text>
+<text x="20" y="412" class="t t-s t-m" text-anchor="start">MSET y PSET también son exp(Σ A(xᵏ)/k) y exp(Σ (−1)ᵏ⁻¹ A(xᵏ)/k): sin etiquetas, el conjunto no es solo exp(A)</text>
+</svg></div><figcaption><b>El diccionario sin etiquetas.</b> Una fila por construcción: qué arma, su operación de series y un ejemplo con <span class="math">\mathcal I=\operatorname{SEQ}_{\ge1}(\mathcal Z)</span>, los enteros positivos, de serie <span class="math">x/(1-x)</span>. Las sucesiones de enteros son las composiciones; los multiconjuntos, las particiones; los conjuntos, las particiones en partes distintas; los ciclos, las composiciones salvo rotación.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c02-ej-enteros"><p class="enunciado-t"><b>Ejemplo 2.3</b> <span class="nombre">(cuatro clases con las mismas piezas)</span></p><p>Sea <span class="math">\mathcal I=\operatorname{SEQ}_{\ge1}(\mathcal Z)</span>, los enteros positivos (<span class="math">k</span> es una fila de <span class="math">k</span> átomos), con <span class="math">I(x)=x/(1-x)</span>. Entonces:</p><ol class="steps"><li><span>Composiciones: <span class="math">\operatorname{SEQ}(\mathcal I)\mapsto\frac1{1-x/(1-x)}=\frac{1-x}{1-2x}</span>, es decir, <span class="math">2^{n-1}</span> para <span class="math">n\ge1</span>.</span></li><li><span>Particiones de enteros: <span class="math">\operatorname{MSET}(\mathcal I)\mapsto\prod_{k\ge1}\frac1{1-x^k}</span>: <span class="math">1,1,2,3,5,7,11,15,22,30</span>, el tema del <a href="04-particiones.html">capítulo 4</a>.</span></li><li><span>Particiones en partes distintas: <span class="math">\operatorname{PSET}(\mathcal I)\mapsto\prod_k(1+x^k)</span>: <span class="math">1,1,1,2,2,3,4,5,6,8</span>.</span></li><li><span>Composiciones cíclicas: <span class="math">\operatorname{CYC}(\mathcal I)</span> da <span class="math">1,2,3,5,7,13,19,35</span> para <span class="math">n=1,\dots,8</span>.</span></li></ol><p>Con dos átomos de colores, <span class="math">2\mathcal Z</span>, las sucesiones son las palabras binarias (<span class="math">2^n</span>) y los ciclos son los collares de dos colores: <span class="math">2,3,4,6,8,14,20</span>. Ese conteo, con Burnside, está en <a href="https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html" target="_blank" rel="noopener">Álgebra abstracta</a>, y su versión con pesos es el <a href="06-enumeracion-de-polya.html">capítulo 6</a>.</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El traductor de construcciones: arma una especificación con Seq, Set y Cyc y mira la serie que le corresponde</h3></div><p class="hint">Elige las piezas (un átomo, dos átomos de colores, enteros positivos o piezas de tamaño 1 y 2) y la construcción. El laboratorio escribe la serie con el diccionario, calcula sus coeficientes y, para el tamaño que elijas, lista los objetos uno por uno como filas de bloques, para que compares el conteo con el coeficiente.</p><style>
+[id="02-lab-1"] .cm1-objs{display:flex;flex-wrap:wrap;gap:8px 14px;max-height:340px;overflow-y:auto;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+[id="02-lab-1"] .cm1-o{display:flex;align-items:center;gap:3px}
+[id="02-lab-1"] .cm1-o i{display:inline-flex;align-items:center;justify-content:center;height:24px;border-radius:4px;border:1px solid var(--ink);font:700 .72rem var(--f-mono);color:var(--ink);font-style:normal;box-sizing:border-box}
+[id="02-lab-1"] .cm1-o b{font:700 .8rem var(--f-mono);color:var(--muted);margin-left:2px}
+[id="02-lab-1"] .cm1-f{font:600 .95rem var(--f-mono);color:var(--ink);padding:4px 0;overflow-x:auto;white-space:nowrap}
+[id="02-lab-1"] .cm1-t{font:700 .82rem var(--f-display);color:var(--muted);margin:6px 0 3px}
+[id="02-lab-1"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Piezas B (lo que se arma)
+    <select id="cm1-b">
+      <option value="z">Z: un átomo •</option>
+      <option value="z2">2Z: dos átomos, a y b</option>
+      <option value="i" selected>I: enteros positivos (k = k átomos)</option>
+      <option value="z12">Z + Z²: piezas de tamaño 1 y 2</option>
+    </select></label>
+  <label>Construcción
+    <select id="cm1-c">
+      <option value="seq" selected>SEQ(B): sucesiones</option>
+      <option value="mset">MSET(B): multiconjuntos</option>
+      <option value="pset">PSET(B): conjuntos</option>
+      <option value="cyc">CYC(B): ciclos</option>
+    </select></label>
+</div>
+<div class="ctls"><div class="ctl"><label for="cm1-n">Tamaño de los objetos que se listan: n</label><input id="cm1-n" type="range" min="1" max="8" step="1" value="4"><output id="cm1-n-o">4</output></div></div>
+<div class="cm1-t">La traducción con el diccionario</div>
+<div class="cm1-f" id="cm1-f"></div>
+<div class="cm1-t" id="cm1-tt">Los objetos de tamaño n</div>
+<div class="cm1-objs" id="cm1-objs" role="list" aria-label="Objetos de tamaño n, cada uno como una fila de bloques"></div>
+<p class="hint">Cada bloque es una pieza de B y su ancho es su tamaño. En los multiconjuntos y los conjuntos el orden no importa, así que se dibujan ordenados; en los ciclos, la flecha ↻ recuerda que las rotaciones son el mismo objeto.</p>
+<div class="readout texto" id="cm1-out" aria-live="polite"></div></div><div class="prose"><p>Las especificaciones pueden ser <b>recursivas</b> (<i>recursive</i>): una clase definida en términos de sí misma. El ejemplo clásico son los <b>árboles planos</b> (<i>plane trees</i>): un árbol es una raíz con una sucesión, posiblemente vacía, de árboles hijos,</p><div class="math-display" id="eq:c02-planos">\mathcal G=\mathcal Z\times\operatorname{SEQ}(\mathcal G)\quad\Longrightarrow\quad G(x)=\frac x{1-G(x)}.\tag{2.3}</div><p>La ecuación es <span class="math">G-G^2=x</span>, cuya única solución con <span class="math">G(0)=0</span> es la inversa para la composición de <span class="math">x-x^2</span>: <span class="math">G=\sum_{n\ge1}C_{n-1}x^n</span>, con <span class="math">C_n</span> los números de Catalan (<a href="01-series-formales.html">capítulo 1</a>). Las especificaciones recursivas bien fundadas (cada objeto se arma en finitos pasos) siempre dan una ecuación con solución única en <span class="math">K[[x]]</span>, por el mismo argumento de punto fijo del capítulo anterior. Las ecuaciones algebraicas que salen así, y las recurrencias que implican, son el <a href="03-generatrices-racionales-y-algebraicas.html">capítulo 3</a>.</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Árboles planos: especifica los árboles por su raíz y su sucesión de hijos y mira aparecer los números de Catalan como solución</h3></div><p class="hint">Elige el número de nodos y recorre todos los árboles planos de ese tamaño. Cada árbol se dibuja con su raíz y sus subárboles de colores; la lectura muestra la descomposición <span class="math">\mathcal Z\times\operatorname{SEQ}(\mathcal G)</span> de ese árbol, su palabra de paréntesis y la comparación del total con el número de Catalan.</p><style>
+[id="02-lab-2"] canvas{max-width:100%}
+[id="02-lab-2"] .cm2-w{font:600 .95rem var(--f-mono);overflow-x:auto;white-space:nowrap;padding:2px 0}
+[id="02-lab-2"] .cm2-t{font:700 .82rem var(--f-display);color:var(--muted);margin:6px 0 3px}
+[id="02-lab-2"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Número de nodos n
+    <select id="cm2-n"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option></select></label>
+</div>
+<div class="ctls"><div class="ctl"><label for="cm2-i">Árbol número</label><input id="cm2-i" type="range" min="1" max="14" step="1" value="1"><output id="cm2-i-o">1</output></div></div>
+<div class="btns" role="group" aria-label="Recorrer los árboles">
+  <button type="button" id="cm2-ant">◀ Anterior</button>
+  <button type="button" id="cm2-sig">Siguiente ▶</button>
+</div>
+<canvas id="cm2-cv" role="img" aria-label="El árbol plano elegido: la raíz arriba y cada subárbol de la raíz con un color distinto, en el orden de izquierda a derecha."></canvas>
+<div class="cm2-t">Su palabra de paréntesis (cada nodo abre al entrar y cierra al salir)</div>
+<div class="cm2-w" id="cm2-w"></div>
+<div class="readout texto" id="cm2-out" aria-live="polite"></div></div></section>
+<section><h2>Construcciones con etiquetas y la función generatriz exponencial</h2><div class="prose"><p>En muchas clases los átomos llevan nombre: los elementos de una permutación, los vértices de un grafo etiquetado, los puntos de una partición de <span class="math">\{1,\dots,n\}</span>. Combinar dos objetos etiquetados no es formar un par: hay que <b>repartir las etiquetas</b>.</p></div><div class="enunciado enunciado-definicion" id="c02-etiquetada"><p class="enunciado-t"><b>Definición 2.4</b> <span class="nombre">(clase etiquetada)</span></p><p>Una <b>clase etiquetada</b> (<i>labelled class</i>) es una clase en la que cada objeto de tamaño <span class="math">n</span> tiene sus <span class="math">n</span> átomos marcados con las etiquetas <span class="math">1,\dots,n</span>, sin repetir. Su <b>función generatriz exponencial</b> (<i>exponential generating function</i>, EGF) es</p><div class="math-display" id="eq:c02-egf">\hat A(x)=\sum_{n\ge0}a_n\frac{x^n}{n!}.\tag{2.4}</div><p>El <b>producto etiquetado</b> (<i>labelled product</i>) <span class="math">\mathcal A\star\mathcal B</span> son los pares <span class="math">(\alpha,\beta)</span> <b>reetiquetados</b> de todas las formas que respetan el orden de las etiquetas dentro de cada uno: si <span class="math">|\alpha|=k</span> y <span class="math">|\beta|=n-k</span>, se elige qué <span class="math">k</span> etiquetas de <span class="math">\{1,\dots,n\}</span> van a <span class="math">\alpha</span>.</p></div><div class="prose"><p>Ejemplo: el átomo etiquetado <span class="math">\mathcal Z</span> tiene <span class="math">\hat Z=x</span>, y <span class="math">\mathcal Z\star\mathcal Z</span> son los dos pares <span class="math">(1,2)</span> y <span class="math">(2,1)</span>: dos objetos de tamaño <span class="math">2</span>, serie <span class="math">2\cdot x^2/2!=x^2</span>. Contraejemplo: el producto cartesiano sin reetiquetar no sirve, porque <span class="math">(\alpha,\beta)</span> tendría dos átomos con la etiqueta <span class="math">1</span>.</p></div><figure class="fig fig-esquema" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 430" style="min-width:560px" role="img" aria-label="Esquema del producto etiquetado. Arriba, un camino de dos vértices con etiquetas uno y dos, y un triángulo de tres vértices con etiquetas uno, dos y tres. Abajo, las diez maneras de repartir las etiquetas uno a cinco: se elige qué dos etiquetas van al camino, por ejemplo dos y cinco, y las otras, uno, tres y cuatro, van al triángulo en el mismo orden relativo. Se listan los diez subconjuntos de dos etiquetas para el camino. Cinco sobre dos es diez, y por eso la serie exponencial multiplica bien.">
+<defs><marker id="m02-d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">REPARTIR LAS ETIQUETAS</text>
+<rect x="20" y="44" width="200" height="110" rx="10" class="caja c-red"/>
+<text x="120" y="64" class="t t-s t-b" text-anchor="middle">camino, tamaño 2</text>
+<path d="M80 110 L160 110" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<circle cx="80" cy="110" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="80" y="115" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="160" cy="110" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="160" y="115" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="250" y="104" class="t t-b" text-anchor="middle">⋆</text>
+<rect x="280" y="44" width="200" height="110" rx="10" class="caja c-enl"/>
+<text x="380" y="64" class="t t-s t-b" text-anchor="middle">triángulo, tamaño 3</text>
+<path d="M340 132 L420 132" style="stroke:var(--good);stroke-width:2.2;fill:none;"/>
+<path d="M420 132 L380 84" style="stroke:var(--good);stroke-width:2.2;fill:none;"/>
+<path d="M380 84 L340 132" style="stroke:var(--good);stroke-width:2.2;fill:none;"/>
+<circle cx="340" cy="132" r="13" style="fill:var(--card);stroke:var(--good);stroke-width:1.8"/>
+<text x="340" y="137" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="420" cy="132" r="13" style="fill:var(--card);stroke:var(--good);stroke-width:1.8"/>
+<text x="420" y="137" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="380" cy="84" r="13" style="fill:var(--card);stroke:var(--good);stroke-width:1.8"/>
+<text x="380" y="89" class="t t-b t-mono" text-anchor="middle">3</text>
+<path d="M490 100 L520 100" style="stroke:var(--muted);stroke-width:1.6;fill:none;" marker-end="url(#m02-d3-muted)"/>
+<rect x="528" y="44" width="212" height="110" rx="10" class="caja"/>
+<text x="634" y="64" class="t t-s t-b" text-anchor="middle">un reparto: {2, 5} al camino</text>
+<path d="M560 110 L610 110" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<circle cx="560" cy="110" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="560" y="115" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="610" cy="110" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="610" y="115" class="t t-b t-mono" text-anchor="middle">5</text>
+<path d="M650 132 L714 132" style="stroke:var(--good);stroke-width:2.2;fill:none;"/>
+<path d="M714 132 L682 86" style="stroke:var(--good);stroke-width:2.2;fill:none;"/>
+<path d="M682 86 L650 132" style="stroke:var(--good);stroke-width:2.2;fill:none;"/>
+<circle cx="650" cy="132" r="13" style="fill:var(--card);stroke:var(--good);stroke-width:1.8"/>
+<text x="650" y="137" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="714" cy="132" r="13" style="fill:var(--card);stroke:var(--good);stroke-width:1.8"/>
+<text x="714" y="137" class="t t-b t-mono" text-anchor="middle">3</text>
+<circle cx="682" cy="86" r="13" style="fill:var(--card);stroke:var(--good);stroke-width:1.8"/>
+<text x="682" y="91" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="20" y="186" class="t t-s t-b" text-anchor="start">Los 10 repartos: qué etiquetas de {1, …, 5} van al camino (el resto va al triángulo, en el mismo orden)</text>
+<rect x="20" y="200" width="136" height="80" rx="8" class="caja"/>
+<circle cx="40" cy="230" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="40" y="234" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="64" cy="230" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="64" y="234" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="88" cy="230" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="88" y="234" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="112" cy="230" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="112" y="234" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<circle cx="136" cy="230" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="136" y="234" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<text x="88" y="264" class="t t-s" text-anchor="middle">{1, 2} al camino</text>
+<rect x="166" y="200" width="136" height="80" rx="8" class="caja"/>
+<circle cx="186" cy="230" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="186" y="234" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="210" cy="230" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="210" y="234" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="234" cy="230" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="234" y="234" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="258" cy="230" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="258" y="234" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<circle cx="282" cy="230" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="282" y="234" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<text x="234" y="264" class="t t-s" text-anchor="middle">{1, 3} al camino</text>
+<rect x="312" y="200" width="136" height="80" rx="8" class="caja"/>
+<circle cx="332" cy="230" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="332" y="234" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="356" cy="230" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="356" y="234" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="380" cy="230" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="380" y="234" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="404" cy="230" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="404" y="234" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<circle cx="428" cy="230" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="428" y="234" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<text x="380" y="264" class="t t-s" text-anchor="middle">{1, 4} al camino</text>
+<rect x="458" y="200" width="136" height="80" rx="8" class="caja"/>
+<circle cx="478" cy="230" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="478" y="234" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="502" cy="230" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="502" y="234" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="526" cy="230" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="526" y="234" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="550" cy="230" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="550" y="234" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<circle cx="574" cy="230" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="574" y="234" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<text x="526" y="264" class="t t-s" text-anchor="middle">{1, 5} al camino</text>
+<rect x="604" y="200" width="136" height="80" rx="8" class="caja"/>
+<circle cx="624" cy="230" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="624" y="234" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="648" cy="230" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="648" y="234" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="672" cy="230" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="672" y="234" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="696" cy="230" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="696" y="234" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<circle cx="720" cy="230" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="720" y="234" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<text x="672" y="264" class="t t-s" text-anchor="middle">{2, 3} al camino</text>
+<rect x="20" y="292" width="136" height="80" rx="8" class="caja"/>
+<circle cx="40" cy="322" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="40" y="326" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="64" cy="322" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="64" y="326" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="88" cy="322" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="88" y="326" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="112" cy="322" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="112" y="326" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<circle cx="136" cy="322" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="136" y="326" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<text x="88" y="356" class="t t-s" text-anchor="middle">{2, 4} al camino</text>
+<rect x="166" y="292" width="136" height="80" rx="8" class="caja"/>
+<circle cx="186" cy="322" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="186" y="326" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="210" cy="322" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="210" y="326" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="234" cy="322" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="234" y="326" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="258" cy="322" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="258" y="326" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<circle cx="282" cy="322" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="282" y="326" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<text x="234" y="356" class="t t-s" text-anchor="middle">{2, 5} al camino</text>
+<rect x="312" y="292" width="136" height="80" rx="8" class="caja"/>
+<circle cx="332" cy="322" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="332" y="326" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="356" cy="322" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="356" y="326" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="380" cy="322" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="380" y="326" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="404" cy="322" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="404" y="326" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<circle cx="428" cy="322" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="428" y="326" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<text x="380" y="356" class="t t-s" text-anchor="middle">{3, 4} al camino</text>
+<rect x="458" y="292" width="136" height="80" rx="8" class="caja"/>
+<circle cx="478" cy="322" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="478" y="326" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="502" cy="322" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="502" y="326" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="526" cy="322" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="526" y="326" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="550" cy="322" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="550" y="326" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<circle cx="574" cy="322" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="574" y="326" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<text x="526" y="356" class="t t-s" text-anchor="middle">{3, 5} al camino</text>
+<rect x="604" y="292" width="136" height="80" rx="8" class="caja"/>
+<circle cx="624" cy="322" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="624" y="326" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="648" cy="322" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="648" y="326" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="672" cy="322" r="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.6"/>
+<text x="672" y="326" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="696" cy="322" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="696" y="326" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<circle cx="720" cy="322" r="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6"/>
+<text x="720" y="326" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<text x="672" y="356" class="t t-s" text-anchor="middle">{4, 5} al camino</text>
+<text x="380" y="412" class="t t-b t-mono" text-anchor="middle">C(5, 2) = 10 = 5!/(2!·3!):  por eso  [x⁵/5!] (Â·B̂) = Σ C(5, k) aₖ bₙ₋ₖ</text>
+</svg></div><figcaption><b>Repartir las etiquetas.</b> Un camino de <span class="math">2</span> vértices y un triángulo de <span class="math">3</span>, cada uno con sus etiquetas propias. Su producto etiquetado elige cuáles de las etiquetas <span class="math">1,\dots,5</span> van al camino: <span class="math">\binom52=10</span> maneras, cada una conservando el orden relativo. Por eso la serie exponencial multiplica bien: <span class="math">\binom nk=\frac{n!}{k!(n-k)!}</span>.</figcaption></figure><div class="prose"><p>Las construcciones etiquetadas son <span class="math">\mathcal A+\mathcal B</span>, <span class="math">\mathcal A\star\mathcal B</span>, <span class="math">\operatorname{SEQ}(\mathcal A)</span> (sucesiones con producto etiquetado), <span class="math">\operatorname{SET}(\mathcal A)</span> (conjuntos de componentes, que con etiquetas nunca se repiten) y <span class="math">\operatorname{CYC}(\mathcal A)</span>.</p></div><div class="enunciado enunciado-teorema" id="c02-dicc-con"><p class="enunciado-t"><b>Teorema 2.5</b> <span class="nombre">(el diccionario con etiquetas)</span></p><p>Sean <span class="math">\mathcal A,\mathcal B</span> clases etiquetadas con series exponenciales <span class="math">\hat A,\hat B</span>, y <span class="math">\hat A(0)=0</span> en las tres últimas construcciones. Entonces</p><div class="math-display">\begin{gathered}\mathcal A+\mathcal B\mapsto\hat A+\hat B,\qquad\mathcal A\star\mathcal B\mapsto\hat A\hat B,\qquad\operatorname{SEQ}(\mathcal A)\mapsto\frac1{1-\hat A},\\ \operatorname{SET}(\mathcal A)\mapsto\exp\hat A,\qquad\operatorname{CYC}(\mathcal A)\mapsto\log\frac1{1-\hat A}.\end{gathered}</div><p>Las versiones con exactamente <span class="math">k</span> componentes son <span class="math">\hat A^k</span>, <span class="math">\hat A^k/k!</span> y <span class="math">\hat A^k/k</span>.</p></div><div class="prose"><p>La idea: el reparto de etiquetas aporta un coeficiente binomial, que es justo lo que el <span class="math">n!</span> del denominador convierte en un producto. En un conjunto de <span class="math">k</span> componentes, las <span class="math">k!</span> maneras de ordenarlas dan <span class="math">k!</span> sucesiones distintas, porque las etiquetas distinguen a las componentes; en un ciclo, las <span class="math">k</span> rotaciones.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-dicc-con">Teorema 2.5</a></summary><p><i>Producto.</i> Los objetos de tamaño <span class="math">n</span> de <span class="math">\mathcal A\star\mathcal B</span> son <span class="math">\sum_k\binom nka_kb_{n-k}</span>, y dividiendo entre <span class="math">n!</span> queda <span class="math">\sum_k\frac{a_k}{k!}\frac{b_{n-k}}{(n-k)!}=[x^n]\hat A\hat B</span>. La suma es inmediata y la sucesión sale como en <a class="ref" href="#c02-dicc-sin">Teorema 2.2</a>, con <span class="math">\mathcal A^{\star k}\mapsto\hat A^k</span>. <i>Conjunto.</i> Las componentes de un conjunto de objetos etiquetados son distintas (tienen etiquetas disjuntas), así que cada conjunto de <span class="math">k</span> componentes corresponde a exactamente <span class="math">k!</span> sucesiones: <span class="math">\operatorname{SET}_k(\mathcal A)\mapsto\hat A^k/k!</span>, y sumando, <span class="math">\exp\hat A</span>. <i>Ciclo.</i> Las <span class="math">k</span> rotaciones de una sucesión de <span class="math">k</span> componentes son distintas por la misma razón: <span class="math">\operatorname{CYC}_k(\mathcal A)\mapsto\hat A^k/k</span>, y <span class="math">\sum_k\hat A^k/k=\log\frac1{1-\hat A}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-observacion" id="c02-por-que-exp"><p class="enunciado-t"><b>Observación 2.6</b> <span class="nombre">(por qué sin etiquetas el conjunto no es la exponencial)</span></p><p>Sin etiquetas, el argumento de las <span class="math">k!</span> ordenaciones falla. Con <span class="math">\mathcal I</span>, el multiconjunto <span class="math">\{1,1\}</span> (la partición <span class="math">2=1+1</span>) tiene una sola ordenación, no <span class="math">2!</span>, porque sus dos componentes son iguales; en cambio <span class="math">\{1,2\}</span> tiene dos. Por eso <span class="math">A^2/2</span> no cuenta los multiconjuntos de dos componentes: <span class="math">[x^2]\,I^2/2=\tfrac12</span>, que ni siquiera es entero. Las sustituciones <span class="math">A(x^k)</span> del <a class="ref" href="#c02-dicc-sin">Teorema 2.2</a> corrigen justo las repeticiones. Con etiquetas, dos componentes nunca son iguales, porque sus etiquetas son disjuntas, y el problema desaparece.</p></div><figure class="fig fig-comparacion" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 420" style="min-width:560px" role="img" aria-label="Comparación de las construcciones con y sin etiquetas, en dos columnas. Suma: A más B en las dos. Producto: A por B sin etiquetas; producto etiquetado, A sombrero por B sombrero. Sucesión: uno sobre uno menos A en las dos. Conjunto: sin etiquetas, exponencial de la suma de A de x a la k sobre k con signos; con etiquetas, simplemente exp de A sombrero. Ciclo: sin etiquetas, suma con phi de k; con etiquetas, log de uno sobre uno menos A sombrero. Abajo, tres ejemplos etiquetados: permutaciones SEQ de Z, uno sobre uno menos x, n factorial; particiones de conjuntos SET de SET no vacío de Z, exp de e a la x menos uno, números de Bell; permutaciones cíclicas CYC de Z, log de uno sobre uno menos x, n menos uno factorial.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CON ETIQUETAS Y SIN ELLAS</text>
+<rect x="150" y="44" width="290" height="30" rx="8" class="caja c-tra"/>
+<text x="295" y="64" class="t t-s t-b" text-anchor="middle">sin etiquetas (ordinaria)</text>
+<rect x="450" y="44" width="290" height="30" rx="8" class="caja c-red"/>
+<text x="595" y="64" class="t t-s t-b" text-anchor="middle">con etiquetas (exponencial)</text>
+<text x="20" y="104" class="t t-s t-b" text-anchor="start">suma</text>
+<rect x="150" y="82" width="290" height="34" rx="6" class="caja"/>
+<text x="295" y="104" class="t t-s t-mono" text-anchor="middle">A + B</text>
+<rect x="450" y="82" width="290" height="34" rx="6" class="caja"/>
+<text x="595" y="104" class="t t-s t-mono" text-anchor="middle">Â + B̂</text>
+<text x="20" y="146" class="t t-s t-b" text-anchor="start">producto</text>
+<rect x="150" y="124" width="290" height="34" rx="6" class="caja"/>
+<text x="295" y="146" class="t t-s t-mono" text-anchor="middle">A · B</text>
+<rect x="450" y="124" width="290" height="34" rx="6" class="caja"/>
+<text x="595" y="146" class="t t-s t-mono" text-anchor="middle">Â · B̂  (reparte etiquetas)</text>
+<text x="20" y="188" class="t t-s t-b" text-anchor="start">sucesión</text>
+<rect x="150" y="166" width="290" height="34" rx="6" class="caja"/>
+<text x="295" y="188" class="t t-s t-mono" text-anchor="middle">1/(1 − A)</text>
+<rect x="450" y="166" width="290" height="34" rx="6" class="caja"/>
+<text x="595" y="188" class="t t-s t-mono" text-anchor="middle">1/(1 − Â)</text>
+<text x="20" y="230" class="t t-s t-b" text-anchor="start">conjunto</text>
+<rect x="150" y="208" width="290" height="34" rx="6" class="caja"/>
+<text x="295" y="230" class="t t-s t-mono" text-anchor="middle">exp(Σ ±A(xᵏ)/k)</text>
+<rect x="450" y="208" width="290" height="34" rx="6" class="caja"/>
+<text x="595" y="230" class="t t-s t-mono" text-anchor="middle">exp(Â)</text>
+<text x="20" y="272" class="t t-s t-b" text-anchor="start">ciclo</text>
+<rect x="150" y="250" width="290" height="34" rx="6" class="caja"/>
+<text x="295" y="272" class="t t-s t-mono" text-anchor="middle">Σ φ(k)/k · log 1/(1 − A(xᵏ))</text>
+<rect x="450" y="250" width="290" height="34" rx="6" class="caja"/>
+<text x="595" y="272" class="t t-s t-mono" text-anchor="middle">log 1/(1 − Â)</text>
+<text x="20" y="312" class="t t-s t-b k-red" text-anchor="start">Tres clases etiquetadas</text>
+<rect x="20" y="322" width="232" height="88" rx="8" class="caja c-red"/>
+<text x="136" y="342" class="t t-s t-b" text-anchor="middle">permutaciones</text>
+<text x="136" y="362" class="t t-s t-mono" text-anchor="middle">SEQ(Z)</text>
+<text x="136" y="382" class="t t-s t-mono" text-anchor="middle">1/(1 − x)</text>
+<text x="136" y="400" class="t t-s" text-anchor="middle">n!</text>
+<rect x="262" y="322" width="232" height="88" rx="8" class="caja c-red"/>
+<text x="378" y="342" class="t t-s t-b" text-anchor="middle">particiones de conjuntos</text>
+<text x="378" y="362" class="t t-s t-mono" text-anchor="middle">SET(SET≥1(Z))</text>
+<text x="378" y="382" class="t t-s t-mono" text-anchor="middle">exp(eˣ − 1)</text>
+<text x="378" y="400" class="t t-s" text-anchor="middle">Bell: 1, 1, 2, 5, 15, 52</text>
+<rect x="504" y="322" width="232" height="88" rx="8" class="caja c-red"/>
+<text x="620" y="342" class="t t-s t-b" text-anchor="middle">permutaciones cíclicas</text>
+<text x="620" y="362" class="t t-s t-mono" text-anchor="middle">CYC(Z)</text>
+<text x="620" y="382" class="t t-s t-mono" text-anchor="middle">log 1/(1 − x)</text>
+<text x="620" y="400" class="t t-s" text-anchor="middle">(n − 1)!</text>
+</svg></div><figcaption><b>Con etiquetas y sin ellas.</b> Las mismas construcciones en dos columnas. Sin etiquetas, la sucesión y el producto se traducen igual, pero el conjunto y el ciclo piden las sustituciones <span class="math">A(x^k)</span>; con etiquetas, el conjunto es la exponencial y el ciclo el logaritmo, sin más. Abajo, tres ejemplos etiquetados: permutaciones, particiones de conjuntos y permutaciones cíclicas.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c02-ej-etiquetados"><p class="enunciado-t"><b>Ejemplo 2.7</b> <span class="nombre">(cuatro clases etiquetadas)</span></p><p>(1) Permutaciones como sucesiones de átomos: <span class="math">\operatorname{SEQ}(\mathcal Z)\mapsto\frac1{1-x}=\sum n!\frac{x^n}{n!}</span>. (2) Las «urnas», conjuntos de átomos: <span class="math">\operatorname{SET}(\mathcal Z)\mapsto e^x</span>, un objeto por tamaño. (3) Permutaciones cíclicas: <span class="math">\operatorname{CYC}(\mathcal Z)\mapsto\log\frac1{1-x}=\sum(n-1)!\frac{x^n}{n!}</span>. (4) Las <b>sobreyecciones</b> (<i>surjections</i>), sucesiones de urnas no vacías: <span class="math">\operatorname{SEQ}(\operatorname{SET}_{\ge1}(\mathcal Z))\mapsto\frac1{2-e^x}</span>, que da <span class="math">1,1,3,13,75,541</span>, los <b>números de Fubini</b> (<i>ordered Bell numbers</i>): las maneras de ordenar a <span class="math">n</span> corredores con empates permitidos.</p></div></section>
+<section><h2>La fórmula exponencial: de los objetos conexos a todos</h2><div class="prose"><p>Muchas clases etiquetadas se descomponen de manera única en piezas «conexas»: una permutación en sus ciclos, un grafo en sus componentes conexas, un bosque en sus árboles, una partición de un conjunto en sus bloques. El diccionario lo dice en una línea.</p></div><div class="enunciado enunciado-teorema" id="c02-formula-exp"><p class="enunciado-t"><b>Teorema 2.8</b> <span class="nombre">(fórmula exponencial)</span></p><p>Sea <span class="math">\mathcal C</span> una clase etiquetada con <span class="math">\hat C(0)=0</span> y <span class="math">\mathcal A=\operatorname{SET}(\mathcal C)</span>: cada objeto de <span class="math">\mathcal A</span> es, de manera única, un conjunto de objetos de <span class="math">\mathcal C</span> con etiquetas que se reparten. Entonces</p><div class="math-display" id="eq:c02-exp">\hat A(x)=\exp\hat C(x),\qquad \hat C(x)=\log\hat A(x).\tag{2.5}</div><p>Más aún, si <span class="math">a_{n,k}</span> cuenta los objetos de tamaño <span class="math">n</span> con <span class="math">k</span> componentes, <span class="math">\sum_{n,k}a_{n,k}u^k\frac{x^n}{n!}=\exp\big(u\,\hat C(x)\big)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-formula-exp">Teorema 2.8</a></summary><p>La primera igualdad es <a class="ref" href="#c02-dicc-con">Teorema 2.5</a>, y la segunda sale de que <span class="math">\exp</span> y <span class="math">\log</span> son inversas (<a href="01-series-formales.html">capítulo 1</a>). Para la versión con <span class="math">u</span>, los objetos con <span class="math">k</span> componentes son <span class="math">\operatorname{SET}_k(\mathcal C)</span>, con serie <span class="math">\hat C^k/k!</span>; multiplicar por <span class="math">u^k</span> y sumar da <span class="math">\sum_ku^k\hat C^k/k!=\exp(u\hat C)</span>, una serie en <span class="math">x</span> con coeficientes polinomios en <span class="math">u</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La fórmula funciona en los dos sentidos. Hacia adelante, cuenta todos los objetos a partir de los conexos; hacia atrás, el logaritmo cuenta los conexos a partir de todos, que suelen ser fáciles. La versión con <span class="math">u</span> guarda además el número de componentes: el coeficiente de <span class="math">u^k</span> responde «¿cuántos objetos tienen exactamente <span class="math">k</span> piezas?».</p></div><figure class="fig fig-flujo" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 440" style="min-width:560px" role="img" aria-label="Diagrama de flujo de la fórmula exponencial. Arriba a la izquierda, un grafo de ocho vértices con tres componentes conexas coloreadas: una con vértices uno, cuatro y seis; otra con dos, tres, siete y ocho; otra con el cinco solo. Una flecha de partir lleva a la derecha, donde las tres componentes aparecen separadas, cada una con su subconjunto de etiquetas. Entre las dos, flechas exp de los conexos a todos y log de vuelta. Abajo, cuatro parejas conexo y todos: ciclos y permutaciones, bloques y particiones de conjuntos, árboles con raíz y bosques, grafos conexos y grafos.">
+<defs><marker id="m02-d5-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m02-d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA FÓRMULA EXPONENCIAL: IDA Y VUELTA</text>
+<rect x="20" y="44" width="320" height="150" rx="10" class="caja"/>
+<text x="180" y="186" class="t t-s" text-anchor="middle">un grafo con 3 componentes</text>
+<path d="M70 100 L130 80" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<path d="M130 80 L110 140" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<path d="M110 140 L70 100" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<path d="M200 90 L260 80" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<path d="M260 80 L240 150" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<path d="M240 150 L190 160" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<path d="M200 90 L190 160" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<circle cx="70" cy="100" r="12" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="70" y="105" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="130" cy="80" r="12" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="130" y="85" class="t t-b t-mono" text-anchor="middle">4</text>
+<circle cx="110" cy="140" r="12" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="110" y="145" class="t t-b t-mono" text-anchor="middle">6</text>
+<circle cx="200" cy="90" r="12" style="fill:var(--card);stroke:var(--warm);stroke-width:2.2"/>
+<text x="200" y="95" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="260" cy="80" r="12" style="fill:var(--card);stroke:var(--warm);stroke-width:2.2"/>
+<text x="260" y="85" class="t t-b t-mono" text-anchor="middle">3</text>
+<circle cx="240" cy="150" r="12" style="fill:var(--card);stroke:var(--warm);stroke-width:2.2"/>
+<text x="240" y="155" class="t t-b t-mono" text-anchor="middle">7</text>
+<circle cx="190" cy="160" r="12" style="fill:var(--card);stroke:var(--warm);stroke-width:2.2"/>
+<text x="190" y="165" class="t t-b t-mono" text-anchor="middle">8</text>
+<circle cx="300" cy="140" r="12" style="fill:var(--card);stroke:var(--good);stroke-width:2.2"/>
+<text x="300" y="145" class="t t-b t-mono" text-anchor="middle">5</text>
+<path d="M350 90 L410 90" style="stroke:var(--muted);stroke-width:1.8;fill:none;" marker-end="url(#m02-d5-muted)"/>
+<text x="380" y="80" class="t t-s" text-anchor="middle">partir</text>
+<path d="M410 140 L350 140" style="stroke:var(--muted);stroke-width:1.8;fill:none;" marker-end="url(#m02-d5-muted)"/>
+<text x="380" y="160" class="t t-s" text-anchor="middle">unir</text>
+<rect x="420" y="44" width="320" height="150" rx="10" class="caja c-enl"/>
+<text x="580" y="186" class="t t-s" text-anchor="middle">un conjunto de 3 conexos</text>
+<path d="M450 90 L500 80" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<path d="M500 80 L480 140" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<path d="M480 140 L450 90" style="stroke:var(--accent);stroke-width:2.2;fill:none;"/>
+<path d="M560 80 L620 80" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<path d="M620 80 L620 140" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<path d="M620 140 L560 140" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<path d="M560 80 L560 140" style="stroke:var(--warm);stroke-width:2.2;fill:none;"/>
+<circle cx="450" cy="90" r="12" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="450" y="95" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="500" cy="80" r="12" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="500" y="85" class="t t-b t-mono" text-anchor="middle">4</text>
+<circle cx="480" cy="140" r="12" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="480" y="145" class="t t-b t-mono" text-anchor="middle">6</text>
+<circle cx="560" cy="80" r="12" style="fill:var(--card);stroke:var(--warm);stroke-width:2.2"/>
+<text x="560" y="85" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="620" cy="80" r="12" style="fill:var(--card);stroke:var(--warm);stroke-width:2.2"/>
+<text x="620" y="85" class="t t-b t-mono" text-anchor="middle">3</text>
+<circle cx="620" cy="140" r="12" style="fill:var(--card);stroke:var(--warm);stroke-width:2.2"/>
+<text x="620" y="145" class="t t-b t-mono" text-anchor="middle">7</text>
+<circle cx="560" cy="140" r="12" style="fill:var(--card);stroke:var(--warm);stroke-width:2.2"/>
+<text x="560" y="145" class="t t-b t-mono" text-anchor="middle">8</text>
+<circle cx="700" cy="110" r="12" style="fill:var(--card);stroke:var(--good);stroke-width:2.2"/>
+<text x="700" y="115" class="t t-b t-mono" text-anchor="middle">5</text>
+<rect x="150" y="210" width="460" height="56" rx="10" class="caja c-red"/>
+<text x="380" y="234" class="t t-b t-mono" text-anchor="middle">todos = exp(conexos)        conexos = log(todos)</text>
+<text x="380" y="254" class="t t-s t-mono" text-anchor="middle">con u por componente: exp(u · Ĉ(x))</text>
+<rect x="20" y="282" width="172" height="140" rx="10" class="caja"/>
+<text x="106" y="306" class="t t-s t-b" text-anchor="middle">ciclos</text>
+<text x="106" y="326" class="t t-s t-mono" text-anchor="middle">log 1/(1 − x)</text>
+<path d="M106 336 L106 360" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m02-d5-accent)"/>
+<text x="120" y="352" class="t t-xs t-mono t-m" text-anchor="start">exp</text>
+<text x="106" y="384" class="t t-s t-b" text-anchor="middle">permutaciones</text>
+<text x="106" y="404" class="t t-xs t-mono" text-anchor="middle">1/(1 − x)</text>
+<rect x="202" y="282" width="172" height="140" rx="10" class="caja"/>
+<text x="288" y="306" class="t t-s t-b" text-anchor="middle">bloques</text>
+<text x="288" y="326" class="t t-s t-mono" text-anchor="middle">eˣ − 1</text>
+<path d="M288 336 L288 360" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m02-d5-accent)"/>
+<text x="302" y="352" class="t t-xs t-mono t-m" text-anchor="start">exp</text>
+<text x="288" y="384" class="t t-s t-b" text-anchor="middle">particiones</text>
+<text x="288" y="404" class="t t-xs t-mono" text-anchor="middle">exp(eˣ − 1)</text>
+<rect x="384" y="282" width="172" height="140" rx="10" class="caja"/>
+<text x="470" y="306" class="t t-s t-b" text-anchor="middle">árboles con raíz</text>
+<text x="470" y="326" class="t t-s t-mono" text-anchor="middle">T</text>
+<path d="M470 336 L470 360" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m02-d5-accent)"/>
+<text x="484" y="352" class="t t-xs t-mono t-m" text-anchor="start">exp</text>
+<text x="470" y="384" class="t t-s t-b" text-anchor="middle">bosques</text>
+<text x="470" y="404" class="t t-xs t-mono" text-anchor="middle">eᵀ</text>
+<rect x="566" y="282" width="172" height="140" rx="10" class="caja"/>
+<text x="652" y="306" class="t t-s t-b" text-anchor="middle">grafos conexos</text>
+<text x="652" y="326" class="t t-s t-mono" text-anchor="middle">log G</text>
+<path d="M652 336 L652 360" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m02-d5-accent)"/>
+<text x="666" y="352" class="t t-xs t-mono t-m" text-anchor="start">exp</text>
+<text x="652" y="384" class="t t-s t-b" text-anchor="middle">grafos</text>
+<text x="652" y="404" class="t t-xs t-mono" text-anchor="middle">G = Σ 2^C(n,2) xⁿ/n!</text>
+</svg></div><figcaption><b>La fórmula exponencial como un ida y vuelta.</b> Arriba, un objeto etiquetado (un grafo de <span class="math">8</span> vértices) se parte en sus componentes conexas, cada una con su subconjunto de etiquetas. La flecha <span class="math">\exp</span> va de los conexos a todos y la flecha <span class="math">\log</span> vuelve. Abajo, cuatro parejas «conexo / todos»: ciclos y permutaciones, bloques y particiones, árboles con raíz y bosques, grafos conexos y grafos.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c02-ej-bosques"><p class="enunciado-t"><b>Ejemplo 2.9</b> <span class="nombre">(bosques con raíces)</span></p><p>En el <a href="01-series-formales.html">capítulo 1</a>, los árboles con raíz tenían serie <span class="math">T</span> con <span class="math">T=xe^T</span>. Los bosques con raíces son <span class="math">\operatorname{SET}(\mathcal T)</span>, con serie <span class="math">e^T=T/x</span>. Así <span class="math">f_n=n!\,[x^{n+1}]T=n!\,\frac{(n+1)^n}{(n+1)!}=(n+1)^{n-1}</span>: <span class="math">1,1,3,16,125</span>. Es el número de árboles con <span class="math">n+1</span> vértices, y no por casualidad: agregar un vértice nuevo unido a todas las raíces convierte el bosque en un árbol.</p></div><div class="lab" id="02-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La fórmula exponencial: elige una clase de conexos (ciclos, árboles) y mira cómo sus conjuntos dan permutaciones o bosques</h3></div><p class="hint">Elige la clase de conexos. La tabla da, para cada <span class="math">n</span>, el número de conexos, el de todos (<span class="math">\exp</span>) y su reparto según el número de componentes <span class="math">k</span>, que se dibuja como una barra partida. Con el deslizador eliges <span class="math">n</span> y la lectura escribe la suma por componentes.</p><style>
+[id="02-lab-3"] canvas{max-width:100%}
+[id="02-lab-3"] .cm3-tab{width:100%;border-collapse:collapse;font:500 .84rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="02-lab-3"] .cm3-tab th,[id="02-lab-3"] .cm3-tab td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:right;white-space:nowrap}
+[id="02-lab-3"] .cm3-tab th{font:700 .78rem var(--f-display);color:var(--muted)}
+[id="02-lab-3"] .cm3-tab tr.sel td{background:var(--accent-soft);font-weight:700}
+[id="02-lab-3"] .cm3-wrap{overflow-x:auto}
+[id="02-lab-3"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Clase de los conexos C
+    <select id="cm3-c">
+      <option value="ciclos" selected>ciclos → permutaciones</option>
+      <option value="bloques">bloques no vacíos → particiones de conjuntos</option>
+      <option value="raiz">árboles con raíz → bosques con raíces</option>
+      <option value="arbol">árboles → bosques</option>
+      <option value="c12">ciclos de largo 1 o 2 → involuciones</option>
+      <option value="c2">ciclos de largo ≥ 2 → desarreglos</option>
+    </select></label>
+</div>
+<div class="ctls"><div class="ctl"><label for="cm3-n">Tamaño que se explica: n</label><input id="cm3-n" type="range" min="1" max="9" step="1" value="5"><output id="cm3-n-o">5</output></div></div>
+<canvas id="cm3-cv" role="img" aria-label="Una barra por cada n de 1 a 9, partida en tramos según el número de componentes k; cada tramo es la proporción de objetos con k componentes. La barra elegida está resaltada."></canvas>
+<div class="cm3-wrap"><table class="cm3-tab" id="cm3-tab" aria-label="Conexos y todos por tamaño"></table></div>
+<p class="hint">Colores de los tramos: k = 1 componente, k = 2, k = 3, … de izquierda a derecha. Los números salen de exp(u·Ĉ(x)), calculado con fracciones exactas.</p>
+<div class="readout texto" id="cm3-out" aria-live="polite"></div></div></section>
+<section><h2>Permutaciones por ciclos e involuciones; los números de Stirling de primera especie</h2><div class="prose"><p>Toda permutación <span class="math">\sigma</span> de <span class="math">\{1,\dots,n\}</span> se descompone en ciclos disjuntos (<a href="https://aaramirez.github.io/mate-algebra/04-grupo-simetrico.html" target="_blank" rel="noopener">Álgebra abstracta</a>): se sigue <span class="math">i\to\sigma(i)\to\sigma^2(i)\to\cdots</span> hasta volver a <span class="math">i</span>. Como especificación etiquetada,</p><div class="math-display">\mathcal P=\operatorname{SET}(\operatorname{CYC}(\mathcal Z))\ \mapsto\ \exp\Big(\log\frac1{1-x}\Big)=\frac1{1-x},</div><p>que vuelve a dar <span class="math">n!</span>. Lo interesante sale al marcar los ciclos con <span class="math">u</span>.</p></div><div class="enunciado enunciado-definicion" id="c02-stirling1"><p class="enunciado-t"><b>Definición 2.10</b> <span class="nombre">(números de Stirling de primera especie)</span></p><p>El <b>número de Stirling de primera especie</b> (sin signo) (<i>unsigned Stirling number of the first kind</i>) <span class="math">\left[{n\atop k}\right]</span> es el número de permutaciones de <span class="math">\{1,\dots,n\}</span> con exactamente <span class="math">k</span> ciclos. Por convención <span class="math">\left[{0\atop0}\right]=1</span>.</p></div><div class="prose"><p>Por ejemplo, <span class="math">\left[{3\atop2}\right]=3</span>: las permutaciones de <span class="math">\{1,2,3\}</span> con dos ciclos son las tres transposiciones, <span class="math">(1\,2)(3)</span>, <span class="math">(1\,3)(2)</span> y <span class="math">(2\,3)(1)</span>. Y <span class="math">\left[{n\atop1}\right]=(n-1)!</span>, las permutaciones cíclicas. No hay que confundirlos con los de segunda especie, <span class="math">\left\{{n\atop k}\right\}</span>, que cuentan particiones en bloques.</p></div><div class="enunciado enunciado-teorema" id="c02-stirling-gf"><p class="enunciado-t"><b>Teorema 2.11</b> <span class="nombre">(la serie de los ciclos)</span></p><div class="math-display" id="eq:c02-st1">\sum_{n,k}\left[{n\atop k}\right]u^k\frac{x^n}{n!}=(1-x)^{-u},\qquad \sum_k\left[{n\atop k}\right]u^k=u(u+1)\cdots(u+n-1).\tag{2.6}</div><p>En consecuencia, <span class="math">\left[{n\atop k}\right]=(n-1)\left[{n-1\atop k}\right]+\left[{n-1\atop k-1}\right]</span> para <span class="math">n\ge1</span>.</p></div><div class="prose"><p>La idea: la fórmula exponencial con <span class="math">u</span> da <span class="math">\exp\big(u\log\frac1{1-x}\big)=(1-x)^{-u}</span>, y la serie binomial del capítulo 1 tiene el coeficiente que se busca.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-stirling-gf">Teorema 2.11</a></summary><p>Por <a class="ref" href="#c02-formula-exp">Teorema 2.8</a> con <span class="math">\hat C=\log\frac1{1-x}</span>, la serie es <span class="math">\exp\big(-u\log(1-x)\big)=(1-x)^{-u}</span>, una potencia en el sentido del capítulo 1 con coeficientes en <span class="math">K(u)</span>, el cuerpo de las fracciones en <span class="math">u</span>, que también tiene característica <span class="math">0</span>. Por la serie binomial (ejercicio 5 del <a href="01-series-formales.html">capítulo 1</a>), <span class="math">[x^n](1-x)^{-u}=\binom{-u}n(-1)^n=\frac{u(u+1)\cdots(u+n-1)}{n!}</span>; multiplicando por <span class="math">n!</span> sale la segunda igualdad. Para la recurrencia, <span class="math">u(u+1)\cdots(u+n-1)=\big(u(u+1)\cdots(u+n-2)\big)\cdot\big((n-1)+u\big)</span>, y el coeficiente de <span class="math">u^k</span> de los dos lados es la recurrencia. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La recurrencia tiene también una lectura directa: el elemento <span class="math">n</span> o forma un ciclo solo (<span class="math">\left[{n-1\atop k-1}\right]</span> maneras) o se inserta detrás de alguno de los <span class="math">n-1</span> elementos de una permutación de <span class="math">\{1,\dots,n-1\}</span> con <span class="math">k</span> ciclos.</p></div><figure class="fig fig-esquema" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 360" style="min-width:560px" role="img" aria-label="Esquema de una permutación de ocho elementos como conjunto de ciclos. Cuatro grupos de flechas: el ciclo uno, cuatro, siete, de largo tres; el ciclo dos, cinco, de largo dos; el punto fijo tres, de largo uno; y el ciclo seis, ocho, de largo dos. Abajo, la permutación en notación de dos filas y su término en la serie: u a la cuarta por x a la octava sobre ocho factorial.">
+<defs><marker id="m02-d6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m02-d6-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m02-d6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m02-d6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UNA PERMUTACIÓN ES UN CONJUNTO DE CICLOS</text>
+<rect x="30" y="60" width="160" height="160" rx="12" class="caja"/>
+<path d="M117.5 103.0 Q119.5 134.5 145.3 151.1" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m02-d6-accent)"/>
+<path d="M138.3 165.0 Q110.0 151.0 82.7 165.0" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m02-d6-accent)"/>
+<path d="M74.2 152.0 Q100.5 134.5 102.0 103.9" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m02-d6-accent)"/>
+<circle cx="110" cy="90" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="110" y="95" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="153.301" cy="165" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="153.301" y="170" class="t t-b t-mono" text-anchor="middle">4</text>
+<circle cx="66.6987" cy="165" r="13" style="fill:var(--card);stroke:var(--accent);stroke-width:2.2"/>
+<text x="66.6987" y="170" class="t t-b t-mono" text-anchor="middle">7</text>
+<text x="110" y="206" class="t t-s" text-anchor="middle">ciclo de largo 3</text>
+<rect x="210" y="60" width="160" height="160" rx="12" class="caja"/>
+<path d="M290.0 113.0 Q276.0 140.0 290.0 166.0" style="stroke:var(--warm);stroke-width:2;fill:none;" marker-end="url(#m02-d6-warm)"/>
+<path d="M290.0 167.0 Q304.0 140.0 290.0 114.0" style="stroke:var(--warm);stroke-width:2;fill:none;" marker-end="url(#m02-d6-warm)"/>
+<circle cx="290" cy="98" r="13" style="fill:var(--card);stroke:var(--warm);stroke-width:2.2"/>
+<text x="290" y="103" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="290" cy="182" r="13" style="fill:var(--card);stroke:var(--warm);stroke-width:2.2"/>
+<text x="290" y="187" class="t t-b t-mono" text-anchor="middle">5</text>
+<text x="290" y="206" class="t t-s" text-anchor="middle">ciclo de largo 2</text>
+<rect x="390" y="60" width="160" height="160" rx="12" class="caja"/>
+<path d="M482 134 C520 90 420 90 457 132" style="stroke:var(--good);stroke-width:2;fill:none;" marker-end="url(#m02-d6-good)"/>
+<circle cx="470" cy="140" r="13" style="fill:var(--card);stroke:var(--good);stroke-width:2.2"/>
+<text x="470" y="145" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="470" y="206" class="t t-s" text-anchor="middle">ciclo de largo 1</text>
+<rect x="570" y="60" width="160" height="160" rx="12" class="caja"/>
+<path d="M650.0 113.0 Q636.0 140.0 650.0 166.0" style="stroke:var(--c-apl);stroke-width:2;fill:none;" marker-end="url(#m02-d6-c-apl)"/>
+<path d="M650.0 167.0 Q664.0 140.0 650.0 114.0" style="stroke:var(--c-apl);stroke-width:2;fill:none;" marker-end="url(#m02-d6-c-apl)"/>
+<circle cx="650" cy="98" r="13" style="fill:var(--card);stroke:var(--c-apl);stroke-width:2.2"/>
+<text x="650" y="103" class="t t-b t-mono" text-anchor="middle">6</text>
+<circle cx="650" cy="182" r="13" style="fill:var(--card);stroke:var(--c-apl);stroke-width:2.2"/>
+<text x="650" y="187" class="t t-b t-mono" text-anchor="middle">8</text>
+<text x="650" y="206" class="t t-s" text-anchor="middle">ciclo de largo 2</text>
+<rect x="20" y="240" width="720" height="100" rx="10" class="caja c-red"/>
+<text x="40" y="268" class="t t-mono" text-anchor="start">i      1  2  3  4  5  6  7  8</text>
+<text x="40" y="290" class="t t-mono" text-anchor="start">σ(i)   4  5  3  7  2  8  1  6</text>
+<text x="400" y="268" class="t t-b t-mono" text-anchor="start">σ = (1 4 7)(2 5)(3)(6 8)</text>
+<text x="400" y="292" class="t t-s" text-anchor="start">tipo de ciclos: 3 + 2 + 2 + 1 = 8</text>
+<text x="400" y="318" class="t t-s t-mono" text-anchor="start">término en exp(u·log 1/(1 − x)):  u⁴ · x⁸/8!</text>
+</svg></div><figcaption><b>Una permutación es un conjunto de ciclos.</b> La permutación <span class="math">\sigma=(1\,4\,7)(2\,5)(3)(6\,8)</span> de <span class="math">\{1,\dots,8\}</span> dibujada como flechas <span class="math">i\to\sigma(i)</span>: cuatro ciclos, de largos <span class="math">3</span>, <span class="math">2</span>, <span class="math">1</span> y <span class="math">2</span>. En la serie <span class="math">\exp\big(u\log\frac1{1-x}\big)</span> aporta el término <span class="math">u^4\,x^8/8!</span>.</figcaption></figure><figure class="fig fig-comparacion" id="02-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 380" style="min-width:560px" role="img" aria-label="Tabla triangular de los números de Stirling de primera especie sin signo para n de uno a seis y k de uno a seis. Fila uno: uno. Fila dos: uno, uno. Fila tres: dos, tres, uno. Fila cuatro: seis, once, seis, uno. Fila cinco: veinticuatro, cincuenta, treinta y cinco, diez, uno. Fila seis: ciento veinte, doscientos setenta y cuatro, doscientos veinticinco, ochenta y cinco, quince, uno. A la derecha, la suma de cada fila: uno, dos, seis, veinticuatro, ciento veinte, setecientos veinte, que es n factorial. Flechas muestran la recurrencia: treinta y cinco es cuatro por seis más once.">
+<defs><marker id="m02-d7-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL TRIÁNGULO DE STIRLING DE PRIMERA ESPECIE</text>
+<text x="122" y="58" class="t t-xs t-mono t-m" text-anchor="middle">k = 1</text>
+<text x="196" y="58" class="t t-xs t-mono t-m" text-anchor="middle">k = 2</text>
+<text x="270" y="58" class="t t-xs t-mono t-m" text-anchor="middle">k = 3</text>
+<text x="344" y="58" class="t t-xs t-mono t-m" text-anchor="middle">k = 4</text>
+<text x="418" y="58" class="t t-xs t-mono t-m" text-anchor="middle">k = 5</text>
+<text x="492" y="58" class="t t-xs t-mono t-m" text-anchor="middle">k = 6</text>
+<text x="584" y="58" class="t t-xs t-b t-m" text-anchor="middle">suma</text>
+<text x="76" y="94" class="t t-s t-mono t-m" text-anchor="end">n = 1</text>
+<rect x="90" y="70" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="122" y="92" class="t t-mono" text-anchor="middle">1</text>
+<rect x="548" y="70" width="72" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="584" y="92" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="76" y="138" class="t t-s t-mono t-m" text-anchor="end">n = 2</text>
+<rect x="90" y="114" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="122" y="136" class="t t-mono" text-anchor="middle">1</text>
+<rect x="164" y="114" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="196" y="136" class="t t-mono" text-anchor="middle">1</text>
+<rect x="548" y="114" width="72" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="584" y="136" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="76" y="182" class="t t-s t-mono t-m" text-anchor="end">n = 3</text>
+<rect x="90" y="158" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="122" y="180" class="t t-mono" text-anchor="middle">2</text>
+<rect x="164" y="158" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="196" y="180" class="t t-mono" text-anchor="middle">3</text>
+<rect x="238" y="158" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="270" y="180" class="t t-mono" text-anchor="middle">1</text>
+<rect x="548" y="158" width="72" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="584" y="180" class="t t-b t-mono" text-anchor="middle">6</text>
+<text x="76" y="226" class="t t-s t-mono t-m" text-anchor="end">n = 4</text>
+<rect x="90" y="202" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="122" y="224" class="t t-mono" text-anchor="middle">6</text>
+<rect x="164" y="202" width="64" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<text x="196" y="224" class="t t-mono" text-anchor="middle">11</text>
+<rect x="238" y="202" width="64" height="34" rx="6" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2"/>
+<text x="270" y="224" class="t t-mono" text-anchor="middle">6</text>
+<rect x="312" y="202" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="344" y="224" class="t t-mono" text-anchor="middle">1</text>
+<rect x="548" y="202" width="72" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="584" y="224" class="t t-b t-mono" text-anchor="middle">24</text>
+<text x="76" y="270" class="t t-s t-mono t-m" text-anchor="end">n = 5</text>
+<rect x="90" y="246" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="122" y="268" class="t t-mono" text-anchor="middle">24</text>
+<rect x="164" y="246" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="196" y="268" class="t t-mono" text-anchor="middle">50</text>
+<rect x="238" y="246" width="64" height="34" rx="6" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.4"/>
+<text x="270" y="268" class="t t-mono" text-anchor="middle">35</text>
+<rect x="312" y="246" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="344" y="268" class="t t-mono" text-anchor="middle">10</text>
+<rect x="386" y="246" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="418" y="268" class="t t-mono" text-anchor="middle">1</text>
+<rect x="548" y="246" width="72" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="584" y="268" class="t t-b t-mono" text-anchor="middle">120</text>
+<text x="76" y="314" class="t t-s t-mono t-m" text-anchor="end">n = 6</text>
+<rect x="90" y="290" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="122" y="312" class="t t-mono" text-anchor="middle">120</text>
+<rect x="164" y="290" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="196" y="312" class="t t-mono" text-anchor="middle">274</text>
+<rect x="238" y="290" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="270" y="312" class="t t-mono" text-anchor="middle">225</text>
+<rect x="312" y="290" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="344" y="312" class="t t-mono" text-anchor="middle">85</text>
+<rect x="386" y="290" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="418" y="312" class="t t-mono" text-anchor="middle">15</text>
+<rect x="460" y="290" width="64" height="34" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="492" y="312" class="t t-mono" text-anchor="middle">1</text>
+<rect x="548" y="290" width="72" height="34" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="584" y="312" class="t t-b t-mono" text-anchor="middle">720</text>
+<path d="M196 236 L256 245" style="stroke:var(--warm);stroke-width:1.8;fill:none;" marker-end="url(#m02-d7-warm)"/>
+<path d="M270 236 L270 245" style="stroke:var(--warm);stroke-width:1.8;fill:none;" marker-end="url(#m02-d7-warm)"/>
+<rect x="90" y="340" width="560" height="32" rx="8" class="caja"/>
+<text x="370" y="361" class="t t-b t-mono" text-anchor="middle">[5 3] = 4·[4 3] + [4 2] = 4·6 + 11 = 35</text>
+</svg></div><figcaption><b>El triángulo de Stirling de primera especie.</b> Las filas <span class="math">n=1,\dots,6</span>; cada fila suma <span class="math">n!</span>. La flecha muestra la recurrencia en un caso: <span class="math">\left[{5\atop3}\right]=4\left[{4\atop3}\right]+\left[{4\atop2}\right]=4\cdot6+11=35</span>.</figcaption></figure><div class="prose"><p>Las <b>involuciones</b> (<i>involutions</i>), las permutaciones con <span class="math">\sigma^2=\mathrm{id}</span>, son las que solo tienen ciclos de largo <span class="math">1</span> o <span class="math">2</span>. Su especificación restringe los ciclos: <span class="math">\operatorname{SET}(\operatorname{CYC}_{1}(\mathcal Z)+\operatorname{CYC}_{2}(\mathcal Z))</span>, con serie <span class="math">I(x)=\exp\big(x+\tfrac{x^2}2\big)</span>.</p></div><div class="enunciado enunciado-proposicion" id="c02-involuciones"><p class="enunciado-t"><b>Proposición 2.12</b> <span class="nombre">(involuciones)</span></p><p>El número <span class="math">I_n</span> de involuciones de <span class="math">\{1,\dots,n\}</span> cumple <span class="math">I_0=I_1=1</span> e <span class="math">I_n=I_{n-1}+(n-1)I_{n-2}</span> para <span class="math">n\ge2</span>: <span class="math">1,1,2,4,10,26,76,232</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-involuciones">Proposición 2.12</a></summary><p>Derivando, <span class="math">I'=(1+x)I</span>. El coeficiente de <span class="math">x^{n-1}</span> de la izquierda es <span class="math">I_n/(n-1)!</span> y el de la derecha es <span class="math">I_{n-1}/(n-1)!+I_{n-2}/(n-2)!</span>. Multiplicando por <span class="math">(n-1)!</span> sale la recurrencia. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:560px" role="img" aria-label="Esquema de las diez involuciones de uno, dos, tres, cuatro como emparejamientos. Cada involución es una fila de cuatro puntos con un arco por cada transposición. La identidad sin arcos; las seis transposiciones, uno dos, uno tres, uno cuatro, dos tres, dos cuatro y tres cuatro, con un arco; y los tres productos de dos transposiciones disjuntas, uno dos con tres cuatro, uno tres con dos cuatro y uno cuatro con dos tres, con dos arcos. Uno más seis más tres es diez.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LAS 10 INVOLUCIONES DE {1, 2, 3, 4}</text>
+<rect x="20" y="50" width="136" height="116" rx="10" class="caja"/>
+<circle cx="43" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="43" y="134" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="73" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="73" y="134" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="103" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="103" y="134" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="133" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="133" y="134" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<text x="88" y="158" class="t t-s t-mono" text-anchor="middle">id</text>
+<rect x="166" y="50" width="136" height="116" rx="10" class="caja c-red"/>
+<path d="M189 120 C189 99 219 99 219 120" style="stroke:var(--accent);stroke-width:2;fill:none;"/>
+<circle cx="189" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="189" y="134" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="219" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="219" y="134" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="249" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="249" y="134" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="279" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="279" y="134" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<text x="234" y="158" class="t t-s t-mono" text-anchor="middle">(1 2)</text>
+<rect x="312" y="50" width="136" height="116" rx="10" class="caja c-red"/>
+<path d="M335 120 C335 90 395 90 395 120" style="stroke:var(--accent);stroke-width:2;fill:none;"/>
+<circle cx="335" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="335" y="134" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="365" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="365" y="134" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="395" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="395" y="134" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="425" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="425" y="134" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<text x="380" y="158" class="t t-s t-mono" text-anchor="middle">(1 3)</text>
+<rect x="458" y="50" width="136" height="116" rx="10" class="caja c-red"/>
+<path d="M481 120 C481 81 571 81 571 120" style="stroke:var(--accent);stroke-width:2;fill:none;"/>
+<circle cx="481" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="481" y="134" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="511" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="511" y="134" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="541" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="541" y="134" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="571" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="571" y="134" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<text x="526" y="158" class="t t-s t-mono" text-anchor="middle">(1 4)</text>
+<rect x="604" y="50" width="136" height="116" rx="10" class="caja c-red"/>
+<path d="M657 120 C657 99 687 99 687 120" style="stroke:var(--accent);stroke-width:2;fill:none;"/>
+<circle cx="627" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="627" y="134" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="657" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="657" y="134" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="687" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="687" y="134" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="717" cy="130" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="717" y="134" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<text x="672" y="158" class="t t-s t-mono" text-anchor="middle">(2 3)</text>
+<rect x="20" y="180" width="136" height="116" rx="10" class="caja c-red"/>
+<path d="M73 250 C73 220 133 220 133 250" style="stroke:var(--accent);stroke-width:2;fill:none;"/>
+<circle cx="43" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="43" y="264" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="73" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="73" y="264" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="103" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="103" y="264" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="133" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="133" y="264" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<text x="88" y="288" class="t t-s t-mono" text-anchor="middle">(2 4)</text>
+<rect x="166" y="180" width="136" height="116" rx="10" class="caja c-red"/>
+<path d="M249 250 C249 229 279 229 279 250" style="stroke:var(--accent);stroke-width:2;fill:none;"/>
+<circle cx="189" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="189" y="264" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="219" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="219" y="264" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="249" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="249" y="264" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="279" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="279" y="264" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<text x="234" y="288" class="t t-s t-mono" text-anchor="middle">(3 4)</text>
+<rect x="312" y="180" width="136" height="116" rx="10" class="caja c-enl"/>
+<path d="M335 250 C335 229 365 229 365 250" style="stroke:var(--accent);stroke-width:2;fill:none;"/>
+<path d="M395 250 C395 229 425 229 425 250" style="stroke:var(--warm);stroke-width:2;fill:none;"/>
+<circle cx="335" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="335" y="264" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="365" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="365" y="264" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="395" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="395" y="264" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="425" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="425" y="264" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<text x="380" y="288" class="t t-s t-mono" text-anchor="middle">(1 2)(3 4)</text>
+<rect x="458" y="180" width="136" height="116" rx="10" class="caja c-enl"/>
+<path d="M481 250 C481 220 541 220 541 250" style="stroke:var(--accent);stroke-width:2;fill:none;"/>
+<path d="M511 250 C511 220 571 220 571 250" style="stroke:var(--warm);stroke-width:2;fill:none;"/>
+<circle cx="481" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="481" y="264" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="511" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="511" y="264" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="541" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="541" y="264" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="571" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="571" y="264" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<text x="526" y="288" class="t t-s t-mono" text-anchor="middle">(1 3)(2 4)</text>
+<rect x="604" y="180" width="136" height="116" rx="10" class="caja c-enl"/>
+<path d="M627 250 C627 211 717 211 717 250" style="stroke:var(--accent);stroke-width:2;fill:none;"/>
+<path d="M657 250 C657 229 687 229 687 250" style="stroke:var(--warm);stroke-width:2;fill:none;"/>
+<circle cx="627" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="627" y="264" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<circle cx="657" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="657" y="264" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<circle cx="687" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="687" y="264" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<circle cx="717" cy="260" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6"/>
+<text x="717" y="264" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<text x="672" y="288" class="t t-s t-mono" text-anchor="middle">(1 4)(2 3)</text>
+<text x="740" y="322" class="t t-b t-mono" text-anchor="end">1 + 6 + 3 = 10 = I₄</text>
+</svg></div><figcaption><b>Las 10 involuciones de <span class="math">\{1,2,3,4\}</span> como emparejamientos.</b> Cuatro puntos en fila y un arco por cada transposición: la identidad (sin arcos), las seis transposiciones (un arco) y los tres productos de dos transposiciones disjuntas (dos arcos). <span class="math">1+6+3=10</span>.</figcaption></figure><div class="lab" id="02-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Permutaciones por ciclos: genera una permutación al azar y mira su descomposición en ciclos y el término de la serie que la cuenta</h3></div><p class="hint">Elige <span class="math">n</span> y genera permutaciones al azar (o solo involuciones). Se dibujan las flechas <span class="math">i\to\sigma(i)</span> agrupadas por ciclos y un histograma con los números de Stirling <span class="math">\left[{n\atop k}\right]</span>, con la barra de tu permutación resaltada; la lectura da su tipo de ciclos y el término <span class="math">u^kx^n/n!</span> que la cuenta.</p><style>
+[id="02-lab-4"] canvas{max-width:100%}
+[id="02-lab-4"] .cm4-p{font:600 .92rem var(--f-mono);overflow-x:auto;white-space:nowrap;padding:2px 0}
+[id="02-lab-4"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Qué generar
+    <select id="cm4-m"><option value="todas" selected>cualquier permutación</option><option value="inv">solo involuciones (σ² = id)</option><option value="des">solo desarreglos (sin puntos fijos)</option></select></label>
+</div>
+<div class="ctls"><div class="ctl"><label for="cm4-n">Número de elementos: n</label><input id="cm4-n" type="range" min="2" max="12" step="1" value="8"><output id="cm4-n-o">8</output></div></div>
+<div class="btns" role="group" aria-label="Generar"><button type="button" id="cm4-g">Otra permutación al azar</button></div>
+<div class="cm4-p" id="cm4-p"></div>
+<canvas id="cm4-cv" role="img" aria-label="Arriba, los ciclos de la permutación dibujados como anillos de flechas i hacia sigma de i, cada ciclo de un color. Abajo, un histograma con los números de Stirling de primera especie para el n elegido, con la barra del número de ciclos de la permutación resaltada."></canvas>
+<div class="readout texto" id="cm4-out" aria-live="polite"></div></div></section>
+<section><h2>Particiones de conjuntos y los números de Bell</h2><div class="prose"><p>Una <b>partición de un conjunto</b> (<i>set partition</i>) de <span class="math">\{1,\dots,n\}</span> es un conjunto de bloques no vacíos y disjuntos que lo cubren. Los números de Stirling de segunda especie <span class="math">\left\{{n\atop k}\right\}</span>, que cuentan las particiones en <span class="math">k</span> bloques, y su recurrencia están en <a href="https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html" target="_blank" rel="noopener">Matemáticas discretas</a>. Aquí salen de la fórmula exponencial: un bloque es una urna no vacía, <span class="math">\operatorname{SET}_{\ge1}(\mathcal Z)\mapsto e^x-1</span>, y</p><div class="math-display" id="eq:c02-bell">\operatorname{SET}(\operatorname{SET}_{\ge1}(\mathcal Z))\ \mapsto\ \exp(e^x-1),\qquad \sum_{n,k}\left\{{n\atop k}\right\}u^k\frac{x^n}{n!}=\exp\big(u(e^x-1)\big).\tag{2.7}</div><p>El <b>número de Bell</b> (<i>Bell number</i>) <span class="math">B_n</span> es el total de particiones de <span class="math">\{1,\dots,n\}</span>.</p></div><div class="enunciado enunciado-proposicion" id="c02-bell-rec"><p class="enunciado-t"><b>Proposición 2.13</b> <span class="nombre">(la recurrencia de Bell)</span></p><p><span class="math">B_0=1</span> y <span class="math">B_{n+1}=\sum_{k=0}^n\binom nkB_k</span>: <span class="math">1,1,2,5,15,52,203,877,4140</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-bell-rec">Proposición 2.13</a></summary><p>Con <span class="math">B(x)=\exp(e^x-1)</span>, la derivada es <span class="math">B'=e^xB</span>. El coeficiente de <span class="math">x^n</span> de la izquierda es <span class="math">B_{n+1}/n!</span> y el de la derecha es <span class="math">\sum_k\frac1{(n-k)!}\frac{B_k}{k!}</span>. Multiplicando por <span class="math">n!</span> sale la recurrencia. Se lee también sin series: el bloque que contiene a <span class="math">n+1</span> tiene además <span class="math">n-k</span> elementos de <span class="math">\{1,\dots,n\}</span>, y los otros <span class="math">k</span> forman una partición cualquiera. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="02-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 470" style="min-width:560px" role="img" aria-label="Comparación de las quince particiones del conjunto uno, dos, tres, cuatro agrupadas por número de bloques, en cuatro columnas. Un bloque: una partición, uno dos tres cuatro. Dos bloques: siete particiones, como uno con dos tres cuatro, o uno dos con tres cuatro. Tres bloques: seis particiones, con un par y dos sueltos. Cuatro bloques: una, todos sueltos. Los conteos uno, siete, seis, uno son los números de Stirling de segunda especie y suman quince, el número de Bell B cuatro.">
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LAS 15 PARTICIONES DE {1, 2, 3, 4}</text>
+<rect x="20" y="44" width="170" height="380" rx="10" class="caja c-fis"/>
+<text x="105" y="66" class="t t-s t-b" text-anchor="middle">1 bloque: 1</text>
+<rect x="32" y="78" width="92" height="34" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="78" y="100" class="t t-s t-b t-mono" text-anchor="middle">1 2 3 4</text>
+<rect x="200" y="44" width="170" height="380" rx="10" class="caja c-red"/>
+<text x="285" y="66" class="t t-s t-b" text-anchor="middle">2 bloques: 7</text>
+<rect x="212" y="78" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="228" y="100" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="250" y="78" width="72" height="34" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="286" y="100" class="t t-s t-b t-mono" text-anchor="middle">2 3 4</text>
+<rect x="212" y="125" width="52" height="34" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="238" y="147" class="t t-s t-b t-mono" text-anchor="middle">1 2</text>
+<rect x="270" y="125" width="52" height="34" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="296" y="147" class="t t-s t-b t-mono" text-anchor="middle">3 4</text>
+<rect x="212" y="172" width="72" height="34" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="248" y="194" class="t t-s t-b t-mono" text-anchor="middle">1 2 3</text>
+<rect x="290" y="172" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="306" y="194" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<rect x="212" y="219" width="72" height="34" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="248" y="241" class="t t-s t-b t-mono" text-anchor="middle">1 2 4</text>
+<rect x="290" y="219" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="306" y="241" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<rect x="212" y="266" width="52" height="34" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="238" y="288" class="t t-s t-b t-mono" text-anchor="middle">1 3</text>
+<rect x="270" y="266" width="52" height="34" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="296" y="288" class="t t-s t-b t-mono" text-anchor="middle">2 4</text>
+<rect x="212" y="313" width="72" height="34" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="248" y="335" class="t t-s t-b t-mono" text-anchor="middle">1 3 4</text>
+<rect x="290" y="313" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="306" y="335" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<rect x="212" y="360" width="52" height="34" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="238" y="382" class="t t-s t-b t-mono" text-anchor="middle">1 4</text>
+<rect x="270" y="360" width="52" height="34" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="296" y="382" class="t t-s t-b t-mono" text-anchor="middle">2 3</text>
+<rect x="380" y="44" width="170" height="380" rx="10" class="caja c-enl"/>
+<text x="465" y="66" class="t t-s t-b" text-anchor="middle">3 bloques: 6</text>
+<rect x="392" y="78" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="408" y="100" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="430" y="78" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="446" y="100" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<rect x="468" y="78" width="52" height="34" rx="8" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<text x="494" y="100" class="t t-s t-b t-mono" text-anchor="middle">3 4</text>
+<rect x="392" y="125" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="408" y="147" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="430" y="125" width="52" height="34" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="456" y="147" class="t t-s t-b t-mono" text-anchor="middle">2 3</text>
+<rect x="488" y="125" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<text x="504" y="147" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<rect x="392" y="172" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="408" y="194" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="430" y="172" width="52" height="34" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="456" y="194" class="t t-s t-b t-mono" text-anchor="middle">2 4</text>
+<rect x="488" y="172" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<text x="504" y="194" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<rect x="392" y="219" width="52" height="34" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="418" y="241" class="t t-s t-b t-mono" text-anchor="middle">1 2</text>
+<rect x="450" y="219" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="466" y="241" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<rect x="488" y="219" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<text x="504" y="241" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<rect x="392" y="266" width="52" height="34" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="418" y="288" class="t t-s t-b t-mono" text-anchor="middle">1 3</text>
+<rect x="450" y="266" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="466" y="288" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<rect x="488" y="266" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<text x="504" y="288" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<rect x="392" y="313" width="52" height="34" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="418" y="335" class="t t-s t-b t-mono" text-anchor="middle">1 4</text>
+<rect x="450" y="313" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="466" y="335" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<rect x="488" y="313" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<text x="504" y="335" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<rect x="560" y="44" width="170" height="380" rx="10" class="caja c-tra"/>
+<text x="645" y="66" class="t t-s t-b" text-anchor="middle">4 bloques: 1</text>
+<rect x="572" y="78" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="588" y="100" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<rect x="610" y="78" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<text x="626" y="100" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<rect x="648" y="78" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<text x="664" y="100" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<rect x="686" y="78" width="32" height="34" rx="8" style="fill:var(--card);stroke:var(--c-apl);stroke-width:2"/>
+<text x="702" y="100" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<text x="380" y="452" class="t t-b t-mono" text-anchor="middle">{4 1} + {4 2} + {4 3} + {4 4} = 1 + 7 + 6 + 1 = 15 = B₄</text>
+</svg></div><figcaption><b>Las 15 particiones de <span class="math">\{1,2,3,4\}</span> por número de bloques.</b> Una columna por <span class="math">k</span>: <span class="math">1</span> partición en un bloque, <span class="math">7</span> en dos, <span class="math">6</span> en tres y <span class="math">1</span> en cuatro. Son los números de Stirling <span class="math">\left\{{4\atop k}\right\}</span>, que suman <span class="math">B_4=15</span>.</figcaption></figure><div class="prose"><p>Variaciones con la misma receta: las particiones sin bloques de un elemento son <span class="math">\exp(e^x-1-x)</span>, con <span class="math">1,0,1,1,4,11,41</span>; las particiones en bloques de tamaño par son <span class="math">\exp(\cosh x-1)</span>. En cada caso se cambia la clase de los bloques y la fórmula exponencial hace el resto.</p></div></section>
+<section><h2>Grafos conexos etiquetados a partir de todos los grafos</h2><div class="prose"><p>Contar los grafos con vértices <span class="math">\{1,\dots,n\}</span> es fácil: cada una de las <span class="math">\binom n2</span> aristas posibles está o no, así que hay <span class="math">g_n=2^{\binom n2}</span> (<a href="https://aaramirez.github.io/matematicas-discretas/08-grafos.html" target="_blank" rel="noopener">grafos en Matemáticas discretas</a>). Contar los conexos directamente es difícil. Pero todo grafo es, de manera única, el conjunto de sus componentes conexas, y por la fórmula exponencial:</p></div><div class="enunciado enunciado-teorema" id="c02-conexos"><p class="enunciado-t"><b>Teorema 2.14</b> <span class="nombre">(grafos conexos)</span></p><p>Sea <span class="math">G(x)=\sum_{n\ge0}2^{\binom n2}\frac{x^n}{n!}</span> y <span class="math">c_n</span> el número de grafos conexos con vértices <span class="math">\{1,\dots,n\}</span>. Entonces <span class="math">\sum_{n\ge1}c_n\frac{x^n}{n!}=\log G(x)</span>, y</p><div class="math-display" id="eq:c02-conexos">c_n=2^{\binom n2}-\sum_{k=1}^{n-1}\binom{n-1}{k-1}c_k\,2^{\binom{n-k}2}.\tag{2.8}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-conexos">Teorema 2.14</a></summary><p>La primera parte es <a class="ref" href="#c02-formula-exp">Teorema 2.8</a> con <span class="math">\mathcal A</span> los grafos y <span class="math">\mathcal C</span> los conexos. Para la recurrencia, se cuentan los grafos según la componente del vértice <span class="math">1</span>: tiene <span class="math">k</span> vértices, se eligen los otros <span class="math">k-1</span> (<span class="math">\binom{n-1}{k-1}</span> maneras), la componente es un grafo conexo sobre ellos (<span class="math">c_k</span>) y el resto es un grafo cualquiera sobre los <span class="math">n-k</span> vértices que quedan (<span class="math">2^{\binom{n-k}2}</span>). Así <span class="math">2^{\binom n2}=\sum_{k=1}^n\binom{n-1}{k-1}c_k2^{\binom{n-k}2}</span>, y el término <span class="math">k=n</span> es <span class="math">c_n</span>. Es la misma recurrencia que la derivada <span class="math">G'=C'G</span> escribe en coeficientes. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con la recurrencia: <span class="math">c_1=1</span>, <span class="math">c_2=2-1=1</span>, <span class="math">c_3=8-(1\cdot1\cdot2+2\cdot1\cdot1)=4</span>, <span class="math">c_4=64-(1\cdot1\cdot8+3\cdot1\cdot2+3\cdot4\cdot1)=38</span>, y siguen <span class="math">728</span>, <span class="math">26\,704</span>, <span class="math">1\,866\,256</span>, <span class="math">251\,548\,592</span>, <span class="math">66\,296\,291\,072</span> y <span class="math">34\,496\,488\,594\,816</span> para <span class="math">n=5,\dots,10</span>. La proporción de grafos conexos, <span class="math">c_n/2^{\binom n2}</span>, pasa de <span class="math">0{,}5</span> en <span class="math">n=3</span> a <span class="math">0{,}98</span> en <span class="math">n=10</span>: casi todos los grafos grandes son conexos.</p><p>Hay una lección del capítulo 1 escondida aquí. La serie <span class="math">G(x)</span> no converge para ningún <span class="math">x\ne0</span>: sus coeficientes <span class="math">2^{\binom n2}/n!</span> crecen más rápido que cualquier exponencial. Como función, <span class="math">\log G(x)</span> no tiene sentido; como serie formal, sí, y cuenta exactamente lo que se quiere.</p></div><figure class="fig fig-flujo" id="02-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 440" style="min-width:560px" role="img" aria-label="Diagrama de flujo de la recurrencia de los grafos conexos para n de uno a cuatro. Paso uno: c uno igual a uno. Paso dos: dos menos uno igual a uno. Paso tres: ocho menos dos menos dos igual a cuatro. Paso cuatro: sesenta y cuatro menos ocho menos seis menos doce igual a treinta y ocho. A la derecha, los ocho grafos con tres vértices: cuatro conexos, los tres caminos y el triángulo, y cuatro no conexos: sin aristas y las tres aristas sueltas.">
+<defs><marker id="m02-d10-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LOS CONEXOS, PASO A PASO</text>
+<rect x="20" y="50" width="430" height="66" rx="10" class="caja c-red"/>
+<circle cx="46" cy="83" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="46" y="88" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="70" y="76" class="t t-s t-b" text-anchor="start">n = 1</text>
+<text x="70" y="98" class="t t-s t-mono" text-anchor="start">c₁ = 2⁰ = 1</text>
+<text x="436" y="90" class="t t-b t-mono" text-anchor="end">1</text>
+<path d="M235 117 L235 135" style="stroke:var(--accent);stroke-width:1.6;fill:none;" marker-end="url(#m02-d10-accent)"/>
+<rect x="20" y="136" width="430" height="66" rx="10" class="caja c-red"/>
+<circle cx="46" cy="169" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="46" y="174" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="70" y="162" class="t t-s t-b" text-anchor="start">n = 2</text>
+<text x="70" y="184" class="t t-s t-mono" text-anchor="start">c₂ = 2¹ − C(1,0)·c₁·2⁰ = 2 − 1</text>
+<text x="436" y="176" class="t t-b t-mono" text-anchor="end">1</text>
+<path d="M235 203 L235 221" style="stroke:var(--accent);stroke-width:1.6;fill:none;" marker-end="url(#m02-d10-accent)"/>
+<rect x="20" y="222" width="430" height="66" rx="10" class="caja c-red"/>
+<circle cx="46" cy="255" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="46" y="260" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="70" y="248" class="t t-s t-b" text-anchor="start">n = 3</text>
+<text x="70" y="270" class="t t-s t-mono" text-anchor="start">c₃ = 2³ − (1·1·2 + 2·1·1) = 8 − 4</text>
+<text x="436" y="262" class="t t-b t-mono" text-anchor="end">4</text>
+<path d="M235 289 L235 307" style="stroke:var(--accent);stroke-width:1.6;fill:none;" marker-end="url(#m02-d10-accent)"/>
+<rect x="20" y="308" width="430" height="66" rx="10" class="caja c-red"/>
+<circle cx="46" cy="341" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="46" y="346" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="70" y="334" class="t t-s t-b" text-anchor="start">n = 4</text>
+<text x="70" y="356" class="t t-s t-mono" text-anchor="start">c₄ = 2⁶ − (1·1·8 + 3·1·2 + 3·4·1) = 64 − 26</text>
+<text x="436" y="348" class="t t-b t-mono" text-anchor="end">38</text>
+<text x="235" y="412" class="t t-s t-m" text-anchor="middle">cada paso resta los grafos cuya componente del vértice 1 es más chica</text>
+<rect x="470" y="50" width="270" height="352" rx="10" class="caja"/>
+<text x="605" y="72" class="t t-s t-b" text-anchor="middle">los 8 grafos con 3 vértices</text>
+<rect x="480" y="90" width="58" height="120" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<path d="M509 116 L492 160" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<path d="M509 116 L526 160" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<circle cx="509" cy="116" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="509" y="120" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="492" cy="160" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="492" y="164" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="526" cy="160" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="526" y="164" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="509" y="196" class="t t-xs" text-anchor="middle">conexo</text>
+<rect x="544" y="90" width="58" height="120" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<path d="M573 116 L556 160" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<path d="M556 160 L590 160" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<circle cx="573" cy="116" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="573" y="120" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="556" cy="160" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="556" y="164" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="590" cy="160" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="590" y="164" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="573" y="196" class="t t-xs" text-anchor="middle">conexo</text>
+<rect x="608" y="90" width="58" height="120" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<path d="M637 116 L654 160" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<path d="M620 160 L654 160" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<circle cx="637" cy="116" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="637" y="120" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="620" cy="160" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="620" y="164" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="654" cy="160" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="654" y="164" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="637" y="196" class="t t-xs" text-anchor="middle">conexo</text>
+<rect x="672" y="90" width="58" height="120" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<path d="M701 116 L684 160" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<path d="M701 116 L718 160" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<path d="M684 160 L718 160" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<circle cx="701" cy="116" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="701" y="120" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="684" cy="160" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="684" y="164" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="718" cy="160" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="718" y="164" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="701" y="196" class="t t-xs" text-anchor="middle">conexo</text>
+<rect x="480" y="240" width="58" height="120" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<circle cx="509" cy="266" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="509" y="270" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="492" cy="310" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="492" y="314" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="526" cy="310" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="526" y="314" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="509" y="346" class="t t-xs" text-anchor="middle">no</text>
+<rect x="544" y="240" width="58" height="120" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<path d="M573 266 L556 310" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<circle cx="573" cy="266" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="573" y="270" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="556" cy="310" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="556" y="314" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="590" cy="310" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="590" y="314" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="573" y="346" class="t t-xs" text-anchor="middle">no</text>
+<rect x="608" y="240" width="58" height="120" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<path d="M637 266 L654 310" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<circle cx="637" cy="266" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="637" y="270" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="620" cy="310" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="620" y="314" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="654" cy="310" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="654" y="314" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="637" y="346" class="t t-xs" text-anchor="middle">no</text>
+<rect x="672" y="240" width="58" height="120" rx="8" style="fill:var(--paper);stroke:var(--line);stroke-width:1.4"/>
+<path d="M684 310 L718 310" style="stroke:var(--ink);stroke-width:2;fill:none;"/>
+<circle cx="701" cy="266" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="701" y="270" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="684" cy="310" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="684" y="314" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="718" cy="310" r="8" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+<text x="718" y="314" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<text x="701" y="346" class="t t-xs" text-anchor="middle">no</text>
+<text x="605" y="394" class="t t-s t-b" text-anchor="middle">4 conexos + 4 no conexos = 2³</text>
+</svg></div><figcaption><b>Los conexos, paso a paso.</b> La recurrencia para <span class="math">n=1,\dots,4</span>: en cada paso se restan de <span class="math">2^{\binom n2}</span> los grafos cuya componente del vértice <span class="math">1</span> tiene <span class="math">k&lt;n</span> vértices. A la derecha, los <span class="math">8</span> grafos con <span class="math">3</span> vértices: <span class="math">4</span> conexos (tres caminos y el triángulo) y <span class="math">4</span> que no lo son.</figcaption></figure><div class="lab" id="02-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Grafos conexos: compara para n hasta 7 el número de grafos etiquetados, el de conexos y el logaritmo de la serie</h3></div><p class="hint">Elige <span class="math">n</span> y genera grafos al azar: se dibujan con sus componentes de colores. La tabla compara, para <span class="math">n=1,\dots,7</span>, el total <span class="math">2^{\binom n2}</span>, los conexos por la recurrencia del logaritmo y, hasta <span class="math">n=6</span>, los conexos contados uno por uno.</p><style>
+[id="02-lab-5"] canvas{max-width:100%}
+[id="02-lab-5"] .cm5-tab{width:100%;border-collapse:collapse;font:500 .84rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="02-lab-5"] .cm5-tab th,[id="02-lab-5"] .cm5-tab td{border-bottom:1px solid var(--line);padding:3px 6px;text-align:right;white-space:nowrap}
+[id="02-lab-5"] .cm5-tab th{font:700 .78rem var(--f-display);color:var(--muted)}
+[id="02-lab-5"] .cm5-tab tr.sel td{background:var(--accent-soft);font-weight:700}
+[id="02-lab-5"] .cm5-wrap{overflow-x:auto}
+[id="02-lab-5"] .readout .big{display:block}
+</style>
+<div class="ctls">
+  <div class="ctl"><label for="cm5-n">Número de vértices: n</label><input id="cm5-n" type="range" min="1" max="7" step="1" value="6"><output id="cm5-n-o">6</output></div>
+  <div class="ctl"><label for="cm5-p">Probabilidad de cada arista (½ da todos los grafos por igual)</label><input id="cm5-p" type="range" min="0.1" max="0.9" step="0.05" value="0.5"><output id="cm5-p-o">0,50</output></div>
+</div>
+<div class="btns" role="group" aria-label="Generar"><button type="button" id="cm5-g">Otro grafo al azar</button></div>
+<canvas id="cm5-cv" role="img" aria-label="Un grafo etiquetado al azar con sus vértices en círculo; cada componente conexa tiene un color distinto."></canvas>
+<div class="cm5-wrap"><table class="cm5-tab" id="cm5-tab" aria-label="Grafos y grafos conexos por número de vértices"></table></div>
+<div class="readout texto" id="cm5-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El logaritmo de la serie de todos los grafos</h3></div><p>Vas a calcular con SymPy el logaritmo de <span class="math">\sum 2^{\binom n2}x^n/n!</span> hasta <span class="math">x^{10}</span> y a multiplicar cada coeficiente por <span class="math">n!</span>, y con NetworkX vas a contar los conexos uno por uno hasta <span class="math">n=5</span>. Usa la carpeta <code>combinatoria-algebraica</code> y el entorno virtual del capítulo 1: entra y actívalo.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>conexos.py</code> dentro de <code>combinatoria-algebraica</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Grafos conexos etiquetados como logaritmo de la serie de todos los grafos.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python conexos.py</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import combinations</span>
+<span class="ln"></span>
+<span class="ln">import networkx as nx</span>
+<span class="ln">from sympy import binomial, factorial, log, series, symbols</span>
+<span class="ln"></span>
+<span class="ln">x = symbols("x")</span>
+<span class="ln">N = 10</span>
+<span class="ln"></span>
+<span class="ln"># Todos los grafos con vértices 1..n: 2^C(n,2), uno por cada subconjunto de aristas</span>
+<span class="ln">G = sum(2 ** binomial(n, 2) * x ** n / factorial(n) for n in range(N + 1))</span>
+<span class="ln"></span>
+<span class="ln"># La fórmula exponencial al revés: los conexos son el logaritmo</span>
+<span class="ln">C = series(log(G), x, 0, N + 1).removeO()</span>
+<span class="ln">conexos = [C.coeff(x, n) * factorial(n) for n in range(1, N + 1)]</span>
+<span class="ln">print("conexos (log):", conexos)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def contar_conexos(n):</span>
+<span class="ln">    """Fuerza bruta: recorre los 2^C(n,2) grafos y cuenta los conexos."""</span>
+<span class="ln">    aristas = list(combinations(range(n), 2))</span>
+<span class="ln">    total = 0</span>
+<span class="ln">    for mascara in range(2 ** len(aristas)):</span>
+<span class="ln">        g = nx.Graph()</span>
+<span class="ln">        g.add_nodes_from(range(n))</span>
+<span class="ln">        g.add_edges_from(a for i, a in enumerate(aristas) if mascara &gt;&gt; i &amp; 1)</span>
+<span class="ln">        total += nx.is_connected(g)</span>
+<span class="ln">    return total</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("conexos (fuerza bruta, n &lt;= 5):", [contar_conexos(n) for n in range(1, 6)])</span>
+<span class="ln">print("proporción de conexos:", [f"{float(c / 2 ** binomial(n, 2)):.3f}" for n, c in enumerate(conexos, 1)])</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 35 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python conexos.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 conexos.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">conexos (log): [1, 1, 4, 38, 728, 26704, 1866256, 251548592, 66296291072, 34496488594816]</span>
+<span class="ln">conexos (fuerza bruta, n &lt;= 5): [1, 1, 4, 38, 728]</span>
+<span class="ln">proporción de conexos: ['1.000', '0.500', '0.500', '0.594', '0.711', '0.815', '0.890', '0.937', '0.965', '0.980']</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Abre la <a href="https://oeis.org/A001187" target="_blank" rel="noopener">sucesión A001187 en la Enciclopedia en línea de sucesiones de enteros (OEIS, <i>On-Line Encyclopedia of Integer Sequences</i>)</a> y compara sus primeros términos con la primera línea.</span></li></ol><p><b>Qué observar:</b> los números del logaritmo coinciden con los de la OEIS (A001187, <i>number of connected labeled graphs with n nodes</i>) y con la fuerza bruta hasta <span class="math">n=5</span>, donde NetworkX ya revisa <span class="math">2^{10}=1024</span> grafos. Para <span class="math">n=10</span> la fuerza bruta tendría que revisar <span class="math">2^{45}\approx3{,}5\cdot10^{13}</span> grafos; el logaritmo de una serie da el número en un instante. La última línea muestra que la proporción de conexos sube hacia <span class="math">1</span>.</p></div><div class="ml"><b>En la práctica</b><p><b>Especificar en vez de contar.</b> El método simbólico está programado. En SageMath, el módulo de <b>especies combinatorias</b> (<i>combinatorial species</i>) y las clases de <code>sage.combinat</code> traducen especificaciones en series y generan los objetos. El sistema <code>combstruct</code> de Maple, escrito por el grupo de Flajolet en el instituto francés de investigación en informática (INRIA, <i>Institut national de recherche en sciences et technologies du numérique</i>), recibe una gramática con <code>Union</code>, <code>Prod</code>, <code>Sequence</code>, <code>Set</code> y <code>Cycle</code>, devuelve la serie y además <b>genera objetos al azar con distribución uniforme</b>: el muestreador de Boltzmann (<i>Boltzmann sampler</i>), de Duchon, Flajolet, Louchard y Schaeffer (2004), usa la misma especificación para producir estructuras grandes en tiempo casi lineal, y se usa para generar casos de prueba de programas que manipulan árboles, expresiones o términos. La biblioteca <code>boltzmann-brain</code> lo implementa para especificaciones escritas en un lenguaje propio. En física estadística, la fórmula exponencial es la relación entre los diagramas de Feynman conexos y todos (el logaritmo de la función de partición), y en química cuenta moléculas acíclicas por sus componentes.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c02-ejr-1"><p class="enunciado-t"><b>Ejercicio 2.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe una especificación para las palabras sobre <span class="math">\{a,b\}</span> en las que todo bloque de letras <span class="math">b</span> tiene longitud par, y calcula su serie.</p></div><details class="pista"><summary>Pista</summary><p>Cada palabra es una sucesión de piezas <span class="math">a</span> y <span class="math">bb</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\operatorname{SEQ}(\mathcal Z_a+\mathcal Z_b\times\mathcal Z_b)\mapsto\frac1{1-x-x^2}</span>: los números de Fibonacci <span class="math">1,1,2,3,5,8,\dots</span> Una palabra así se corta de manera única en las piezas <span class="math">a</span> y <span class="math">bb</span>.</p></details><div class="ejercicio" id="c02-ejr-2"><p class="enunciado-t"><b>Ejercicio 2.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con <a class="ref" href="#c02-dicc-sin">Teorema 2.2</a>, cuenta las composiciones de <span class="math">n</span> en partes impares.</p></div><details class="pista"><summary>Pista</summary><p>Las partes son <span class="math">\operatorname{SEQ}</span> de algo: los impares tienen serie <span class="math">x+x^3+x^5+\cdots=x/(1-x^2)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\frac1{1-x/(1-x^2)}=\frac{1-x^2}{1-x-x^2}</span>. Sus coeficientes son <span class="math">1,1,1,2,3,5,8</span>: para <span class="math">n\ge1</span>, el número de Fibonacci <span class="math">F_n</span> (con <span class="math">F_1=F_2=1</span>).</p></details><div class="ejercicio" id="c02-ejr-3"><p class="enunciado-t"><b>Ejercicio 2.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un <b>desarreglo</b> (<i>derangement</i>) es una permutación sin puntos fijos. Escribe su especificación, su serie exponencial y deduce <span class="math">D_n=nD_{n-1}+(-1)^n</span>.</p></div><details class="pista"><summary>Pista</summary><p>Son conjuntos de ciclos de largo al menos <span class="math">2</span>. Multiplica la serie por <span class="math">1-x</span> y compara coeficientes.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\operatorname{SET}(\operatorname{CYC}_{\ge2}(\mathcal Z))\mapsto\exp\big(\log\frac1{1-x}-x\big)=\frac{e^{-x}}{1-x}</span>. Entonces <span class="math">(1-x)D(x)=e^{-x}</span>, y el coeficiente de <span class="math">x^n</span> da <span class="math">\frac{D_n}{n!}-\frac{D_{n-1}}{(n-1)!}=\frac{(-1)^n}{n!}</span>, o sea <span class="math">D_n=nD_{n-1}+(-1)^n</span>: <span class="math">1,0,1,2,9,44,265</span>. La inclusión-exclusión de <a href="https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html" target="_blank" rel="noopener">Matemáticas discretas</a> da el mismo resultado.</p></details><div class="ejercicio" id="c02-ejr-4"><p class="enunciado-t"><b>Ejercicio 2.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Cuenta las permutaciones de <span class="math">\{1,\dots,n\}</span> cuyos ciclos tienen todos largo impar, para <span class="math">n\le6</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\sum_{k\text{ impar}}x^k/k=\frac12\log\frac{1+x}{1-x}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>La serie es <span class="math">\exp\big(\frac12\log\frac{1+x}{1-x}\big)=\sqrt{\frac{1+x}{1-x}}</span>. Sus coeficientes por <span class="math">n!</span> son <span class="math">1,1,1,3,9,45,225</span> para <span class="math">n=0,\dots,6</span>. Se ve la regla <span class="math">a_n=(n-1)\,a_{n-1}</span> si <span class="math">n</span> es par y <span class="math">a_n=n\,a_{n-1}</span> si <span class="math">n</span> es impar: por ejemplo, <span class="math">a_6=5\cdot45=225</span>.</p></details><div class="ejercicio" id="c02-ejr-5"><p class="enunciado-t"><b>Ejercicio 2.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Cuenta las particiones de <span class="math">\{1,\dots,n\}</span> sin bloques de un solo elemento para <span class="math">n\le6</span> y comprueba el valor de <span class="math">n=4</span> listándolas.</p></div><details class="pista"><summary>Pista</summary><p>La clase de los bloques es <span class="math">\operatorname{SET}_{\ge2}(\mathcal Z)\mapsto e^x-1-x</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\exp(e^x-1-x)</span> da <span class="math">1,0,1,1,4,11,41</span>. Para <span class="math">n=4</span>: el bloque único <span class="math">\{1,2,3,4\}</span> y las tres particiones en dos pares, <span class="math">\{12,34\}</span>, <span class="math">\{13,24\}</span>, <span class="math">\{14,23\}</span>: <span class="math">4</span>.</p></details><div class="ejercicio" id="c02-ejr-6"><p class="enunciado-t"><b>Ejercicio 2.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Usa <a class="ref" href="#eq:c02-st1">(2.6)</a> para probar que <span class="math">\sum_k\left[{n\atop k}\right]=n!</span> y que <span class="math">\sum_k(-1)^k\left[{n\atop k}\right]=0</span> para <span class="math">n\ge2</span>. ¿Qué dice la segunda identidad sobre las permutaciones pares e impares?</p></div><details class="pista"><summary>Pista</summary><p>Evalúa en <span class="math">u=1</span> y en <span class="math">u=-1</span>. El signo de una permutación con <span class="math">k</span> ciclos es <span class="math">(-1)^{n-k}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>En <span class="math">u=1</span>, <span class="math">1\cdot2\cdots n=n!</span>. En <span class="math">u=-1</span>, el producto <span class="math">(-1)(0)(1)\cdots</span> contiene el factor <span class="math">u+1=0</span> si <span class="math">n\ge2</span>. Como el signo de <span class="math">\sigma</span> es <span class="math">(-1)^{n-k}</span>, la suma <span class="math">\sum_k(-1)^{n-k}\left[{n\atop k}\right]</span> es el número de permutaciones pares menos el de impares, y vale <span class="math">0</span>: hay tantas pares como impares, <span class="math">n!/2</span> de cada una.</p></details><div class="ejercicio" id="c02-ejr-7"><p class="enunciado-t"><b>Ejercicio 2.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">c_5</span>, el número de grafos conexos con <span class="math">5</span> vértices, con <a class="ref" href="#eq:c02-conexos">(2.8)</a> y los valores <span class="math">c_1,\dots,c_4</span> del texto.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">c_5=2^{10}-\big(\binom40c_1\,2^{6}+\binom41c_2\,2^{3}+\binom42c_3\,2^{1}+\binom43c_4\,2^{0}\big)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">1024-(1\cdot1\cdot64+4\cdot1\cdot8+6\cdot4\cdot2+4\cdot38\cdot1)=1024-(64+32+48+152)=1024-296=728</span>.</p></details><div class="ejercicio" id="c02-ejr-8"><p class="enunciado-t"><b>Ejercicio 2.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Los árboles etiquetados sin raíz tienen serie <span class="math">U(x)=\sum_{n\ge1}n^{n-2}x^n/n!</span>. Escribe la serie de los bosques sin raíces y calcula sus primeros términos. Comprueba que <span class="math">U=T-T^2/2</span>, con <span class="math">T</span> la función árbol.</p></div><details class="pista"><summary>Pista</summary><p>Un bosque es un conjunto de árboles. Para la identidad, deriva: <span class="math">T'=T/\big(x(1-T)\big)</span> sale de derivar <span class="math">T=xe^T</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Los bosques son <span class="math">\operatorname{SET}(\mathcal U)\mapsto e^{U}</span>, con <span class="math">1,1,2,7,38,291</span>. Para la identidad: <span class="math">D(T-T^2/2)=T'(1-T)=T/x</span>, y <span class="math">D\,U=\sum n^{n-2}x^{n-1}/(n-1)!=\frac1x\sum n^{n-1}x^n/n!=T/x</span>. Las dos series valen <span class="math">0</span> en <span class="math">0</span>, así que son iguales. La interpretación: <span class="math">T</span> cuenta árboles con un vértice marcado y <span class="math">T^2/2</span> los que tienen una arista marcada; en un árbol, vértices menos aristas es <span class="math">1</span>.</p></details><div class="ejercicio" id="c02-ejr-9"><p class="enunciado-t"><b>Ejercicio 2.9</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usa <a class="ref" href="#eq:c02-cyc">(2.2)</a> con <span class="math">A(x)=2x</span> para escribir el número de collares de <span class="math">n</span> cuentas de dos colores (salvo rotación) como una suma sobre los divisores de <span class="math">n</span>, y calcúlalo para <span class="math">n=1,\dots,6</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\log\frac1{1-2x^k}=\sum_m\frac{2^mx^{km}}m</span>. Busca el coeficiente de <span class="math">x^n</span>: hace falta <span class="math">km=n</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">[x^n]\sum_k\frac{\varphi(k)}k\sum_m\frac{2^mx^{km}}m=\sum_{k\mid n}\frac{\varphi(k)}k\cdot\frac{2^{n/k}}{n/k}=\frac1n\sum_{k\mid n}\varphi(k)\,2^{n/k}</span>. Para <span class="math">n=1,\dots,6</span>: <span class="math">2,3,4,6,8,14</span>. Por ejemplo, <span class="math">n=4</span>: <span class="math">\frac14(2^4+2^2+2\cdot2)=6</span>. Es la fórmula que el lema de Burnside da en <a href="https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html" target="_blank" rel="noopener">Álgebra abstracta</a>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Traduce mi especificación</h3></div><div class="code-copia"><pre><code>Voy a describirte en palabras una familia de objetos (por ejemplo, «palabras sin dos vocales seguidas» o «particiones de un conjunto en bloques de tamaño a lo sumo 3»). No me des la serie: pregúntame si los objetos llevan etiquetas o no, ayúdame a escribir la especificación con Seq, Set, MSet, Cyc, + y ×, y después déjame traducirla con el diccionario. Al final revisa mi serie con los primeros cinco términos contados a mano.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>¿Con etiquetas o sin ellas?</h3></div><div class="code-copia"><pre><code>Dame cinco problemas de conteo mezclados, algunos con objetos etiquetados y otros sin etiquetas, sin decirme cuáles. Para cada uno, yo diré qué tipo de función generatriz usar y por qué. Corrígeme y explícame, en los que me equivoque, qué cambia en el conteo si las etiquetas importan.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Cada construcción combinatoria tiene su operación de series: especificar la clase ya es resolverla.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es una clase combinatoria?</summary><p>Un conjunto con una función tamaño que deja finitos objetos de cada tamaño; su serie es <span class="math">\sum_\alpha x^{|\alpha|}</span>.</p></details><details><summary>¿Qué serie tiene <span class="math">\operatorname{SEQ}(\mathcal A)</span> sin etiquetas? ¿Y <span class="math">\operatorname{MSET}(\mathcal A)</span>?</summary><p><span class="math">1/(1-A)</span>, y <span class="math">\prod_n(1-x^n)^{-a_n}=\exp\big(\sum_kA(x^k)/k\big)</span>.</p></details><details><summary>¿Por qué con etiquetas se usa la serie exponencial?</summary><p>Porque el producto etiquetado reparte las etiquetas con un binomial, y el <span class="math">n!</span> del denominador lo convierte en un producto de series.</p></details><details><summary>¿Qué dice la fórmula exponencial?</summary><p>Si cada objeto es un conjunto de componentes conexas, la serie de todos es la exponencial de la de los conexos, y la de los conexos es el logaritmo de la de todos.</p></details><details><summary>¿Qué cuenta <span class="math">\left[{n\atop k}\right]</span> y cuál es su serie?</summary><p>Las permutaciones de <span class="math">n</span> elementos con <span class="math">k</span> ciclos; <span class="math">\sum_k\left[{n\atop k}\right]u^k=u(u+1)\cdots(u+n-1)</span>.</p></details><details><summary>¿Cuál es la serie de los números de Bell?</summary><p><span class="math">\exp(e^x-1)</span>, con <span class="math">B_{n+1}=\sum_k\binom nkB_k</span>.</p></details><details><summary>¿Cuántos grafos conexos etiquetados hay con <span class="math">4</span> vértices y cómo se obtienen?</summary><p><span class="math">38</span>, como <span class="math">4!\,[x^4]\log\sum2^{\binom n2}x^n/n!</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una especie combinatoria en el sentido de André Joyal y cómo formaliza las construcciones etiquetadas con funtores?<small>Pista: busca «Joyal combinatorial species functor».</small></li><li>¿Qué es un muestreador de Boltzmann y cómo elige el parámetro <span class="math">x</span> para generar objetos de un tamaño aproximado?<small>Pista: busca «Boltzmann sampler Duchon Flajolet tuning».</small></li><li>¿Qué es el teorema de Erdős y Rényi sobre el umbral de conexidad de los grafos aleatorios <span class="math">G(n,p)</span>?<small>Pista: busca «Erdős–Rényi connectivity threshold log n / n».</small></li><li>¿Qué es la fórmula de Dobinski para los números de Bell y por qué no es una identidad de series formales?<small>Pista: busca «Dobinski formula Bell numbers».</small></li><li>¿Qué cuenta la sucesión de los grafos no etiquetados conexos y por qué ahí no sirve la fórmula exponencial?<small>Pista: busca «unlabeled connected graphs Euler transform OEIS A001349».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://algo.inria.fr/flajolet/Publications/book.pdf" target="_blank" rel="noopener">Analytic Combinatorics <small>el libro de Flajolet y Sedgewick; la parte A es el método simbólico, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Symbolic_method_%28combinatorics%29" target="_blank" rel="noopener">Symbolic method (combinatorics) <small>resumen de las construcciones y sus traducciones, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Exponential_formula" target="_blank" rel="noopener">Exponential formula <small>la fórmula exponencial con ejemplos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Stirling_numbers_of_the_first_kind" target="_blank" rel="noopener">Stirling numbers of the first kind <small>definición, recurrencias y series, en inglés</small></a><a class="vid" href="https://oeis.org/A001187" target="_blank" rel="noopener">A001187 en la OEIS <small>los grafos conexos etiquetados, con referencias, en inglés</small></a><a class="vid" href="https://ac.cs.princeton.edu/home/" target="_blank" rel="noopener">Analytic Combinatorics en Princeton <small>el sitio del libro y del curso en línea de Sedgewick, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const N=11;
+  const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a;};
+  const Q=(n,d)=>{n=BigInt(n);d=BigInt(d===undefined?1:d);if(d<0n){n=-n;d=-d;}const g=gcd(n,d)||1n;return {n:n/g,d:d/g};};
+  const add=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),sub=(a,b)=>Q(a.n*b.d-b.n*a.d,a.d*b.d),mul=(a,b)=>Q(a.n*b.n,a.d*b.d);
+  const Z=Q(0),str=a=>a.d===1n?String(a.n):a.n+'/'+a.d;
+  const mulS=(a,b)=>Array.from({length:N},(_,n)=>{let s=Z;for(let k=0;k<=n;k++)s=add(s,mul(a[k],b[n-k]));return s;});
+  const COLS=['--accent','--warm','--good','--c-apl','--c-tra','--c-fis','--c-red','--c-enl'];
+  const B={
+    z:{piezas:[['•',1]],serie:'x',nom:'Z'},
+    z2:{piezas:[['a',1],['b',1]],serie:'2x',nom:'2Z'},
+    i:{piezas:Array.from({length:10},(_,k)=>[String(k+1),k+1]),serie:'x/(1 − x)',nom:'I'},
+    z12:{piezas:[['1',1],['2',2]],serie:'x + x²',nom:'Z + Z²'}};
+  const FORM={seq:'1/(1 − B(x))',mset:'∏ (1 − xⁿ)^(−bₙ) = exp(Σ B(xᵏ)/k)',pset:'∏ (1 + xⁿ)^(bₙ) = exp(Σ (−1)ᵏ⁻¹ B(xᵏ)/k)',cyc:'Σ φ(k)/k · log 1/(1 − B(xᵏ))'};
+  const NOMC={seq:'SEQ',mset:'MSET',pset:'PSET',cyc:'CYC'};
+  const phi=n=>{let c=0;for(let i=1;i<=n;i++){let a=i,b=n;while(b){const t=a%b;a=b;b=t;}if(a===1)c++;}return c;};
+  function cuentaB(b){const c=new Array(N).fill(0);b.piezas.forEach(([_,t])=>{if(t<N)c[t]++;});return c;}
+  function logUnoMenos(a){ // log(1/(1 - a)) con a(0)=0: Σ a^m/m
+    let r=new Array(N).fill(Z),p=Array.from({length:N},(_,i)=>i===0?Q(1):Z);
+    for(let m=1;m<N;m++){p=mulS(p,a);r=r.map((v,i)=>add(v,mul(p[i],Q(1,m))));}return r;}
+  function serie(c,bc){
+    const b=bc.map(v=>Q(v));
+    if(c==='seq'){const a=b.map((v,i)=>i===0?Q(1):sub(Z,v));const r=[Q(1)];for(let n=1;n<N;n++){let s=Z;for(let k=1;k<=n;k++)s=sub(s,mul(a[k],r[n-k]));r.push(s);}return r;}
+    if(c==='mset'||c==='pset'){let r=Array.from({length:N},(_,i)=>i===0?Q(1):Z);
+      for(let n=1;n<N;n++)for(let j=0;j<bc[n];j++){const f=Array.from({length:N},(_,i)=>c==='mset'?(i%n===0?Q(1):Z):(i===0||i===n?Q(1):Z));r=mulS(r,f);}return r;}
+    let r=new Array(N).fill(Z);
+    for(let k=1;k<N;k++){const bk=new Array(N).fill(Z);for(let i=1;i*k<N;i++)bk[i*k]=b[i];const l=logUnoMenos(bk);r=r.map((v,i)=>add(v,mul(l[i],Q(phi(k),k))));}
+    return r;
+  }
+  function objetos(c,b,n){
+    const P=b.piezas.map((p,i)=>({e:p[0],t:p[1],i})).filter(p=>p.t<=n);
+    const out=[];
+    if(c==='seq'||c==='cyc'){
+      const rec=(rest,acc)=>{if(rest===0){if(acc.length)out.push(acc.slice());return;}P.forEach(p=>{if(p.t<=rest){acc.push(p);rec(rest-p.t,acc);acc.pop();}});};
+      rec(n,[]);
+      if(c==='seq')return out;
+      const vistos=new Set(),cic=[];
+      out.forEach(s=>{const k=s.map(p=>p.i);let m=null;for(let j=0;j<k.length;j++){const r=k.slice(j).concat(k.slice(0,j)).join(',');if(m===null||r<m)m=r;}
+        if(!vistos.has(m)){vistos.add(m);cic.push(m.split(',').map(i=>P.find(p=>p.i===+i)));}});
+      return cic;}
+    const rep=c==='mset';
+    const rec=(rest,desde,acc)=>{if(rest===0){out.push(acc.slice());return;}for(let j=desde;j>=0;j--){const p=P[j];if(p.t<=rest){acc.push(p);rec(rest-p.t,rep?j:j-1,acc);acc.pop();}}};
+    rec(n,P.length-1,[]);
+    return out;
+  }
+  function leer(){
+    const bk=el('cm1-b').value,c=el('cm1-c').value,n=+el('cm1-n').value;el('cm1-n-o').textContent=n;
+    const b=B[bk],bc=cuentaB(b),A=serie(c,bc);
+    el('cm1-f').textContent=NOMC[c]+'('+b.nom+')  ↦  '+FORM[c]+',  con B(x) = '+b.serie;
+    const objs=objetos(c,b,n),MAX=80,cont=el('cm1-objs');cont.innerHTML='';
+    objs.slice(0,MAX).forEach(o=>{const d=document.createElement('div');d.className='cm1-o';d.setAttribute('role','listitem');
+      d.innerHTML=o.map(p=>'<i style="width:'+(p.t*16+8)+'px;background:color-mix(in srgb,var('+COLS[p.i%COLS.length]+') 35%,var(--card))">'+p.e+'</i>').join('')+(c==='cyc'?'<b>↻</b>':'');
+      cont.appendChild(d);});
+    if(!objs.length)cont.innerHTML='<span style="color:var(--muted);font:600 .85rem var(--f-display)">No hay objetos de este tamaño.</span>';
+    if(objs.length>MAX){const s=document.createElement('span');s.style.cssText='color:var(--muted);font:600 .85rem var(--f-display)';s.textContent='… y '+(objs.length-MAX)+' más';cont.appendChild(s);}
+    el('cm1-tt').textContent='Los objetos de tamaño '+n+' ('+objs.length+')';
+    const coef=A[n],ok=coef.d===1n&&Number(coef.n)===objs.length;
+    const L=[];
+    L.push('<span class="big">[x'+'⁰¹²³⁴⁵⁶⁷⁸⁹'[n]+'] de la serie = '+str(coef)+'.  Objetos listados uno por uno: '+objs.length+'.'+(ok?'  Coinciden.':'  ¡No coinciden!')+'</span>');
+    L.push('<span>Coeficientes de x⁰ a x¹⁰: '+A.map(str).join(', ')+'.</span>');
+    const nombres={'i-seq':'las composiciones de n (2ⁿ⁻¹)','i-mset':'las particiones de n (capítulo 4)','i-pset':'las particiones de n en partes distintas','i-cyc':'las composiciones cíclicas de n',
+      'z2-seq':'las palabras binarias (2ⁿ)','z2-mset':'los multiconjuntos de a y b (n + 1)','z2-pset':'los subconjuntos de {a, b}','z2-cyc':'los collares de dos colores (Burnside, capítulo 6)',
+      'z12-seq':'las teselaciones de una tira con piezas de 1 y 2 (Fibonacci)','z12-mset':'las particiones de n en partes 1 y 2','z12-pset':'los subconjuntos de {1, 2}','z12-cyc':'las teselaciones de un anillo salvo rotación',
+      'z-seq':'una sola fila de n átomos','z-mset':'un solo multiconjunto de n átomos','z-pset':'el vacío y el átomo solo','z-cyc':'un solo ciclo de n átomos'};
+    L.push('<span>Qué cuenta: '+nombres[bk+'-'+c]+'.</span>');
+    if(c==='cyc')L.push('<span>El ciclo no es SEQ/n: una sucesión con período (como a b a b) tiene menos rotaciones distintas. Por eso hacen falta los términos B(xᵏ) con φ(k), que vienen del lema de Burnside.</span>');
+    if(c==='mset'||c==='pset')L.push('<span>Sin etiquetas, las piezas iguales no se distinguen: por eso el conjunto no es exp(B), sino exp de una suma con B(x), B(x²), B(x³), …</span>');
+    el('cm1-out').innerHTML=L.join('');
+  }
+  ['cm1-b','cm1-c'].forEach(id=>el(id).addEventListener('change',leer));el('cm1-n').addEventListener('input',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const memoT={},memoF={};
+  const arboles=n=>{if(memoT[n])return memoT[n];const r=bosques(n-1).map(f=>({h:f}));memoT[n]=r;return r;};
+  function bosques(m){if(memoF[m])return memoF[m];const r=[];if(m===0)r.push([]);
+    for(let k=1;k<=m;k++)arboles(k).forEach(t=>bosques(m-k).forEach(f=>r.push([t].concat(f))));memoF[m]=r;return r;}
+  const tam=t=>1+t.h.reduce((s,c)=>s+tam(c),0);
+  const palabra=t=>'('+t.h.map(palabra).join('')+')';
+  const COLS=['--accent','--warm','--good','--c-apl','--c-tra','--c-fis','--c-red'];
+  let lista=[],idx=0;
+  function nuevo(){const n=+el('cm2-n').value;lista=arboles(n);const s=el('cm2-i');s.max=lista.length;s.value=1;idx=0;}
+  const dib=canvasWidget($('#cm2-cv'),w=>w<520?0.72:0.42,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!lista.length)return;
+    const t=lista[idx];let hoja=0,prof=0;
+    // copia con posiciones: los subárboles memorizados se comparten entre árboles
+    const lay=(nd,d,col)=>{prof=Math.max(prof,d);const hs=nd.h.map((c,i)=>lay(c,d+1,d===0?i:col));const x=hs.length?(hs[0].x+hs[hs.length-1].x)/2:hoja++;return {x,d,col,h:hs};};
+    const raiz=lay(t,0,-1),pos=[];(function rec(n){pos.push(n);n.h.forEach(rec);})(raiz);
+    const nh=Math.max(1,hoja),px=x=>w*0.08+(nh===1?w*0.42:x/(nh-1)*w*0.84),sp=Math.min(110,(h-48)/Math.max(1,prof)),y0=(h-sp*prof)/2,py=d=>y0+d*sp;
+    const r=Math.max(9,Math.min(14,w*0.025));
+    const aris=nd=>{nd.h.forEach(c=>{ctx.strokeStyle=tok(c.col<0?'--ink':COLS[c.col%COLS.length]);ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(px(nd.x),py(nd.d));ctx.lineTo(px(c.x),py(c.d));ctx.stroke();aris(c);});};
+    aris(raiz);
+    pos.forEach(p=>{ctx.beginPath();ctx.arc(px(p.x),py(p.d),r,0,7);ctx.fillStyle=tok(p.d===0?'--ink':'--card');ctx.fill();ctx.lineWidth=2.2;ctx.strokeStyle=tok(p.col<0?'--ink':COLS[p.col%COLS.length]);ctx.stroke();});
+    ctx.fillStyle=tok('--muted');ctx.font='600 12px '+tok('--f-body');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('raíz',px(raiz.x)+r+6,py(0));
+  });
+  const cat=n=>{let c=1;for(let i=0;i<n;i++)c=c*2*(2*i+1)/(i+2);return Math.round(c);};
+  function leer(){
+    idx=+el('cm2-i').value-1;el('cm2-i-o').textContent=idx+1;
+    const n=+el('cm2-n').value,t=lista[idx];
+    el('cm2-w').innerHTML=(function pinta(nd,col){const c=col<0?'--ink':COLS[col%COLS.length];return '<span style="color:var('+c+')">(</span>'+nd.h.map((h,i)=>pinta(h,col<0?i:col)).join('')+'<span style="color:var('+c+')">)</span>';})(t,-1);
+    const tams=t.h.map(tam),L=[];
+    L.push('<span class="big">Árbol '+(idx+1)+' de '+lista.length+'. Catalan C'+'₀₁₂₃₄₅₆₇'[n-1]+' = '+cat(n-1)+(cat(n-1)===lista.length?': coinciden.':': ¡no coinciden!')+'</span>');
+    L.push('<span>Descomposición G = Z × SEQ(G): una raíz y una sucesión de '+tams.length+' subárbol'+(tams.length===1?'':'es')+(tams.length>1?' de tamaños '+tams.join(', ')+' (suman '+(n-1)+')':tams.length?' de tamaño '+tams[0]:' (la sucesión vacía: el árbol es solo la raíz)')+'.</span>');
+    const cuenta=[];for(let m=1;m<=8;m++)cuenta.push(arboles(m).length);
+    L.push('<span>La ecuación G = x/(1 − G), o G − G² = x, tiene la solución G = x + x² + 2x³ + 5x⁴ + 14x⁵ + …; árboles generados uno por uno para n = 1…8: '+cuenta.join(', ')+'.</span>');
+    L.push('<span>Palabra de paréntesis: '+palabra(t)+'. Al quitar el par exterior '+(tams.length===1?'queda 1 palabra bien formada, la del único subárbol':'quedan '+tams.length+' palabras bien formadas seguidas, una por subárbol')+': es la misma descomposición.</span>');
+    el('cm2-out').innerHTML=L.join('');
+    dib();
+  }
+  el('cm2-n').addEventListener('change',()=>{nuevo();leer();});
+  el('cm2-i').addEventListener('input',leer);
+  el('cm2-ant').addEventListener('click',()=>{const s=el('cm2-i');s.value=Math.max(1,+s.value-1);leer();});
+  el('cm2-sig').addEventListener('click',()=>{const s=el('cm2-i');s.value=Math.min(lista.length,+s.value+1);leer();});
+  nuevo();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const N=10;
+  const gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){const t=a%b;a=b;b=t;}return a;};
+  const Q=(n,d)=>{n=BigInt(n);d=BigInt(d===undefined?1:d);if(d<0n){n=-n;d=-d;}const g=gcd(n,d)||1n;return {n:n/g,d:d/g};};
+  const add=(a,b)=>Q(a.n*b.d+b.n*a.d,a.d*b.d),mul=(a,b)=>Q(a.n*b.n,a.d*b.d);
+  const Z=Q(0);
+  const fact=k=>{let r=1n;for(let i=2n;i<=BigInt(k);i++)r*=i;return r;};
+  const mulS=(a,b)=>Array.from({length:N},(_,n)=>{let s=Z;for(let k=0;k<=n;k++)s=add(s,mul(a[k],b[n-k]));return s;});
+  const P=(n,e)=>{let r=1n;for(let i=0;i<e;i++)r*=BigInt(n);return r;};
+  const C={
+    ciclos:{c:n=>fact(n-1),cn:'ciclos',an:'permutaciones',k:'números de Stirling de primera especie [n k]',f:'Ĉ = log 1/(1 − x),  todos = 1/(1 − x)'},
+    bloques:{c:()=>1n,cn:'bloques',an:'particiones de conjuntos',k:'números de Stirling de segunda especie {n k}',f:'Ĉ = eˣ − 1,  todos = exp(eˣ − 1)'},
+    raiz:{c:n=>P(n,n-1),cn:'árboles con raíz',an:'bosques con raíces',k:'bosques con k árboles: C(n − 1, k − 1)·nⁿ⁻ᵏ',f:'Ĉ = T,  todos = eᵀ = T/x'},
+    arbol:{c:n=>n<2?1n:P(n,n-2),cn:'árboles',an:'bosques',k:'bosques con k árboles',f:'Ĉ = U = T − T²/2,  todos = exp(U)'},
+    c12:{c:n=>n<=2?1n:0n,cn:'ciclos de largo 1 o 2',an:'involuciones',k:'involuciones con k ciclos',f:'Ĉ = x + x²/2,  todos = exp(x + x²/2)'},
+    c2:{c:n=>n>=2?fact(n-1):0n,cn:'ciclos de largo ≥ 2',an:'desarreglos',k:'desarreglos con k ciclos',f:'Ĉ = log 1/(1 − x) − x,  todos = e⁻ˣ/(1 − x)'}};
+  let tabla=[],cn=[];
+  function calcular(){
+    const c=C[el('cm3-c').value];
+    const ch=Array.from({length:N},(_,n)=>n===0?Z:Q(c.c(n),fact(n)));cn=Array.from({length:N},(_,n)=>n===0?0n:c.c(n));
+    tabla=Array.from({length:N},()=>new Array(N).fill(0n));
+    let p=Array.from({length:N},(_,i)=>i===0?Q(1):Z),kf=1n;
+    for(let k=0;k<N;k++){if(k>0){p=mulS(p,ch);kf*=BigInt(k);}for(let n=0;n<N;n++){const v=mul(p[n],Q(fact(n),kf));tabla[n][k]=v.n/v.d;}}
+    return c;
+  }
+  const COLS=['--accent','--warm','--good','--c-apl','--c-tra','--c-fis','--c-red','--c-enl','--muted'];
+  let sel=5;
+  const dib=canvasWidget($('#cm3-cv'),w=>w<520?0.7:0.4,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!tabla.length)return;
+    const lab=w<520?26:34,bh=(h-10)/9;
+    ctx.font='600 '+(w<520?11:12)+'px '+tok('--f-mono');ctx.textBaseline='middle';
+    for(let n=1;n<N;n++){
+      const y=5+(n-1)*bh,tot=tabla[n].reduce((s,v)=>s+v,0n);
+      ctx.fillStyle=tok(n===sel?'--accent':'--muted');ctx.textAlign='right';ctx.fillText('n='+n,lab-4+ (w<520?0:0),y+bh/2);
+      let x=lab+4;const W=w-lab-10;
+      if(tot===0n){ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.fillText('ningún objeto',x+4,y+bh/2);continue;}
+      for(let k=1;k<N;k++){const v=tabla[n][k];if(v===0n)continue;const ww=Number(v)/Number(tot)*W;
+        ctx.fillStyle=tok(COLS[(k-1)%COLS.length]);ctx.globalAlpha=n===sel?1:0.55;ctx.fillRect(x,y+3,Math.max(ww,1),bh-6);ctx.globalAlpha=1;
+        if(ww>22){ctx.fillStyle=tok('--card');ctx.textAlign='center';ctx.fillText('k'+k,x+ww/2,y+bh/2);}x+=ww;}
+      if(n===sel){ctx.strokeStyle=tok('--ink');ctx.lineWidth=2;ctx.strokeRect(lab+3,y+2,W+2,bh-4);}
+    }
+  });
+  function leer(){
+    const c=calcular();sel=+el('cm3-n').value;el('cm3-n-o').textContent=sel;
+    let t='<tr><th>n</th><th>'+c.cn+'</th><th>'+c.an+'</th></tr>';
+    for(let n=1;n<N;n++){const tot=tabla[n].reduce((s,v)=>s+v,0n);t+='<tr class="'+(n===sel?'sel':'')+'"><td>'+n+'</td><td>'+cn[n]+'</td><td>'+tot+'</td></tr>';}
+    el('cm3-tab').innerHTML=t;
+    const fila=tabla[sel],tot=fila.reduce((s,v)=>s+v,0n),partes=[];
+    for(let k=1;k<N;k++)if(fila[k]>0n)partes.push(fila[k]+' con k = '+k);
+    const L=[];
+    L.push('<span class="big">n = '+sel+': '+tot+' '+c.an+' = '+(partes.join(' + ')||'0')+'.</span>');
+    L.push('<span>'+c.f+'. Los conexos de tamaño '+sel+' (k = 1) son '+cn[sel]+'.</span>');
+    L.push('<span>El reparto por k son los '+c.k+': el coeficiente de uᵏxⁿ/n! en exp(u·Ĉ(x)).</span>');
+    if(sel>1&&tot>0n){const fr=Number(fila[1])/Number(tot);L.push('<span>Proporción de conexos entre todos: '+(fr*100).toFixed(1).replace('.',',')+' %.</span>');}
+    el('cm3-out').innerHTML=L.join('');
+    dib();
+  }
+  el('cm3-c').addEventListener('change',leer);el('cm3-n').addEventListener('input',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const COLS=['--accent','--warm','--good','--c-apl','--c-tra','--c-fis','--c-red','--c-enl'];
+  const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=k=>String(k).split('').map(d=>SUP[d]).join('');
+  let sigma=[],ciclos=[];
+  function stirling(n){const s=[[1n]];for(let m=1;m<=n;m++){const r=new Array(m+1).fill(0n);for(let k=1;k<=m;k++)r[k]=BigInt(m-1)*(s[m-1][k]||0n)+(s[m-1][k-1]||0n);s.push(r);}return s[n];}
+  function azar(n,modo){
+    if(modo==='inv'){ // involución uniforme: I_n = I_{n-1} + (n-1) I_{n-2}
+      const I=[1,1];for(let m=2;m<=n;m++)I.push(I[m-1]+(m-1)*I[m-2]);
+      const libres=Array.from({length:n},(_,i)=>i+1),s=new Array(n+1);
+      while(libres.length){const m=libres.length,a=libres.shift();
+        if(Math.random()*I[m]<I[m-1]){s[a]=a;}else{const j=Math.floor(Math.random()*(m-1));const b=libres.splice(j,1)[0];s[a]=b;s[b]=a;}}
+      return s;}
+    for(;;){const p=Array.from({length:n},(_,i)=>i+1);for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]];}
+      const s=[0].concat(p);if(modo!=='des'||s.every((v,i)=>i===0||v!==i))return s;}
+  }
+  function descomponer(s,n){const vis=new Array(n+1).fill(false),c=[];for(let i=1;i<=n;i++)if(!vis[i]){const cc=[];let j=i;while(!vis[j]){vis[j]=true;cc.push(j);j=s[j];}c.push(cc);}return c;}
+  const dib=canvasWidget($('#cm4-cv'),w=>w<520?1.0:0.56,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!ciclos.length)return;
+    const n=sigma.length-1,arriba=h*0.58;
+    const tot=ciclos.reduce((s,c)=>s+Math.max(1.6,Math.sqrt(c.length)*1.5),0);
+    let x=8;const R=Math.min(arriba*0.36,w*0.11),rr=Math.max(9,Math.min(13,w*0.026));
+    ctx.font='700 '+(rr>11?13:11)+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+    const filas=w<520&&ciclos.length>4?2:1,porFila=Math.ceil(ciclos.length/filas);
+    ciclos.forEach((c,ci)=>{
+      const f=Math.floor(ci/porFila),idx=ci%porFila,cnt=f===filas-1?ciclos.length-porFila*(filas-1):porFila;
+      const cw=(w-16)/cnt,cx=8+cw*(idx+0.5),cy=(arriba/filas)*(f+0.5);
+      const r=c.length===1?0:Math.min(cw*0.36,arriba/filas*0.36,R)*(c.length===2?0.75:1);
+      const col=tok(COLS[ci%COLS.length]);
+      const pts=c.map((_,i)=>[cx+r*Math.cos(-Math.PI/2+2*Math.PI*i/c.length),cy+r*Math.sin(-Math.PI/2+2*Math.PI*i/c.length)]);
+      ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=2;
+      if(c.length===1){ctx.beginPath();ctx.arc(cx,cy-rr-6,7,Math.PI*0.75,Math.PI*2.25);ctx.stroke();}
+      else for(let i=0;i<c.length;i++){const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%c.length];const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+        const mx=(x1+x2)/2-uy*Math.min(14,L*0.25),my=(y1+y2)/2+ux*Math.min(14,L*0.25);
+        const ex=x2-ux*(rr+3),ey=y2-uy*(rr+3);
+        ctx.beginPath();ctx.moveTo(x1+ux*rr,y1+uy*rr);ctx.quadraticCurveTo(mx,my,ex,ey);ctx.stroke();
+        const ang=Math.atan2(ey-my,ex-mx);ctx.beginPath();ctx.moveTo(ex,ey);ctx.lineTo(ex-8*Math.cos(ang-0.4),ey-8*Math.sin(ang-0.4));ctx.lineTo(ex-8*Math.cos(ang+0.4),ey-8*Math.sin(ang+0.4));ctx.closePath();ctx.fill();}
+      pts.forEach(([px,py],i)=>{ctx.beginPath();ctx.arc(px,py,rr,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=2.2;ctx.stroke();ctx.fillStyle=tok('--ink');ctx.fillText(c[i],px,py+1);});
+    });
+    // histograma de Stirling
+    const st=stirling(n),max=st.reduce((m,v)=>v>m?v:m,0n),k0=ciclos.length;
+    const y0=arriba+30,hh=h-y0-22,bw=(w-40)/n;
+    ctx.font='600 11px '+tok('--f-mono');
+    for(let k=1;k<=n;k++){const v=Number(st[k])/Number(max),bx=30+(k-1)*bw,bh=Math.max(1,v*hh);
+      ctx.fillStyle=tok(k===k0?'--accent':'--line');ctx.fillRect(bx+2,y0+hh-bh,bw-4,bh);
+      ctx.fillStyle=tok(k===k0?'--accent':'--muted');ctx.fillText(String(k),bx+bw/2,y0+hh+11);}
+    ctx.textAlign='left';ctx.fillStyle=tok('--muted');ctx.fillText('[n k] por número de ciclos k',30,y0-14);
+  });
+  function generar(){const n=+el('cm4-n').value;sigma=azar(n,el('cm4-m').value);ciclos=descomponer(sigma,n);mostrar();}
+  function mostrar(){
+    const n=sigma.length-1;el('cm4-n-o').textContent=n;
+    el('cm4-p').innerHTML='σ = '+ciclos.map((c,i)=>'<span style="color:var('+COLS[i%COLS.length]+')">('+c.join(' ')+')</span>').join('');
+    const k=ciclos.length,tipo=ciclos.map(c=>c.length).sort((a,b)=>b-a),st=stirling(n);
+    let fact=1n;for(let i=2;i<=n;i++)fact*=BigInt(i);
+    const inv=ciclos.every(c=>c.length<=2),des=ciclos.every(c=>c.length>=2);
+    const signo=(n-k)%2===0?'par':'impar';
+    const L=[];
+    L.push('<span class="big">'+k+' ciclo'+(k===1?'':'s')+', de largos '+tipo.join(' + ')+' = '+n+'. Término de la serie: u'+sup(k)+'·x'+sup(n)+'/'+n+'!</span>');
+    L.push('<span>Permutaciones de '+n+' elementos con '+k+' ciclos: ['+n+' '+k+'] = '+st[k]+' de '+fact+' ('+(Number(st[k])/Number(fact)*100).toFixed(1).replace('.',',')+' %). La barra resaltada es la suya.</span>');
+    L.push('<span>Fila completa: '+st.slice(1).join(', ')+'; es la de u(u+1)⋯(u+'+(n-1)+') desarrollado.</span>');
+    L.push('<span>¿Involución? '+(inv?'sí: solo ciclos de largo 1 o 2.':'no.')+' ¿Desarreglo? '+(des?'sí: no hay puntos fijos.':'no.')+' Signo: (−1)ⁿ⁻ᵏ, permutación '+signo+'.</span>');
+    el('cm4-out').innerHTML=L.join('');
+    dib();
+  }
+  el('cm4-n').addEventListener('input',generar);el('cm4-m').addEventListener('change',generar);el('cm4-g').addEventListener('click',generar);
+  generar();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const el=id=>document.getElementById(id);
+  const COLS=['--accent','--warm','--good','--c-apl','--c-tra','--c-fis','--c-red'];
+  const binom=(n,k)=>{let r=1n;for(let i=0;i<k;i++)r=r*BigInt(n-i)/BigInt(i+1);return r;};
+  const g=n=>1n<<BigInt(n*(n-1)/2);
+  // recurrencia del logaritmo: c_n = g_n - sum_{k<n} C(n-1,k-1) c_k g_{n-k}
+  const c=[0n];for(let n=1;n<=7;n++){let s=g(n);for(let k=1;k<n;k++)s-=binom(n-1,k-1)*c[k]*g(n-k);c.push(s);}
+  function aristas(n){const a=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)a.push([i,j]);return a;}
+  function comps(n,es){const p=Array.from({length:n},(_,i)=>i),f=x=>{while(p[x]!==x){p[x]=p[p[x]];x=p[x];}return x;};es.forEach(([a,b])=>{p[f(a)]=f(b);});return p.map((_,i)=>f(i));}
+  // fuerza bruta hasta n = 6 (2^15 grafos)
+  const fb=[0];for(let n=1;n<=6;n++){const A=aristas(n);let t=0;for(let m=0;m<(1<<A.length);m++){const es=A.filter((_,i)=>m>>i&1),r=comps(n,es);if(r.every(v=>v===r[0]))t++;}fb.push(t);}
+  let n=6,E=[],raiz=[];
+  function generar(){n=+el('cm5-n').value;const p=+el('cm5-p').value;E=aristas(n).filter(()=>Math.random()<p);raiz=comps(n,E);mostrar();}
+  const dib=canvasWidget($('#cm5-cv'),w=>w<520?0.8:0.48,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!raiz.length)return;
+    const cx=w/2,cy=h/2,R=Math.min(w,h)*0.38,r=Math.max(12,Math.min(17,w*0.03));
+    const ids=[...new Set(raiz)],col=v=>tok(COLS[ids.indexOf(raiz[v])%COLS.length]);
+    const P=Array.from({length:n},(_,i)=>n===1?[cx,cy]:[cx+R*Math.cos(-Math.PI/2+2*Math.PI*i/n),cy+R*Math.sin(-Math.PI/2+2*Math.PI*i/n)]);
+    E.forEach(([a,b])=>{ctx.strokeStyle=col(a);ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(...P[a]);ctx.lineTo(...P[b]);ctx.stroke();});
+    ctx.font='700 14px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+    P.forEach(([x,y],i)=>{ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.strokeStyle=col(i);ctx.lineWidth=2.6;ctx.stroke();ctx.fillStyle=tok('--ink');ctx.fillText(i+1,x,y+1);});
+  });
+  function mostrar(){
+    el('cm5-n-o').textContent=n;el('cm5-p-o').textContent=(+el('cm5-p').value).toFixed(2).replace('.',',');
+    let t='<tr><th>n</th><th>todos 2^C(n,2)</th><th>conexos (log)</th><th>conexos (uno por uno)</th><th>proporción</th></tr>';
+    for(let m=1;m<=7;m++)t+='<tr class="'+(m===n?'sel':'')+'"><td>'+m+'</td><td>'+g(m)+'</td><td>'+c[m]+'</td><td>'+(m<=6?fb[m]:'—')+'</td><td>'+(Number(c[m])/Number(g(m))).toFixed(3).replace('.',',')+'</td></tr>';
+    el('cm5-tab').innerHTML=t;
+    const ids=[...new Set(raiz)],tams=ids.map(id=>raiz.filter(v=>v===id).length).sort((a,b)=>b-a);
+    const L=[];
+    L.push('<span class="big">Este grafo: '+E.length+' arista'+(E.length===1?'':'s')+', '+ids.length+' componente'+(ids.length===1?'':'s')+(ids.length>1?' de tamaños '+tams.join(' + '):'')+'. '+(ids.length===1?'Es conexo.':'No es conexo.')+'</span>');
+    L.push('<span>En exp(Ĉ(x)), este grafo es un conjunto de '+ids.length+' conexo'+(ids.length===1?'':'s')+': aporta al término Ĉ'+(ids.length>1?'^'+ids.length+'/'+ids.length+'!':'')+'.</span>');
+    let s=[];for(let k=1;k<n;k++)s.push(binom(n-1,k-1)+'·'+c[k]+'·'+g(n-k));
+    L.push('<span>Recurrencia para n = '+n+': c'+'₀₁₂₃₄₅₆₇'[n]+' = '+g(n)+(s.length?' − ('+s.join(' + ')+')':'')+' = '+c[n]+'.</span>');
+    L.push('<span>Con probabilidad ½ por arista, todos los grafos salen con la misma probabilidad y la de que sea conexo es '+(Number(c[n])/Number(g(n))*100).toFixed(1).replace('.',',')+' %.</span>');
+    el('cm5-out').innerHTML=L.join('');
+    dib();
+  }
+  el('cm5-n').addEventListener('input',generar);el('cm5-p').addEventListener('input',generar);el('cm5-g').addEventListener('click',generar);
+  generar();
+})();
+</script>
+</body>
+</html>

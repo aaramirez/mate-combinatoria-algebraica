@@ -1,0 +1,1380 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Órdenes y Möbius · Combinatoria algebraica · Combinatoria algebraica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Contar con álgebra: el anillo de series formales, el método simbólico, particiones y q-análogos, la enumeración de Pólya, funciones simétricas y de Schur, tablas de Young, RSK y la fórmula del gancho, la función de Möbius de un orden parcial, matroides y polinomios de grafos, con las demostraciones completas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="posets-y-moebius">
+<header class="topbar"><a class="brand" href="index.html">Combinatoria <b>algebraica</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 12</span><h1>Conjuntos parcialmente ordenados y la función de Möbius</h1><p class="lede">La inclusión-exclusión, la función de Möbius de la teoría de números y las diferencias finitas parecen tres trucos distintos. Son el mismo: en cada caso se suma una función sobre lo que está «debajo» en un orden y después se deshace la suma. Este capítulo convierte un orden parcial en un álgebra de matrices triangulares, define la función de Möbius como la inversa de la función zeta y la calcula en los subconjuntos, los divisores, las cadenas, las particiones de un conjunto y los subespacios de un espacio vectorial finito, con el teorema de Philip Hall que la lee como un conteo de cadenas con signo.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Del orden a su álgebra</h2><div class="prose"><p>Los órdenes parciales, los retículos y los diagramas de Hasse están en <a href="https://aaramirez.github.io/matematicas-discretas/07-ordenes-parciales.html" target="_blank" rel="noopener">Matemáticas discretas</a>: un <b>orden parcial</b> (<i>partial order</i>, y el conjunto con él, un <i>poset</i>) es una relación reflexiva, antisimétrica y transitiva, y el diagrama de Hasse dibuja solo los <b>cubrimientos</b> (<i>covers</i>), los pares <span class="math">x&lt;y</span> sin nada en medio. Allí también está la inclusión-exclusión (<a href="https://aaramirez.github.io/matematicas-discretas/03-palomar-e-inclusion-exclusion.html" target="_blank" rel="noopener">capítulo 3</a>). Este capítulo toma esos objetos y les pone álgebra encima.</p><p>Tres fórmulas conocidas, en paralelo. Si <span class="math">g(S)=\sum_{T\subseteq S}f(T)</span> para todos los subconjuntos <span class="math">S</span>, entonces <span class="math">f(S)=\sum_{T\subseteq S}(-1)^{|S\setminus T|}g(T)</span>: es la inclusión-exclusión. Si <span class="math">g(n)=\sum_{d\mid n}f(d)</span>, entonces <span class="math">f(n)=\sum_{d\mid n}\mu(n/d)g(d)</span> con la función de Möbius de la teoría de números. Y si <span class="math">g(n)=\sum_{k\le n}f(k)</span> son sumas acumuladas, entonces <span class="math">f(n)=g(n)-g(n-1)</span>. Las tres dicen lo mismo: sumar sobre lo que está debajo en un orden se deshace con unos coeficientes que solo dependen del orden.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en un organigrama donde cada jefe reporta el total de ventas de su equipo, incluido él. Para saber cuánto vendió cada persona por sí sola basta restar con cuidado: a cada jefe se le quitan los totales de sus subordinados directos, pero así se restan dos veces los que dependen de dos de ellos, y hay que devolverlos. Los coeficientes de ese ajuste son la función de Möbius del organigrama.</p></div><div class="enunciado enunciado-definicion" id="c10-localmente-finito"><p class="enunciado-t"><b>Definición 10.1</b> <span class="nombre">(intervalo y orden localmente finito)</span></p><p>En un orden parcial <span class="math">(P,\le)</span>, el <b>intervalo</b> (<i>interval</i>) <span class="math">[x,y]</span> es <span class="math">\{z: x\le z\le y\}</span>. El orden es <b>localmente finito</b> (<i>locally finite</i>) si todo intervalo es finito. Se escriben <span class="math">\hat0</span> y <span class="math">\hat1</span> para el mínimo y el máximo, si existen.</p></div><div class="prose"><p>Los enteros positivos ordenados por divisibilidad son localmente finitos: <span class="math">[d,n]</span> son los divisores de <span class="math">n</span> que son múltiplos de <span class="math">d</span>. Los enteros con el orden usual también. Contraejemplo: los racionales con el orden usual no lo son, porque <span class="math">[0,1]</span> es infinito. Todo orden finito es localmente finito, y en todo el capítulo los intervalos son finitos.</p></div><div class="enunciado enunciado-definicion" id="c10-graduado"><p class="enunciado-t"><b>Definición 10.2</b> <span class="nombre">(orden graduado y rango)</span></p><p>Un orden finito con <span class="math">\hat0</span> es <b>graduado</b> (<i>graded</i>) si, para cada <span class="math">x</span>, todas las cadenas maximales de <span class="math">\hat0</span> a <span class="math">x</span> tienen la misma longitud, el <b>rango</b> (<i>rank</i>) <span class="math">r(x)</span>.</p></div><div class="prose"><p>En <span class="math">B_n</span> el rango de <span class="math">S</span> es <span class="math">|S|</span>; en los divisores de <span class="math">n</span>, el número de factores primos de <span class="math">d</span> contados con multiplicidad; en las particiones de un conjunto que veremos al final, <span class="math">n</span> menos el número de bloques. Contraejemplo: el pentágono, con <span class="math">\hat0&lt;a&lt;b&lt;\hat1</span> y <span class="math">\hat0&lt;c&lt;\hat1</span>, no es graduado: de <span class="math">\hat0</span> a <span class="math">\hat1</span> hay una cadena maximal de longitud <span class="math">3</span> y otra de longitud <span class="math">2</span>. Volverá varias veces como el ejemplo que rompe las reglas.</p></div><figure class="fig fig-esquema" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 360" style="min-width:560px" role="img" aria-label="Diagrama de Hasse de los divisores de 12. Abajo el 1; arriba de él, 2 y 3; luego 4 y 6; arriba el 12. Las aristas unen 1 con 2 y 3, 2 con 4 y 6, 3 con 6, 4 y 6 con 12. Junto a cada divisor d, el valor de mu(1, d): 1 en el 1, menos 1 en 2 y en 3, 0 en 4, 1 en 6 y 0 en 12.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">LOS DIVISORES DE 12 Y μ(1, d)</text>
+<path d="M288.0 308.0 L232.0 252.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M312.0 308.0 L368.0 252.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M209.8 226.4 L170.2 173.6" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M232.0 228.0 L288.0 172.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M368.0 228.0 L312.0 172.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M172.0 148.0 L228.0 92.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M289.8 146.4 L250.2 93.6" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<circle cx="300.0" cy="320.0" r="17" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="300.0" y="325.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="323.0" y="325.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">1</text>
+<circle cx="220.0" cy="240.0" r="17" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="220.0" y="245.0" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="243.0" y="245.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">-1</text>
+<circle cx="380.0" cy="240.0" r="17" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="380.0" y="245.0" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="403.0" y="245.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">-1</text>
+<circle cx="160.0" cy="160.0" r="17" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="160.0" y="165.0" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="183.0" y="165.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">0</text>
+<circle cx="300.0" cy="160.0" r="17" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="300.0" y="165.0" class="t t-b t-mono" text-anchor="middle">6</text>
+<text x="323.0" y="165.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">1</text>
+<circle cx="240.0" cy="80.0" r="17" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="240.0" y="85.0" class="t t-b t-mono" text-anchor="middle">12</text>
+<text x="263.0" y="85.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">0</text>
+<rect x="470.0" y="70.0" width="270.0" height="240.0" rx="10" class="caja"/>
+<text x="490.0" y="98.0" class="t t-b" text-anchor="start">Cómo leer</text>
+<text x="490.0" y="126.0" class="t t-s" text-anchor="start">Una arista: d divide a e</text>
+<text x="490.0" y="148.0" class="t t-s" text-anchor="start">y no hay nada en medio.</text>
+<text x="490.0" y="170.0" class="t t-s" text-anchor="start"></text>
+<text x="490.0" y="192.0" class="t t-s" text-anchor="start">El número naranja: μ(1, d).</text>
+<text x="490.0" y="214.0" class="t t-s" text-anchor="start">1 en el 1, −1 en los primos,</text>
+<text x="490.0" y="236.0" class="t t-s" text-anchor="start">1 en 6 = 2·3 (dos primos),</text>
+<text x="490.0" y="258.0" class="t t-s" text-anchor="start">0 en 4 y 12: tienen un</text>
+<text x="490.0" y="280.0" class="t t-s" text-anchor="start">factor cuadrado.</text>
+</svg></div><figcaption><b>Los divisores de 12 y su función de Möbius.</b> El diagrama de Hasse de los seis divisores, con las aristas de cubrimiento. Junto a cada <span class="math">d</span>, el valor <span class="math">\mu(1,d)</span>: <span class="math">1</span> en el <span class="math">1</span>, <span class="math">-1</span> en los primos <span class="math">2</span> y <span class="math">3</span>, <span class="math">1</span> en <span class="math">6</span> y <span class="math">0</span> en <span class="math">4</span> y <span class="math">12</span>, que tienen un cuadrado.</figcaption></figure></section>
+<section><h2>El álgebra de incidencia y la función zeta</h2><div class="prose"><p>Una función de dos variables definida solo cuando <span class="math">x\le y</span> es, para un orden finito, una matriz triangular: se numeran los elementos de modo que <span class="math">x&lt;y</span> implique que <span class="math">x</span> va antes que <span class="math">y</span> (una <b>extensión lineal</b>, <i>linear extension</i>), y la entrada <span class="math">(x,y)</span> solo puede ser no nula si <span class="math">x\le y</span>. Multiplicar esas matrices da la operación central del capítulo.</p></div><div class="enunciado enunciado-definicion" id="c10-incidencia"><p class="enunciado-t"><b>Definición 10.3</b> <span class="nombre">(álgebra de incidencia)</span></p><p>Sea <span class="math">P</span> localmente finito y <span class="math">K</span> un cuerpo. El <b>álgebra de incidencia</b> (<i>incidence algebra</i>) <span class="math">I(P)</span> es el conjunto de las funciones <span class="math">f\colon\{(x,y)\in P^2:x\le y\}\to K</span> con la suma usual y la <b>convolución</b></p><div class="math-display">(f*g)(x,y)=\sum_{x\le z\le y}f(x,z)\,g(z,y).</div><p>Tres elementos destacados: la <b>delta</b> <span class="math">\delta(x,y)=1</span> si <span class="math">x=y</span> y <span class="math">0</span> si no; la <b>función zeta</b> (<i>zeta function</i>) <span class="math">\zeta(x,y)=1</span> para todo <span class="math">x\le y</span>; y <span class="math">\eta=\zeta-\delta</span>, que vale <span class="math">1</span> si <span class="math">x&lt;y</span> y <span class="math">0</span> si <span class="math">x=y</span>.</p></div><div class="prose"><p>La suma es finita porque el intervalo <span class="math">[x,y]</span> lo es. Un ejemplo: <span class="math">\zeta*\zeta(x,y)=\sum_{x\le z\le y}1=|[x,y]|</span>, el número de elementos del intervalo. Otro: <span class="math">\eta*\eta(x,y)</span> cuenta los <span class="math">z</span> con <span class="math">x&lt;z&lt;y</span>, es decir, las <b>cadenas</b> (<i>chains</i>) <span class="math">x&lt;z&lt;y</span> de longitud <span class="math">2</span>. Un contraejemplo de lo que no es: <span class="math">\zeta*\zeta</span> no es <span class="math">\zeta</span> multiplicada punto a punto por sí misma (eso daría otra vez <span class="math">\zeta</span>); la convolución es un producto de matrices, no de números.</p><p>Las potencias de <span class="math">\zeta</span> cuentan <b>multicadenas</b> (<i>multichains</i>): <span class="math">\zeta^k(x,y)</span> es el número de sucesiones <span class="math">x=x_0\le x_1\le\cdots\le x_k=y</span>, con repeticiones permitidas. En <span class="math">B_n</span>, una multicadena de <span class="math">\varnothing</span> a <span class="math">\{1,\dots,n\}</span> con <span class="math">k</span> pasos dice en qué paso entra cada elemento, así que <span class="math">\zeta^k(\varnothing,\{1,\dots,n\})=k^n</span>. Contar con potencias de matrices es contar caminos, como en la matriz de transferencia del <a href="03-generatrices-racionales-y-algebraicas.html">capítulo 3</a>.</p></div><div class="enunciado enunciado-proposicion" id="c10-algebra"><p class="enunciado-t"><b>Proposición 10.4</b> <span class="nombre">(el álgebra de incidencia)</span></p><p><span class="math">I(P)</span> con la convolución es un álgebra asociativa con unidad <span class="math">\delta</span>. Si <span class="math">P</span> es finito, es isomorfa al álgebra de las matrices triangulares superiores (en una extensión lineal) cuya entrada <span class="math">(x,y)</span> es <span class="math">0</span> cuando <span class="math">x\not\le y</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-algebra">Proposición 10.4</a></summary><p>Asociatividad: <span class="math">((f*g)*h)(x,y)</span> y <span class="math">(f*(g*h))(x,y)</span> son, las dos, <span class="math">\sum f(x,z)g(z,w)h(w,y)</span> sobre los pares <span class="math">x\le z\le w\le y</span>, solo que agrupados de otro modo. <span class="math">\delta</span> es la unidad: en <span class="math">(\delta*f)(x,y)</span> solo sobrevive <span class="math">z=x</span>. Para el isomorfismo, la convolución es la fórmula del producto de matrices <span class="math">\sum_zF_{xz}G_{zy}</span> restringida a los <span class="math">z</span> con <span class="math">x\le z\le y</span>, que son los únicos con <span class="math">F_{xz}G_{zy}\ne0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-proposicion" id="c10-invertible"><p class="enunciado-t"><b>Proposición 10.5</b> <span class="nombre">(cuándo hay inversa)</span></p><p><span class="math">f\in I(P)</span> tiene inversa si y solo si <span class="math">f(x,x)\ne0</span> para todo <span class="math">x</span>. La inversa se calcula por recurrencia: <span class="math">g(x,x)=1/f(x,x)</span> y, para <span class="math">x&lt;y</span>,</p><div class="math-display">g(x,y)=-\frac1{f(y,y)}\sum_{x\le z&lt;y}g(x,z)\,f(z,y).</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-invertible">Proposición 10.5</a></summary><p>Si <span class="math">f*g=\delta</span>, en <span class="math">(x,x)</span> queda <span class="math">f(x,x)g(x,x)=1</span>, así que <span class="math">f(x,x)\ne0</span>. Recíprocamente, la recurrencia está bien definida por inducción en el tamaño de <span class="math">[x,y]</span> (usa solo intervalos <span class="math">[x,z]</span> más chicos) y equivale a <span class="math">(g*f)(x,y)=\delta(x,y)</span>. Así <span class="math">g</span> es inversa por la izquierda; el mismo argumento da una inversa por la derecha <span class="math">g'</span>, y por asociatividad <span class="math">g=g*(f*g')=(g*f)*g'=g'</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details></section>
+<section><h2>La función de Möbius y la fórmula de inversión</h2><div class="prose"><p>Como <span class="math">\zeta(x,x)=1</span>, la función zeta es invertible. Su inversa es la protagonista del capítulo; Gian-Carlo Rota, en su artículo de 1964 <i>On the foundations of combinatorial theory I: Theory of Möbius functions</i>, la puso en el centro de la combinatoria.</p></div><div class="enunciado enunciado-definicion" id="c10-mobius"><p class="enunciado-t"><b>Definición 10.6</b> <span class="nombre">(función de Möbius)</span></p><p>La <b>función de Möbius</b> (<i>Möbius function</i>) de <span class="math">P</span> es <span class="math">\mu=\zeta^{-1}</span> en <span class="math">I(P)</span>. Por <a class="ref" href="#c10-invertible">Proposición 10.5</a>, está dada por</p><div class="math-display" id="eq:c10-recurrencia">\mu(x,x)=1,\qquad\mu(x,y)=-\sum_{x\le z&lt;y}\mu(x,z)\quad(x&lt;y).\tag{10.1}</div></div><div class="prose"><p>La recurrencia dice que, fijo <span class="math">x</span>, la suma de <span class="math">\mu(x,z)</span> sobre todo el intervalo <span class="math">[x,y]</span> es <span class="math">0</span> cuando <span class="math">x&lt;y</span>. Se calcula de abajo hacia arriba: en los divisores de <span class="math">12</span>, <span class="math">\mu(1,1)=1</span>; <span class="math">\mu(1,2)=\mu(1,3)=-1</span>; <span class="math">\mu(1,4)=-(1-1)=0</span>; <span class="math">\mu(1,6)=-(1-1-1)=1</span>; <span class="math">\mu(1,12)=-(1-1-1+0+1)=0</span>. Son los valores de la figura de los divisores.</p><p>En la práctica, <span class="math">\mu</span> se calcula como se invierte una matriz triangular: por sustitución hacia atrás, con un costo proporcional a la suma de los tamaños de los intervalos. Para un orden de unos cientos de elementos es instantáneo; el problema de los órdenes grandes, como <span class="math">\Pi_n</span>, no es la inversión sino que el orden mismo tiene un número de Bell de elementos. Por eso importan los atajos de las próximas secciones: los productos, el teorema de Hall y las fórmulas cerradas.</p></div><figure class="fig fig-flujo" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:560px" role="img" aria-label="La recurrencia de mu en el pentágono, en cinco pasos. El orden tiene un mínimo, una rama izquierda con a y b, una rama derecha con c y un máximo. Paso 1: mu del mínimo vale 1. Paso 2: mu de a vale menos 1. Paso 3: mu de c vale menos 1. Paso 4: mu de b es menos la suma de 1 y menos 1, o sea 0. Paso 5: mu del máximo es menos la suma de 1, menos 1, 0 y menos 1, o sea 1. En cada paso, el elemento nuevo está resaltado y los que suma están en azul.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">LA RECURRENCIA, DE ABAJO HACIA ARRIBA, EN EL PENTÁGONO</text>
+<rect x="14.0" y="44.0" width="140.0" height="270.0" rx="10" class="caja"/>
+<text x="84.0" y="68.0" class="t t-s t-m" text-anchor="middle">paso 1</text>
+<path d="M75.9 227.8 L58.1 205.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M50.0 182.2 L50.0 165.5" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M58.7 142.8 L75.3 124.2" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M90.1 226.5 L111.9 184.9" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M111.5 162.1 L90.5 125.8" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<circle cx="84.0" cy="238.0" r="13" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2.4;"/>
+<text x="84.0" y="243.0" class="t t-s t-b" text-anchor="middle">0</text>
+<path d="M80.5 232.0 L84.0 229.0 L87.5 232.0" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<text x="104.0" y="243.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">1</text>
+<circle cx="50.0" cy="195.2" r="13" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<text x="50.0" y="200.2" class="t t-s t-b" text-anchor="middle">a</text>
+<circle cx="50.0" cy="152.5" r="13" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<text x="50.0" y="157.5" class="t t-s t-b" text-anchor="middle">b</text>
+<circle cx="118.0" cy="173.4" r="13" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<text x="118.0" y="178.4" class="t t-s t-b" text-anchor="middle">c</text>
+<circle cx="84.0" cy="114.5" r="13" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<text x="84.0" y="119.5" class="t t-s t-b" text-anchor="middle">1</text>
+<path d="M80.5 108.5 L84.0 105.5 L87.5 108.5" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<text x="84.0" y="280.0" class="t t-s t-b" text-anchor="middle">μ(0)</text>
+<path d="M86.0 266.0 L89.5 263.0 L93.0 266.0" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<text x="84.0" y="302.0" class="t t-xs t-mono" text-anchor="middle">base: 1</text>
+<rect x="164.0" y="44.0" width="140.0" height="270.0" rx="10" class="caja"/>
+<text x="234.0" y="68.0" class="t t-s t-m" text-anchor="middle">paso 2</text>
+<path d="M225.9 227.8 L208.1 205.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M200.0 182.2 L200.0 165.5" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M208.7 142.8 L225.3 124.2" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M240.1 226.5 L261.9 184.9" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M261.5 162.1 L240.5 125.8" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<circle cx="234.0" cy="238.0" r="13" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2;"/>
+<text x="234.0" y="243.0" class="t t-s t-b" text-anchor="middle">0</text>
+<path d="M230.5 232.0 L234.0 229.0 L237.5 232.0" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<text x="254.0" y="243.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">1</text>
+<circle cx="200.0" cy="195.2" r="13" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2.4;"/>
+<text x="200.0" y="200.2" class="t t-s t-b" text-anchor="middle">a</text>
+<text x="180.0" y="200.2" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">-1</text>
+<circle cx="200.0" cy="152.5" r="13" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<text x="200.0" y="157.5" class="t t-s t-b" text-anchor="middle">b</text>
+<circle cx="268.0" cy="173.4" r="13" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<text x="268.0" y="178.4" class="t t-s t-b" text-anchor="middle">c</text>
+<circle cx="234.0" cy="114.5" r="13" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<text x="234.0" y="119.5" class="t t-s t-b" text-anchor="middle">1</text>
+<path d="M230.5 108.5 L234.0 105.5 L237.5 108.5" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<text x="234.0" y="280.0" class="t t-s t-b" text-anchor="middle">μ(a)</text>
+<text x="234.0" y="302.0" class="t t-xs t-mono" text-anchor="middle">−(1) = −1</text>
+<rect x="314.0" y="44.0" width="140.0" height="270.0" rx="10" class="caja"/>
+<text x="384.0" y="68.0" class="t t-s t-m" text-anchor="middle">paso 3</text>
+<path d="M375.9 227.8 L358.1 205.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M350.0 182.2 L350.0 165.5" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M358.7 142.8 L375.3 124.2" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M390.1 226.5 L411.9 184.9" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M411.5 162.1 L390.5 125.8" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<circle cx="384.0" cy="238.0" r="13" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2;"/>
+<text x="384.0" y="243.0" class="t t-s t-b" text-anchor="middle">0</text>
+<path d="M380.5 232.0 L384.0 229.0 L387.5 232.0" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<text x="404.0" y="243.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">1</text>
+<circle cx="350.0" cy="195.2" r="13" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<text x="350.0" y="200.2" class="t t-s t-b" text-anchor="middle">a</text>
+<text x="330.0" y="200.2" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">-1</text>
+<circle cx="350.0" cy="152.5" r="13" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<text x="350.0" y="157.5" class="t t-s t-b" text-anchor="middle">b</text>
+<circle cx="418.0" cy="173.4" r="13" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2.4;"/>
+<text x="418.0" y="178.4" class="t t-s t-b" text-anchor="middle">c</text>
+<text x="438.0" y="178.4" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">-1</text>
+<circle cx="384.0" cy="114.5" r="13" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<text x="384.0" y="119.5" class="t t-s t-b" text-anchor="middle">1</text>
+<path d="M380.5 108.5 L384.0 105.5 L387.5 108.5" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<text x="384.0" y="280.0" class="t t-s t-b" text-anchor="middle">μ(c)</text>
+<text x="384.0" y="302.0" class="t t-xs t-mono" text-anchor="middle">−(1) = −1</text>
+<rect x="464.0" y="44.0" width="140.0" height="270.0" rx="10" class="caja"/>
+<text x="534.0" y="68.0" class="t t-s t-m" text-anchor="middle">paso 4</text>
+<path d="M525.9 227.8 L508.1 205.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M500.0 182.2 L500.0 165.5" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M508.7 142.8 L525.3 124.2" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M540.1 226.5 L561.9 184.9" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M561.5 162.1 L540.5 125.8" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<circle cx="534.0" cy="238.0" r="13" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2;"/>
+<text x="534.0" y="243.0" class="t t-s t-b" text-anchor="middle">0</text>
+<path d="M530.5 232.0 L534.0 229.0 L537.5 232.0" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<text x="554.0" y="243.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">1</text>
+<circle cx="500.0" cy="195.2" r="13" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2;"/>
+<text x="500.0" y="200.2" class="t t-s t-b" text-anchor="middle">a</text>
+<text x="480.0" y="200.2" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">-1</text>
+<circle cx="500.0" cy="152.5" r="13" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2.4;"/>
+<text x="500.0" y="157.5" class="t t-s t-b" text-anchor="middle">b</text>
+<text x="480.0" y="157.5" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">0</text>
+<circle cx="568.0" cy="173.4" r="13" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<text x="568.0" y="178.4" class="t t-s t-b" text-anchor="middle">c</text>
+<text x="588.0" y="178.4" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">-1</text>
+<circle cx="534.0" cy="114.5" r="13" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<text x="534.0" y="119.5" class="t t-s t-b" text-anchor="middle">1</text>
+<path d="M530.5 108.5 L534.0 105.5 L537.5 108.5" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<text x="534.0" y="280.0" class="t t-s t-b" text-anchor="middle">μ(b)</text>
+<text x="534.0" y="302.0" class="t t-xs t-mono" text-anchor="middle">−(1 − 1) = 0</text>
+<rect x="614.0" y="44.0" width="140.0" height="270.0" rx="10" class="caja"/>
+<text x="684.0" y="68.0" class="t t-s t-m" text-anchor="middle">paso 5</text>
+<path d="M675.9 227.8 L658.1 205.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M650.0 182.2 L650.0 165.5" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M658.7 142.8 L675.3 124.2" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M690.1 226.5 L711.9 184.9" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M711.5 162.1 L690.5 125.8" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<circle cx="684.0" cy="238.0" r="13" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2;"/>
+<text x="684.0" y="243.0" class="t t-s t-b" text-anchor="middle">0</text>
+<path d="M680.5 232.0 L684.0 229.0 L687.5 232.0" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<text x="704.0" y="243.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">1</text>
+<circle cx="650.0" cy="195.2" r="13" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2;"/>
+<text x="650.0" y="200.2" class="t t-s t-b" text-anchor="middle">a</text>
+<text x="630.0" y="200.2" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">-1</text>
+<circle cx="650.0" cy="152.5" r="13" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2;"/>
+<text x="650.0" y="157.5" class="t t-s t-b" text-anchor="middle">b</text>
+<text x="630.0" y="157.5" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">0</text>
+<circle cx="718.0" cy="173.4" r="13" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2;"/>
+<text x="718.0" y="178.4" class="t t-s t-b" text-anchor="middle">c</text>
+<text x="738.0" y="178.4" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">-1</text>
+<circle cx="684.0" cy="114.5" r="13" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:2.4;"/>
+<text x="684.0" y="119.5" class="t t-s t-b" text-anchor="middle">1</text>
+<path d="M680.5 108.5 L684.0 105.5 L687.5 108.5" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<text x="704.0" y="119.5" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">1</text>
+<text x="684.0" y="280.0" class="t t-s t-b" text-anchor="middle">μ(1)</text>
+<path d="M686.0 266.0 L689.5 263.0 L693.0 266.0" style="stroke:var(--ink);stroke-width:1.2;fill:none;"/>
+<text x="684.0" y="302.0" class="t t-xs t-mono" text-anchor="middle">−(1 − 1 − 1 + 0) = 1</text>
+</svg></div><figcaption><b>La recurrencia, paso a paso.</b> En el orden de cinco elementos con <span class="math">\hat0&lt;a&lt;b&lt;\hat1</span> y <span class="math">\hat0&lt;c&lt;\hat1</span> (el pentágono), se llena <span class="math">\mu(\hat0,\cdot)</span> de abajo hacia arriba: cada valor es menos la suma de los que ya están debajo. Quedan <span class="math">1</span>, <span class="math">-1</span>, <span class="math">0</span>, <span class="math">-1</span> y <span class="math">1</span>.</figcaption></figure><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Calcula μ en un orden que dibujas: el laboratorio llena los valores de abajo hacia arriba con la recurrencia</h3></div><p class="hint">Elige un orden de ejemplo o dibuja el tuyo: con «Tocar dibuja aristas», toca dos puntos de niveles distintos para poner o quitar la arista entre ellos; con «Tocar elige la base», un toque toma ese punto como base <span class="math">x</span>. Con «Paso» se llena <span class="math">\mu(x,y)</span> de abajo hacia arriba y la lectura muestra la suma que da cada valor.</p><style>
+[id="10-lab-1"] .m10a-svg{width:100%;max-width:640px;margin:0 auto;height:auto;display:block;touch-action:manipulation}
+[id="10-lab-1"] .m10a-svg .nd{cursor:pointer}
+[id="10-lab-1"] .m10a-svg .nd:focus{outline:none}
+[id="10-lab-1"] .m10a-svg .nd:focus rect{stroke-width:3}
+[id="10-lab-1"] .m10a-svg text{font:600 13px var(--f-mono);fill:var(--ink)}
+[id="10-lab-1"] .m10a-svg text.val{font:700 13px var(--f-mono);fill:var(--warm)}
+[id="10-lab-1"] .m10a-terms{font-family:var(--f-mono)}
+</style>
+<div class="opciones">
+  <label>Orden de partida
+    <select id="m10a-pre">
+      <option value="div12">divisores de 12</option>
+      <option value="pent">el pentágono</option>
+      <option value="b3">subconjuntos de {1, 2, 3}</option>
+      <option value="m3">el diamante (tres en el medio)</option>
+      <option value="cad">una cadena de 5</option>
+      <option value="libre">libre: 8 puntos sin aristas</option>
+    </select></label>
+</div>
+<div class="btns" role="group" aria-label="Qué hace un toque en el diagrama">
+  <button type="button" id="m10a-mbase" aria-pressed="true">Tocar elige la base</button>
+  <button type="button" id="m10a-mdib" aria-pressed="false">Tocar dibuja aristas</button>
+</div>
+<svg class="m10a-svg" id="m10a-svg" role="group" aria-label="Diagrama de Hasse del orden; cada punto es un botón"></svg>
+<div class="btns">
+  <button type="button" id="m10a-rei">Reiniciar</button>
+  <button type="button" id="m10a-paso" class="primary">Paso</button>
+  <button type="button" id="m10a-todo">Todo</button>
+</div>
+<p class="hint">Azul claro: la base x. Naranja: el valor que se calcula ahora. Azul: los z con x ≤ z &lt; y que entran en la suma. Gris: lo que no está por encima de x.</p>
+<div class="readout texto" id="m10a-out" aria-live="polite"></div></div><div class="prose"><p>La razón de ser de <span class="math">\mu</span> es deshacer sumas sobre el orden.</p></div><div class="enunciado enunciado-teorema" id="c10-inversion"><p class="enunciado-t"><b>Teorema 10.7</b> <span class="nombre">(inversión de Möbius)</span></p><p>Sea <span class="math">P</span> un orden en el que todo ideal principal <span class="math">\{y:y\le x\}</span> es finito, y sean <span class="math">f,g\colon P\to K</span>. Entonces</p><div class="math-display" id="eq:c10-inversion">g(x)=\sum_{y\le x}f(y)\ \text{ para todo }x\iff f(x)=\sum_{y\le x}g(y)\,\mu(y,x)\ \text{ para todo }x.\tag{10.2}</div><p>Si en cambio todo filtro <span class="math">\{y:y\ge x\}</span> es finito, vale la versión dual: <span class="math">g(x)=\sum_{y\ge x}f(y)</span> para todo <span class="math">x</span> si y solo si <span class="math">f(x)=\sum_{y\ge x}\mu(x,y)\,g(y)</span>.</p></div><div class="prose"><p>La idea: una función <span class="math">f</span> en <span class="math">P</span> es un vector fila; sumar sobre lo de abajo es multiplicarla por la matriz <span class="math">\zeta</span>, y deshacerlo es multiplicar por su inversa <span class="math">\mu</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-inversion">Teorema 10.7</a></summary><p>Supón <span class="math">g(x)=\sum_{y\le x}f(y)</span>. Entonces</p><div class="math-display">\sum_{y\le x}g(y)\mu(y,x)=\sum_{y\le x}\sum_{z\le y}f(z)\mu(y,x)=\sum_{z\le x}f(z)\sum_{z\le y\le x}\zeta(z,y)\mu(y,x)=\sum_{z\le x}f(z)\,\delta(z,x)=f(x),</div><p>porque <span class="math">\zeta*\mu=\delta</span>. Las sumas son finitas porque el ideal de <span class="math">x</span> lo es. El recíproco es igual, usando <span class="math">\mu*\zeta=\delta</span>: si <span class="math">f(x)=\sum_{y\le x}g(y)\mu(y,x)</span>, entonces <span class="math">\sum_{y\le x}f(y)=\sum_{z\le x}g(z)\sum_{z\le y\le x}\mu(z,y)\zeta(y,x)=g(x)</span>. La versión dual se prueba igual con los filtros. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 360" style="min-width:560px" role="img" aria-label="Dos matrices de 6 por 6 con filas y columnas 1, 2, 3, 4, 6, 12. A la izquierda la matriz zeta, con un 1 en la casilla x, y cuando x divide a y y vacía en otro caso; es triangular superior. A la derecha la matriz de mu, con mu(y/x) cuando x divide a y: la primera fila es 1, menos 1, menos 1, 0, 1, 0. Entre las dos, el texto: zeta por mu es la identidad.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">LA MATRIZ ZETA Y SU INVERSA, EN LOS DIVISORES DE 12</text>
+<text x="180.0" y="58.0" class="t t-b" text-anchor="middle">ζ(x, y)</text>
+<text x="80.0" y="74.0" class="t t-xs t-m t-mono" text-anchor="middle">1</text>
+<text x="52.0" y="104.0" class="t t-xs t-m t-mono" text-anchor="end">1</text>
+<text x="120.0" y="74.0" class="t t-xs t-m t-mono" text-anchor="middle">2</text>
+<text x="52.0" y="144.0" class="t t-xs t-m t-mono" text-anchor="end">2</text>
+<text x="160.0" y="74.0" class="t t-xs t-m t-mono" text-anchor="middle">3</text>
+<text x="52.0" y="184.0" class="t t-xs t-m t-mono" text-anchor="end">3</text>
+<text x="200.0" y="74.0" class="t t-xs t-m t-mono" text-anchor="middle">4</text>
+<text x="52.0" y="224.0" class="t t-xs t-m t-mono" text-anchor="end">4</text>
+<text x="240.0" y="74.0" class="t t-xs t-m t-mono" text-anchor="middle">6</text>
+<text x="52.0" y="264.0" class="t t-xs t-m t-mono" text-anchor="end">6</text>
+<text x="280.0" y="74.0" class="t t-xs t-m t-mono" text-anchor="middle">12</text>
+<text x="52.0" y="304.0" class="t t-xs t-m t-mono" text-anchor="end">12</text>
+<rect x="60.0" y="80.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="80.0" y="105.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="100.0" y="80.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="120.0" y="105.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="140.0" y="80.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="160.0" y="105.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="180.0" y="80.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="200.0" y="105.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="220.0" y="80.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="240.0" y="105.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="260.0" y="80.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="280.0" y="105.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="60.0" y="120.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="100.0" y="120.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="120.0" y="145.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="140.0" y="120.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="180.0" y="120.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="200.0" y="145.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="220.0" y="120.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="240.0" y="145.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="260.0" y="120.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="280.0" y="145.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="60.0" y="160.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="100.0" y="160.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="140.0" y="160.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="160.0" y="185.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="180.0" y="160.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="220.0" y="160.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="240.0" y="185.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="260.0" y="160.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="280.0" y="185.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="60.0" y="200.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="100.0" y="200.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="140.0" y="200.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="180.0" y="200.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="200.0" y="225.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="220.0" y="200.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="260.0" y="200.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="280.0" y="225.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="60.0" y="240.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="100.0" y="240.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="140.0" y="240.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="180.0" y="240.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="220.0" y="240.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="240.0" y="265.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="260.0" y="240.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="280.0" y="265.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="60.0" y="280.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="100.0" y="280.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="140.0" y="280.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="180.0" y="280.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="220.0" y="280.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="260.0" y="280.0" width="40.0" height="40.0" rx="0" class="caja c-red"/>
+<text x="280.0" y="305.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="580.0" y="58.0" class="t t-b" text-anchor="middle">μ(x, y)</text>
+<text x="480.0" y="74.0" class="t t-xs t-m t-mono" text-anchor="middle">1</text>
+<text x="452.0" y="104.0" class="t t-xs t-m t-mono" text-anchor="end">1</text>
+<text x="520.0" y="74.0" class="t t-xs t-m t-mono" text-anchor="middle">2</text>
+<text x="452.0" y="144.0" class="t t-xs t-m t-mono" text-anchor="end">2</text>
+<text x="560.0" y="74.0" class="t t-xs t-m t-mono" text-anchor="middle">3</text>
+<text x="452.0" y="184.0" class="t t-xs t-m t-mono" text-anchor="end">3</text>
+<text x="600.0" y="74.0" class="t t-xs t-m t-mono" text-anchor="middle">4</text>
+<text x="452.0" y="224.0" class="t t-xs t-m t-mono" text-anchor="end">4</text>
+<text x="640.0" y="74.0" class="t t-xs t-m t-mono" text-anchor="middle">6</text>
+<text x="452.0" y="264.0" class="t t-xs t-m t-mono" text-anchor="end">6</text>
+<text x="680.0" y="74.0" class="t t-xs t-m t-mono" text-anchor="middle">12</text>
+<text x="452.0" y="304.0" class="t t-xs t-m t-mono" text-anchor="end">12</text>
+<rect x="460.0" y="80.0" width="40.0" height="40.0" rx="0" class="caja c-enl"/>
+<text x="480.0" y="105.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="500.0" y="80.0" width="40.0" height="40.0" rx="0" class="caja c-apl"/>
+<text x="520.0" y="105.0" class="t t-b t-mono" text-anchor="middle">-1</text>
+<rect x="540.0" y="80.0" width="40.0" height="40.0" rx="0" class="caja c-apl"/>
+<text x="560.0" y="105.0" class="t t-b t-mono" text-anchor="middle">-1</text>
+<rect x="580.0" y="80.0" width="40.0" height="40.0" rx="0" class="caja"/>
+<text x="600.0" y="105.0" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="620.0" y="80.0" width="40.0" height="40.0" rx="0" class="caja c-enl"/>
+<text x="640.0" y="105.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="660.0" y="80.0" width="40.0" height="40.0" rx="0" class="caja"/>
+<text x="680.0" y="105.0" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="460.0" y="120.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="500.0" y="120.0" width="40.0" height="40.0" rx="0" class="caja c-enl"/>
+<text x="520.0" y="145.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="540.0" y="120.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="580.0" y="120.0" width="40.0" height="40.0" rx="0" class="caja c-apl"/>
+<text x="600.0" y="145.0" class="t t-b t-mono" text-anchor="middle">-1</text>
+<rect x="620.0" y="120.0" width="40.0" height="40.0" rx="0" class="caja c-apl"/>
+<text x="640.0" y="145.0" class="t t-b t-mono" text-anchor="middle">-1</text>
+<rect x="660.0" y="120.0" width="40.0" height="40.0" rx="0" class="caja c-enl"/>
+<text x="680.0" y="145.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="460.0" y="160.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="500.0" y="160.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="540.0" y="160.0" width="40.0" height="40.0" rx="0" class="caja c-enl"/>
+<text x="560.0" y="185.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="580.0" y="160.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="620.0" y="160.0" width="40.0" height="40.0" rx="0" class="caja c-apl"/>
+<text x="640.0" y="185.0" class="t t-b t-mono" text-anchor="middle">-1</text>
+<rect x="660.0" y="160.0" width="40.0" height="40.0" rx="0" class="caja"/>
+<text x="680.0" y="185.0" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="460.0" y="200.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="500.0" y="200.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="540.0" y="200.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="580.0" y="200.0" width="40.0" height="40.0" rx="0" class="caja c-enl"/>
+<text x="600.0" y="225.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="620.0" y="200.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="660.0" y="200.0" width="40.0" height="40.0" rx="0" class="caja c-apl"/>
+<text x="680.0" y="225.0" class="t t-b t-mono" text-anchor="middle">-1</text>
+<rect x="460.0" y="240.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="500.0" y="240.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="540.0" y="240.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="580.0" y="240.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="620.0" y="240.0" width="40.0" height="40.0" rx="0" class="caja c-enl"/>
+<text x="640.0" y="265.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="660.0" y="240.0" width="40.0" height="40.0" rx="0" class="caja c-apl"/>
+<text x="680.0" y="265.0" class="t t-b t-mono" text-anchor="middle">-1</text>
+<rect x="460.0" y="280.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="500.0" y="280.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="540.0" y="280.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="580.0" y="280.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="620.0" y="280.0" width="40.0" height="40.0" rx="0" class="caja" style="opacity:.35"/>
+<rect x="660.0" y="280.0" width="40.0" height="40.0" rx="0" class="caja c-enl"/>
+<text x="680.0" y="305.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="380.0" y="190.0" class="t t-b" text-anchor="middle">ζ · μ = I</text>
+<text x="380.0" y="212.0" class="t t-s t-m" text-anchor="middle">(y μ · ζ = I)</text>
+<text x="380.0" y="348.0" class="t t-s" text-anchor="middle">Casillas vacías: x no divide a y. Verde: μ &gt; 0. Rosa: μ &lt; 0.</text>
+</svg></div><figcaption><b>La matriz zeta y su inversa.</b> Los divisores de <span class="math">12</span> en el orden <span class="math">1,2,3,4,6,12</span>. A la izquierda, <span class="math">\zeta</span>: un <span class="math">1</span> en <span class="math">(x,y)</span> si <span class="math">x</span> divide a <span class="math">y</span>. A la derecha, <span class="math">\mu</span>: también triangular, con ceros donde <span class="math">x</span> no divide a <span class="math">y</span>. Su producto es la identidad.</figcaption></figure><div class="lab" id="10-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La matriz zeta y su inversa: mira cómo la matriz triangular del orden se invierte en la matriz de μ</h3></div><p class="hint">Elige un orden y toca una casilla de la matriz de <span class="math">\mu</span>: se marcan la fila de <span class="math">\mu</span> y la columna de <span class="math">\zeta</span> que se multiplican, y la lectura muestra la suma que da <span class="math">\delta</span>. El botón de producto comprueba <span class="math">\mu\zeta=\zeta\mu=I</span> casilla por casilla.</p><style>
+[id="10-lab-5"] .m10e-par{display:flex;flex-wrap:wrap;gap:18px;margin:10px 0}
+[id="10-lab-5"] .m10e-par figure{margin:0}
+[id="10-lab-5"] .m10e-par figcaption{font:700 .9rem var(--f-body);color:var(--ink);margin-bottom:4px}
+[id="10-lab-5"] table{border-collapse:collapse;font:600 .85rem var(--f-mono)}
+[id="10-lab-5"] th{font:500 .72rem var(--f-mono);color:var(--muted);padding:2px 4px;min-width:22px}
+[id="10-lab-5"] td{border:1px solid var(--line);padding:0;width:34px;height:30px;text-align:center;color:var(--ink)}
+[id="10-lab-5"] td button{all:unset;display:block;width:100%;height:30px;line-height:30px;cursor:pointer;text-align:center}
+[id="10-lab-5"] td button:focus-visible{outline:2px solid var(--accent)}
+[id="10-lab-5"] td.cero{color:var(--muted);opacity:.45}
+[id="10-lab-5"] td.pos{background:var(--c-enl-s)}
+[id="10-lab-5"] td.neg{background:var(--c-apl-s)}
+[id="10-lab-5"] td.fila{box-shadow:inset 0 0 0 2px var(--c-red)}
+[id="10-lab-5"] td.yo{box-shadow:inset 0 0 0 3px var(--warm)}
+@media (max-width:420px){[id="10-lab-5"] td{width:28px;height:26px}[id="10-lab-5"] td button{height:26px;line-height:26px}[id="10-lab-5"] table{font-size:.75rem}}
+</style>
+<div class="opciones">
+  <label>Orden
+    <select id="m10e-pre">
+      <option value="div12">divisores de 12</option>
+      <option value="b3">subconjuntos de {1, 2, 3}</option>
+      <option value="pent">el pentágono</option>
+      <option value="cad">una cadena de 6</option>
+      <option value="div30">divisores de 30</option>
+    </select></label>
+</div>
+<div class="m10e-par">
+  <figure><figcaption>ζ(x, y): 1 si x ≤ y</figcaption><div id="m10e-z"></div></figure>
+  <figure><figcaption>μ(x, y), la inversa (toca una casilla)</figcaption><div id="m10e-m"></div></figure>
+</div>
+<div class="btns"><button type="button" id="m10e-comp" class="primary">Comprobar μζ = ζμ = I</button></div>
+<p class="hint">Al tocar la casilla (x, y) de μ se marcan la fila x de μ y la columna y de ζ (en azul): su producto es la casilla (x, y) de μζ. Verde: μ &gt; 0. Rosa: μ &lt; 0. Gris: x ≰ y.</p>
+<div class="readout texto" id="m10e-out" aria-live="polite"></div></div></section>
+<section><h2>Tres casos: subconjuntos, divisores y cadenas</h2><div class="enunciado enunciado-proposicion" id="c10-boole"><p class="enunciado-t"><b>Proposición 10.8</b> <span class="nombre">(el álgebra de Boole)</span></p><p>En el <b>álgebra de Boole</b> (<i>Boolean algebra</i>) <span class="math">B_n</span>, los subconjuntos de <span class="math">\{1,\dots,n\}</span> ordenados por inclusión, <span class="math">\mu(S,T)=(-1)^{|T\setminus S|}</span> si <span class="math">S\subseteq T</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-boole">Proposición 10.8</a></summary><p>La función <span class="math">m(S,T)=(-1)^{|T\setminus S|}</span> cumple <span class="math">m(S,S)=1</span>, y si <span class="math">S\subsetneq T</span> con <span class="math">|T\setminus S|=k\ge1</span>,</p><div class="math-display">\sum_{S\subseteq U\subseteq T}m(S,U)=\sum_{j=0}^k\binom kj(-1)^j=(1-1)^k=0.</div><p>Es la recurrencia <a class="ref" href="#eq:c10-recurrencia">(10.1)</a>, que determina <span class="math">\mu</span>; luego <span class="math">m=\mu</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c10-inclusion-exclusion"><p class="enunciado-t"><b>Corolario 10.9</b> <span class="nombre">(inclusión-exclusión)</span></p><p>Sean <span class="math">A_1,\dots,A_n</span> subconjuntos de un conjunto finito <span class="math">X</span> y, para <span class="math">S\subseteq\{1,\dots,n\}</span>, <span class="math">A_S=\bigcap_{i\in S}A_i</span> (con <span class="math">A_\varnothing=X</span>). El número de elementos que no están en ningún <span class="math">A_i</span> es <span class="math">\sum_S(-1)^{|S|}|A_S|</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-inclusion-exclusion">Corolario 10.9</a></summary><p>Para <span class="math">T\subseteq\{1,\dots,n\}</span> sea <span class="math">f(T)</span> el número de elementos que están exactamente en los <span class="math">A_i</span> con <span class="math">i\in T</span>. Entonces <span class="math">|A_S|=\sum_{T\supseteq S}f(T)</span>. Por la inversión dual y <a class="ref" href="#c10-boole">Proposición 10.8</a>, <span class="math">f(\varnothing)=\sum_{T\supseteq\varnothing}\mu(\varnothing,T)|A_T|=\sum_T(-1)^{|T|}|A_T|</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con la misma cuenta salen los <b>desarreglos</b> (<i>derangements</i>), las permutaciones sin puntos fijos: si <span class="math">A_i</span> son las que fijan <span class="math">i</span>, entonces <span class="math">|A_S|=(n-|S|)!</span> y hay <span class="math">\sum_k(-1)^k\binom nk(n-k)!</span> desarreglos; para <span class="math">n=4</span>, <span class="math">24-24+12-4+1=9</span>.</p><p>Los divisores son el segundo caso. La <b>función de Möbius clásica</b> vale <span class="math">\mu(1)=1</span>, <span class="math">\mu(m)=(-1)^k</span> si <span class="math">m</span> es producto de <span class="math">k</span> primos distintos y <span class="math">\mu(m)=0</span> si <span class="math">m</span> tiene un factor cuadrado.</p></div><div class="enunciado enunciado-proposicion" id="c10-divisores"><p class="enunciado-t"><b>Proposición 10.10</b> <span class="nombre">(divisores y la μ clásica)</span></p><p>En los enteros positivos ordenados por divisibilidad, <span class="math">\mu(d,n)=\mu(n/d)</span>, la función de Möbius clásica.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-divisores">Proposición 10.10</a></summary><p>El intervalo <span class="math">[d,n]</span> es isomorfo a <span class="math">[1,n/d]</span> por <span class="math">e\mapsto e/d</span>, así que basta ver <span class="math">\mu(1,m)=\mu(m)</span>. Ambos valen <span class="math">1</span> en <span class="math">m=1</span>. Para <span class="math">m&gt;1</span> con <span class="math">k\ge1</span> primos distintos, los divisores sin cuadrados son los productos de subconjuntos de esos primos, y <span class="math">\sum_{e\mid m}\mu(e)=\sum_j\binom kj(-1)^j=0</span>. La función clásica cumple la recurrencia <a class="ref" href="#eq:c10-recurrencia">(10.1)</a>, que determina <span class="math">\mu(1,\cdot)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c10-ej-phi"><p class="enunciado-t"><b>Ejemplo 10.11</b> <span class="nombre">(la función φ de Euler y los polinomios irreducibles)</span></p><p>Cada entero <span class="math">1\le k\le n</span> tiene un <span class="math">\gcd(k,n)=n/d</span> para un único <span class="math">d\mid n</span>, y hay <span class="math">\varphi(d)</span> con ese valor; por tanto <span class="math">n=\sum_{d\mid n}\varphi(d)</span>. La inversión da <span class="math">\varphi(n)=\sum_{d\mid n}\mu(d)\,\frac nd</span>; con <span class="math">n=12</span>, <span class="math">12-6-4+2=4</span>. Del mismo modo, en un cuerpo finito con <span class="math">q</span> elementos (<a href="https://aaramirez.github.io/mate-algebra/12-cuerpos-finitos.html" target="_blank" rel="noopener">Álgebra abstracta</a>) vale <span class="math">q^n=\sum_{d\mid n}d\,I_d</span>, donde <span class="math">I_d</span> es el número de polinomios mónicos irreducibles de grado <span class="math">d</span>. Invirtiendo,</p><div class="math-display">I_n=\frac1n\sum_{d\mid n}\mu(d)\,q^{n/d}.</div><p>Con <span class="math">q=2</span> y <span class="math">n=4</span>: <span class="math">\frac14(16-4)=3</span> polinomios irreducibles de grado <span class="math">4</span> sobre <span class="math">\mathbb F_2</span>.</p></div><div class="prose"><p>La misma <span class="math">\mu</span> aparece en el análisis. Dos enteros al azar en <span class="math">\{1,\dots,N\}</span> son coprimos si ningún primo los divide a ambos; la inclusión-exclusión sobre los primos, que es la inversión en los divisores, da la proporción <span class="math">\sum_{d\le N}\mu(d)\lfloor N/d\rfloor^2/N^2</span>, que tiende a <span class="math">\sum_{d\ge1}\mu(d)/d^2=1/\zeta(2)=6/\pi^2\approx0{,}608</span>. Aquí <span class="math">\zeta(s)=\sum n^{-s}</span> es la función zeta de Riemann, y no es casualidad que comparta nombre con la del álgebra de incidencia: la serie de Dirichlet de la <span class="math">\zeta</span> del orden de divisibilidad es justamente <span class="math">\zeta(s)</span>, y la de <span class="math">\mu</span> es <span class="math">1/\zeta(s)</span>. Ese hilo sigue en <a href="https://aaramirez.github.io/mate-teoria-de-numeros-analitica/temario.html" target="_blank" rel="noopener">Teoría de números analítica</a>.</p><p>El tercer caso es el más sencillo. En una <b>cadena</b> (<i>chain</i>) <span class="math">0&lt;1&lt;2&lt;\cdots</span>, donde todo es comparable, <span class="math">\mu(i,i)=1</span>, <span class="math">\mu(i,i+1)=-1</span> y <span class="math">\mu(i,j)=0</span> si <span class="math">j\ge i+2</span> (por la recurrencia: <span class="math">\mu(i,i+2)=-(1-1)=0</span>, y así siguiendo). La inversión dice que si <span class="math">g(n)=\sum_{k\le n}f(k)</span>, entonces <span class="math">f(n)=g(n)-g(n-1)</span>: el <b>teorema fundamental del cálculo</b> de las sumas, donde <span class="math">\mu</span> es la diferencia finita.</p></div><figure class="fig fig-comparacion" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 780 420" style="min-width:600px" role="img" aria-label="Tres diagramas de Hasse lado a lado con mu desde el mínimo. Primero el cubo B3 de los subconjuntos de 1, 2, 3: el vacío vale 1, los tres de un elemento menos 1, los tres de dos elementos 1 y el total menos 1. Segundo, los divisores de 30, el mismo cubo: 1 vale 1, los primos 2, 3 y 5 valen menos 1, 6, 10 y 15 valen 1 y 30 vale menos 1. Tercero, una cadena 0, 1, 2, 3 con valores 1, menos 1, 0 y 0. Debajo de cada uno, su inversión: inclusión-exclusión, la inversión de la teoría de números y la diferencia finita f(n) = g(n) − g(n−1).">
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">UNA FÓRMULA, TRES ÓRDENES</text>
+<path d="M137.0 307.6 L83.0 256.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M150.0 302.0 L150.0 262.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M163.0 307.6 L217.0 256.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M70.0 226.0 L70.0 186.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M83.0 231.6 L137.0 180.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M137.0 231.6 L83.0 180.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M163.0 231.6 L217.0 180.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M217.0 231.6 L163.0 180.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M230.0 226.0 L230.0 186.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M83.0 155.6 L137.0 104.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M150.0 150.0 L150.0 110.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M217.0 155.6 L163.0 104.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<circle cx="150.0" cy="320.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="150.0" y="325.0" class="t t-b t-mono" text-anchor="middle">∅</text>
+<text x="126.0" y="325.0" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">1</text>
+<circle cx="70.0" cy="244.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="70.0" y="249.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="46.0" y="249.0" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">-1</text>
+<circle cx="150.0" cy="244.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="150.0" y="249.0" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="126.0" y="249.0" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">-1</text>
+<circle cx="230.0" cy="244.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="230.0" y="249.0" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="254.0" y="249.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">-1</text>
+<circle cx="70.0" cy="168.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="70.0" y="173.0" class="t t-b t-mono" text-anchor="middle">12</text>
+<text x="46.0" y="173.0" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">1</text>
+<circle cx="150.0" cy="168.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="150.0" y="173.0" class="t t-b t-mono" text-anchor="middle">13</text>
+<text x="126.0" y="173.0" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">1</text>
+<circle cx="230.0" cy="168.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="230.0" y="173.0" class="t t-b t-mono" text-anchor="middle">23</text>
+<text x="254.0" y="173.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">1</text>
+<circle cx="150.0" cy="92.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="150.0" y="97.0" class="t t-b t-mono" text-anchor="middle">123</text>
+<text x="126.0" y="97.0" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">-1</text>
+<path d="M407.0 307.6 L353.0 256.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M420.0 302.0 L420.0 262.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M433.0 307.6 L487.0 256.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M340.0 226.0 L340.0 186.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M353.0 231.6 L407.0 180.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M407.0 231.6 L353.0 180.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M433.0 231.6 L487.0 180.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M487.0 231.6 L433.0 180.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M500.0 226.0 L500.0 186.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M353.0 155.6 L407.0 104.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M420.0 150.0 L420.0 110.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M487.0 155.6 L433.0 104.4" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<circle cx="420.0" cy="320.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="420.0" y="325.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="396.0" y="325.0" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">1</text>
+<circle cx="340.0" cy="244.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="340.0" y="249.0" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="316.0" y="249.0" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">-1</text>
+<circle cx="420.0" cy="244.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="420.0" y="249.0" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="396.0" y="249.0" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">-1</text>
+<circle cx="500.0" cy="244.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="500.0" y="249.0" class="t t-b t-mono" text-anchor="middle">5</text>
+<text x="524.0" y="249.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">-1</text>
+<circle cx="340.0" cy="168.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="340.0" y="173.0" class="t t-b t-mono" text-anchor="middle">6</text>
+<text x="316.0" y="173.0" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">1</text>
+<circle cx="420.0" cy="168.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="420.0" y="173.0" class="t t-b t-mono" text-anchor="middle">10</text>
+<text x="396.0" y="173.0" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">1</text>
+<circle cx="500.0" cy="168.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="500.0" y="173.0" class="t t-b t-mono" text-anchor="middle">15</text>
+<text x="524.0" y="173.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">1</text>
+<circle cx="420.0" cy="92.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="420.0" y="97.0" class="t t-b t-mono" text-anchor="middle">30</text>
+<text x="396.0" y="97.0" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">-1</text>
+<circle cx="680.0" cy="320.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="680.0" y="325.0" class="t t-b t-mono" text-anchor="middle">0</text>
+<text x="704.0" y="325.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">1</text>
+<path d="M680.0 302.0 L680.0 262.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<circle cx="680.0" cy="244.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="680.0" y="249.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="704.0" y="249.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">-1</text>
+<path d="M680.0 226.0 L680.0 186.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<circle cx="680.0" cy="168.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="680.0" y="173.0" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="704.0" y="173.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">0</text>
+<path d="M680.0 150.0 L680.0 110.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<circle cx="680.0" cy="92.0" r="18" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="680.0" y="97.0" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="704.0" y="97.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">0</text>
+<text x="150.0" y="58.0" class="t t-b" text-anchor="middle">subconjuntos B₃</text>
+<text x="420.0" y="58.0" class="t t-b" text-anchor="middle">divisores de 30</text>
+<text x="680.0" y="58.0" class="t t-b" text-anchor="middle">una cadena</text>
+<text x="150.0" y="372.0" class="t t-s t-mono" text-anchor="middle">μ = (−1)^|S|</text>
+<text x="150.0" y="394.0" class="t t-s t-m" text-anchor="middle">inclusión-exclusión</text>
+<text x="420.0" y="372.0" class="t t-s t-mono" text-anchor="middle">μ(1, d) = μ(d) clásica</text>
+<text x="420.0" y="394.0" class="t t-s t-m" text-anchor="middle">inversión de teoría de números</text>
+<text x="680.0" y="372.0" class="t t-s t-mono" text-anchor="middle">f(n) = g(n) − g(n−1)</text>
+<text x="680.0" y="394.0" class="t t-s t-m" text-anchor="middle">diferencia finita</text>
+</svg></div><figcaption><b>Una fórmula, tres órdenes.</b> Tres diagramas de Hasse con los valores <span class="math">\mu(\hat0,x)</span>: el cubo <span class="math">B_3</span>, con signos <span class="math">(-1)^{|S|}</span>; los divisores de <span class="math">30</span>, que forman el mismo cubo, con la <span class="math">\mu</span> clásica; y una cadena, con <span class="math">1,-1,0,0</span>. Debajo de cada uno, la fórmula de inversión que resulta: inclusión-exclusión, la inversión de la teoría de números y la diferencia finita.</figcaption></figure><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tres órdenes, una fórmula: compara la inversión de Möbius en el álgebra de Boole, en los divisores de n y en una cadena</h3></div><p class="hint">Elige el orden y una función <span class="math">f</span>. El laboratorio suma <span class="math">f</span> sobre lo de abajo para obtener <span class="math">g</span>, y después recupera <span class="math">f</span> desde <span class="math">g</span> con <span class="math">\mu</span>. Toca un elemento para ver los términos de su inversión, con sus signos.</p><style>
+[id="10-lab-2"] .m10b-wrap{overflow-x:auto;margin:10px 0}
+[id="10-lab-2"] table{border-collapse:collapse;font:500 .85rem var(--f-mono);min-width:100%}
+[id="10-lab-2"] th{font:700 .78rem var(--f-body);color:var(--muted);text-align:center;padding:4px 6px;border-bottom:2px solid var(--line)}
+[id="10-lab-2"] td{text-align:center;padding:5px 6px;border-bottom:1px solid var(--line);color:var(--ink)}
+[id="10-lab-2"] td button{all:unset;display:block;width:100%;padding:0;cursor:pointer;font-weight:700}
+[id="10-lab-2"] td button:focus-visible{outline:2px solid var(--accent)}
+[id="10-lab-2"] tr.yo td{background:var(--warm-soft)}
+[id="10-lab-2"] td.pos{color:var(--good);font-weight:700}
+[id="10-lab-2"] td.neg{color:var(--c-apl);font-weight:700}
+[id="10-lab-2"] td.nada{color:var(--muted);opacity:.5}
+</style>
+<div class="opciones">
+  <label>Orden
+    <select id="m10b-ord">
+      <option value="b3">subconjuntos de {1, 2, 3}</option>
+      <option value="b4">subconjuntos de {1, 2, 3, 4}</option>
+      <option value="div" selected>divisores de n</option>
+      <option value="cad">cadena 0 &lt; 1 &lt; … &lt; 9</option>
+    </select></label>
+  <label>n (para los divisores)
+    <select id="m10b-n"><option>12</option><option selected>30</option><option>36</option><option>60</option><option>210</option><option>360</option></select></label>
+</div>
+<div class="btns">
+  <button type="button" id="m10b-azar" class="primary">Otra f al azar</button>
+  <button type="button" id="m10b-uno">f = 1 en todo</button>
+</div>
+<div class="m10b-wrap"><table id="m10b-tab"></table></div>
+<p class="hint">g suma f sobre todo lo que está debajo. La columna de μ da, en cada fila, el coeficiente con que su g entra en la fórmula del elemento elegido (fila naranja); toca otra fila para cambiarlo. La última columna recupera f desde g.</p>
+<div class="readout texto" id="m10b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Möbius de los divisores de 360 con NetworkX</h3></div><p>Vas a construir el orden de los divisores de <span class="math">360</span> como grafo dirigido, obtener su diagrama de Hasse y calcular <span class="math">\mu</span> solo con el orden, para compararla con la <span class="math">\mu</span> clásica de SymPy. Usa la carpeta <code>combinatoria-algebraica</code> con el entorno activado.</p><ol class="steps"><li><span>Guarda este programa como <code>moebius.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Función de Möbius de un orden finito con NetworkX, contra la μ clásica de SymPy.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python moebius.py</span>
+<span class="ln">"""</span>
+<span class="ln">from functools import lru_cache</span>
+<span class="ln"></span>
+<span class="ln">import networkx as nx</span>
+<span class="ln">from sympy import divisors, factorint</span>
+<span class="ln">from sympy.functions.combinatorial.numbers import mobius</span>
+<span class="ln"></span>
+<span class="ln">N = 360</span>
+<span class="ln">elementos = divisors(N)</span>
+<span class="ln">orden = nx.DiGraph()</span>
+<span class="ln">orden.add_nodes_from(elementos)</span>
+<span class="ln">orden.add_edges_from((a, b) for a in elementos for b in elementos if a != b and b % a == 0)</span>
+<span class="ln">hasse = nx.transitive_reduction(orden)  # solo las aristas de cubrimiento</span>
+<span class="ln">print(f"divisores de {N}: {len(elementos)} elementos, {orden.number_of_edges()} pares x &lt; y, {hasse.number_of_edges()} aristas de Hasse")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">@lru_cache(maxsize=None)</span>
+<span class="ln">def mu(x, y):</span>
+<span class="ln">    """mu(x, x) = 1 y mu(x, y) = -suma de mu(x, z) con x &lt;= z &lt; y."""</span>
+<span class="ln">    if x == y:</span>
+<span class="ln">        return 1</span>
+<span class="ln">    debajo = nx.ancestors(orden, y) &amp; (nx.descendants(orden, x) | {x})</span>
+<span class="ln">    return -sum(mu(x, z) for z in debajo)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">iguales = all(mu(1, d) == mobius(d) for d in elementos)</span>
+<span class="ln">print("mu(1, d) del orden coincide con la mu clasica en todos los divisores:", iguales)</span>
+<span class="ln">for d in [1, 2, 6, 30, 12, 360]:</span>
+<span class="ln">    print(f"  mu(1, {d:3d}) = {mu(1, d):2d}   factores {factorint(d)}")</span>
+<span class="ln">print("mu(2, 60) =", mu(2, 60), " y mu(60/2) =", mobius(30))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 33 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python moebius.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 moebius.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">divisores de 360: 24 elementos, 156 pares x &lt; y, 46 aristas de Hasse</span>
+<span class="ln">mu(1, d) del orden coincide con la mu clasica en todos los divisores: True</span>
+<span class="ln">  mu(1,   1) =  1   factores {}</span>
+<span class="ln">  mu(1,   2) = -1   factores {2: 1}</span>
+<span class="ln">  mu(1,   6) =  1   factores {2: 1, 3: 1}</span>
+<span class="ln">  mu(1,  30) = -1   factores {2: 1, 3: 1, 5: 1}</span>
+<span class="ln">  mu(1,  12) =  0   factores {2: 2, 3: 1}</span>
+<span class="ln">  mu(1, 360) =  0   factores {2: 3, 3: 2, 5: 1}</span>
+<span class="ln">mu(2, 60) = -1  y mu(60/2) = -1</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> la función <code>mu</code> no sabe nada de primos: solo usa qué divisor está debajo de cuál, y aun así coincide con la <span class="math">\mu</span> clásica en los <span class="math">24</span> divisores. El diagrama de Hasse tiene <span class="math">46</span> aristas, muchas menos que los <span class="math">156</span> pares comparables: <code>transitive_reduction</code> quita las que se deducen por transitividad. El último renglón es <a class="ref" href="#c10-divisores">Proposición 10.10</a>: <span class="math">\mu(2,60)=\mu(30)</span>.</p></div></section>
+<section><h2>El teorema de Philip Hall: μ cuenta cadenas con signo</h2><div class="prose"><p>La recurrencia calcula <span class="math">\mu</span>, pero no dice qué cuenta. Philip Hall, en 1936, dio la respuesta: cadenas con signo.</p></div><div class="enunciado enunciado-teorema" id="c10-hall"><p class="enunciado-t"><b>Teorema 10.12</b> <span class="nombre">(Philip Hall)</span></p><p>Para <span class="math">x&lt;y</span> en un orden localmente finito, sea <span class="math">c_k</span> el número de cadenas <span class="math">x=x_0&lt;x_1&lt;\cdots&lt;x_k=y</span> de longitud <span class="math">k</span>. Entonces</p><div class="math-display" id="eq:c10-hall">\mu(x,y)=-c_1+c_2-c_3+\cdots=\sum_{k\ge1}(-1)^kc_k.\tag{10.3}</div></div><div class="prose"><p>La idea: <span class="math">\mu=\zeta^{-1}=(\delta+\eta)^{-1}</span>, y se desarrolla como la serie geométrica <span class="math">\delta-\eta+\eta^2-\cdots</span>; la potencia <span class="math">\eta^k</span> cuenta las cadenas de longitud <span class="math">k</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-hall">Teorema 10.12</a></summary><p>Por la definición de la convolución, <span class="math">\eta^k(x,y)</span> suma <span class="math">\eta(x_0,x_1)\eta(x_1,x_2)\cdots\eta(x_{k-1},x_k)</span> sobre las sucesiones <span class="math">x=x_0\le x_1\le\cdots\le x_k=y</span>, y el producto vale <span class="math">1</span> exactamente cuando todas las desigualdades son estrictas: <span class="math">\eta^k(x,y)=c_k</span>. En el intervalo finito <span class="math">[x,y]</span> no hay cadenas más largas que <span class="math">|[x,y]|</span>, así que <span class="math">\eta^k(x,y)=0</span> para <span class="math">k</span> grande y <span class="math">\nu=\sum_{k\ge0}(-1)^k\eta^k</span> está bien definida. Entonces</p><div class="math-display">(\delta+\eta)*\nu=\sum_{k\ge0}(-1)^k\eta^k+\sum_{k\ge0}(-1)^k\eta^{k+1}=\delta,</div><p>porque los términos se cancelan de a pares (una serie telescópica). Por tanto <span class="math">\nu=\zeta^{-1}=\mu</span>, y <span class="math">\mu(x,y)=\sum_k(-1)^kc_k</span> para <span class="math">x&lt;y</span> (el término <span class="math">k=0</span> es <span class="math">\delta(x,y)=0</span>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c10-ej-hall"><p class="enunciado-t"><b>Ejemplo 10.13</b> <span class="nombre">(las cadenas de 1 a 12)</span></p><p>En los divisores de <span class="math">12</span>, entre <span class="math">1</span> y <span class="math">12</span> hay una cadena de longitud <span class="math">1</span> (<span class="math">1&lt;12</span>), cuatro de longitud <span class="math">2</span> (pasando por <span class="math">2</span>, <span class="math">3</span>, <span class="math">4</span> o <span class="math">6</span>) y tres de longitud <span class="math">3</span> (<span class="math">1&lt;2&lt;4&lt;12</span>, <span class="math">1&lt;2&lt;6&lt;12</span>, <span class="math">1&lt;3&lt;6&lt;12</span>). Hall da <span class="math">-1+4-3=0=\mu(1,12)</span>. En <span class="math">B_3</span>, entre <span class="math">\varnothing</span> y <span class="math">\{1,2,3\}</span> hay <span class="math">1</span>, <span class="math">6</span> y <span class="math">6</span> cadenas de longitudes <span class="math">1</span>, <span class="math">2</span> y <span class="math">3</span>: <span class="math">-1+6-6=-1=(-1)^3</span>.</p></div><figure class="fig fig-esquema" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 380" style="min-width:560px" role="img" aria-label="Las ocho cadenas de 1 a 12 en los divisores de 12, en tres columnas por longitud. Longitud 1, signo menos: 1 menor que 12. Longitud 2, signo más: por 2, por 3, por 4 y por 6. Longitud 3, signo menos: 1, 2, 4, 12; 1, 2, 6, 12; y 1, 3, 6, 12. Abajo, la suma: menos 1 más 4 menos 3 igual a 0, que es mu(1, 12).">
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">PHILIP HALL: LAS CADENAS DE 1 A 12, CON SIGNO</text>
+<rect x="20.0" y="44.0" width="230.0" height="268.0" rx="10" class="caja"/>
+<text x="135.0" y="68.0" class="t t-b" text-anchor="middle">longitud 1 · signo −</text>
+<rect x="83.0" y="100.0" width="44.0" height="30.0" rx="6" class="caja c-apl"/>
+<text x="105.0" y="120.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="143.0" y="100.0" width="44.0" height="30.0" rx="6" class="caja c-apl"/>
+<text x="165.0" y="120.0" class="t t-b t-mono" text-anchor="middle">12</text>
+<text x="135.0" y="120.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<text x="135.0" y="298.0" class="t t-b t-mono" text-anchor="middle">c₁ = 1</text>
+<rect x="270.0" y="44.0" width="230.0" height="268.0" rx="10" class="caja"/>
+<text x="385.0" y="68.0" class="t t-b" text-anchor="middle">longitud 2 · signo +</text>
+<rect x="303.0" y="100.0" width="44.0" height="30.0" rx="6" class="caja c-enl"/>
+<text x="325.0" y="120.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="363.0" y="100.0" width="44.0" height="30.0" rx="6" class="caja c-enl"/>
+<text x="385.0" y="120.0" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="355.0" y="120.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<rect x="423.0" y="100.0" width="44.0" height="30.0" rx="6" class="caja c-enl"/>
+<text x="445.0" y="120.0" class="t t-b t-mono" text-anchor="middle">12</text>
+<text x="415.0" y="120.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<rect x="303.0" y="150.0" width="44.0" height="30.0" rx="6" class="caja c-enl"/>
+<text x="325.0" y="170.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="363.0" y="150.0" width="44.0" height="30.0" rx="6" class="caja c-enl"/>
+<text x="385.0" y="170.0" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="355.0" y="170.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<rect x="423.0" y="150.0" width="44.0" height="30.0" rx="6" class="caja c-enl"/>
+<text x="445.0" y="170.0" class="t t-b t-mono" text-anchor="middle">12</text>
+<text x="415.0" y="170.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<rect x="303.0" y="200.0" width="44.0" height="30.0" rx="6" class="caja c-enl"/>
+<text x="325.0" y="220.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="363.0" y="200.0" width="44.0" height="30.0" rx="6" class="caja c-enl"/>
+<text x="385.0" y="220.0" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="355.0" y="220.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<rect x="423.0" y="200.0" width="44.0" height="30.0" rx="6" class="caja c-enl"/>
+<text x="445.0" y="220.0" class="t t-b t-mono" text-anchor="middle">12</text>
+<text x="415.0" y="220.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<rect x="303.0" y="250.0" width="44.0" height="30.0" rx="6" class="caja c-enl"/>
+<text x="325.0" y="270.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="363.0" y="250.0" width="44.0" height="30.0" rx="6" class="caja c-enl"/>
+<text x="385.0" y="270.0" class="t t-b t-mono" text-anchor="middle">6</text>
+<text x="355.0" y="270.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<rect x="423.0" y="250.0" width="44.0" height="30.0" rx="6" class="caja c-enl"/>
+<text x="445.0" y="270.0" class="t t-b t-mono" text-anchor="middle">12</text>
+<text x="415.0" y="270.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<text x="385.0" y="298.0" class="t t-b t-mono" text-anchor="middle">c₂ = 4</text>
+<rect x="520.0" y="44.0" width="230.0" height="268.0" rx="10" class="caja"/>
+<text x="635.0" y="68.0" class="t t-b" text-anchor="middle">longitud 3 · signo −</text>
+<rect x="523.0" y="100.0" width="44.0" height="30.0" rx="6" class="caja c-apl"/>
+<text x="545.0" y="120.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="583.0" y="100.0" width="44.0" height="30.0" rx="6" class="caja c-apl"/>
+<text x="605.0" y="120.0" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="575.0" y="120.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<rect x="643.0" y="100.0" width="44.0" height="30.0" rx="6" class="caja c-apl"/>
+<text x="665.0" y="120.0" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="635.0" y="120.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<rect x="703.0" y="100.0" width="44.0" height="30.0" rx="6" class="caja c-apl"/>
+<text x="725.0" y="120.0" class="t t-b t-mono" text-anchor="middle">12</text>
+<text x="695.0" y="120.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<rect x="523.0" y="150.0" width="44.0" height="30.0" rx="6" class="caja c-apl"/>
+<text x="545.0" y="170.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="583.0" y="150.0" width="44.0" height="30.0" rx="6" class="caja c-apl"/>
+<text x="605.0" y="170.0" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="575.0" y="170.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<rect x="643.0" y="150.0" width="44.0" height="30.0" rx="6" class="caja c-apl"/>
+<text x="665.0" y="170.0" class="t t-b t-mono" text-anchor="middle">6</text>
+<text x="635.0" y="170.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<rect x="703.0" y="150.0" width="44.0" height="30.0" rx="6" class="caja c-apl"/>
+<text x="725.0" y="170.0" class="t t-b t-mono" text-anchor="middle">12</text>
+<text x="695.0" y="170.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<rect x="523.0" y="200.0" width="44.0" height="30.0" rx="6" class="caja c-apl"/>
+<text x="545.0" y="220.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="583.0" y="200.0" width="44.0" height="30.0" rx="6" class="caja c-apl"/>
+<text x="605.0" y="220.0" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="575.0" y="220.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<rect x="643.0" y="200.0" width="44.0" height="30.0" rx="6" class="caja c-apl"/>
+<text x="665.0" y="220.0" class="t t-b t-mono" text-anchor="middle">6</text>
+<text x="635.0" y="220.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<rect x="703.0" y="200.0" width="44.0" height="30.0" rx="6" class="caja c-apl"/>
+<text x="725.0" y="220.0" class="t t-b t-mono" text-anchor="middle">12</text>
+<text x="695.0" y="220.0" class="t t-s t-m" text-anchor="middle">&lt;</text>
+<text x="635.0" y="298.0" class="t t-b t-mono" text-anchor="middle">c₃ = 3</text>
+<rect x="170.0" y="326.0" width="420.0" height="40.0" rx="10" class="caja c-red"/>
+<text x="380.0" y="352.0" class="t t-b t-mono" text-anchor="middle">μ(1, 12) = −c₁ + c₂ − c₃ = −1 + 4 − 3 = 0</text>
+</svg></div><figcaption><b>Philip Hall en el intervalo <span class="math">[1,12]</span>.</b> Las ocho cadenas de <span class="math">1</span> a <span class="math">12</span>, agrupadas por longitud: una directa, cuatro con un escalón intermedio y tres con dos. Con signos <span class="math">-,+,-</span> suman <span class="math">-1+4-3=0</span>, el valor de <span class="math">\mu(1,12)</span>.</figcaption></figure><div class="lab" id="10-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Philip Hall: elige un intervalo y mira las cadenas pares e impares cuya diferencia da μ</h3></div><p class="hint">Elige un intervalo. El laboratorio lista sus cadenas agrupadas por longitud y cuenta <span class="math">c_1,c_2,\dots</span>; con «Siguiente cadena» se ilumina cada una en el diagrama. La lectura compara <span class="math">\sum(-1)^kc_k</span> con el valor de la recurrencia.</p><style>
+[id="10-lab-3"] .m10c-svg{width:100%;max-width:640px;margin:0 auto;height:auto;display:block}
+[id="10-lab-3"] .m10c-svg text{font:600 13px var(--f-mono);fill:var(--ink)}
+[id="10-lab-3"] .m10c-cuenta{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+[id="10-lab-3"] .m10c-cuenta span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font:600 .85rem var(--f-mono);background:var(--card);color:var(--ink)}
+[id="10-lab-3"] .m10c-cuenta span.par{border-color:var(--c-enl);background:var(--c-enl-s)}
+[id="10-lab-3"] .m10c-cuenta span.imp{border-color:var(--c-apl);background:var(--c-apl-s)}
+</style>
+<div class="opciones">
+  <label>Orden
+    <select id="m10c-pre">
+      <option value="div12">divisores de 12</option>
+      <option value="div30">divisores de 30</option>
+      <option value="div36">divisores de 36</option>
+      <option value="pent">el pentágono</option>
+      <option value="m3">el diamante (tres en el medio)</option>
+      <option value="pi4">particiones de {1, 2, 3, 4}</option>
+    </select></label>
+  <label>Desde x <select id="m10c-x"></select></label>
+  <label>Hasta y <select id="m10c-y"></select></label>
+</div>
+<svg class="m10c-svg" id="m10c-svg" role="img" aria-label="Diagrama de Hasse con el intervalo elegido y la cadena actual resaltados"></svg>
+<div class="btns">
+  <button type="button" id="m10c-ant">Cadena anterior</button>
+  <button type="button" id="m10c-sig" class="primary">Siguiente cadena</button>
+</div>
+<div class="m10c-cuenta" id="m10c-cuenta"></div>
+<p class="hint">Azul claro: el intervalo [x, y]. Naranja: la cadena actual. Verde: longitudes pares (signo +); rosa: impares (signo −).</p>
+<div class="readout texto" id="m10c-out" aria-live="polite"></div></div><div class="prose"><p>En el pentágono, entre <span class="math">\hat0</span> y <span class="math">\hat1</span> hay una cadena de longitud <span class="math">1</span>, tres de longitud <span class="math">2</span> (por <span class="math">a</span>, por <span class="math">b</span> o por <span class="math">c</span>) y una de longitud <span class="math">3</span> (<span class="math">\hat0&lt;a&lt;b&lt;\hat1</span>): Hall da <span class="math">-1+3-1=1</span>, el valor que dio la recurrencia. El teorema también explica una simetría: si se invierte el orden (el <b>orden dual</b>, <i>dual order</i>, donde <span class="math">x\le^*y</span> significa <span class="math">y\le x</span>), las cadenas son las mismas leídas al revés, así que <span class="math">\mu_{P^*}(x,y)=\mu_P(y,x)</span>.</p><p>Las cadenas de <span class="math">(x,y)</span>, el intervalo sin sus extremos, forman un <b>complejo simplicial</b> (<i>simplicial complex</i>), el complejo del orden. Contando sus caras por dimensión, el teorema de Hall dice que <span class="math">\mu(x,y)</span> es su <b>característica de Euler reducida</b> (<i>reduced Euler characteristic</i>). Ese es el puente entre la función de Möbius y la topología: por ejemplo, si el intervalo abierto tiene un máximo o un mínimo, su complejo es un cono y <span class="math">\mu=0</span>.</p></div></section>
+<section><h2>Productos de órdenes y la multiplicatividad de μ</h2><div class="enunciado enunciado-definicion" id="c10-producto"><p class="enunciado-t"><b>Definición 10.14</b> <span class="nombre">(producto de órdenes)</span></p><p>El <b>producto</b> (<i>product</i>) <span class="math">P\times Q</span> es el conjunto de pares con <span class="math">(x,x')\le(y,y')</span> si y solo si <span class="math">x\le y</span> en <span class="math">P</span> y <span class="math">x'\le y'</span> en <span class="math">Q</span>.</p></div><div class="prose"><p>El producto de dos cadenas es una cuadrícula. Los divisores de <span class="math">12=2^2\cdot3</span> son exactamente el producto de la cadena <span class="math">1&lt;2&lt;4</span> y la cadena <span class="math">1&lt;3</span>: el divisor <span class="math">2^a3^b</span> es el par <span class="math">(a,b)</span>. Contraejemplo: el pentágono de la figura de la recurrencia no es un producto de órdenes más chicos, porque tiene <span class="math">5</span> elementos, un número primo, y un producto de dos órdenes de <span class="math">a</span> y <span class="math">b</span> elementos tiene <span class="math">ab</span>.</p></div><div class="enunciado enunciado-proposicion" id="c10-producto-mu"><p class="enunciado-t"><b>Proposición 10.15</b> <span class="nombre">(μ es multiplicativa)</span></p><p><span class="math">\mu_{P\times Q}\bigl((x,x'),(y,y')\bigr)=\mu_P(x,y)\,\mu_Q(x',y')</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-producto-mu">Proposición 10.15</a></summary><p>Sea <span class="math">m</span> el producto de la derecha. Vale <span class="math">1</span> en la diagonal. Si <span class="math">(x,x')&lt;(y,y')</span>,</p><div class="math-display">\sum_{(x,x')\le(z,z')\le(y,y')}m\bigl((x,x'),(z,z')\bigr)=\Bigl(\sum_{x\le z\le y}\mu_P(x,z)\Bigr)\Bigl(\sum_{x'\le z'\le y'}\mu_Q(x',z')\Bigr)=\delta(x,y)\,\delta(x',y')=0,</div><p>porque el intervalo del producto es el producto de los intervalos y alguno de los dos factores tiene <span class="math">x&lt;y</span> o <span class="math">x'&lt;y'</span>. Es la recurrencia de <span class="math">\mu</span>, así que <span class="math">m=\mu_{P\times Q}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con esto los dos primeros casos se vuelven corolarios del tercero. <span class="math">B_n</span> es el producto de <span class="math">n</span> cadenas de dos elementos, donde <span class="math">\mu</span> vale <span class="math">1</span> o <span class="math">-1</span>: el producto da <span class="math">(-1)^{|T\setminus S|}</span>. Los divisores de <span class="math">n=p_1^{a_1}\cdots p_k^{a_k}</span> son el producto de cadenas <span class="math">0&lt;1&lt;\dots&lt;a_i</span>, y el producto de valores <span class="math">1</span>, <span class="math">-1</span> o <span class="math">0</span> da <span class="math">(-1)^k</span> si <span class="math">n/d</span> es producto de <span class="math">k</span> primos distintos y <span class="math">0</span> si algún exponente sube dos o más.</p></div><figure class="fig fig-esquema" id="10-diagrama-6"><div class="lienzo"><svg viewBox="0 0 780 360" style="min-width:560px" role="img" aria-label="A la izquierda, una cadena vertical 1, 2, 4 con mu 1, menos 1, 0. Abajo, una cadena horizontal 1, 3 con mu 1, menos 1. A la derecha, su producto: una cuadrícula de 3 por 2 que es el diagrama de Hasse de los divisores de 12, con 2 elevado a a por 3 elevado a b en la posición (a, b). Cada valor de mu es el producto de los de las dos cadenas: 1 por 1 en el 1, menos 1 en 2 y en 3, 0 en 4, 1 en 6 y 0 en 12.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">LOS DIVISORES DE 12 = CADENA × CADENA</text>
+<circle cx="90.0" cy="300.0" r="17" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="90.0" y="305.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="67.0" y="305.0" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">1</text>
+<path d="M90.0 283.0 L90.0 217.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<circle cx="90.0" cy="200.0" r="17" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="90.0" y="205.0" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="67.0" y="205.0" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">-1</text>
+<path d="M90.0 183.0 L90.0 117.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<circle cx="90.0" cy="100.0" r="17" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="90.0" y="105.0" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="67.0" y="105.0" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">0</text>
+<text x="90.0" y="340.0" class="t t-s t-m" text-anchor="middle">1 &lt; 2 &lt; 4</text>
+<circle cx="190.0" cy="300.0" r="17" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="190.0" y="305.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="190.0" y="277.0" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm)">1</text>
+<path d="M207.0 300.0 L273.0 300.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<circle cx="290.0" cy="300.0" r="17" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="290.0" y="305.0" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="290.0" y="277.0" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm)">-1</text>
+<text x="240.0" y="340.0" class="t t-s t-m" text-anchor="middle">1 &lt; 3</text>
+<text x="340.0" y="200.0" class="t t-b" text-anchor="middle" style="font-size:30px">×</text>
+<path d="M370.0 194.0 L420.0 194.0" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m10-d6-accent)"/>
+<defs><marker id="m10-d6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<path d="M475.8 284.0 L500.2 216.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M487.0 300.0 L593.0 300.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M615.8 284.0 L640.2 216.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M511.8 184.0 L536.2 116.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M523.0 200.0 L629.0 200.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M651.8 184.0 L676.2 116.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M559.0 100.0 L665.0 100.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<circle cx="470.0" cy="300.0" r="20" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="470.0" y="305.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="492.0" y="282.0" class="t t-xs t-b t-mono" text-anchor="start" style="fill:var(--warm)">1·1 = 1</text>
+<circle cx="610.0" cy="300.0" r="20" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="610.0" y="305.0" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="632.0" y="282.0" class="t t-xs t-b t-mono" text-anchor="start" style="fill:var(--warm)">1·(−1) = −1</text>
+<circle cx="506.0" cy="200.0" r="20" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="506.0" y="205.0" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="528.0" y="182.0" class="t t-xs t-b t-mono" text-anchor="start" style="fill:var(--warm)">−1·1 = −1</text>
+<circle cx="646.0" cy="200.0" r="20" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="646.0" y="205.0" class="t t-b t-mono" text-anchor="middle">6</text>
+<text x="668.0" y="182.0" class="t t-xs t-b t-mono" text-anchor="start" style="fill:var(--warm)">−1·(−1) = 1</text>
+<circle cx="542.0" cy="100.0" r="20" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="542.0" y="105.0" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="564.0" y="82.0" class="t t-xs t-b t-mono" text-anchor="start" style="fill:var(--warm)">0·1 = 0</text>
+<circle cx="682.0" cy="100.0" r="20" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="682.0" y="105.0" class="t t-b t-mono" text-anchor="middle">12</text>
+<text x="704.0" y="82.0" class="t t-xs t-b t-mono" text-anchor="start" style="fill:var(--warm)">0·(−1) = 0</text>
+<text x="560.0" y="340.0" class="t t-s t-m" text-anchor="middle">divisores de 12</text>
+</svg></div><figcaption><b>Los divisores de 12 como producto de dos cadenas.</b> La cadena <span class="math">1&lt;2&lt;4</span> por la cadena <span class="math">1&lt;3</span> da una cuadrícula de <span class="math">3\times2</span>, que es el diagrama de Hasse de los divisores de <span class="math">12</span>. Cada valor <span class="math">\mu(1,2^a3^b)</span> es el producto de <span class="math">\mu</span> en las dos cadenas: <span class="math">1,-1,0</span> por <span class="math">1,-1</span>.</figcaption></figure></section>
+<section><h2>El retículo de las particiones y el de los subespacios</h2><div class="prose"><p>Dos órdenes que aparecen en todo el curso dan valores de <span class="math">\mu</span> que no son <span class="math">0</span> ni <span class="math">\pm1</span>.</p></div><div class="enunciado enunciado-definicion" id="c10-pi-n"><p class="enunciado-t"><b>Definición 10.16</b> <span class="nombre">(retículo de particiones)</span></p><p><span class="math">\Pi_n</span> es el conjunto de las particiones del conjunto <span class="math">\{1,\dots,n\}</span> en bloques no vacíos, ordenadas por <b>refinamiento</b> (<i>refinement</i>): <span class="math">\pi\le\sigma</span> si cada bloque de <span class="math">\pi</span> está dentro de un bloque de <span class="math">\sigma</span>. Su mínimo <span class="math">\hat0</span> tiene <span class="math">n</span> bloques de un elemento y su máximo <span class="math">\hat1</span>, un solo bloque.</p></div><div class="prose"><p><span class="math">\Pi_3</span> tiene <span class="math">5</span> elementos: <span class="math">\hat0=1|2|3</span>, los tres <span class="math">12|3</span>, <span class="math">13|2</span> y <span class="math">1|23</span>, y <span class="math">\hat1=123</span>. Su número de elementos es el número de Bell, y el de elementos con <span class="math">k</span> bloques es el número de Stirling <span class="math">\left\{{n\atop k}\right\}</span> del <a href="02-metodo-simbolico.html">capítulo 2</a>. Un contraejemplo: decir que <span class="math">\pi\le\sigma</span> cuando <span class="math">\sigma</span> tiene a lo sumo tantos bloques como <span class="math">\pi</span> no es ni siquiera un orden parcial, porque <span class="math">12|3\le1|23</span> y <span class="math">1|23\le12|3</span> sin ser iguales, y falla la antisimetría.</p></div><div class="enunciado enunciado-teorema" id="c10-particiones"><p class="enunciado-t"><b>Teorema 10.17</b> <span class="nombre">(Möbius en el retículo de particiones)</span></p><p>En <span class="math">\Pi_n</span>, <span class="math">\mu(\hat0,\hat1)=(-1)^{n-1}(n-1)!</span>. Más en general, si <span class="math">\pi</span> tiene bloques de tamaños <span class="math">b_1,\dots,b_k</span>, entonces <span class="math">\mu(\hat0,\pi)=\prod_i(-1)^{b_i-1}(b_i-1)!</span>.</p></div><div class="prose"><p>La idea: contar funciones de <span class="math">\{1,\dots,n\}</span> en un conjunto de <span class="math">q</span> colores según qué elementos reciben el mismo color, invertir, y comparar el coeficiente de <span class="math">q</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-particiones">Teorema 10.17</a></summary><p>Fija un entero <span class="math">q\ge1</span>. Toda función <span class="math">h\colon\{1,\dots,n\}\to\{1,\dots,q\}</span> define una partición, su <b>núcleo</b>: <span class="math">i</span> y <span class="math">j</span> en el mismo bloque si <span class="math">h(i)=h(j)</span>. Sea <span class="math">g(\pi)</span> el número de funciones con núcleo exactamente <span class="math">\pi</span>. Las funciones constantes en cada bloque de <span class="math">\sigma</span> son <span class="math">q^{|\sigma|}</span> (<span class="math">|\sigma|</span> es el número de bloques) y su núcleo es alguna <span class="math">\pi\ge\sigma</span>: <span class="math">q^{|\sigma|}=\sum_{\pi\ge\sigma}g(\pi)</span>. La inversión dual en <span class="math">\sigma=\hat0</span> da</p><div class="math-display">g(\hat0)=\sum_\pi\mu(\hat0,\pi)\,q^{|\pi|}.</div><p>Pero <span class="math">g(\hat0)</span> cuenta las funciones inyectivas: <span class="math">q(q-1)\cdots(q-n+1)</span>. Las dos expresiones son polinomios en <span class="math">q</span> que coinciden en todos los enteros positivos, así que son iguales. El coeficiente de <span class="math">q^1</span> a la derecha viene solo de <span class="math">\pi=\hat1</span>; en el producto, es <span class="math">(-1)(-2)\cdots(-(n-1))=(-1)^{n-1}(n-1)!</span>. Para <span class="math">\pi</span> general, el intervalo <span class="math">[\hat0,\pi]</span> es el producto de los <span class="math">\Pi_{b_i}</span> (se refina cada bloque por separado) y se aplica <a class="ref" href="#c10-producto-mu">Proposición 10.15</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c10-ej-conexos"><p class="enunciado-t"><b>Ejemplo 10.18</b> <span class="nombre">(grafos conexos con Möbius)</span></p><p>Para un grafo con vértices <span class="math">\{1,\dots,n\}</span>, sus componentes conexas forman una partición. Sea <span class="math">f(\pi)</span> el número de grafos cuyas componentes son exactamente los bloques de <span class="math">\pi</span>, y <span class="math">g(\pi)=\sum_{\sigma\le\pi}f(\sigma)</span> el de grafos con todas sus aristas dentro de los bloques de <span class="math">\pi</span>: <span class="math">g(\pi)=\prod_{B\in\pi}2^{\binom{|B|}2}</span>. Como el intervalo <span class="math">[\pi,\hat1]</span> es isomorfo a <span class="math">\Pi_{|\pi|}</span>, la inversión da los grafos conexos:</p><div class="math-display">f(\hat1)=\sum_\pi(-1)^{|\pi|-1}(|\pi|-1)!\prod_{B\in\pi}2^{\binom{|B|}2}.</div><p>Con <span class="math">n=3</span>: <span class="math">\hat1</span> aporta <span class="math">2^3=8</span>; las tres particiones <span class="math">2+1</span> aportan <span class="math">3\cdot(-1)\cdot2=-6</span>; <span class="math">\hat0</span> aporta <span class="math">2!\cdot1=2</span>. Hay <span class="math">8-6+2=4</span> grafos conexos con tres vértices etiquetados: el triángulo y los tres caminos. Es la misma cuenta que el logaritmo de la serie exponencial de los grafos en el <a href="02-metodo-simbolico.html">capítulo 2</a>, ahora como inversión en un orden.</p></div><figure class="fig fig-esquema" id="10-diagrama-7"><div class="lienzo"><svg viewBox="0 0 780 400" style="min-width:640px" role="img" aria-label="El retículo de las particiones de 1, 2, 3, 4 ordenadas por refinamiento, en cuatro niveles. Abajo, 1|2|3|4 con mu 1. Segundo nivel: las seis particiones con un par, como 12|3|4, con mu menos 1. Tercer nivel: las cuatro de tipo 3 más 1, como 123|4, con mu 2, y las tres de tipo 2 más 2, como 12|34, con mu 1. Arriba, 1234 con mu menos 6. Las aristas unen cada partición con las que se obtienen juntando dos de sus bloques. La suma de todos los mu es 1 menos 6 más 8 más 3 menos 6, cero.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">EL RETÍCULO Π₄ Y μ DESDE EL MÍNIMO</text>
+<path d="M78.0 136.0 L390.0 74.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M182.0 136.0 L390.0 74.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M494.0 136.0 L390.0 74.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M130.0 236.0 L78.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M130.0 236.0 L182.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M130.0 236.0 L494.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M286.0 136.0 L390.0 74.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M598.0 136.0 L390.0 74.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M234.0 236.0 L78.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M234.0 236.0 L286.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M234.0 236.0 L598.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M702.0 136.0 L390.0 74.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M390.0 136.0 L390.0 74.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M338.0 236.0 L78.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M338.0 236.0 L702.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M338.0 236.0 L390.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M442.0 236.0 L182.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M442.0 236.0 L286.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M442.0 236.0 L702.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M546.0 236.0 L182.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M546.0 236.0 L598.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M546.0 236.0 L390.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M650.0 236.0 L494.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M650.0 236.0 L286.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M650.0 236.0 L390.0 164.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M390.0 336.0 L130.0 264.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M390.0 336.0 L234.0 264.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M390.0 336.0 L338.0 264.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M390.0 336.0 L442.0 264.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M390.0 336.0 L546.0 264.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M390.0 336.0 L650.0 264.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<rect x="350.0" y="336.0" width="80.0" height="28.0" rx="6" class="caja"/>
+<text x="390.0" y="355.0" class="t t-s t-b t-mono" text-anchor="middle">1|2|3|4</text>
+<text x="390.0" y="380.0" class="t t-xs t-b t-mono" text-anchor="middle" style="fill:var(--warm)">μ = 1</text>
+<rect x="90.0" y="236.0" width="80.0" height="28.0" rx="6" class="caja c-apl"/>
+<text x="130.0" y="255.0" class="t t-s t-b t-mono" text-anchor="middle">12|3|4</text>
+<text x="130.0" y="280.0" class="t t-xs t-b t-mono" text-anchor="middle" style="fill:var(--warm)">μ = -1</text>
+<rect x="194.0" y="236.0" width="80.0" height="28.0" rx="6" class="caja c-apl"/>
+<text x="234.0" y="255.0" class="t t-s t-b t-mono" text-anchor="middle">13|2|4</text>
+<text x="234.0" y="280.0" class="t t-xs t-b t-mono" text-anchor="middle" style="fill:var(--warm)">μ = -1</text>
+<rect x="298.0" y="236.0" width="80.0" height="28.0" rx="6" class="caja c-apl"/>
+<text x="338.0" y="255.0" class="t t-s t-b t-mono" text-anchor="middle">1|23|4</text>
+<text x="338.0" y="280.0" class="t t-xs t-b t-mono" text-anchor="middle" style="fill:var(--warm)">μ = -1</text>
+<rect x="402.0" y="236.0" width="80.0" height="28.0" rx="6" class="caja c-apl"/>
+<text x="442.0" y="255.0" class="t t-s t-b t-mono" text-anchor="middle">14|2|3</text>
+<text x="442.0" y="280.0" class="t t-xs t-b t-mono" text-anchor="middle" style="fill:var(--warm)">μ = -1</text>
+<rect x="506.0" y="236.0" width="80.0" height="28.0" rx="6" class="caja c-apl"/>
+<text x="546.0" y="255.0" class="t t-s t-b t-mono" text-anchor="middle">1|24|3</text>
+<text x="546.0" y="280.0" class="t t-xs t-b t-mono" text-anchor="middle" style="fill:var(--warm)">μ = -1</text>
+<rect x="610.0" y="236.0" width="80.0" height="28.0" rx="6" class="caja c-apl"/>
+<text x="650.0" y="255.0" class="t t-s t-b t-mono" text-anchor="middle">1|2|34</text>
+<text x="650.0" y="280.0" class="t t-xs t-b t-mono" text-anchor="middle" style="fill:var(--warm)">μ = -1</text>
+<rect x="38.0" y="136.0" width="80.0" height="28.0" rx="6" class="caja c-enl"/>
+<text x="78.0" y="155.0" class="t t-s t-b t-mono" text-anchor="middle">123|4</text>
+<text x="78.0" y="180.0" class="t t-xs t-b t-mono" text-anchor="middle" style="fill:var(--warm)">μ = 2</text>
+<rect x="142.0" y="136.0" width="80.0" height="28.0" rx="6" class="caja c-enl"/>
+<text x="182.0" y="155.0" class="t t-s t-b t-mono" text-anchor="middle">124|3</text>
+<text x="182.0" y="180.0" class="t t-xs t-b t-mono" text-anchor="middle" style="fill:var(--warm)">μ = 2</text>
+<rect x="246.0" y="136.0" width="80.0" height="28.0" rx="6" class="caja c-enl"/>
+<text x="286.0" y="155.0" class="t t-s t-b t-mono" text-anchor="middle">134|2</text>
+<text x="286.0" y="180.0" class="t t-xs t-b t-mono" text-anchor="middle" style="fill:var(--warm)">μ = 2</text>
+<rect x="350.0" y="136.0" width="80.0" height="28.0" rx="6" class="caja c-enl"/>
+<text x="390.0" y="155.0" class="t t-s t-b t-mono" text-anchor="middle">1|234</text>
+<text x="390.0" y="180.0" class="t t-xs t-b t-mono" text-anchor="middle" style="fill:var(--warm)">μ = 2</text>
+<rect x="454.0" y="136.0" width="80.0" height="28.0" rx="6" class="caja"/>
+<text x="494.0" y="155.0" class="t t-s t-b t-mono" text-anchor="middle">12|34</text>
+<text x="494.0" y="180.0" class="t t-xs t-b t-mono" text-anchor="middle" style="fill:var(--warm)">μ = 1</text>
+<rect x="558.0" y="136.0" width="80.0" height="28.0" rx="6" class="caja"/>
+<text x="598.0" y="155.0" class="t t-s t-b t-mono" text-anchor="middle">13|24</text>
+<text x="598.0" y="180.0" class="t t-xs t-b t-mono" text-anchor="middle" style="fill:var(--warm)">μ = 1</text>
+<rect x="662.0" y="136.0" width="80.0" height="28.0" rx="6" class="caja"/>
+<text x="702.0" y="155.0" class="t t-s t-b t-mono" text-anchor="middle">14|23</text>
+<text x="702.0" y="180.0" class="t t-xs t-b t-mono" text-anchor="middle" style="fill:var(--warm)">μ = 1</text>
+<rect x="350.0" y="46.0" width="80.0" height="28.0" rx="6" class="caja c-apl"/>
+<text x="390.0" y="65.0" class="t t-s t-b t-mono" text-anchor="middle">1234</text>
+<text x="390.0" y="90.0" class="t t-xs t-b t-mono" text-anchor="middle" style="fill:var(--warm)">μ = -6</text>
+</svg></div><figcaption><b>El retículo <span class="math">\Pi_4</span>.</b> Las <span class="math">15</span> particiones de <span class="math">\{1,2,3,4\}</span> por número de bloques (<span class="math">1</span>, <span class="math">6</span>, <span class="math">7</span> y <span class="math">1</span>), con las aristas de refinamiento. Junto a cada una, <span class="math">\mu(\hat0,\pi)</span>: <span class="math">1</span> abajo, <span class="math">-1</span> en las seis con un par, <span class="math">1</span> en las tres de tipo <span class="math">2+2</span>, <span class="math">2</span> en las cuatro de tipo <span class="math">3+1</span> y <span class="math">-6</span> arriba.</figcaption></figure><div class="lab" id="10-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El retículo de particiones: para n hasta 5, dibuja las particiones de un conjunto ordenadas por refinamiento y mira que μ del mínimo al máximo vale (−1)ⁿ⁻¹(n − 1)!</h3></div><p class="hint">Elige <span class="math">n</span>. El diagrama ordena las particiones por número de bloques. Toca una para ver su intervalo <span class="math">[\hat0,\pi]</span> resaltado y el valor <span class="math">\mu(\hat0,\pi)</span>, calculado por la recurrencia y por el producto de los factoriales de sus bloques.</p><style>
+[id="10-lab-4"] .m10d-svg{width:100%;max-width:680px;margin:0 auto;height:auto;display:block}
+[id="10-lab-4"] .m10d-svg text{font:600 13px var(--f-mono);fill:var(--ink)}
+[id="10-lab-4"] .m10d-svg .nd{cursor:pointer}
+[id="10-lab-4"] .m10d-svg .nd:focus{outline:none}
+[id="10-lab-4"] .m10d-svg .nd:focus rect,[id="10-lab-4"] .m10d-svg .nd:focus circle{stroke-width:3.4}
+</style>
+<div class="opciones">
+  <label>n
+    <select id="m10d-n"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label>
+  <label>Partición π
+    <select id="m10d-p"></select></label>
+</div>
+<svg class="m10d-svg" id="m10d-svg" role="group" aria-label="El retículo de particiones; cada partición es un botón"></svg>
+<p class="hint">Abajo, n bloques de un elemento; arriba, un solo bloque. Toca una partición (o elígela en la lista): se resaltan en azul las que la refinan: el intervalo que va del mínimo a π. Con n = 5 los puntos no llevan rótulo: la partición aparece en la lectura.</p>
+<div class="readout texto" id="m10d-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El retículo de particiones en Python</h3></div><p>Vas a construir <span class="math">\Pi_n</span> con SymPy y calcular <span class="math">\mu(\hat0,\hat1)</span> por la recurrencia, sin usar la fórmula. Usa la carpeta <code>combinatoria-algebraica</code> del curso con el entorno activado (la práctica del <a href="09-rsk.html">capítulo 9</a> explica cómo crearla).</p><ol class="steps"><li><span>Guarda este programa como <code>particiones.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""El retículo de las particiones de {1,...,n}: mu(0, 1) por recurrencia.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python particiones.py</span>
+<span class="ln">"""</span>
+<span class="ln">from functools import lru_cache</span>
+<span class="ln">from math import factorial</span>
+<span class="ln"></span>
+<span class="ln">from sympy.utilities.iterables import multiset_partitions</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def particiones(n):</span>
+<span class="ln">    """Las particiones de {1..n} como tuplas de bloques (frozensets)."""</span>
+<span class="ln">    return [tuple(frozenset(b) for b in p) for p in multiset_partitions(list(range(1, n + 1)))]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def refina(p, q):</span>
+<span class="ln">    """p &lt;= q si cada bloque de p está dentro de algún bloque de q."""</span>
+<span class="ln">    return all(any(b &lt;= c for c in q) for b in p)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for n in range(1, 7):</span>
+<span class="ln">    P = particiones(n)</span>
+<span class="ln">    cero = max(P, key=len)  # n bloques de un elemento</span>
+<span class="ln">    uno = min(P, key=len)  # un solo bloque</span>
+<span class="ln"></span>
+<span class="ln">    @lru_cache(maxsize=None)</span>
+<span class="ln">    def mu(q):</span>
+<span class="ln">        if q == cero:</span>
+<span class="ln">            return 1</span>
+<span class="ln">        return -sum(mu(p) for p in P if p != q and refina(p, q))</span>
+<span class="ln"></span>
+<span class="ln">    print(f"n={n}: {len(P):3d} particiones (Bell), mu(0,1) = {mu(uno):5d}, (-1)^(n-1)(n-1)! = {(-1) ** (n - 1) * factorial(n - 1):5d}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 32 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python particiones.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 particiones.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">n=1:   1 particiones (Bell), mu(0,1) =     1, (-1)^(n-1)(n-1)! =     1</span>
+<span class="ln">n=2:   2 particiones (Bell), mu(0,1) =    -1, (-1)^(n-1)(n-1)! =    -1</span>
+<span class="ln">n=3:   5 particiones (Bell), mu(0,1) =     2, (-1)^(n-1)(n-1)! =     2</span>
+<span class="ln">n=4:  15 particiones (Bell), mu(0,1) =    -6, (-1)^(n-1)(n-1)! =    -6</span>
+<span class="ln">n=5:  52 particiones (Bell), mu(0,1) =    24, (-1)^(n-1)(n-1)! =    24</span>
+<span class="ln">n=6: 203 particiones (Bell), mu(0,1) =  -120, (-1)^(n-1)(n-1)! =  -120</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> la recurrencia, que solo sabe comparar particiones, reproduce <span class="math">(-1)^{n-1}(n-1)!</span>, y los tamaños <span class="math">1,2,5,15,52,203</span> son los números de Bell. El programa recorre todos los pares de particiones, así que el tiempo crece como el cuadrado del número de Bell: con <span class="math">n=8</span> ya son más de <span class="math">17</span> millones de pares.</p></div><div class="prose"><p>El segundo orden vive en el álgebra lineal. Sea <span class="math">L_n(q)</span> el conjunto de los subespacios de <span class="math">\mathbb F_q^n</span> ordenados por inclusión. El intervalo <span class="math">[U,W]</span> es isomorfo a los subespacios de <span class="math">W/U</span>, así que <span class="math">\mu(U,W)</span> solo depende de <span class="math">\dim W-\dim U</span>. En el <a href="05-q-analogos.html">capítulo 5</a> se contaron los subespacios de dimensión <span class="math">k</span>: son <span class="math">\binom nk_q</span>.</p></div><div class="enunciado enunciado-teorema" id="c10-subespacios"><p class="enunciado-t"><b>Teorema 10.19</b> <span class="nombre">(Möbius en los subespacios)</span></p><p>En <span class="math">L_n(q)</span>, <span class="math">\mu(0,\mathbb F_q^n)=(-1)^nq^{\binom n2}</span>.</p></div><div class="prose"><p>La idea: la recurrencia para <span class="math">m_n=\mu(0,\mathbb F_q^n)</span> es una identidad entre coeficientes gaussianos, y la solución sale del q-binomio de Cauchy.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-subespacios">Teorema 10.19</a></summary><p>Agrupando los subespacios por dimensión, la recurrencia <a class="ref" href="#eq:c10-recurrencia">(10.1)</a> dice <span class="math">\sum_{k=0}^n\binom nk_qm_k=0</span> para <span class="math">n\ge1</span>, con <span class="math">m_0=1</span>; esto determina los <span class="math">m_k</span>. El q-binomio de Cauchy del <a href="05-q-analogos.html">capítulo 5</a>, <span class="math">\prod_{i=0}^{n-1}(1+xq^i)=\sum_k q^{\binom k2}\binom nk_qx^k</span>, con <span class="math">x=-1</span> da <span class="math">\sum_k(-1)^kq^{\binom k2}\binom nk_q=0</span> para <span class="math">n\ge1</span> (el factor <span class="math">i=0</span> se anula). Así <span class="math">m_k=(-1)^kq^{\binom k2}</span> cumple la misma recurrencia con el mismo valor inicial. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">q=2</span>: <span class="math">\mu=-1</span> en una recta, <span class="math">2</span> en el plano <span class="math">\mathbb F_2^2</span> (que tiene <span class="math">3</span> rectas: <span class="math">-(1-3)=2</span>) y <span class="math">-8</span> en <span class="math">\mathbb F_2^3</span> (con <span class="math">7</span> rectas y <span class="math">7</span> planos: <span class="math">-(1-7+14)=-8</span>). Cuando <span class="math">q\to1</span> el valor tiende a <span class="math">(-1)^n</span>, el de <span class="math">B_n</span>: los subespacios son el q-análogo de los subconjuntos.</p></div><figure class="fig fig-esquema" id="10-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 360" style="min-width:560px" role="img" aria-label="A la izquierda, los subespacios de F2 al cuadrado: el cero abajo con mu 1, tres rectas, generadas por 10, 01 y 11, con mu menos 1, y el plano arriba con mu 2. A la derecha, los niveles de los subespacios de F2 al cubo, como barras: dimensión 0, un subespacio, mu 1; dimensión 1, siete rectas, mu menos 1; dimensión 2, siete planos, mu 2; dimensión 3, el total, mu menos 8. Debajo, la fórmula mu = (−1)^k q^(k(k−1)/2), y que con q igual a 1 da (−1)^k como en los subconjuntos.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">LOS SUBESPACIOS DE F₂² Y DE F₂³</text>
+<path d="M164.4 284.4 L95.6 215.6" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M95.6 184.4 L164.4 115.6" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M180.0 278.0 L180.0 222.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M180.0 178.0 L180.0 122.0" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M195.6 284.4 L264.4 215.6" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<path d="M264.4 184.4 L195.6 115.6" style="stroke:var(--muted);stroke-width:1.4;fill:none;"/>
+<circle cx="180.0" cy="300.0" r="22" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="180.0" y="305.0" class="t t-b t-mono" text-anchor="middle">0</text>
+<text x="208.0" y="305.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">1</text>
+<circle cx="80.0" cy="200.0" r="22" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="80.0" y="205.0" class="t t-b t-mono" text-anchor="middle">⟨10⟩</text>
+<text x="108.0" y="205.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">-1</text>
+<circle cx="180.0" cy="200.0" r="22" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="180.0" y="205.0" class="t t-b t-mono" text-anchor="middle">⟨01⟩</text>
+<text x="208.0" y="205.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">-1</text>
+<circle cx="280.0" cy="200.0" r="22" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="280.0" y="205.0" class="t t-b t-mono" text-anchor="middle">⟨11⟩</text>
+<text x="308.0" y="205.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">-1</text>
+<circle cx="180.0" cy="100.0" r="22" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8;"/>
+<text x="180.0" y="105.0" class="t t-b t-mono" text-anchor="middle">F₂²</text>
+<text x="208.0" y="105.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">2</text>
+<text x="180.0" y="56.0" class="t t-b" text-anchor="middle">L₂(2): 1 + 3 + 1 subespacios</text>
+<text x="180.0" y="344.0" class="t t-s t-mono" text-anchor="middle">μ(0, F₂²) = −(1 − 3) = 2</text>
+<path d="M380.0 44.0 L380.0 340.0" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<text x="570.0" y="56.0" class="t t-b" text-anchor="middle">L₃(2) por niveles</text>
+<text x="420.0" y="295.0" class="t t-s t-m" text-anchor="start">dim 0</text>
+<rect x="480.0" y="276.0" width="30.0" height="28.0" rx="6" class="caja c-red"/>
+<text x="495.0" y="295.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="700.0" y="295.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">μ = 1</text>
+<text x="420.0" y="235.0" class="t t-s t-m" text-anchor="start">dim 1</text>
+<rect x="480.0" y="216.0" width="210.0" height="28.0" rx="6" class="caja c-red"/>
+<text x="585.0" y="235.0" class="t t-b t-mono" text-anchor="middle">7</text>
+<text x="700.0" y="235.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">μ = -1</text>
+<text x="420.0" y="175.0" class="t t-s t-m" text-anchor="start">dim 2</text>
+<rect x="480.0" y="156.0" width="210.0" height="28.0" rx="6" class="caja c-red"/>
+<text x="585.0" y="175.0" class="t t-b t-mono" text-anchor="middle">7</text>
+<text x="700.0" y="175.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">μ = 2</text>
+<text x="420.0" y="115.0" class="t t-s t-m" text-anchor="start">dim 3</text>
+<rect x="480.0" y="96.0" width="30.0" height="28.0" rx="6" class="caja c-red"/>
+<text x="495.0" y="115.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="700.0" y="115.0" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--warm)">μ = -8</text>
+<text x="570.0" y="344.0" class="t t-s t-mono" text-anchor="middle">μ = (−1)^k q^(k(k−1)/2): 1, −1, 2, −8</text>
+</svg></div><figcaption><b>Los subespacios de <span class="math">\mathbb F_2^2</span> y de <span class="math">\mathbb F_2^3</span>.</b> A la izquierda, <span class="math">L_2(2)</span>: el cero, las tres rectas y el plano, con <span class="math">\mu=1,-1,-1,-1,2</span>. A la derecha, los niveles de <span class="math">L_3(2)</span> con <span class="math">1</span>, <span class="math">7</span>, <span class="math">7</span> y <span class="math">1</span> subespacios y sus valores <span class="math">1</span>, <span class="math">-1</span>, <span class="math">2</span> y <span class="math">-8=(-1)^3\,2^3</span>.</figcaption></figure><div class="prose"><p><span class="math">\Pi_n</span> y <span class="math">L_n(q)</span> son <b>retículos geométricos</b> (<i>geometric lattices</i>): todo elemento es supremo de <b>átomos</b> (los elementos que cubren a <span class="math">\hat0</span>) y el rango cumple una desigualdad de submodularidad. Son los retículos de los planos (<i>flats</i>) de un matroide, la estructura del <a href="11-matroides.html">capítulo 11</a>. Para ellos Rota probó que <span class="math">\mu(\hat0,x)</span> nunca es cero y tiene signo <span class="math">(-1)^{\operatorname{rango}(x)}</span>, como se ve en los dos ejemplos. En el <a href="12-polinomios-de-grafos.html">capítulo 12</a>, el polinomio cromático de un grafo se escribe con la <span class="math">\mu</span> de su retículo de enlaces.</p></div><figure class="fig fig-flujo" id="10-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:560px" role="img" aria-label="Cuatro pasos en fila unidos por flechas: 1, identifica el orden; 2, escribe lo conocido como suma sobre lo de abajo; 3, calcula mu; 4, invierte. Debajo de cada paso, el ejemplo de los polinomios irreducibles sobre F_q: el orden de los divisores de n; q a la n igual a la suma sobre d que divide a n de d por I_d; mu clásica; I_n igual a un n-ésimo de la suma de mu(d) q^(n/d). Abajo, el caso q = 2, n = 4: (16 − 4)/4 = 3.">
+<defs><marker id="m10-d9-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">UNA INVERSIÓN DE MÖBIUS EN CUATRO PASOS</text>
+<rect x="14.0" y="44.0" width="170.0" height="110.0" rx="10" class="caja c-red"/>
+<text x="99.0" y="72.0" class="t t-b" text-anchor="middle">1. El orden</text>
+<text x="99.0" y="100.0" class="t t-s" text-anchor="middle">¿qué está «debajo»</text>
+<text x="99.0" y="120.0" class="t t-s" text-anchor="middle">de qué?</text>
+<rect x="14.0" y="176.0" width="170.0" height="90.0" rx="10" class="caja c-enl"/>
+<text x="99.0" y="212.0" class="t t-xs t-mono" text-anchor="middle">divisores de n</text>
+<path d="M186.0 99.0 L198.0 99.0" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m10-d9-accent)"/>
+<rect x="200.0" y="44.0" width="170.0" height="110.0" rx="10" class="caja c-red"/>
+<text x="285.0" y="72.0" class="t t-b" text-anchor="middle">2. La suma</text>
+<text x="285.0" y="100.0" class="t t-s" text-anchor="middle">lo conocido es</text>
+<text x="285.0" y="120.0" class="t t-s" text-anchor="middle">Σ sobre lo de abajo</text>
+<rect x="200.0" y="176.0" width="170.0" height="90.0" rx="10" class="caja c-enl"/>
+<text x="285.0" y="212.0" class="t t-xs t-mono" text-anchor="middle">qⁿ = Σ d·I_d</text>
+<text x="285.0" y="234.0" class="t t-xs t-mono" text-anchor="middle">(d divide a n)</text>
+<path d="M372.0 99.0 L384.0 99.0" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m10-d9-accent)"/>
+<rect x="386.0" y="44.0" width="170.0" height="110.0" rx="10" class="caja c-red"/>
+<text x="471.0" y="72.0" class="t t-b" text-anchor="middle">3. Calcular μ</text>
+<text x="471.0" y="100.0" class="t t-s" text-anchor="middle">recurrencia, productos</text>
+<text x="471.0" y="120.0" class="t t-s" text-anchor="middle">o un teorema</text>
+<rect x="386.0" y="176.0" width="170.0" height="90.0" rx="10" class="caja c-enl"/>
+<text x="471.0" y="212.0" class="t t-xs t-mono" text-anchor="middle">μ clásica:</text>
+<text x="471.0" y="234.0" class="t t-xs t-mono" text-anchor="middle">1, −1, −1, 0, …</text>
+<path d="M558.0 99.0 L570.0 99.0" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m10-d9-accent)"/>
+<rect x="572.0" y="44.0" width="170.0" height="110.0" rx="10" class="caja c-red"/>
+<text x="657.0" y="72.0" class="t t-b" text-anchor="middle">4. Invertir</text>
+<text x="657.0" y="100.0" class="t t-s" text-anchor="middle">f = Σ g · μ</text>
+<rect x="572.0" y="176.0" width="170.0" height="90.0" rx="10" class="caja c-enl"/>
+<text x="657.0" y="212.0" class="t t-xs t-mono" text-anchor="middle">I_n = (1/n) Σ μ(d) q^(n/d)</text>
+<text x="20.0" y="168.0" class="t t-xs t-m" text-anchor="start">ejemplo: polinomios irreducibles sobre F_q</text>
+<rect x="200.0" y="282.0" width="360.0" height="36.0" rx="10" class="caja"/>
+<text x="380.0" y="305.0" class="t t-s t-b t-mono" text-anchor="middle">q = 2, n = 4:  I₄ = (16 − 4) / 4 = 3</text>
+</svg></div><figcaption><b>De la suma a la inversa.</b> El camino de una inversión de Möbius en cuatro pasos: identificar el orden, escribir la cantidad conocida como suma sobre lo de abajo o lo de arriba, calcular <span class="math">\mu</span> (por recurrencia, por productos o por un teorema) e invertir. A la derecha, el ejemplo de los polinomios irreducibles sobre <span class="math">\mathbb F_q</span>.</figcaption></figure><figure class="fig fig-comparacion" id="10-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 360" style="min-width:560px" role="img" aria-label="Tabla de siete filas y tres columnas: orden, valor de mu y lo que da la inversión. Subconjuntos: menos 1 a la tamaño de T menos S; inclusión-exclusión. Divisores: la mu clásica de n/d; phi de Euler y polinomios irreducibles. Cadena: 1, menos 1, 0; diferencias finitas. Producto de órdenes: el producto de las mu; se reduce a los factores. Particiones: menos 1 a la n−1 por (n−1) factorial; grafos conexos y cumulantes. Subespacios: menos 1 a la n por q a la n(n−1)/2; el q-análogo de Boole.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-red" text-anchor="start">UNA FÓRMULA, MUCHOS ÓRDENES</text>
+<rect x="20.0" y="44.0" width="230.0" height="40.0" rx="6" class="caja c-red"/>
+<text x="135.0" y="70.0" class="t t-s t-b" text-anchor="middle">orden</text>
+<rect x="250.0" y="44.0" width="230.0" height="40.0" rx="6" class="caja c-red"/>
+<text x="365.0" y="70.0" class="t t-s t-b" text-anchor="middle">μ</text>
+<rect x="480.0" y="44.0" width="260.0" height="40.0" rx="6" class="caja c-red"/>
+<text x="610.0" y="70.0" class="t t-s t-b" text-anchor="middle">la inversión da</text>
+<rect x="20.0" y="88.0" width="230.0" height="40.0" rx="6" class="caja"/>
+<text x="135.0" y="114.0" class="t t-s t-b" text-anchor="middle">subconjuntos Bn</text>
+<rect x="250.0" y="88.0" width="230.0" height="40.0" rx="6" class="caja"/>
+<text x="365.0" y="114.0" class="t t-s t-mono" text-anchor="middle">(−1)^|T∖S|</text>
+<rect x="480.0" y="88.0" width="260.0" height="40.0" rx="6" class="caja c-enl"/>
+<text x="610.0" y="114.0" class="t t-s" text-anchor="middle">inclusión-exclusión</text>
+<rect x="20.0" y="132.0" width="230.0" height="40.0" rx="6" class="caja"/>
+<text x="135.0" y="158.0" class="t t-s t-b" text-anchor="middle">divisores</text>
+<rect x="250.0" y="132.0" width="230.0" height="40.0" rx="6" class="caja"/>
+<text x="365.0" y="158.0" class="t t-s t-mono" text-anchor="middle">μ(n/d) clásica</text>
+<rect x="480.0" y="132.0" width="260.0" height="40.0" rx="6" class="caja c-enl"/>
+<text x="610.0" y="158.0" class="t t-s" text-anchor="middle">φ, polinomios irreducibles</text>
+<rect x="20.0" y="176.0" width="230.0" height="40.0" rx="6" class="caja"/>
+<text x="135.0" y="202.0" class="t t-s t-b" text-anchor="middle">cadena</text>
+<rect x="250.0" y="176.0" width="230.0" height="40.0" rx="6" class="caja"/>
+<text x="365.0" y="202.0" class="t t-s t-mono" text-anchor="middle">1, −1, 0, 0, …</text>
+<rect x="480.0" y="176.0" width="260.0" height="40.0" rx="6" class="caja c-enl"/>
+<text x="610.0" y="202.0" class="t t-s" text-anchor="middle">diferencias finitas</text>
+<rect x="20.0" y="220.0" width="230.0" height="40.0" rx="6" class="caja"/>
+<text x="135.0" y="246.0" class="t t-s t-b" text-anchor="middle">producto P × Q</text>
+<rect x="250.0" y="220.0" width="230.0" height="40.0" rx="6" class="caja"/>
+<text x="365.0" y="246.0" class="t t-s t-mono" text-anchor="middle">μ_P · μ_Q</text>
+<rect x="480.0" y="220.0" width="260.0" height="40.0" rx="6" class="caja c-enl"/>
+<text x="610.0" y="246.0" class="t t-s" text-anchor="middle">reduce a los factores</text>
+<rect x="20.0" y="264.0" width="230.0" height="40.0" rx="6" class="caja"/>
+<text x="135.0" y="290.0" class="t t-s t-b" text-anchor="middle">particiones Πn</text>
+<rect x="250.0" y="264.0" width="230.0" height="40.0" rx="6" class="caja"/>
+<text x="365.0" y="290.0" class="t t-s t-mono" text-anchor="middle">(−1)^(n−1) (n−1)!</text>
+<rect x="480.0" y="264.0" width="260.0" height="40.0" rx="6" class="caja c-enl"/>
+<text x="610.0" y="290.0" class="t t-s" text-anchor="middle">grafos conexos, cumulantes</text>
+<rect x="20.0" y="308.0" width="230.0" height="40.0" rx="6" class="caja"/>
+<text x="135.0" y="334.0" class="t t-s t-b" text-anchor="middle">subespacios Ln(q)</text>
+<rect x="250.0" y="308.0" width="230.0" height="40.0" rx="6" class="caja"/>
+<text x="365.0" y="334.0" class="t t-s t-mono" text-anchor="middle">(−1)^n q^(n(n−1)/2)</text>
+<rect x="480.0" y="308.0" width="260.0" height="40.0" rx="6" class="caja c-enl"/>
+<text x="610.0" y="334.0" class="t t-s" text-anchor="middle">q-análogo de Boole</text>
+</svg></div><figcaption><b>Una fórmula, muchos órdenes.</b> Tabla con cada orden del capítulo, el valor de <span class="math">\mu</span> y lo que da la inversión: <span class="math">B_n</span> e inclusión-exclusión, divisores y la <span class="math">\mu</span> clásica, cadenas y diferencias finitas, particiones y el factorial con signo, subespacios y la potencia de <span class="math">q</span>.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Möbius en el software y en las ciencias.</b> La inversión de Möbius es la herramienta estándar para contar objetos «primitivos»: polinomios irreducibles sobre cuerpos finitos (base de los códigos correctores y de la criptografía de curvas, OEIS A001037), collares aperiódicos y palabras de Lyndon. SageMath tiene <code>Poset</code> con <code>moebius_function</code> y <code>order_complex</code>, y su catálogo <code>posets</code> trae el álgebra de Boole, los divisores y las cadenas; SymPy trae la <span class="math">\mu</span> clásica (<code>mobius</code>) y NetworkX construye diagramas de Hasse con <code>transitive_reduction</code>. En física estadística, la inversión en el retículo de particiones convierte <b>momentos</b> en <b>cumulantes</b> (y diagramas de Feynman en diagramas conexos); en teoría de la información, la información mutua de varias variables sale de invertir las entropías en el álgebra de Boole. Y en el análisis de bases de datos y de minería de conjuntos frecuentes, contar ítems «exactamente en estos conjuntos» desde los conteos «al menos en estos» es la inversión en el álgebra de Boole.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c10-ejr-1"><p class="enunciado-t"><b>Ejercicio 10.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula <span class="math">\mu(1,d)</span> para todos los divisores <span class="math">d</span> de <span class="math">30</span> con la recurrencia y explica por qué los valores son los de <span class="math">B_3</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">30=2\cdot3\cdot5</span>: cada divisor es un subconjunto de <span class="math">\{2,3,5\}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\mu(1,1)=1</span>; <span class="math">\mu(1,2)=\mu(1,3)=\mu(1,5)=-1</span>; <span class="math">\mu(1,6)=\mu(1,10)=\mu(1,15)=-(1-2)=1</span>; <span class="math">\mu(1,30)=-(1-3+3)=-1</span>. La función <span class="math">d\mapsto\{p\text{ primo}: p\mid d\}</span> es un isomorfismo de los divisores de <span class="math">30</span> con <span class="math">B_3</span>, y <span class="math">\mu</span> solo depende del orden: los valores son <span class="math">(-1)^{|S|}</span>.</p></details><div class="ejercicio" id="c10-ejr-2"><p class="enunciado-t"><b>Ejercicio 10.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula <span class="math">\mu(\hat0,\hat1)</span> en el retículo <span class="math">M_3</span>: un mínimo, tres elementos incomparables entre sí y un máximo.</p></div><details class="pista"><summary>Pista</summary><p>Los tres elementos del medio valen <span class="math">-1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\mu(\hat0,\hat1)=-(1-1-1-1)=2</span>. Hall lo confirma: una cadena de longitud <span class="math">1</span> y tres de longitud <span class="math">2</span>, <span class="math">-1+3=2</span>. Es <span class="math">\Pi_3</span>, y también <span class="math">L_2(2)</span>: <span class="math">(-1)^2\,2^1=2</span>.</p></details><div class="ejercicio" id="c10-ejr-3"><p class="enunciado-t"><b>Ejercicio 10.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usa la inversión en los divisores para calcular <span class="math">\varphi(36)</span> y el número de polinomios mónicos irreducibles de grado <span class="math">6</span> sobre <span class="math">\mathbb F_2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Solo cuentan los divisores sin cuadrados: <span class="math">1,2,3,6</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\varphi(36)=36-18-12+6=12</span>. Para los polinomios, <span class="math">I_6=\frac16\bigl(2^6-2^3-2^2+2^1\bigr)=\frac{54}6=9</span>.</p></details><div class="ejercicio" id="c10-ejr-4"><p class="enunciado-t"><b>Ejercicio 10.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Comprueba el teorema de Philip Hall en <span class="math">\Pi_4</span> con <span class="math">c_1=1</span>, <span class="math">c_2=13</span> y <span class="math">c_3=18</span>. ¿De dónde salen esos números?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">c_2</span> es el número de elementos intermedios; <span class="math">c_3</span> cuenta las cadenas máximas: primero se juntan dos bloques de los cuatro, después dos de los tres.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">c_2=6+7=13</span>, los elementos de rango <span class="math">1</span> y <span class="math">2</span>. Una cadena máxima elige un par de bloques que se juntan entre <span class="math">4</span> (<span class="math">\binom42=6</span> formas) y luego un par entre <span class="math">3</span> (<span class="math">3</span> formas): <span class="math">c_3=18</span>. Hall: <span class="math">-1+13-18=-6=(-1)^3\,3!</span>.</p></details><div class="ejercicio" id="c10-ejr-5"><p class="enunciado-t"><b>Ejercicio 10.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En una cadena <span class="math">0&lt;1&lt;\cdots&lt;n</span>, sea <span class="math">g(k)=\sum_{j\le k}f(j)</span> con <span class="math">f(j)=2j+1</span>. Calcula <span class="math">g</span> y recupera <span class="math">f</span> con la inversión.</p></div><details class="pista"><summary>Pista</summary><p>La suma de los primeros impares es un cuadrado.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">g(k)=1+3+\cdots+(2k+1)=(k+1)^2</span>. Con <span class="math">\mu(j,k)=1</span> si <span class="math">j=k</span>, <span class="math">-1</span> si <span class="math">j=k-1</span> y <span class="math">0</span> en otro caso, <span class="math">f(k)=g(k)-g(k-1)=(k+1)^2-k^2=2k+1</span>.</p></details><div class="ejercicio" id="c10-ejr-6"><p class="enunciado-t"><b>Ejercicio 10.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">\mu(\hat0,\hat1)</span> en <span class="math">L_2(3)</span>, los subespacios de <span class="math">\mathbb F_3^2</span>, por la recurrencia y con <a class="ref" href="#c10-subespacios">Teorema 10.19</a>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\mathbb F_3^2</span> tiene <span class="math">\binom21_3=4</span> rectas.</p></details><details class="solucion"><summary>Solución</summary><p>Por la recurrencia, <span class="math">-(1-4)=3</span>. Con la fórmula, <span class="math">(-1)^2\,3^{1}=3</span>.</p></details><div class="ejercicio" id="c10-ejr-7"><p class="enunciado-t"><b>Ejercicio 10.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Usa la inversión en <span class="math">B_n</span> para contar las funciones sobreyectivas de un conjunto de <span class="math">m</span> elementos en uno de <span class="math">n</span>, y deduce que <span class="math">\left\{{m\atop n}\right\}=\frac1{n!}\sum_k(-1)^k\binom nk(n-k)^m</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para <span class="math">T\subseteq\{1,\dots,n\}</span>, cuenta las funciones cuya imagen está dentro de <span class="math">T</span> y usa la inversión hacia abajo.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">f(T)</span> el número de funciones con imagen exactamente <span class="math">T</span> y <span class="math">g(T)=|T|^m</span> el de funciones con imagen dentro de <span class="math">T</span>: <span class="math">g(T)=\sum_{S\subseteq T}f(S)</span>. La inversión da <span class="math">f(T)=\sum_{S\subseteq T}(-1)^{|T\setminus S|}|S|^m</span>, y con <span class="math">T=\{1,\dots,n\}</span> y <span class="math">k=n-|S|</span> las sobreyectivas son <span class="math">\sum_k(-1)^k\binom nk(n-k)^m</span>. Una sobreyectiva es una partición en <span class="math">n</span> bloques con los bloques numerados, así que se divide entre <span class="math">n!</span>. Con <span class="math">m=4</span>, <span class="math">n=2</span>: <span class="math">\frac12(16-2)=7=\left\{{4\atop 2}\right\}</span>.</p></details><div class="ejercicio" id="c10-ejr-8"><p class="enunciado-t"><b>Ejercicio 10.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Aplica el teorema de Hall a <span class="math">B_n</span> y prueba la identidad <span class="math">\sum_{k=1}^n(-1)^kk!\left\{{n\atop k}\right\}=(-1)^n</span>.</p></div><details class="pista"><summary>Pista</summary><p>Una cadena <span class="math">\varnothing=S_0\subsetneq S_1\subsetneq\cdots\subsetneq S_k=\{1,\dots,n\}</span> queda determinada por los «saltos» <span class="math">S_i\setminus S_{i-1}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Los saltos forman una partición de <span class="math">\{1,\dots,n\}</span> en <span class="math">k</span> bloques no vacíos, ordenados: hay <span class="math">k!\left\{{n\atop k}\right\}</span> cadenas de longitud <span class="math">k</span>. Por Hall y <a class="ref" href="#c10-boole">Proposición 10.8</a>, <span class="math">\sum_k(-1)^kk!\left\{{n\atop k}\right\}=\mu(\varnothing,\{1,\dots,n\})=(-1)^n</span>. Con <span class="math">n=3</span>: <span class="math">-1+2\cdot3-6=-1</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Mi propio orden</h3></div><div class="code-copia"><pre><code>Propónme un orden parcial de 6 u 8 elementos que no sea un retículo de los que vimos (ni Boole, ni divisores, ni particiones), dame sus relaciones de cubrimiento y pídeme calcular $\mu(\hat0,x)$ para cada $x$ por la recurrencia. Después pídeme comprobar uno de los valores con el teorema de Philip Hall, contando cadenas. No me des los valores hasta que te los dé.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Inversión en un problema real</h3></div><div class="code-copia"><pre><code>Dame un problema de conteo que se resuelva con inversión de Möbius en un orden distinto de los subconjuntos (por ejemplo, palabras aperiódicas o grafos conexos). Pregúntame cuál es el orden, qué suma conozco y hacia dónde invierto, y corrígeme en cada paso.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>La inclusión-exclusión es la inversión de Möbius en el álgebra de Boole; en otro orden, la misma fórmula cuenta otras cosas.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es la función zeta de un orden?</summary><p>La función del álgebra de incidencia que vale <span class="math">1</span> en todo par <span class="math">x\le y</span>; como matriz, la matriz triangular del orden.</p></details><details><summary>¿Cómo se define la función de Möbius?</summary><p>Como la inversa de <span class="math">\zeta</span> en el álgebra de incidencia: <span class="math">\mu(x,x)=1</span> y <span class="math">\sum_{x\le z\le y}\mu(x,z)=0</span> si <span class="math">x&lt;y</span>.</p></details><details><summary>¿Qué dice la inversión de Möbius?</summary><p>Si <span class="math">g(x)=\sum_{y\le x}f(y)</span>, entonces <span class="math">f(x)=\sum_{y\le x}g(y)\mu(y,x)</span>, y al revés.</p></details><details><summary>¿Cuánto vale <span class="math">\mu</span> en el álgebra de Boole?</summary><p><span class="math">\mu(S,T)=(-1)^{|T\setminus S|}</span>; la inversión es la inclusión-exclusión.</p></details><details><summary>¿Y en una cadena?</summary><p><span class="math">1</span> en la diagonal, <span class="math">-1</span> en los pasos de uno y <span class="math">0</span> en lo demás; la inversión es la diferencia finita.</p></details><details><summary>¿Qué dice el teorema de Philip Hall?</summary><p><span class="math">\mu(x,y)=\sum_k(-1)^kc_k</span>, donde <span class="math">c_k</span> cuenta las cadenas de <span class="math">x</span> a <span class="math">y</span> de longitud <span class="math">k</span>.</p></details><details><summary>¿Cómo se calcula <span class="math">\mu</span> en un producto de órdenes?</summary><p>Multiplicando los valores de cada factor.</p></details><details><summary>¿Cuánto vale <span class="math">\mu(\hat0,\hat1)</span> en <span class="math">\Pi_n</span> y en <span class="math">L_n(q)</span>?</summary><p><span class="math">(-1)^{n-1}(n-1)!</span> y <span class="math">(-1)^nq^{\binom n2}</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la característica de Euler reducida de un complejo simplicial y por qué un cono tiene característica cero?<small>Pista: busca «reduced Euler characteristic order complex cone».</small></li><li>¿Qué es el teorema de cruce de Rota (<i>crosscut theorem</i>) y cómo simplifica el cálculo de <span class="math">\mu</span> en un retículo?<small>Pista: busca «Rota crosscut theorem Möbius function lattice».</small></li><li>¿Qué son los cumulantes de una variable aleatoria y cómo se escriben con la función de Möbius de <span class="math">\Pi_n</span>?<small>Pista: busca «cumulants moments partition lattice Möbius».</small></li><li>¿Qué es un retículo semimodular y qué relación tiene con los retículos geométricos?<small>Pista: busca «semimodular lattice geometric lattice atomistic».</small></li><li>¿Qué son las palabras de Lyndon y por qué su número cuenta los polinomios irreducibles sobre <span class="math">\mathbb F_q</span>?<small>Pista: busca «Lyndon words necklace polynomial irreducible».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Incidence_algebra" target="_blank" rel="noopener">Incidence algebra <small>el álgebra de incidencia, la función zeta y la de Möbius, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/M%C3%B6bius_inversion_formula" target="_blank" rel="noopener">Möbius inversion formula <small>la inversión clásica y su generalización a órdenes, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Geometric_lattice" target="_blank" rel="noopener">Geometric lattice <small>retículos geométricos y su relación con los matroides, en inglés</small></a><a class="vid" href="https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/posets/posets.html" target="_blank" rel="noopener">Posets en SageMath <small><code>Poset</code>, <code>moebius_function</code> y el complejo del orden, en inglés</small></a><a class="vid" href="https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.dag.transitive_reduction.html" target="_blank" rel="noopener">transitive_reduction en NetworkX <small>el diagrama de Hasse de un orden dado como grafo, en inglés</small></a><a class="vid" href="https://oeis.org/A008683" target="_blank" rel="noopener">OEIS A008683 <small>la función de Möbius clásica, en inglés</small></a><a class="vid" href="https://oeis.org/A001037" target="_blank" rel="noopener">OEIS A001037 <small>los polinomios irreducibles de cada grado sobre el cuerpo de dos elementos, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const fm=v=>v<0?'−'+(-v):String(v);
+  // ---- órdenes parciales: utilidades comunes ----
+  function cierre(n,rel){const L=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j));
+    rel.forEach(([a,b])=>{L[a][b]=true;});
+    for(let k=0;k<n;k++)for(let i=0;i<n;i++)if(L[i][k])for(let j=0;j<n;j++)if(L[k][j])L[i][j]=true;return L;}
+  function cubrimientos(L){const n=L.length,C=[];for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(a!==b&&L[a][b]){let ok=true;
+    for(let c=0;c<n&&ok;c++)if(c!==a&&c!==b&&L[a][c]&&L[c][b])ok=false;if(ok)C.push([a,b]);}return C;}
+  function lineal(L){const n=L.length,d=L.map((_,a)=>L.reduce((s,f)=>s+(f[a]?1:0),0));return [...Array(n).keys()].sort((a,b)=>d[a]-d[b]||a-b);}
+  function moebius(L){const n=L.length,ord=lineal(L),M=Array.from({length:n},()=>Array(n).fill(0));
+    for(let x=0;x<n;x++){M[x][x]=1;for(const y of ord){if(y===x||!L[x][y])continue;let s=0;for(const z of ord){if(z!==y&&L[x][z]&&L[z][y])s+=M[x][z];}M[x][y]=-s;}}return M;}
+  function divisores(n){const D=[];for(let d=1;d<=n;d++)if(n%d===0)D.push(d);
+    const om=m=>{let c=0;for(let p=2;m>1;p++)while(m%p===0){m/=p;c++;}return c;};
+    const rel=[];D.forEach((a,i)=>D.forEach((b,j)=>{if(i!==j&&b%a===0)rel.push([i,j]);}));
+    return {labs:D.map(String),lev:D.map(om),rel};}
+  function boole(n){const N=1<<n,labs=[],lev=[],rel=[];const ids=[...Array(N).keys()].sort((a,b)=>pc(a)-pc(b)||a-b);
+    function pc(m){let c=0;while(m){c+=m&1;m>>=1;}return c;}
+    ids.forEach(m=>{let s='';for(let i=0;i<n;i++)if(m>>i&1)s+=(i+1);labs.push(s||'∅');lev.push(pc(m));});
+    ids.forEach((a,i)=>ids.forEach((b,j)=>{if(i!==j&&(a&b)===a)rel.push([i,j]);}));return {labs,lev,rel};}
+  function cadena(n){const labs=[],lev=[],rel=[];for(let i=0;i<n;i++){labs.push(String(i));lev.push(i);if(i)rel.push([i-1,i]);}return {labs,lev,rel};}
+  function particiones(n){const R=[];const a=Array(n).fill(0);
+    (function rec(i,m){if(i===n){R.push(a.slice());return;}for(let v=0;v<=m+1;v++){a[i]=v;rec(i+1,Math.max(m,v));}})(1,0);
+    const bloques=g=>{const B=[];g.forEach((v,i)=>{(B[v]=B[v]||[]).push(i+1);});return B;};
+    R.sort((p,q)=>Math.max(...q)-Math.max(...p));
+    const labs=R.map(g=>bloques(g).map(b=>b.join('')).join('|')),lev=R.map(g=>n-1-Math.max(...g));
+    const leq=(p,q)=>p.every((v,i)=>p.every((w,j)=>v!==w||q[i]===q[j]));
+    const rel=[];R.forEach((p,i)=>R.forEach((q,j)=>{if(i!==j&&leq(p,q))rel.push([i,j]);}));
+    return {labs,lev,rel,bloques:R.map(bloques)};}
+  const NS='http://www.w3.org/2000/svg';
+  // posiciones: por nivel, repartidos a lo ancho; pos[i] opcional en [0,1]
+  function posiciones(P,W,paso){const niv=Math.max(...P.lev),por={};P.lev.forEach((l,i)=>{(por[l]=por[l]||[]).push(i);});
+    const H=niv*paso+64,xy=[];
+    Object.keys(por).forEach(l=>{const ids=por[l];ids.forEach((i,k)=>{const fx=P.pos&&P.pos[i]!=null?P.pos[i]:(k+1)/(ids.length+1);xy[i]=[fx*W,H-32-l*paso];});});
+    return {xy,H};}
+  function anchoNodo(t,chico){return chico?14:Math.max(30,7.6*t.length+14);}
+  function anchoSvg(svg){const w=Math.round(svg.getBoundingClientRect().width);return w>0?Math.max(320,Math.min(640,w)):640;}
+  const PRE={
+    div12:()=>{const d=divisores(12);return {labs:d.labs,lev:d.lev,rel:d.rel,pos:[.5,.32,.68,.18,.5,.34]};},
+    pent:()=>({labs:['mín','a','b','c','máx'],lev:[0,1,2,1.5,3],rel:[[0,1],[1,2],[2,4],[0,3],[3,4]],pos:[.5,.3,.3,.7,.5]}),
+    b3:()=>boole(3),
+    m3:()=>({labs:['mín','a','b','c','máx'],lev:[0,1,1,1,2],rel:[[0,1],[0,2],[0,3],[1,4],[2,4],[3,4]]}),
+    cad:()=>cadena(5),
+    libre:()=>({labs:['a','b','c','d','e','f','g','h'],lev:[0,1,1,1,2,2,2,3],rel:[]})
+  };
+  let P,rel,L,M,ord,base=0,k=0,modo='base',sel=null;
+  function cargar(){const p=PRE[el('m10a-pre').value]();P=p;
+    const L0=cierre(p.labs.length,p.rel);rel=cubrimientos(L0);base=lineal(L0)[0];sel=null;recalcular();}
+  function recalcular(){L=cierre(P.labs.length,rel);M=moebius(L);ord=lineal(L).filter(y=>L[base][y]);k=1;pintar();}
+  function pintar(){
+    const svg=el('m10a-svg'),W=anchoSvg(svg),{xy,H}=posiciones(P,W,86);svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    const hechos=new Set(ord.slice(0,k)),act=k>1&&k<=ord.length?ord[k-1]:null;
+    let h='';
+    rel.forEach(([a,b])=>{h+='<line x1="'+xy[a][0]+'" y1="'+xy[a][1]+'" x2="'+xy[b][0]+'" y2="'+xy[b][1]+'" style="stroke:var(--muted);stroke-width:1.6"/>';});
+    P.labs.forEach((t,i)=>{const [x,y]=xy[i],w=anchoNodo(t);let f='var(--card)',s='var(--line)',sw=1.6;
+      if(!L[base][i]){f='var(--paper)';}
+      else if(i===base){f='var(--c-red-s)';s='var(--c-red)';sw=2.4;}
+      else if(i===act){f='var(--warm-soft)';s='var(--warm)';sw=2.6;}
+      else if(act!==null&&L[i][act]&&hechos.has(i)){f='var(--c-red-s)';s='var(--c-red)';sw=2;}
+      else if(hechos.has(i)){s='var(--accent)';}
+      if(sel===i){s='var(--warm)';sw=3;}
+      const op=L[base][i]?1:.55;
+      h+='<g class="nd" data-i="'+i+'" tabindex="0" role="button" aria-label="'+t+(hechos.has(i)?', mu '+M[base][i]:'')+'" style="opacity:'+op+'"><rect x="'+(x-w/2)+'" y="'+(y-14)+'" width="'+w+'" height="28" rx="14" style="fill:'+f+';stroke:'+s+';stroke-width:'+sw+'"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle">'+t+'</text>'+
+        (hechos.has(i)?'<text class="val" x="'+(x+w/2+5)+'" y="'+(y+5)+'">'+fm(M[base][i])+'</text>':'')+'</g>';});
+    svg.innerHTML=h;
+    const L2=[];const B=P.labs[base];
+    if(k===1){L2.push('<span class="big">μ('+B+', '+B+') = 1</span>');L2.push('<span>La base es '+B+'. Arriba de ella hay '+(ord.length-1)+' elementos por calcular; «Paso» los llena de abajo hacia arriba.</span>');}
+    else{const y=act,zs=ord.filter(z=>z!==y&&L[z][y]);
+      const terms=zs.map(z=>{const v=M[base][z];return v<0?'(−'+(-v)+')':String(v);}).join(' + ');
+      L2.push('<span class="big">μ('+B+', '+P.labs[y]+') = −('+terms+') = '+fm(M[base][y])+'</span>');
+      L2.push('<span class="m10a-terms">Suma sobre '+zs.map(z=>P.labs[z]).join(', ')+'.</span>');
+      if(k===ord.length)L2.push('<span class="ok">Listo: los '+ord.length+' valores de μ('+B+', ·). En cada y > '+B+', la suma de μ('+B+', z) sobre ['+B+', y] es 0.</span>');}
+    if(modo==='dib')L2.push('<span>'+(sel===null?'Modo dibujo: toca un punto y luego otro de distinto nivel para poner o quitar la arista entre ellos.':'Elegido '+P.labs[sel]+': toca otro punto de distinto nivel.')+'</span>');
+    el('m10a-out').innerHTML=L2.join('');
+  }
+  function tocar(i){
+    if(modo==='base'){base=i;sel=null;recalcular();return;}
+    if(sel===null){sel=i;pintar();return;}
+    if(sel===i||P.lev[sel]===P.lev[i]){sel=i;pintar();return;}
+    const [a,b]=P.lev[sel]<P.lev[i]?[sel,i]:[i,sel];const j=rel.findIndex(e=>e[0]===a&&e[1]===b);
+    if(j>=0)rel.splice(j,1);else rel.push([a,b]);sel=null;
+    recalcular();
+  }
+  el('m10a-svg').addEventListener('click',e=>{const g=e.target.closest('.nd');if(g)tocar(+g.dataset.i);});
+  el('m10a-svg').addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const i=+g.dataset.i;tocar(i);const n=el('m10a-svg').querySelector('[data-i="'+i+'"]');if(n)n.focus();}});
+  function setModo(m){modo=m;sel=null;el('m10a-mbase').setAttribute('aria-pressed',m==='base');el('m10a-mdib').setAttribute('aria-pressed',m==='dib');pintar();}
+  el('m10a-mbase').addEventListener('click',()=>setModo('base'));
+  el('m10a-mdib').addEventListener('click',()=>setModo('dib'));
+  el('m10a-pre').addEventListener('change',cargar);
+  el('m10a-rei').addEventListener('click',()=>{k=1;pintar();});
+  el('m10a-paso').addEventListener('click',()=>{if(k<ord.length)k++;pintar();});
+  el('m10a-todo').addEventListener('click',()=>{k=ord.length;pintar();});
+  let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(pintar,150);});
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  // ---- órdenes parciales: utilidades comunes ----
+  function cierre(n,rel){const L=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j));
+    rel.forEach(([a,b])=>{L[a][b]=true;});
+    for(let k=0;k<n;k++)for(let i=0;i<n;i++)if(L[i][k])for(let j=0;j<n;j++)if(L[k][j])L[i][j]=true;return L;}
+  function cubrimientos(L){const n=L.length,C=[];for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(a!==b&&L[a][b]){let ok=true;
+    for(let c=0;c<n&&ok;c++)if(c!==a&&c!==b&&L[a][c]&&L[c][b])ok=false;if(ok)C.push([a,b]);}return C;}
+  function lineal(L){const n=L.length,d=L.map((_,a)=>L.reduce((s,f)=>s+(f[a]?1:0),0));return [...Array(n).keys()].sort((a,b)=>d[a]-d[b]||a-b);}
+  function moebius(L){const n=L.length,ord=lineal(L),M=Array.from({length:n},()=>Array(n).fill(0));
+    for(let x=0;x<n;x++){M[x][x]=1;for(const y of ord){if(y===x||!L[x][y])continue;let s=0;for(const z of ord){if(z!==y&&L[x][z]&&L[z][y])s+=M[x][z];}M[x][y]=-s;}}return M;}
+  function divisores(n){const D=[];for(let d=1;d<=n;d++)if(n%d===0)D.push(d);
+    const om=m=>{let c=0;for(let p=2;m>1;p++)while(m%p===0){m/=p;c++;}return c;};
+    const rel=[];D.forEach((a,i)=>D.forEach((b,j)=>{if(i!==j&&b%a===0)rel.push([i,j]);}));
+    return {labs:D.map(String),lev:D.map(om),rel};}
+  function boole(n){const N=1<<n,labs=[],lev=[],rel=[];const ids=[...Array(N).keys()].sort((a,b)=>pc(a)-pc(b)||a-b);
+    function pc(m){let c=0;while(m){c+=m&1;m>>=1;}return c;}
+    ids.forEach(m=>{let s='';for(let i=0;i<n;i++)if(m>>i&1)s+=(i+1);labs.push(s||'∅');lev.push(pc(m));});
+    ids.forEach((a,i)=>ids.forEach((b,j)=>{if(i!==j&&(a&b)===a)rel.push([i,j]);}));return {labs,lev,rel};}
+  function cadena(n){const labs=[],lev=[],rel=[];for(let i=0;i<n;i++){labs.push(String(i));lev.push(i);if(i)rel.push([i-1,i]);}return {labs,lev,rel};}
+  function particiones(n){const R=[];const a=Array(n).fill(0);
+    (function rec(i,m){if(i===n){R.push(a.slice());return;}for(let v=0;v<=m+1;v++){a[i]=v;rec(i+1,Math.max(m,v));}})(1,0);
+    const bloques=g=>{const B=[];g.forEach((v,i)=>{(B[v]=B[v]||[]).push(i+1);});return B;};
+    R.sort((p,q)=>Math.max(...q)-Math.max(...p));
+    const labs=R.map(g=>bloques(g).map(b=>b.join('')).join('|')),lev=R.map(g=>n-1-Math.max(...g));
+    const leq=(p,q)=>p.every((v,i)=>p.every((w,j)=>v!==w||q[i]===q[j]));
+    const rel=[];R.forEach((p,i)=>R.forEach((q,j)=>{if(i!==j&&leq(p,q))rel.push([i,j]);}));
+    return {labs,lev,rel,bloques:R.map(bloques)};}
+  const NS='http://www.w3.org/2000/svg';
+  // posiciones: por nivel, repartidos a lo ancho; pos[i] opcional en [0,1]
+  function posiciones(P,W,paso){const niv=Math.max(...P.lev),por={};P.lev.forEach((l,i)=>{(por[l]=por[l]||[]).push(i);});
+    const H=niv*paso+64,xy=[];
+    Object.keys(por).forEach(l=>{const ids=por[l];ids.forEach((i,k)=>{const fx=P.pos&&P.pos[i]!=null?P.pos[i]:(k+1)/(ids.length+1);xy[i]=[fx*W,H-32-l*paso];});});
+    return {xy,H};}
+  function anchoNodo(t,chico){return chico?14:Math.max(30,7.6*t.length+14);}
+  function anchoSvg(svg){const w=Math.round(svg.getBoundingClientRect().width);return w>0?Math.max(320,Math.min(640,w)):640;}
+  const PRE={div12:()=>divisores(12),div30:()=>divisores(30),b3:()=>boole(3),cad:()=>cadena(6),
+    pent:()=>({labs:['mín','a','b','c','máx'],lev:[0,1,2,1,3],rel:[[0,1],[1,2],[2,4],[0,3],[3,4]]})};
+  let P,L,M,ord,sel=[0,0];
+  const fmt=v=>v<0?'−'+(-v):String(v);
+  function tabla(F,kind){const n=ord.length;let h='<table><tr><th></th>'+ord.map(i=>'<th>'+P.labs[i]+'</th>').join('')+'</tr>';
+    ord.forEach((x,a)=>{h+='<tr><th>'+P.labs[x]+'</th>';ord.forEach((y,b)=>{const v=F(x,y);let c=L[x][y]?(kind==='m'?(v>0?'pos':(v<0?'neg':'')):''):'cero';
+      if(kind==='m'&&a===sel[0])c+=' fila';if(kind==='z'&&b===sel[1])c+=' fila';if(kind==='m'&&a===sel[0]&&b===sel[1])c+=' yo';
+      const t=L[x][y]?fmt(v):'·';
+      h+='<td class="'+c+'">'+(kind==='m'?'<button type="button" data-a="'+a+'" data-b="'+b+'" aria-label="mu de '+P.labs[x]+' a '+P.labs[y]+': '+t+'">'+t+'</button>':t)+'</td>';});h+='</tr>';});
+    return h+'</table>';}
+  function pintar(msg){
+    el('m10e-z').innerHTML=tabla((x,y)=>L[x][y]?1:0,'z');
+    el('m10e-m').innerHTML=tabla((x,y)=>M[x][y],'m');
+    const x=ord[sel[0]],y=ord[sel[1]],zs=ord.filter(z=>L[x][z]&&L[z][y]);
+    const s=zs.reduce((t,z)=>t+M[x][z],0);const R=[];
+    R.push('<span class="big">(μζ)('+P.labs[x]+', '+P.labs[y]+') = '+(zs.length?zs.map(z=>fmt(M[x][z])+'·1').join(' + '):'0 (no hay z con '+P.labs[x]+' ≤ z ≤ '+P.labs[y]+')')+' = '+s+'</span>');
+    R.push('<span>'+(x===y?'En la diagonal da 1: μ('+P.labs[x]+', '+P.labs[x]+') = 1.':(zs.length?'Fuera de la diagonal da 0: es la recurrencia de μ sobre el intervalo ['+P.labs[x]+', '+P.labs[y]+'], con '+zs.length+' elementos.':'Fuera de la diagonal da 0: '+P.labs[x]+' y '+P.labs[y]+' no están en orden.'))+'</span>');
+    if(msg)R.push(msg);
+    el('m10e-out').innerHTML=R.join('');
+  }
+  function cargar(){P=PRE[el('m10e-pre').value]();L=cierre(P.labs.length,P.rel);M=moebius(L);ord=lineal(L);sel=[0,ord.length-1];pintar();}
+  el('m10e-pre').addEventListener('change',cargar);
+  el('m10e-m').addEventListener('click',e=>{const b=e.target.closest('button[data-a]');if(!b)return;sel=[+b.dataset.a,+b.dataset.b];pintar();
+    const nb=el('m10e-m').querySelector('[data-a="'+sel[0]+'"][data-b="'+sel[1]+'"]');if(nb)nb.focus();});
+  el('m10e-comp').addEventListener('click',()=>{let malas=0,n=ord.length;
+    for(const x of ord)for(const y of ord){let a=0,b=0;for(const z of ord){a+=M[x][z]*(L[z][y]?1:0);b+=(L[x][z]?1:0)*M[z][y];}const d=x===y?1:0;if(a!==d||b!==d)malas++;}
+    pintar('<span class="'+(malas?'warn':'ok')+'">'+(malas?malas+' casillas no dan la identidad.':'Las '+(n*n)+' casillas de μζ y de ζμ dan la identidad: 1 en la diagonal y 0 fuera.')+'</span>');});
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  // ---- órdenes parciales: utilidades comunes ----
+  function cierre(n,rel){const L=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j));
+    rel.forEach(([a,b])=>{L[a][b]=true;});
+    for(let k=0;k<n;k++)for(let i=0;i<n;i++)if(L[i][k])for(let j=0;j<n;j++)if(L[k][j])L[i][j]=true;return L;}
+  function cubrimientos(L){const n=L.length,C=[];for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(a!==b&&L[a][b]){let ok=true;
+    for(let c=0;c<n&&ok;c++)if(c!==a&&c!==b&&L[a][c]&&L[c][b])ok=false;if(ok)C.push([a,b]);}return C;}
+  function lineal(L){const n=L.length,d=L.map((_,a)=>L.reduce((s,f)=>s+(f[a]?1:0),0));return [...Array(n).keys()].sort((a,b)=>d[a]-d[b]||a-b);}
+  function moebius(L){const n=L.length,ord=lineal(L),M=Array.from({length:n},()=>Array(n).fill(0));
+    for(let x=0;x<n;x++){M[x][x]=1;for(const y of ord){if(y===x||!L[x][y])continue;let s=0;for(const z of ord){if(z!==y&&L[x][z]&&L[z][y])s+=M[x][z];}M[x][y]=-s;}}return M;}
+  function divisores(n){const D=[];for(let d=1;d<=n;d++)if(n%d===0)D.push(d);
+    const om=m=>{let c=0;for(let p=2;m>1;p++)while(m%p===0){m/=p;c++;}return c;};
+    const rel=[];D.forEach((a,i)=>D.forEach((b,j)=>{if(i!==j&&b%a===0)rel.push([i,j]);}));
+    return {labs:D.map(String),lev:D.map(om),rel};}
+  function boole(n){const N=1<<n,labs=[],lev=[],rel=[];const ids=[...Array(N).keys()].sort((a,b)=>pc(a)-pc(b)||a-b);
+    function pc(m){let c=0;while(m){c+=m&1;m>>=1;}return c;}
+    ids.forEach(m=>{let s='';for(let i=0;i<n;i++)if(m>>i&1)s+=(i+1);labs.push(s||'∅');lev.push(pc(m));});
+    ids.forEach((a,i)=>ids.forEach((b,j)=>{if(i!==j&&(a&b)===a)rel.push([i,j]);}));return {labs,lev,rel};}
+  function cadena(n){const labs=[],lev=[],rel=[];for(let i=0;i<n;i++){labs.push(String(i));lev.push(i);if(i)rel.push([i-1,i]);}return {labs,lev,rel};}
+  function particiones(n){const R=[];const a=Array(n).fill(0);
+    (function rec(i,m){if(i===n){R.push(a.slice());return;}for(let v=0;v<=m+1;v++){a[i]=v;rec(i+1,Math.max(m,v));}})(1,0);
+    const bloques=g=>{const B=[];g.forEach((v,i)=>{(B[v]=B[v]||[]).push(i+1);});return B;};
+    R.sort((p,q)=>Math.max(...q)-Math.max(...p));
+    const labs=R.map(g=>bloques(g).map(b=>b.join('')).join('|')),lev=R.map(g=>n-1-Math.max(...g));
+    const leq=(p,q)=>p.every((v,i)=>p.every((w,j)=>v!==w||q[i]===q[j]));
+    const rel=[];R.forEach((p,i)=>R.forEach((q,j)=>{if(i!==j&&leq(p,q))rel.push([i,j]);}));
+    return {labs,lev,rel,bloques:R.map(bloques)};}
+  const NS='http://www.w3.org/2000/svg';
+  // posiciones: por nivel, repartidos a lo ancho; pos[i] opcional en [0,1]
+  function posiciones(P,W,paso){const niv=Math.max(...P.lev),por={};P.lev.forEach((l,i)=>{(por[l]=por[l]||[]).push(i);});
+    const H=niv*paso+64,xy=[];
+    Object.keys(por).forEach(l=>{const ids=por[l];ids.forEach((i,k)=>{const fx=P.pos&&P.pos[i]!=null?P.pos[i]:(k+1)/(ids.length+1);xy[i]=[fx*W,H-32-l*paso];});});
+    return {xy,H};}
+  function anchoNodo(t,chico){return chico?14:Math.max(30,7.6*t.length+14);}
+  function anchoSvg(svg){const w=Math.round(svg.getBoundingClientRect().width);return w>0?Math.max(320,Math.min(640,w)):640;}
+  let P,L,M,ord,f,g,xs,semilla=7;
+  const azar=()=>{semilla=(semilla*1103515245+12345)%2147483648;return semilla/2147483648;};
+  const fmt=v=>v<0?'−'+(-v):String(v);
+  const NOM={b3:'la inclusión-exclusión',b4:'la inclusión-exclusión',div:'la inversión de la teoría de números',cad:'la diferencia finita f(n) = g(n) − g(n − 1)'};
+  function cargar(){const o=el('m10b-ord').value;el('m10b-n').disabled=o!=='div';
+    P=o==='b3'?boole(3):o==='b4'?boole(4):o==='cad'?cadena(10):divisores(+el('m10b-n').value);
+    L=cierre(P.labs.length,P.rel);M=moebius(L);ord=lineal(L);xs=ord[ord.length-1];nuevaF(true);}
+  function nuevaF(az){f=P.labs.map(()=>az?Math.floor(azar()*10):1);calc();}
+  function calc(){g=P.labs.map((_,x)=>ord.reduce((s,y)=>s+(L[y][x]?f[y]:0),0));pintar();}
+  function pintar(){
+    let h='<tr><th>x</th><th>f(x)</th><th>g(x) = Σ f</th><th>μ(x, '+P.labs[xs]+')</th><th>f recuperada</th></tr>';
+    let todas=true;
+    ord.forEach(x=>{const rec=ord.reduce((s,y)=>s+(L[y][x]?g[y]*M[y][x]:0),0);if(rec!==f[x])todas=false;
+      const m=L[x][xs]?M[x][xs]:null;
+      h+='<tr'+(x===xs?' class="yo"':'')+'><td><button type="button" data-x="'+x+'" aria-label="elegir '+P.labs[x]+'">'+P.labs[x]+'</button></td><td>'+f[x]+'</td><td>'+g[x]+'</td><td class="'+(m===null?'nada':m>0?'pos':m<0?'neg':'')+'">'+(m===null?'·':fmt(m))+'</td><td>'+rec+'</td></tr>';});
+    el('m10b-tab').innerHTML=h;
+    const ys=ord.filter(y=>L[y][xs]),nz=ys.filter(y=>M[y][xs]!==0);
+    const R=[];
+    R.push('<span class="big">f('+P.labs[xs]+') = '+nz.map(y=>(M[y][xs]>0?'+':'−')+' g('+P.labs[y]+')').join(' ').replace(/^\+ /,'')+' = '+nz.map(y=>(M[y][xs]>0?'+':'−')+' '+g[y]).join(' ').replace(/^\+ /,'')+' = '+f[xs]+'</span>');
+    R.push('<span>Debajo de '+P.labs[xs]+' hay '+ys.length+' elementos; '+(ys.length-nz.length)+' tienen μ = 0 y no entran. En este orden, la fórmula es '+NOM[el('m10b-ord').value]+'.</span>');
+    R.push('<span class="'+(todas?'ok':'warn')+'">'+(todas?'f se recupera en los '+ord.length+' elementos.':'Algún valor no se recuperó.')+'</span>');
+    el('m10b-out').innerHTML=R.join('');
+  }
+  el('m10b-ord').addEventListener('change',cargar);
+  el('m10b-n').addEventListener('change',cargar);
+  el('m10b-azar').addEventListener('click',()=>nuevaF(true));
+  el('m10b-uno').addEventListener('click',()=>nuevaF(false));
+  el('m10b-tab').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;xs=+b.dataset.x;pintar();
+    const nb=el('m10b-tab').querySelector('[data-x="'+xs+'"]');if(nb)nb.focus();});
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const fm=v=>v<0?'−'+(-v):String(v);
+  // ---- órdenes parciales: utilidades comunes ----
+  function cierre(n,rel){const L=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j));
+    rel.forEach(([a,b])=>{L[a][b]=true;});
+    for(let k=0;k<n;k++)for(let i=0;i<n;i++)if(L[i][k])for(let j=0;j<n;j++)if(L[k][j])L[i][j]=true;return L;}
+  function cubrimientos(L){const n=L.length,C=[];for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(a!==b&&L[a][b]){let ok=true;
+    for(let c=0;c<n&&ok;c++)if(c!==a&&c!==b&&L[a][c]&&L[c][b])ok=false;if(ok)C.push([a,b]);}return C;}
+  function lineal(L){const n=L.length,d=L.map((_,a)=>L.reduce((s,f)=>s+(f[a]?1:0),0));return [...Array(n).keys()].sort((a,b)=>d[a]-d[b]||a-b);}
+  function moebius(L){const n=L.length,ord=lineal(L),M=Array.from({length:n},()=>Array(n).fill(0));
+    for(let x=0;x<n;x++){M[x][x]=1;for(const y of ord){if(y===x||!L[x][y])continue;let s=0;for(const z of ord){if(z!==y&&L[x][z]&&L[z][y])s+=M[x][z];}M[x][y]=-s;}}return M;}
+  function divisores(n){const D=[];for(let d=1;d<=n;d++)if(n%d===0)D.push(d);
+    const om=m=>{let c=0;for(let p=2;m>1;p++)while(m%p===0){m/=p;c++;}return c;};
+    const rel=[];D.forEach((a,i)=>D.forEach((b,j)=>{if(i!==j&&b%a===0)rel.push([i,j]);}));
+    return {labs:D.map(String),lev:D.map(om),rel};}
+  function boole(n){const N=1<<n,labs=[],lev=[],rel=[];const ids=[...Array(N).keys()].sort((a,b)=>pc(a)-pc(b)||a-b);
+    function pc(m){let c=0;while(m){c+=m&1;m>>=1;}return c;}
+    ids.forEach(m=>{let s='';for(let i=0;i<n;i++)if(m>>i&1)s+=(i+1);labs.push(s||'∅');lev.push(pc(m));});
+    ids.forEach((a,i)=>ids.forEach((b,j)=>{if(i!==j&&(a&b)===a)rel.push([i,j]);}));return {labs,lev,rel};}
+  function cadena(n){const labs=[],lev=[],rel=[];for(let i=0;i<n;i++){labs.push(String(i));lev.push(i);if(i)rel.push([i-1,i]);}return {labs,lev,rel};}
+  function particiones(n){const R=[];const a=Array(n).fill(0);
+    (function rec(i,m){if(i===n){R.push(a.slice());return;}for(let v=0;v<=m+1;v++){a[i]=v;rec(i+1,Math.max(m,v));}})(1,0);
+    const bloques=g=>{const B=[];g.forEach((v,i)=>{(B[v]=B[v]||[]).push(i+1);});return B;};
+    R.sort((p,q)=>Math.max(...q)-Math.max(...p));
+    const labs=R.map(g=>bloques(g).map(b=>b.join('')).join('|')),lev=R.map(g=>n-1-Math.max(...g));
+    const leq=(p,q)=>p.every((v,i)=>p.every((w,j)=>v!==w||q[i]===q[j]));
+    const rel=[];R.forEach((p,i)=>R.forEach((q,j)=>{if(i!==j&&leq(p,q))rel.push([i,j]);}));
+    return {labs,lev,rel,bloques:R.map(bloques)};}
+  const NS='http://www.w3.org/2000/svg';
+  // posiciones: por nivel, repartidos a lo ancho; pos[i] opcional en [0,1]
+  function posiciones(P,W,paso){const niv=Math.max(...P.lev),por={};P.lev.forEach((l,i)=>{(por[l]=por[l]||[]).push(i);});
+    const H=niv*paso+64,xy=[];
+    Object.keys(por).forEach(l=>{const ids=por[l];ids.forEach((i,k)=>{const fx=P.pos&&P.pos[i]!=null?P.pos[i]:(k+1)/(ids.length+1);xy[i]=[fx*W,H-32-l*paso];});});
+    return {xy,H};}
+  function anchoNodo(t,chico){return chico?14:Math.max(30,7.6*t.length+14);}
+  function anchoSvg(svg){const w=Math.round(svg.getBoundingClientRect().width);return w>0?Math.max(320,Math.min(640,w)):640;}
+  const PRE={div12:()=>divisores(12),div30:()=>divisores(30),div36:()=>divisores(36),pi4:()=>particiones(4),
+    pent:()=>({labs:['mín','a','b','c','máx'],lev:[0,1,2,1.5,3],rel:[[0,1],[1,2],[2,4],[0,3],[3,4]],pos:[.5,.3,.3,.7,.5]}),
+    m3:()=>({labs:['mín','a','b','c','máx'],lev:[0,1,1,1,2],rel:[[0,1],[0,2],[0,3],[1,4],[2,4],[3,4]]})};
+  let P,L,M,C,ord,x,y,cadenas=[],k=0,clave;
+  function cargar(){clave=el('m10c-pre').value;P=PRE[clave]();L=cierre(P.labs.length,P.rel);M=moebius(L);C=cubrimientos(L);ord=lineal(L);
+    const op=ord.map(i=>'<option value="'+i+'">'+P.labs[i]+'</option>').join('');el('m10c-x').innerHTML=op;el('m10c-y').innerHTML=op;
+    x=ord[0];y=ord[ord.length-1];el('m10c-x').value=x;el('m10c-y').value=y;intervalo();}
+  function intervalo(){cadenas=[];if(L[x][y]&&x!==y){(function rec(c){const u=c[c.length-1];if(u===y){cadenas.push(c.slice());return;}
+      for(const z of ord)if(z!==u&&L[u][z]&&L[z][y]){c.push(z);rec(c);c.pop();}})([x]);}
+    cadenas.sort((a,b)=>a.length-b.length);k=0;pintar();}
+  function pintar(){
+    const svg=el('m10c-svg'),W=Math.max(clave==='pi4'?470:0,anchoSvg(svg)),{xy,H}=posiciones(P,W,clave==='pi4'?78:86);svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    const en=i=>L[x][i]&&L[i][y],cad=cadenas[k]||[];let h='';
+    C.forEach(([a,b])=>{const dentro=en(a)&&en(b);h+='<line x1="'+xy[a][0]+'" y1="'+xy[a][1]+'" x2="'+xy[b][0]+'" y2="'+xy[b][1]+'" style="stroke:var('+(dentro?'--muted':'--line')+');stroke-width:'+(dentro?1.6:1.1)+'"/>';});
+    for(let i=1;i<cad.length;i++){const [a,b]=[cad[i-1],cad[i]];h+='<line x1="'+xy[a][0]+'" y1="'+xy[a][1]+'" x2="'+xy[b][0]+'" y2="'+xy[b][1]+'" style="stroke:var(--warm);stroke-width:4;stroke-linecap:round"/>';}
+    P.labs.forEach((t,i)=>{const [cx,cy]=xy[i],w=anchoNodo(t);let f='var(--paper)',s='var(--line)',sw=1.2,op=.5;
+      if(en(i)){f='var(--c-red-s)';s='var(--c-red)';sw=1.8;op=1;}if(cad.includes(i)){f='var(--warm-soft)';s='var(--warm)';sw=2.6;}
+      h+='<g style="opacity:'+op+'"><rect x="'+(cx-w/2)+'" y="'+(cy-14)+'" width="'+w+'" height="28" rx="14" style="fill:'+f+';stroke:'+s+';stroke-width:'+sw+'"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle">'+t+'</text></g>';});
+    svg.innerHTML=h;
+    const cnt={};cadenas.forEach(c=>{const l=c.length-1;cnt[l]=(cnt[l]||0)+1;});
+    const ls=Object.keys(cnt).map(Number).sort((a,b)=>a-b);
+    el('m10c-cuenta').innerHTML=ls.map(l=>'<span class="'+(l%2?'imp':'par')+'">c'+l+' = '+cnt[l]+'</span>').join('');
+    const hall=ls.reduce((s,l)=>s+(l%2?-1:1)*cnt[l],0);const R=[];const X=P.labs[x],Y=P.labs[y];
+    if(x===y)R.push('<span class="big">x = y: μ('+X+', '+X+') = 1</span><span>Elige un y por encima de x.</span>');
+    else if(!L[x][y])R.push('<span class="warn">'+X+' no está por debajo de '+Y+': el intervalo está vacío. Elige un y por encima de x.</span>');
+    else{R.push('<span class="big">Cadena '+(k+1)+' de '+cadenas.length+': '+cad.map(i=>P.labs[i]).join(' < ')+' (longitud '+(cad.length-1)+')</span>');
+      R.push('<span>Hall: '+ls.map((l,j)=>(l%2?'−':(j?'+':''))+' '+cnt[l]).join(' ').trim()+' = '+fm(hall)+'.</span>');
+      R.push('<span class="'+(hall===M[x][y]?'ok':'warn')+'">La recurrencia da μ('+X+', '+Y+') = '+fm(M[x][y])+(hall===M[x][y]?': coinciden.':': no coinciden.')+'</span>');}
+    el('m10c-out').innerHTML=R.join('');
+  }
+  el('m10c-pre').addEventListener('change',cargar);
+  el('m10c-x').addEventListener('change',()=>{x=+el('m10c-x').value;intervalo();});
+  el('m10c-y').addEventListener('change',()=>{y=+el('m10c-y').value;intervalo();});
+  el('m10c-sig').addEventListener('click',()=>{if(cadenas.length){k=(k+1)%cadenas.length;pintar();}});
+  el('m10c-ant').addEventListener('click',()=>{if(cadenas.length){k=(k-1+cadenas.length)%cadenas.length;pintar();}});
+  let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(pintar,150);});
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  // ---- órdenes parciales: utilidades comunes ----
+  function cierre(n,rel){const L=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j));
+    rel.forEach(([a,b])=>{L[a][b]=true;});
+    for(let k=0;k<n;k++)for(let i=0;i<n;i++)if(L[i][k])for(let j=0;j<n;j++)if(L[k][j])L[i][j]=true;return L;}
+  function cubrimientos(L){const n=L.length,C=[];for(let a=0;a<n;a++)for(let b=0;b<n;b++)if(a!==b&&L[a][b]){let ok=true;
+    for(let c=0;c<n&&ok;c++)if(c!==a&&c!==b&&L[a][c]&&L[c][b])ok=false;if(ok)C.push([a,b]);}return C;}
+  function lineal(L){const n=L.length,d=L.map((_,a)=>L.reduce((s,f)=>s+(f[a]?1:0),0));return [...Array(n).keys()].sort((a,b)=>d[a]-d[b]||a-b);}
+  function moebius(L){const n=L.length,ord=lineal(L),M=Array.from({length:n},()=>Array(n).fill(0));
+    for(let x=0;x<n;x++){M[x][x]=1;for(const y of ord){if(y===x||!L[x][y])continue;let s=0;for(const z of ord){if(z!==y&&L[x][z]&&L[z][y])s+=M[x][z];}M[x][y]=-s;}}return M;}
+  function divisores(n){const D=[];for(let d=1;d<=n;d++)if(n%d===0)D.push(d);
+    const om=m=>{let c=0;for(let p=2;m>1;p++)while(m%p===0){m/=p;c++;}return c;};
+    const rel=[];D.forEach((a,i)=>D.forEach((b,j)=>{if(i!==j&&b%a===0)rel.push([i,j]);}));
+    return {labs:D.map(String),lev:D.map(om),rel};}
+  function boole(n){const N=1<<n,labs=[],lev=[],rel=[];const ids=[...Array(N).keys()].sort((a,b)=>pc(a)-pc(b)||a-b);
+    function pc(m){let c=0;while(m){c+=m&1;m>>=1;}return c;}
+    ids.forEach(m=>{let s='';for(let i=0;i<n;i++)if(m>>i&1)s+=(i+1);labs.push(s||'∅');lev.push(pc(m));});
+    ids.forEach((a,i)=>ids.forEach((b,j)=>{if(i!==j&&(a&b)===a)rel.push([i,j]);}));return {labs,lev,rel};}
+  function cadena(n){const labs=[],lev=[],rel=[];for(let i=0;i<n;i++){labs.push(String(i));lev.push(i);if(i)rel.push([i-1,i]);}return {labs,lev,rel};}
+  function particiones(n){const R=[];const a=Array(n).fill(0);
+    (function rec(i,m){if(i===n){R.push(a.slice());return;}for(let v=0;v<=m+1;v++){a[i]=v;rec(i+1,Math.max(m,v));}})(1,0);
+    const bloques=g=>{const B=[];g.forEach((v,i)=>{(B[v]=B[v]||[]).push(i+1);});return B;};
+    R.sort((p,q)=>Math.max(...q)-Math.max(...p));
+    const labs=R.map(g=>bloques(g).map(b=>b.join('')).join('|')),lev=R.map(g=>n-1-Math.max(...g));
+    const leq=(p,q)=>p.every((v,i)=>p.every((w,j)=>v!==w||q[i]===q[j]));
+    const rel=[];R.forEach((p,i)=>R.forEach((q,j)=>{if(i!==j&&leq(p,q))rel.push([i,j]);}));
+    return {labs,lev,rel,bloques:R.map(bloques)};}
+  const NS='http://www.w3.org/2000/svg';
+  // posiciones: por nivel, repartidos a lo ancho; pos[i] opcional en [0,1]
+  function posiciones(P,W,paso){const niv=Math.max(...P.lev),por={};P.lev.forEach((l,i)=>{(por[l]=por[l]||[]).push(i);});
+    const H=niv*paso+64,xy=[];
+    Object.keys(por).forEach(l=>{const ids=por[l];ids.forEach((i,k)=>{const fx=P.pos&&P.pos[i]!=null?P.pos[i]:(k+1)/(ids.length+1);xy[i]=[fx*W,H-32-l*paso];});});
+    return {xy,H};}
+  function anchoNodo(t,chico){return chico?14:Math.max(30,7.6*t.length+14);}
+  function anchoSvg(svg){const w=Math.round(svg.getBoundingClientRect().width);return w>0?Math.max(320,Math.min(640,w)):640;}
+  let n,P,L,M,C,ord,sel,cero;
+  const fact=m=>m<=1?1:m*fact(m-1);
+  const fmt=v=>v<0?'−'+(-v):String(v);
+  function cargar(){n=+el('m10d-n').value;P=particiones(n);L=cierre(P.labs.length,P.rel);M=moebius(L);C=cubrimientos(L);ord=lineal(L);
+    cero=ord[0];sel=ord[ord.length-1];
+    el('m10d-p').innerHTML=ord.slice().reverse().map(i=>'<option value="'+i+'">'+P.labs[i]+'</option>').join('');el('m10d-p').value=sel;pintar();}
+  function pintar(){
+    const svg=el('m10d-svg'),chico=n===5,W=Math.max(n===5?600:n===4?470:0,anchoSvg(svg)),{xy,H}=posiciones(P,W,chico?96:84);svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    const en=i=>L[i][sel];let h='';
+    C.slice().sort((p,q)=>(en(p[0])&&en(p[1])?1:0)-(en(q[0])&&en(q[1])?1:0)).forEach(([a,b])=>{const d=en(a)&&en(b);h+='<line x1="'+xy[a][0]+'" y1="'+xy[a][1]+'" x2="'+xy[b][0]+'" y2="'+xy[b][1]+'" style="stroke:var('+(d?'--c-red':'--line')+');stroke-width:'+(d?1.8:1)+'"/>';});
+    P.labs.forEach((t,i)=>{const [cx,cy]=xy[i];let f='var(--card)',s='var(--line)',sw=1.4;
+      if(en(i)){f='var(--c-red-s)';s='var(--c-red)';sw=2;}if(i===sel){f='var(--warm-soft)';s='var(--warm)';sw=3;}
+      const lab='aria-label="'+t+', mu '+M[cero][i]+'"';
+      if(chico)h+='<g class="nd" data-i="'+i+'" tabindex="0" role="button" '+lab+'><circle cx="'+cx+'" cy="'+cy+'" r="8" style="fill:'+f+';stroke:'+s+';stroke-width:'+sw+'"/></g>';
+      else{const w=anchoNodo(t);h+='<g class="nd" data-i="'+i+'" tabindex="0" role="button" '+lab+'><rect x="'+(cx-w/2)+'" y="'+(cy-14)+'" width="'+w+'" height="28" rx="8" style="fill:'+f+';stroke:'+s+';stroke-width:'+sw+'"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle">'+t+'</text></g>';}});
+    svg.innerHTML=h;
+    const B=P.bloques[sel],tam=B.map(b=>b.length).sort((a,b)=>b-a),prod=B.reduce((r,b)=>r*(b.length%2?1:-1)*fact(b.length-1),1);
+    const debajo=ord.filter(i=>L[i][sel]).length,porNivel=[];P.lev.forEach(l=>{porNivel[l]=(porNivel[l]||0)+1;});
+    const R=[];
+    R.push('<span class="big">π = '+P.labs[sel]+':  μ(mín, π) = '+fmt(M[cero][sel])+'</span>');
+    R.push('<span>Bloques de tamaños '+tam.join(', ')+'. Producto de los factores (−1)<sup>b−1</sup>(b − 1)!: '+B.map(b=>fmt((b.length%2?1:-1)*fact(b.length-1))).join(' · ')+' = '+fmt(prod)+'.</span>');
+    R.push('<span class="'+(prod===M[cero][sel]?'ok':'warn')+'">La recurrencia, que solo compara particiones, da '+fmt(M[cero][sel])+(prod===M[cero][sel]?': coincide con el producto.':'.')+'</span>');
+    R.push('<span>El intervalo [mín, π] tiene '+debajo+' particiones. Π'+n+' tiene '+P.labs.length+' (número de Bell), por nivel de abajo hacia arriba: '+porNivel.join(', ')+'.'+(P.bloques[sel].length===1?' En el máximo, (−1)<sup>'+(n-1)+'</sup>('+(n-1)+')! = '+fmt((n%2?1:-1)*fact(n-1))+'.':'')+'</span>');
+    el('m10d-out').innerHTML=R.join('');
+  }
+  function elegir(i){sel=i;el('m10d-p').value=i;pintar();}
+  el('m10d-n').addEventListener('change',cargar);
+  el('m10d-p').addEventListener('change',()=>elegir(+el('m10d-p').value));
+  el('m10d-svg').addEventListener('click',e=>{const g=e.target.closest('.nd');if(g)elegir(+g.dataset.i);});
+  el('m10d-svg').addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const i=+g.dataset.i;elegir(i);const nn=el('m10d-svg').querySelector('[data-i="'+i+'"]');if(nn)nn.focus();}});
+  let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(pintar,150);});
+  cargar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enumeración de Pólya · Combinatoria algebraica · Combinatoria algebraica</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Contar con álgebra: el anillo de series formales, el método simbólico, particiones y q-análogos, la enumeración de Pólya, funciones simétricas y de Schur, tablas de Young, RSK y la fórmula del gancho, la función de Möbius de un orden parcial, matroides y polinomios de grafos, con las demostraciones completas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="enumeracion-de-polya">
+<header class="topbar"><a class="brand" href="index.html">Combinatoria <b>algebraica</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 12</span><h1>Acciones de grupos y la enumeración de Pólya</h1><p class="lede">El lema de Burnside dice cuántos collares distintos hay. No dice cuántos tienen exactamente tres cuentas negras, ni cuántas moléculas de benceno con dos átomos de cloro existen, ni cuántos grafos de cinco vértices tienen cuatro aristas. Para eso hace falta un polinomio que lleve la cuenta por colores: el índice de ciclos del grupo, que guarda solo cuántos ciclos de cada largo tiene cada simetría. George Pólya lo usó en 1937 para contar compuestos químicos, y con una sola sustitución resuelve collares, pulseras, cubos pintados, grafos no etiquetados e isómeros.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Las acciones de grupos y el lema de Burnside están en Álgebra abstracta; aquí se usan para contar con pesos</h2><div class="prose"><p>En el capítulo de <a href="https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html" target="_blank" rel="noopener">acciones de grupos de Álgebra abstracta</a> están las órbitas, los estabilizadores y el <b>lema de Burnside</b> (<i>Burnside's lemma</i>): si un grupo finito <span class="math">G</span> actúa sobre un conjunto finito <span class="math">X</span>, el número de órbitas es el promedio de los puntos fijos, <span class="math">|X/G|=\frac1{|G|}\sum_{g\in G}|\operatorname{Fix}(g)|</span>. Allí salen los <span class="math">130</span> collares de <span class="math">6</span> cuentas con <span class="math">3</span> colores y los <span class="math">10</span> cubos pintados con <span class="math">2</span> colores. Este capítulo usa ese lema sin volver a demostrarlo y le agrega una pieza: un peso para cada objeto.</p><p>La pregunta que Burnside no responde de inmediato es de inventario. De los <span class="math">130</span> collares, ¿cuántos usan exactamente dos cuentas de cada color? Se podría repetir Burnside con el conjunto más chico de las pinturas que tienen ese contenido, pero habría que rehacer la cuenta para cada contenido. La idea de Pólya es hacer todas las cuentas a la vez, con un polinomio en el que cada color es una variable.</p></div><div class="analogia"><b>Imagínalo así</b><p>Burnside es un portero que cuenta cuántas personas distintas entraron, aunque algunas pasaron varias veces disfrazadas. Pólya es un portero que además anota de qué color iba vestida cada una, y al final entrega una planilla: tantas de rojo, tantas de azul, tantas mitad y mitad. La planilla completa cabe en un solo polinomio.</p></div><div class="prose"><p>Primero, de qué se cuentan las órbitas. Sea <span class="math">X</span> un conjunto finito de <b>posiciones</b> (las cuentas de un collar, las caras de un cubo, los pares de vértices de un grafo) y <span class="math">Y=\{1,\dots,m\}</span> un conjunto de <b>colores</b>. Una <b>coloración</b> (<i>coloring</i>) es una función <span class="math">f\colon X\to Y</span>. Si <span class="math">G</span> actúa sobre las posiciones, también actúa sobre las coloraciones moviendo la pintura: <span class="math">(g\cdot f)(x)=f(g^{-1}\cdot x)</span>. El inverso hace que la regla sea una acción con la convención de composición del curso de Álgebra abstracta (primero el factor de la derecha).</p></div><div class="enunciado enunciado-definicion" id="c06-peso"><p class="enunciado-t"><b>Definición 6.1</b> <span class="nombre">(peso de una coloración)</span></p><p>Sean <span class="math">y_1,\dots,y_m</span> variables, una por color. El <b>peso</b> (<i>weight</i>) de una coloración <span class="math">f\colon X\to\{1,\dots,m\}</span> es el monomio</p><div class="math-display">w(f)=\prod_{x\in X}y_{f(x)}=y_1^{a_1}y_2^{a_2}\cdots y_m^{a_m},</div><p>donde <span class="math">a_j</span> es el número de posiciones pintadas con el color <span class="math">j</span>. El vector <span class="math">(a_1,\dots,a_m)</span> es el <b>contenido</b> de la coloración.</p></div><div class="prose"><p>Como <span class="math">g</span> solo cambia de lugar la pintura, <span class="math">g\cdot f</span> usa cada color tantas veces como <span class="math">f</span>: el peso es constante en cada órbita, y se puede hablar del peso <span class="math">w(O)</span> de una órbita <span class="math">O</span>. Por ejemplo, con un collar de <span class="math">4</span> cuentas, colores blanco (<span class="math">y_1=x</span>) y negro (<span class="math">y_2=y</span>) y los giros de <span class="math">C_4</span>, las seis órbitas tienen pesos <span class="math">x^4</span>, <span class="math">x^3y</span>, <span class="math">x^2y^2</span> (dos órbitas: las negras juntas o enfrentadas), <span class="math">xy^3</span> y <span class="math">y^4</span>.</p><p>Un contraejemplo muestra que la invariancia no es automática. Si al grupo se le agrega la operación de intercambiar los dos colores, la órbita de <span class="math">xxxy</span> contiene a <span class="math">yyyx</span>, y esas dos coloraciones tienen pesos distintos: <span class="math">x^3y</span> y <span class="math">xy^3</span>. El peso solo es una función de las órbitas si el grupo mueve las posiciones y deja los colores quietos.</p></div><div class="enunciado enunciado-lema" id="c06-burnside-pesos"><p class="enunciado-t"><b>Lema 6.2</b> <span class="nombre">(Burnside con pesos)</span></p><p>Sea <span class="math">G</span> un grupo finito que actúa sobre un conjunto finito <span class="math">\mathcal C</span> y <span class="math">w\colon\mathcal C\to R</span> una función, con valores en un anillo conmutativo que contiene a <span class="math">\mathbb Q</span>, constante en cada órbita. Entonces</p><div class="math-display" id="eq:c06-burnside-pesos">\sum_{O\in\mathcal C/G}w(O)=\frac1{|G|}\sum_{g\in G}\ \sum_{f\in\operatorname{Fix}(g)}w(f).\tag{6.1}</div><p>Con <span class="math">w\equiv1</span> es el lema de Burnside.</p></div><div class="prose"><p>La idea es la del lema sin pesos: contar de dos maneras los pares <span class="math">(g,f)</span> con <span class="math">g\cdot f=f</span>, esta vez sumando <span class="math">w(f)</span> en lugar de <span class="math">1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-burnside-pesos">Lema 6.2</a></summary><p>Sea <span class="math">S=\sum_{g}\sum_{f\in\operatorname{Fix}(g)}w(f)</span>, la suma de <span class="math">w(f)</span> sobre los pares <span class="math">(g,f)</span> con <span class="math">g\cdot f=f</span>. Ordenando por <span class="math">f</span>, <span class="math">S=\sum_{f\in\mathcal C}|G_f|\,w(f)</span>, y por el teorema órbita-estabilizador <span class="math">|G_f|=|G|/|G\cdot f|</span>. Si <span class="math">O</span> es una órbita, sus <span class="math">|O|</span> elementos tienen el mismo peso <span class="math">w(O)</span> y aportan <span class="math">|O|\cdot\frac{|G|}{|O|}w(O)=|G|\,w(O)</span>. Así <span class="math">S=|G|\sum_Ow(O)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-mapa" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 360" style="min-width:600px" role="img" aria-label="Mapa de las piezas del capítulo en tres columnas. A la izquierda, lo que viene de Álgebra abstracta: una acción de G sobre las posiciones X, el lema de Burnside y el teorema órbita-estabilizador. En el centro, lo nuevo: la acción sobre las coloraciones de X con m colores, el peso de cada coloración como monomio en los colores y el lema de Burnside con pesos. A la derecha, el atajo: el índice de ciclos Z sub G, la sustitución de cada t i por la suma de potencias p i y el inventario de las órbitas por contenido. Flechas llevan de una columna a la siguiente.">
+<defs><marker id="m06-d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m06-d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DE BURNSIDE A PÓLYA</text>
+<rect x="20" y="48" width="220" height="54" rx="10" class="caja c-enl"/>
+<text x="130" y="81" class="t t-b" text-anchor="middle">Álgebra abstracta</text>
+<rect x="20" y="116" width="220" height="44" rx="8" class="caja"/>
+<text x="130" y="143" class="t t-s" text-anchor="middle">G actúa sobre las posiciones X</text>
+<rect x="20" y="172" width="220" height="44" rx="8" class="caja"/>
+<text x="130" y="199" class="t t-s" text-anchor="middle">lema de Burnside:</text>
+<rect x="20" y="228" width="220" height="44" rx="8" class="caja"/>
+<text x="130" y="255" class="t t-s" text-anchor="middle">órbitas = promedio de |Fix(g)|</text>
+<rect x="20" y="284" width="220" height="44" rx="8" class="caja"/>
+<text x="130" y="311" class="t t-s" text-anchor="middle">órbita-estabilizador</text>
+<path d="M130 160 L130 170" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m06-d1-muted)"/>
+<path d="M130 216 L130 226" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m06-d1-muted)"/>
+<path d="M130 272 L130 282" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m06-d1-muted)"/>
+<rect x="270" y="48" width="220" height="54" rx="10" class="caja c-red"/>
+<text x="380" y="81" class="t t-b" text-anchor="middle">Este capítulo: pesos</text>
+<rect x="270" y="116" width="220" height="44" rx="8" class="caja"/>
+<text x="380" y="143" class="t t-s" text-anchor="middle">G actúa sobre las coloraciones</text>
+<rect x="270" y="172" width="220" height="44" rx="8" class="caja"/>
+<text x="380" y="199" class="t t-s" text-anchor="middle">f : X → {1, …, m}</text>
+<rect x="270" y="228" width="220" height="44" rx="8" class="caja"/>
+<text x="380" y="255" class="t t-s" text-anchor="middle">peso w(f): un monomio en y₁, …, yₘ</text>
+<rect x="270" y="284" width="220" height="44" rx="8" class="caja"/>
+<text x="380" y="311" class="t t-s" text-anchor="middle">Burnside con pesos</text>
+<path d="M380 160 L380 170" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m06-d1-muted)"/>
+<path d="M380 216 L380 226" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m06-d1-muted)"/>
+<path d="M380 272 L380 282" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m06-d1-muted)"/>
+<rect x="520" y="48" width="220" height="54" rx="10" class="caja c-apl"/>
+<text x="630" y="81" class="t t-b" text-anchor="middle">El atajo de Pólya</text>
+<rect x="520" y="116" width="220" height="44" rx="8" class="caja"/>
+<text x="630" y="143" class="t t-s" text-anchor="middle">índice de ciclos Z<tspan dy="4" style="font-size:10px">G</tspan><tspan dy="-4">​</tspan>(t₁, …, tₙ)</text>
+<rect x="520" y="172" width="220" height="44" rx="8" class="caja"/>
+<text x="630" y="199" class="t t-s" text-anchor="middle">sustituir tᵢ ↦ pᵢ = y₁ⁱ + ··· + yₘⁱ</text>
+<rect x="520" y="228" width="220" height="44" rx="8" class="caja"/>
+<text x="630" y="255" class="t t-s" text-anchor="middle">el inventario por contenido</text>
+<rect x="520" y="284" width="220" height="44" rx="8" class="caja"/>
+<text x="630" y="311" class="t t-s" text-anchor="middle">en yᵢ = 1: el número de órbitas</text>
+<path d="M630 160 L630 170" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m06-d1-muted)"/>
+<path d="M630 216 L630 226" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m06-d1-muted)"/>
+<path d="M630 272 L630 282" style="stroke:var(--muted);stroke-width:1.2;fill:none;" marker-end="url(#m06-d1-muted)"/>
+<path d="M242 75 L266 75" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m06-d1-accent)"/>
+<path d="M492 75 L516 75" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m06-d1-accent)"/>
+<text x="380" y="352" class="t t-s t-b k-red" text-anchor="middle">Pólya: suma de los pesos de las órbitas = Z<tspan dy="4" style="font-size:10px">G</tspan><tspan dy="-4">​</tspan>(p₁, p₂, …, pₙ)</text>
+</svg></div><figcaption><b>De Burnside a Pólya.</b> A la izquierda, lo que viene de Álgebra abstracta: una acción de <span class="math">G</span> sobre las posiciones <span class="math">X</span>, el lema de Burnside y el teorema órbita-estabilizador. En el centro, lo nuevo: la acción sobre las coloraciones, el peso de cada coloración y Burnside con pesos. A la derecha, el atajo de este capítulo: el índice de ciclos <span class="math">Z_G</span> y la sustitución <span class="math">t_i\mapsto p_i</span> que da el inventario completo.</figcaption></figure><figure class="fig fig-comparacion" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 290" style="min-width:600px" role="img" aria-label="Las seis órbitas de los collares de cuatro cuentas en blanco y negro bajo los giros, agrupadas por peso. Peso x a la cuarta: todas blancas, órbita de tamaño uno. Peso x cubo y: una negra, tamaño cuatro. Peso x cuadrado y cuadrado: dos órbitas, las negras juntas con tamaño cuatro y las negras enfrentadas con tamaño dos. Peso x y cubo: tres negras, tamaño cuatro. Peso y a la cuarta: todas negras, tamaño uno. Los tamaños suman dieciséis. Abajo, el polinomio x a la cuarta más x cubo y más dos x cuadrado y cuadrado más x y cubo más y a la cuarta.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL INVENTARIO DE LOS COLLARES DE 4 CUENTAS (x = BLANCO, y = NEGRO)</text>
+<rect x="20" y="44" width="116" height="200" rx="10" class="caja"/>
+<text x="78" y="68" class="t t-b t-mono k-red" text-anchor="middle">x⁴</text>
+<circle cx="78" cy="140" r="30" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<circle cx="78" cy="110" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="108" cy="140" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="78" cy="170" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="48" cy="140" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="78" y="210" class="t t-s" text-anchor="middle">tamaño 1</text>
+<rect x="144" y="44" width="116" height="200" rx="10" class="caja"/>
+<text x="202" y="68" class="t t-b t-mono k-red" text-anchor="middle">x³y</text>
+<circle cx="202" cy="140" r="30" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<circle cx="202" cy="110" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="232" cy="140" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="202" cy="170" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="172" cy="140" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="202" y="210" class="t t-s" text-anchor="middle">tamaño 4</text>
+<rect x="268" y="44" width="212" height="200" rx="10" class="caja"/>
+<text x="374" y="68" class="t t-b t-mono k-red" text-anchor="middle">x²y²</text>
+<circle cx="326" cy="140" r="30" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<circle cx="326" cy="110" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="356" cy="140" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="326" cy="170" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="296" cy="140" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="326" y="210" class="t t-s" text-anchor="middle">tamaño 4</text>
+<circle cx="422" cy="140" r="30" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<circle cx="422" cy="110" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="452" cy="140" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="422" cy="170" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="392" cy="140" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="422" y="210" class="t t-s" text-anchor="middle">tamaño 2</text>
+<rect x="488" y="44" width="116" height="200" rx="10" class="caja"/>
+<text x="546" y="68" class="t t-b t-mono k-red" text-anchor="middle">xy³</text>
+<circle cx="546" cy="140" r="30" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<circle cx="546" cy="110" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="576" cy="140" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="546" cy="170" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="516" cy="140" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="546" y="210" class="t t-s" text-anchor="middle">tamaño 4</text>
+<rect x="612" y="44" width="116" height="200" rx="10" class="caja"/>
+<text x="670" y="68" class="t t-b t-mono k-red" text-anchor="middle">y⁴</text>
+<circle cx="670" cy="140" r="30" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<circle cx="670" cy="110" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="700" cy="140" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="670" cy="170" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="640" cy="140" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="670" y="210" class="t t-s" text-anchor="middle">tamaño 1</text>
+<text x="380" y="276" class="t t-s t-b t-mono" text-anchor="middle">x⁴ + x³y + 2x²y² + xy³ + y⁴     (tamaños: 1 + 4 + 4 + 2 + 4 + 1 = 16)</text>
+</svg></div><figcaption><b>El inventario de los collares de 4 cuentas.</b> Las <span class="math">16</span> pinturas de un collar de <span class="math">4</span> cuentas con blanco y negro se reparten en <span class="math">6</span> órbitas por los giros. Cada columna es un peso; debajo, un representante de cada órbita y su tamaño. La fila de abajo es el polinomio <span class="math">x^4+x^3y+2x^2y^2+xy^3+y^4</span>.</figcaption></figure></section>
+<section><h2>El índice de ciclos de un grupo de permutaciones</h2><div class="prose"><p>Para Burnside basta saber cuántas pinturas fija cada <span class="math">g</span>. Para Pólya basta saber algo todavía más pobre: cuántos ciclos de cada largo tiene <span class="math">g</span> como permutación de las posiciones. Todo lo demás del grupo se puede olvidar.</p></div><div class="enunciado enunciado-definicion" id="c06-indice"><p class="enunciado-t"><b>Definición 6.3</b> <span class="nombre">(índice de ciclos)</span></p><p>Sea <span class="math">G</span> un grupo de permutaciones de un conjunto <span class="math">X</span> con <span class="math">|X|=n</span> (o un grupo que actúa sobre <span class="math">X</span>). Para <span class="math">g\in G</span>, sea <span class="math">c_i(g)</span> el número de ciclos de largo <span class="math">i</span> de <span class="math">g</span>, contando los puntos fijos como ciclos de largo <span class="math">1</span>; la sucesión <span class="math">(c_1(g),\dots,c_n(g))</span> es su <b>tipo de ciclos</b> (<i>cycle type</i>). El <b>índice de ciclos</b> (<i>cycle index</i>) de la acción es el polinomio</p><div class="math-display" id="eq:c06-indice">Z_G(t_1,\dots,t_n)=\frac1{|G|}\sum_{g\in G}t_1^{c_1(g)}t_2^{c_2(g)}\cdots t_n^{c_n(g)}.\tag{6.2}</div></div><div class="prose"><p>Se escribe <span class="math">Z_G</span> con subíndice para no confundirlo con el centro <span class="math">Z(G)</span> del grupo. Los giros <span class="math">C_4</span> del collar de <span class="math">4</span> cuentas: la identidad tiene <span class="math">4</span> ciclos de largo <span class="math">1</span>, el giro de un lugar y el de tres tienen un ciclo de largo <span class="math">4</span>, y el de dos lugares tiene dos ciclos de largo <span class="math">2</span>. Entonces</p><div class="math-display">Z_{C_4}=\tfrac14\left(t_1^4+t_2^2+2t_4\right).</div><p>Para <span class="math">S_3</span> actuando sobre <span class="math">\{1,2,3\}</span>: la identidad, tres transposiciones (un punto fijo y un <span class="math">2</span>-ciclo) y dos <span class="math">3</span>-ciclos, así que <span class="math">Z_{S_3}=\frac16(t_1^3+3t_1t_2+2t_3)</span>.</p><p>El índice de ciclos es de la <b>acción</b>, no del grupo abstracto. Un contraejemplo: el grupo de dos elementos <span class="math">\{e,s\}</span> que intercambia los dos extremos de un segmento tiene <span class="math">Z=\frac12(t_1^2+t_2)</span>; el mismo grupo actuando sobre los cuatro vértices de un rectángulo, por el reflejo que cambia la mitad izquierda por la derecha, tiene <span class="math">Z=\frac12(t_1^4+t_2^2)</span>. Los dos grupos son isomorfos y los índices son distintos.</p></div><figure class="fig fig-esquema" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 300" style="min-width:600px" role="img" aria-label="Los cuatro giros de un collar de cuatro cuentas, cada uno en un recuadro. El giro de cero lugares deja las cuatro cuentas fijas y aporta t uno a la cuarta. El de un lugar mueve las cuatro cuentas en un solo ciclo, t cuatro. El de dos lugares forma dos ciclos de largo dos, el de las cuentas uno y tres y el de las cuentas dos y cuatro, t dos al cuadrado. El de tres lugares forma otra vez un ciclo de largo cuatro. Abajo, el promedio: Z de C cuatro igual a un cuarto de t uno a la cuarta más t dos al cuadrado más dos t cuatro.">
+<defs><marker id="m06-d2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m06-d2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL ÍNDICE DE CICLOS DE C₄, GIRO POR GIRO</text>
+<rect x="20" y="44" width="170" height="200" rx="10" class="caja"/>
+<text x="105" y="66" class="t t-s t-b" text-anchor="middle">giro de 0 lugares</text>
+<circle cx="105" cy="83" r="7" style="fill:none;stroke:var(--accent);stroke-width:1.6;"/>
+<circle cx="168" cy="146" r="7" style="fill:none;stroke:var(--warm);stroke-width:1.6;"/>
+<circle cx="105" cy="209" r="7" style="fill:none;stroke:var(--good);stroke-width:1.6;"/>
+<circle cx="42" cy="146" r="7" style="fill:none;stroke:var(--c-apl);stroke-width:1.6;"/>
+<circle cx="105" cy="100" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="105" y="104" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="151" cy="146" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="151" y="150" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="105" cy="192" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="105" y="196" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<circle cx="59" cy="146" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="59" y="150" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<text x="105" y="234" class="t t-b t-mono k-red" text-anchor="middle">t₁⁴</text>
+<rect x="202" y="44" width="170" height="200" rx="10" class="caja"/>
+<text x="287" y="66" class="t t-s t-b" text-anchor="middle">giro de 1 lugar</text>
+<path d="M295.5 108.5 Q329.6 119.6 323.8 136.8" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m06-d2-accent)"/>
+<path d="M324.5 154.5 Q313.4 188.6 296.2 182.8" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m06-d2-accent)"/>
+<path d="M278.5 183.5 Q244.4 172.4 250.2 155.2" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m06-d2-accent)"/>
+<path d="M249.5 137.5 Q260.6 103.5 277.8 109.2" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m06-d2-accent)"/>
+<circle cx="287" cy="100" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="287" y="104" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="333" cy="146" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="333" y="150" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="287" cy="192" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="287" y="196" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<circle cx="241" cy="146" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="241" y="150" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<text x="287" y="234" class="t t-b t-mono k-red" text-anchor="middle">t₄</text>
+<rect x="384" y="44" width="170" height="200" rx="10" class="caja"/>
+<text x="469" y="66" class="t t-s t-b" text-anchor="middle">giro de 2 lugares</text>
+<path d="M469.0 112.0 Q469.0 146.0 469.0 179.0" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m06-d2-accent)"/>
+<path d="M469.0 180.0 Q469.0 146.0 469.0 113.0" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m06-d2-accent)"/>
+<path d="M503.0 146.0 Q469.0 146.0 436.0 146.0" style="stroke:var(--warm);stroke-width:2;fill:none;" marker-end="url(#m06-d2-warm)"/>
+<path d="M435.0 146.0 Q469.0 146.0 502.0 146.0" style="stroke:var(--warm);stroke-width:2;fill:none;" marker-end="url(#m06-d2-warm)"/>
+<circle cx="469" cy="100" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="469" y="104" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="515" cy="146" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="515" y="150" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="469" cy="192" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="469" y="196" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<circle cx="423" cy="146" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="423" y="150" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<text x="469" y="234" class="t t-b t-mono k-red" text-anchor="middle">t₂²</text>
+<rect x="566" y="44" width="170" height="200" rx="10" class="caja"/>
+<text x="651" y="66" class="t t-s t-b" text-anchor="middle">giro de 3 lugares</text>
+<path d="M642.5 108.5 Q624.5 103.5 614.2 136.8" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m06-d2-accent)"/>
+<path d="M613.5 154.5 Q608.5 172.4 641.8 182.8" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m06-d2-accent)"/>
+<path d="M659.5 183.5 Q677.5 188.6 687.8 155.2" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m06-d2-accent)"/>
+<path d="M688.5 137.5 Q693.5 119.6 660.2 109.2" style="stroke:var(--accent);stroke-width:2;fill:none;" marker-end="url(#m06-d2-accent)"/>
+<circle cx="651" cy="100" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="651" y="104" class="t t-xs t-b t-mono" text-anchor="middle">1</text>
+<circle cx="697" cy="146" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="697" y="150" class="t t-xs t-b t-mono" text-anchor="middle">2</text>
+<circle cx="651" cy="192" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="651" y="196" class="t t-xs t-b t-mono" text-anchor="middle">3</text>
+<circle cx="605" cy="146" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="605" y="150" class="t t-xs t-b t-mono" text-anchor="middle">4</text>
+<text x="651" y="234" class="t t-b t-mono k-red" text-anchor="middle">t₄</text>
+<text x="380" y="282" class="t t-b t-mono" text-anchor="middle">Z<tspan dy="4" style="font-size:10px">C₄</tspan><tspan dy="-4">​</tspan> = ¼ (t₁⁴ + t₂² + 2 t₄)</text>
+</svg></div><figcaption><b>El índice de ciclos de C₄, giro por giro.</b> Los cuatro giros del collar de <span class="math">4</span> cuentas, cada uno con sus ciclos dibujados como flechas del mismo color sobre las cuentas y el monomio que aporta: <span class="math">t_1^4</span>, <span class="math">t_4</span>, <span class="math">t_2^2</span> y <span class="math">t_4</span>. Su promedio es <span class="math">Z_{C_4}=\frac14(t_1^4+t_2^2+2t_4)</span>.</figcaption></figure><div class="prose"><p>Para los grupos cíclicos hay una fórmula cerrada. Usa la <b>función φ de Euler</b> (<i>Euler's totient function</i>), <span class="math">\varphi(d)</span>, el número de enteros entre <span class="math">1</span> y <span class="math">d</span> coprimos con <span class="math">d</span> (se estudia en <a href="https://aaramirez.github.io/matematicas-discretas/12-teoria-de-numeros.html" target="_blank" rel="noopener">Matemáticas discretas</a>).</p></div><div class="enunciado enunciado-proposicion" id="c06-ciclico"><p class="enunciado-t"><b>Proposición 6.4</b> <span class="nombre">(índice de ciclos del grupo cíclico)</span></p><p>Para los giros <span class="math">C_n</span> de <span class="math">n</span> posiciones en círculo,</p><div class="math-display" id="eq:c06-ciclico">Z_{C_n}=\frac1n\sum_{d\mid n}\varphi(d)\,t_d^{\,n/d}.\tag{6.3}</div></div><div class="prose"><p>La idea: el giro de <span class="math">j</span> lugares parte el círculo en <span class="math">\operatorname{mcd}(j,n)</span> ciclos, todos del mismo largo, y se agrupan los <span class="math">j</span> según ese largo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-ciclico">Proposición 6.4</a></summary><p>El giro <span class="math">\rho^j</span> (<span class="math">0\le j&lt;n</span>) tiene <span class="math">e=\operatorname{mcd}(j,n)</span> ciclos de largo <span class="math">d=n/e</span>; es el cálculo del lema de los collares en Álgebra abstracta. Así <span class="math">\rho^j</span> aporta <span class="math">t_d^{n/d}</span> con <span class="math">d=n/\operatorname{mcd}(j,n)</span>. Falta contar los <span class="math">j</span> con un <span class="math">d</span> dado: <span class="math">n/\operatorname{mcd}(j,n)=d</span> equivale a <span class="math">j=(n/d)\,j'</span> con <span class="math">0\le j'&lt;d</span> y <span class="math">\operatorname{mcd}(j',d)=1</span>, y de esos hay <span class="math">\varphi(d)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para el grupo simétrico, el tipo de ciclos de una permutación de <span class="math">n</span> elementos es una partición <span class="math">\lambda\vdash n</span>: sus partes son los largos de los ciclos. Reaparece el diagrama de Young del <a href="04-particiones.html">capítulo 4</a>, con una fila por ciclo. Se escribe <span class="math">m_i(\lambda)</span> para el número de partes iguales a <span class="math">i</span> y <span class="math">t_\lambda=t_{\lambda_1}t_{\lambda_2}\cdots</span>.</p></div><div class="enunciado enunciado-proposicion" id="c06-simetrico"><p class="enunciado-t"><b>Proposición 6.5</b> <span class="nombre">(índice de ciclos del grupo simétrico)</span></p><p>El número de permutaciones de <span class="math">S_n</span> con tipo de ciclos <span class="math">\lambda</span> es <span class="math">n!/z_\lambda</span>, con <span class="math">z_\lambda=\prod_i i^{m_i(\lambda)}m_i(\lambda)!</span>. Por tanto</p><div class="math-display" id="eq:c06-simetrico">Z_{S_n}=\sum_{\lambda\vdash n}\frac{t_\lambda}{z_\lambda}.\tag{6.4}</div></div><div class="prose"><p>La idea: se escriben los <span class="math">n</span> elementos en todos los órdenes en el molde de ciclos de <span class="math">\lambda</span>, y cada permutación aparece exactamente <span class="math">z_\lambda</span> veces.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-simetrico">Proposición 6.5</a></summary><p>Se fija un molde: <span class="math">m_1</span> ciclos de largo <span class="math">1</span>, después <span class="math">m_2</span> de largo <span class="math">2</span>, y así, con los huecos en orden. Cada una de las <span class="math">n!</span> listas de <span class="math">\{1,\dots,n\}</span> llena el molde y da una permutación de tipo <span class="math">\lambda</span>, y toda permutación de tipo <span class="math">\lambda</span> sale así. Dos listas dan la misma permutación si y solo si una se obtiene de la otra rotando dentro de cada ciclo (<span class="math">i</span> rotaciones por cada ciclo de largo <span class="math">i</span>) o permutando entre sí los ciclos del mismo largo (<span class="math">m_i!</span> maneras). Esas operaciones forman un grupo de orden <span class="math">z_\lambda</span> que actúa sin puntos fijos sobre las listas, así que cada permutación sale <span class="math">z_\lambda</span> veces. Por órbita-estabilizador hay <span class="math">n!/z_\lambda</span> permutaciones de tipo <span class="math">\lambda</span>, y <a class="ref" href="#eq:c06-indice">(6.2)</a> da la fórmula. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para <span class="math">n=4</span>: los tipos <span class="math">(1,1,1,1)</span>, <span class="math">(2,1,1)</span>, <span class="math">(2,2)</span>, <span class="math">(3,1)</span> y <span class="math">(4)</span> tienen <span class="math">z_\lambda=24,4,8,3,4</span>, y por tanto <span class="math">1,6,3,8,6</span> permutaciones. Así <span class="math">Z_{S_4}=\frac1{24}(t_1^4+6t_1^2t_2+3t_2^2+8t_1t_3+6t_4)</span>. Los números <span class="math">z_\lambda</span> vuelven en el <a href="07-funciones-simetricas.html">capítulo 7</a>, como normalización del producto escalar de las funciones simétricas.</p></div><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El índice de ciclos: elige un grupo (cíclico, diédrico, simétrico, rotaciones del cubo) y mira la estructura de ciclos de cada elemento</h3></div><p class="hint">Elige el grupo y el número de posiciones. La tabla agrupa los elementos por tipo de ciclos, con el monomio que aporta cada tipo y cuántos elementos lo tienen; abajo aparece <span class="math">Z_G</span>. Toca un tipo para ver sus elementos en notación de ciclos.</p><style>
+[id="06-lab-2"] .pl2-tabla{width:100%;border-collapse:collapse;font:500 .86rem var(--f-display)}
+[id="06-lab-2"] .pl2-tabla th,[id="06-lab-2"] .pl2-tabla td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:left}
+[id="06-lab-2"] .pl2-tabla td.m{font-family:var(--f-mono);color:var(--accent);font-weight:700}
+[id="06-lab-2"] .pl2-tabla tr[aria-selected="true"] td{background:var(--warm-soft)}
+[id="06-lab-2"] .pl2-tabla button{font:600 .8rem var(--f-display);padding:3px 8px}
+[id="06-lab-2"] .pl2-lista{display:flex;flex-wrap:wrap;gap:6px;max-height:200px;overflow:auto;font:600 .8rem var(--f-mono)}
+[id="06-lab-2"] .pl2-lista span{border:1px solid var(--line);border-radius:6px;padding:3px 6px;background:var(--paper)}
+[id="06-lab-2"] .pl2-t{font:700 .82rem var(--f-display);color:var(--muted);margin:8px 0 3px}
+</style>
+<div class="opciones">
+  <label>Grupo
+    <select id="pl2-g">
+      <option value="c">cíclico Cₙ (giros de n cuentas)</option>
+      <option value="d" selected>diédrico Dₙ (giros y vueltas)</option>
+      <option value="s">simétrico Sₙ</option>
+      <option value="cf">giros del cubo sobre las 6 caras</option>
+      <option value="cv">giros del cubo sobre los 8 vértices</option>
+      <option value="ce">giros del cubo sobre las 12 aristas</option>
+    </select></label>
+  <label>n (para Cₙ, Dₙ y Sₙ)
+    <select id="pl2-n"><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option></select></label>
+</div>
+<div class="tbl"><table class="pl2-tabla" id="pl2-tabla" aria-label="Elementos del grupo agrupados por tipo de ciclos"></table></div>
+<div class="pl2-t" id="pl2-tt"></div>
+<div class="pl2-lista" id="pl2-lista"></div>
+<div class="readout texto" id="pl2-out" aria-live="polite"></div></div></section>
+<section><h2>El teorema de enumeración de Pólya, con demostración a partir de Burnside</h2><div class="prose"><p>Ya están todas las piezas. Sea <span class="math">p_i=y_1^i+y_2^i+\cdots+y_m^i</span> la <b>suma de potencias</b> (<i>power sum</i>) de los colores; por ejemplo, con blanco y negro, <span class="math">p_1=x+y</span>, <span class="math">p_2=x^2+y^2</span>.</p></div><div class="enunciado enunciado-teorema" id="c06-polya"><p class="enunciado-t"><b>Teorema 6.6</b> <span class="nombre">(teorema de enumeración de Pólya)</span></p><p>Sea <span class="math">G</span> un grupo finito que actúa sobre un conjunto finito <span class="math">X</span> de posiciones y sean <span class="math">m</span> colores con variables <span class="math">y_1,\dots,y_m</span>. La suma de los pesos de las órbitas de coloraciones <span class="math">X\to\{1,\dots,m\}</span> es</p><div class="math-display" id="eq:c06-polya">\sum_{O}w(O)=Z_G(p_1,p_2,\dots,p_n),\qquad p_i=y_1^i+\cdots+y_m^i.\tag{6.5}</div><p>Es decir, el coeficiente de <span class="math">y_1^{a_1}\cdots y_m^{a_m}</span> en <span class="math">Z_G(p_1,\dots,p_n)</span> es el número de coloraciones con contenido <span class="math">(a_1,\dots,a_m)</span> salvo la acción de <span class="math">G</span>.</p></div><div class="prose"><p>La idea: una coloración fija por <span class="math">g</span> es constante en cada ciclo de <span class="math">g</span>. Elegir un color por ciclo es elegir un término de un producto, y un ciclo de largo <span class="math">i</span> pintado con el color <span class="math">j</span> aporta <span class="math">y_j^i</span>; la suma sobre los colores de ese ciclo es <span class="math">p_i</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-polya">Teorema 6.6</a></summary><p>Se aplica <a class="ref" href="#c06-burnside-pesos">Lema 6.2</a> a la acción sobre las coloraciones con el peso <span class="math">w</span>. Basta probar que, para cada <span class="math">g\in G</span>,</p><div class="math-display">\sum_{f\in\operatorname{Fix}(g)}w(f)=p_1^{c_1(g)}p_2^{c_2(g)}\cdots p_n^{c_n(g)}.</div><p>Si <span class="math">g\cdot f=f</span>, entonces <span class="math">f(g^{-1}\cdot x)=f(x)</span> para todo <span class="math">x</span>, así que <span class="math">f</span> toma el mismo valor en <span class="math">x,g\cdot x,g^2\cdot x,\dots</span>: es constante en cada ciclo de <span class="math">g</span>. Recíprocamente, toda <span class="math">f</span> constante en los ciclos de <span class="math">g</span> queda fija. Las coloraciones fijas corresponden entonces a las maneras de elegir un color <span class="math">j_C</span> para cada ciclo <span class="math">C</span>, y el peso de la coloración es <span class="math">\prod_Cy_{j_C}^{|C|}</span>. Sumar sobre todas las elecciones independientes es desarrollar el producto</p><div class="math-display">\prod_{C}\bigl(y_1^{|C|}+\cdots+y_m^{|C|}\bigr)=\prod_Cp_{|C|}=\prod_ip_i^{c_i(g)}.</div><p>Se promedia sobre <span class="math">g</span> y queda <span class="math">Z_G(p_1,\dots,p_n)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c06-polya-total"><p class="enunciado-t"><b>Corolario 6.7</b> <span class="nombre">(el número de órbitas)</span></p><p>El número de coloraciones con <span class="math">m</span> colores salvo la acción de <span class="math">G</span> es <span class="math">Z_G(m,m,\dots,m)</span>.</p></div><div class="prose"><p>Basta poner <span class="math">y_1=\cdots=y_m=1</span>: cada <span class="math">p_i</span> vale <span class="math">m</span> y cada órbita pesa <span class="math">1</span>. Es el lema de Burnside, porque <span class="math">m^{c_1(g)+\cdots+c_n(g)}</span> es el número de pinturas que fija <span class="math">g</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c06-ej-collar4"><p class="enunciado-t"><b>Ejemplo 6.8</b> <span class="nombre">(el inventario de los collares de 4 cuentas)</span></p><p>Con <span class="math">Z_{C_4}=\frac14(t_1^4+t_2^2+2t_4)</span> y dos colores,</p><div class="math-display">\tfrac14\bigl[(x+y)^4+(x^2+y^2)^2+2(x^4+y^4)\bigr]=x^4+x^3y+2x^2y^2+xy^3+y^4.</div><p>El <span class="math">2</span> de <span class="math">x^2y^2</span> son las dos órbitas con dos negras: juntas o enfrentadas. La suma de los coeficientes es <span class="math">6</span>, los collares del lema de Burnside.</p></div><figure class="fig fig-flujo" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 430" style="min-width:600px" role="img" aria-label="Diagrama de flujo de la demostración del teorema de Pólya con el giro de dos lugares de un collar de cuatro cuentas. Paso uno: el giro tiene dos ciclos de largo dos, uno con las cuentas uno y tres y otro con las cuentas dos y cuatro. Paso dos: una pintura queda fija si y solo si es constante en cada ciclo. Paso tres: cada ciclo elige blanco, que pesa x cuadrado, o negro, que pesa y cuadrado. Paso cuatro: las cuatro elecciones suman x cuadrado más y cuadrado, al cuadrado, que es p dos al cuadrado. Paso cinco: se hace lo mismo con cada giro y se promedia, lo que da Z de C cuatro evaluado en p uno, p dos y p cuatro. A la derecha, las cuatro pinturas fijas por el giro.">
+<defs><marker id="m06-d3-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA DEMOSTRACIÓN DE PÓLYA CON EL GIRO ρ² DE C₄</text>
+<rect x="20" y="44" width="470" height="56" rx="10" class="caja c-red"/>
+<circle cx="48" cy="72" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="77" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="72" y="77" class="t t-s" text-anchor="start">ρ² tiene dos ciclos de largo 2: {1, 3} y {2, 4}</text>
+<path d="M255 101 L255 116" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m06-d3-accent)"/>
+<rect x="20" y="118" width="470" height="56" rx="10" class="caja c-red"/>
+<circle cx="48" cy="146" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="151" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="72" y="151" class="t t-s" text-anchor="start">f queda fija por ρ² ⇔ f es constante en cada ciclo</text>
+<path d="M255 175 L255 190" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m06-d3-accent)"/>
+<rect x="20" y="192" width="470" height="56" rx="10" class="caja c-red"/>
+<circle cx="48" cy="220" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="225" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="72" y="225" class="t t-s" text-anchor="start">cada ciclo elige un color: blanco pesa x², negro y²</text>
+<path d="M255 249 L255 264" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m06-d3-accent)"/>
+<rect x="20" y="266" width="470" height="56" rx="10" class="caja c-red"/>
+<circle cx="48" cy="294" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="299" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="72" y="299" class="t t-s" text-anchor="start">las elecciones suman (x² + y²)·(x² + y²) = p₂²</text>
+<path d="M255 323 L255 338" style="stroke:var(--accent);stroke-width:1.8;fill:none;" marker-end="url(#m06-d3-accent)"/>
+<rect x="20" y="340" width="470" height="56" rx="10" class="caja c-enl"/>
+<circle cx="48" cy="368" r="14" style="fill:var(--card);stroke:var(--accent);stroke-width:2;"/>
+<text x="48" y="373" class="t t-b t-mono" text-anchor="middle">5</text>
+<text x="72" y="373" class="t t-s" text-anchor="start">se repite con cada giro y se promedia: Z<tspan dy="4" style="font-size:10px">C₄</tspan><tspan dy="-4">​</tspan>(p₁, p₂, p₄)</text>
+<rect x="520" y="44" width="220" height="348" rx="10" class="caja"/>
+<text x="630" y="68" class="t t-s t-b" text-anchor="middle">las 4 pinturas fijas por ρ²</text>
+<circle cx="580" cy="140" r="30" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<circle cx="580" cy="110" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="610" cy="140" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="580" cy="170" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="550" cy="140" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="580" y="198" class="t t-s t-mono k-red" text-anchor="middle">x⁴</text>
+<circle cx="690" cy="140" r="30" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<circle cx="690" cy="110" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="720" cy="140" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="690" cy="170" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="660" cy="140" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="690" y="198" class="t t-s t-mono k-red" text-anchor="middle">x²y²</text>
+<circle cx="580" cy="270" r="30" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<circle cx="580" cy="240" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="610" cy="270" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="580" cy="300" r="9" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="550" cy="270" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="580" y="328" class="t t-s t-mono k-red" text-anchor="middle">x²y²</text>
+<circle cx="690" cy="270" r="30" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<circle cx="690" cy="240" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="720" cy="270" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="690" cy="300" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="660" cy="270" r="9" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="690" y="328" class="t t-s t-mono k-red" text-anchor="middle">y⁴</text>
+<text x="630" y="380" class="t t-s t-mono" text-anchor="middle">suma: x⁴ + 2x²y² + y⁴ = p₂²</text>
+</svg></div><figcaption><b>La demostración paso a paso, con el giro de dos lugares.</b> El giro <span class="math">\rho^2</span> de un collar de <span class="math">4</span> cuentas tiene dos ciclos de largo <span class="math">2</span>: <span class="math">\{1,3\}</span> y <span class="math">\{2,4\}</span>. Una pintura fija es constante en cada ciclo; cada ciclo elige blanco (<span class="math">x^2</span>) o negro (<span class="math">y^2</span>), y las cuatro elecciones suman <span class="math">(x^2+y^2)^2=p_2^2</span>. Se hace lo mismo con cada giro, se promedia y sale el inventario.</figcaption></figure><div class="lab" id="06-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Pólya con pesos: sustituye en el índice de ciclos y mira el polinomio que cuenta las coloraciones con cuántas de cada color</h3></div><p class="hint">Elige el grupo y el número de colores. Se muestran <span class="math">Z_G</span>, la sustitución <span class="math">t_i\mapsto p_i</span> y el polinomio resultante como tabla de contenidos. Elige un contenido (por ejemplo, <span class="math">2</span> rojas, <span class="math">2</span> azules y <span class="math">2</span> verdes) y compara su coeficiente con el conteo por fuerza bruta de las órbitas con ese contenido.</p><style>
+[id="06-lab-4"] .pl4-tabla{display:flex;flex-wrap:wrap;gap:6px}
+[id="06-lab-4"] .pl4-tabla button{display:grid;gap:2px;justify-items:center;min-width:64px;padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;font:600 .78rem var(--f-mono)}
+[id="06-lab-4"] .pl4-tabla button b{font-size:1rem;color:var(--accent)}
+[id="06-lab-4"] .pl4-tabla button[aria-pressed="true"]{border-color:var(--warm);background:var(--warm-soft)}
+[id="06-lab-4"] .pl4-f{font:600 .86rem var(--f-mono);background:var(--paper);border-radius:8px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
+[id="06-lab-4"] .pl4-t{font:700 .82rem var(--f-display);color:var(--muted);margin:8px 0 3px}
+</style>
+<div class="opciones">
+  <label>Grupo y posiciones
+    <select id="pl4-g">
+      <option value="c">collar: giros de n cuentas</option>
+      <option value="d">pulsera: giros y vueltas de n cuentas</option>
+      <option value="cf" selected>cubo: giros sobre las 6 caras</option>
+      <option value="cv">cubo: giros sobre los 8 vértices</option>
+      <option value="t">tetraedro: 12 giros sobre los 4 vértices</option>
+      <option value="g4">grafos de 4 vértices: S₄ sobre los 6 pares</option>
+      <option value="g5">grafos de 5 vértices: S₅ sobre los 10 pares</option>
+    </select></label>
+  <label>n (collares y pulseras)
+    <select id="pl4-n"><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></label>
+  <label>Colores
+    <select id="pl4-k"><option>2</option><option selected>3</option></select></label>
+</div>
+<div class="pl4-t">1. El índice de ciclos</div>
+<div class="pl4-f" id="pl4-z"></div>
+<div class="pl4-t">2. Sustituir tᵢ por pᵢ</div>
+<div class="pl4-f" id="pl4-p"></div>
+<div class="pl4-t">3. El inventario: un botón por contenido (cuántas posiciones de cada color) con su coeficiente; toca uno</div>
+<div class="pl4-tabla" id="pl4-tabla" role="group" aria-label="Coeficientes del inventario por contenido"></div>
+<div class="readout texto" id="pl4-out" aria-live="polite"></div></div></section>
+<section><h2>Collares y pulseras: los grupos cíclico y diédrico</h2><div class="prose"><p>Un <b>collar</b> (<i>necklace</i>) es una coloración de <span class="math">n</span> cuentas en círculo salvo giros, el grupo <span class="math">C_n</span>. Una <b>pulsera</b> (<i>bracelet</i>) es lo mismo salvo giros y vueltas, el grupo diédrico <span class="math">D_n</span> de orden <span class="math">2n</span>. Por <a class="ref" href="#eq:c06-ciclico">(6.3)</a>, los collares de <span class="math">n</span> cuentas con contenido dado se leen en <span class="math">Z_{C_n}(p_1,\dots,p_n)</span>. Para las pulseras hace falta saber cómo son los reflejos.</p></div><div class="enunciado enunciado-proposicion" id="c06-diedrico"><p class="enunciado-t"><b>Proposición 6.9</b> <span class="nombre">(índice de ciclos del grupo diédrico)</span></p><div class="math-display" id="eq:c06-diedrico">Z_{D_n}=\frac12Z_{C_n}+\begin{cases}\dfrac12\,t_1t_2^{(n-1)/2},&amp; n\text{ impar},\\[2mm]\dfrac14\bigl(t_2^{n/2}+t_1^2t_2^{(n-2)/2}\bigr),&amp; n\text{ par}.\end{cases}\tag{6.6}</div></div><div class="prose"><p>La idea: los <span class="math">n</span> giros dan la mitad de <span class="math">Z_{C_n}</span>, porque ahora se divide entre <span class="math">2n</span>. Los <span class="math">n</span> reflejos son simetrías por un eje, y su tipo depende de si el eje pasa por cuentas o entre cuentas.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-diedrico">Proposición 6.9</a></summary><p>Los giros aportan <span class="math">\frac1{2n}\sum_j(\text{monomio de }\rho^j)=\frac12Z_{C_n}</span>. Un reflejo es una permutación de orden <span class="math">2</span>: sus ciclos son puntos fijos (las cuentas sobre el eje) y transposiciones. Si <span class="math">n</span> es impar, cada uno de los <span class="math">n</span> ejes pasa por una cuenta y por el punto medio del lado opuesto: un punto fijo y <span class="math">(n-1)/2</span> transposiciones, <span class="math">\frac{n}{2n}t_1t_2^{(n-1)/2}</span>. Si <span class="math">n</span> es par, <span class="math">n/2</span> ejes pasan por dos cuentas opuestas (dos puntos fijos y <span class="math">(n-2)/2</span> transposiciones) y <span class="math">n/2</span> ejes pasan por puntos medios de lados opuestos (<span class="math">n/2</span> transposiciones); cada grupo aporta <span class="math">\frac{n/2}{2n}=\frac14</span> de su monomio. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:600px" role="img" aria-label="Tres polígonos de cuentas con un eje de reflexión cada uno. Un pentágono con el eje por una cuenta y por el punto medio del lado opuesto: la cuenta del eje queda fija y las otras cuatro se cambian de a pares, tipo t uno por t dos al cuadrado. Un hexágono con el eje por dos cuentas opuestas: dos cuentas fijas y dos pares, tipo t uno al cuadrado por t dos al cuadrado. Un hexágono con el eje por los puntos medios de dos lados opuestos: tres pares, tipo t dos al cubo.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LOS REFLEJOS SEGÚN LA PARIDAD DE n</text>
+<rect x="20" y="44" width="230" height="270" rx="10" class="caja"/>
+<text x="135" y="68" class="t t-s t-b" text-anchor="middle">n = 5: eje por cuenta y lado</text>
+<path d="M135 105 L201.574 153.369" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M201.574 153.369 L176.145 231.631" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M176.145 231.631 L93.855 231.631" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M93.855 231.631 L68.426 153.369" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M68.426 153.369 L135 105" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M135 83 L135 267" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:6 4;"/>
+<path d="M213.6 153.4 L56.4 153.4" style="stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:3 3;"/>
+<path d="M188.1 231.6 L81.9 231.6" style="stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:3 3;"/>
+<circle cx="135" cy="105" r="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.8;"/>
+<circle cx="201.574" cy="153.369" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<circle cx="176.145" cy="231.631" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<circle cx="93.855" cy="231.631" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<circle cx="68.426" cy="153.369" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<text x="135" y="292" class="t t-b t-mono k-red" text-anchor="middle">t₁ t₂²</text>
+<rect x="265" y="44" width="230" height="270" rx="10" class="caja"/>
+<text x="380" y="68" class="t t-s t-b" text-anchor="middle">n = 6: eje por dos cuentas</text>
+<path d="M380 105 L440.622 140" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M440.622 140 L440.622 210" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M440.622 210 L380 245" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M380 245 L319.378 210" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M319.378 210 L319.378 140" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M319.378 140 L380 105" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M380 83 L380 267" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:6 4;"/>
+<path d="M452.6 140.0 L307.4 140.0" style="stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:3 3;"/>
+<path d="M452.6 210.0 L307.4 210.0" style="stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:3 3;"/>
+<circle cx="380" cy="105" r="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.8;"/>
+<circle cx="440.622" cy="140" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<circle cx="440.622" cy="210" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<circle cx="380" cy="245" r="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.8;"/>
+<circle cx="319.378" cy="210" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<circle cx="319.378" cy="140" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<text x="380" y="292" class="t t-b t-mono k-red" text-anchor="middle">t₁² t₂²</text>
+<rect x="510" y="44" width="230" height="270" rx="10" class="caja"/>
+<text x="625" y="68" class="t t-s t-b" text-anchor="middle">n = 6: eje por dos lados</text>
+<path d="M660 114.378 L695 175" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M695 175 L660 235.622" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M660 235.622 L590 235.622" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M590 235.622 L555 175" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M555 175 L590 114.378" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M590 114.378 L660 114.378" style="stroke:var(--line);stroke-width:1.2;fill:none;"/>
+<path d="M625 83 L625 267" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:6 4;"/>
+<path d="M672.0 114.4 L578.0 114.4" style="stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:3 3;"/>
+<path d="M707.0 175.0 L543.0 175.0" style="stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:3 3;"/>
+<path d="M672.0 235.6 L578.0 235.6" style="stroke:var(--accent);stroke-width:1.6;fill:none;stroke-dasharray:3 3;"/>
+<circle cx="660" cy="114.378" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<circle cx="695" cy="175" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<circle cx="660" cy="235.622" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<circle cx="590" cy="235.622" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<circle cx="555" cy="175" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<circle cx="590" cy="114.378" r="10" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<text x="625" y="292" class="t t-b t-mono k-red" text-anchor="middle">t₂³</text>
+</svg></div><figcaption><b>Los reflejos según la paridad.</b> Un pentágono y un hexágono de cuentas con un eje de cada clase. En el pentágono, todo eje pasa por una cuenta y por un lado: tipo <span class="math">t_1t_2^2</span>. En el hexágono, un eje por dos cuentas opuestas da <span class="math">t_1^2t_2^2</span> y un eje por dos lados opuestos da <span class="math">t_2^3</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c06-ej-pulseras"><p class="enunciado-t"><b>Ejemplo 6.10</b> <span class="nombre">(seis cuentas, tres colores)</span></p><p>Con <span class="math">n=6</span>: <span class="math">Z_{C_6}=\frac16(t_1^6+t_2^3+2t_3^2+2t_6)</span> y, por <a class="ref" href="#eq:c06-diedrico">(6.6)</a>, <span class="math">Z_{D_6}=\frac1{12}(t_1^6+3t_1^2t_2^2+4t_2^3+2t_3^2+2t_6)</span>. Con tres colores, <span class="math">Z_{C_6}(3,\dots,3)=\frac16(729+27+18+6)=130</span> collares y <span class="math">Z_{D_6}(3,\dots,3)=\frac1{12}(729+243+108+18+6)=92</span> pulseras. Con los pesos, el coeficiente de <span class="math">y_1^2y_2^2y_3^2</span> es <span class="math">16</span> para collares y <span class="math">11</span> para pulseras.</p></div><div class="prose"><p>Una pulsera junta a lo sumo dos collares: uno y su imagen en el espejo. Cuando son distintos, el collar es <b>quiral</b> (<i>chiral</i>). Con dos colores y seis cuentas hay <span class="math">14</span> collares y <span class="math">13</span> pulseras: exactamente un par quiral, <span class="math">\mathsf{001011}</span> y <span class="math">\mathsf{001101}</span>, que en el inventario aparece en el término <span class="math">x^3y^3</span> (cuatro collares, tres pulseras).</p></div><figure class="fig fig-comparacion" id="06-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 320" style="min-width:600px" role="img" aria-label="Dos collares de seis cuentas en blanco y negro, cero cero uno cero uno uno y cero cero uno uno cero uno, a ambos lados de una línea punteada que representa un espejo. Ningún giro lleva uno en el otro, pero un reflejo sí: son dos collares distintos y una sola pulsera. Abajo, el término x cubo y cubo del inventario vale cuatro para los collares y tres para las pulseras.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UN PAR QUIRAL: DOS COLLARES, UNA PULSERA</text>
+<circle cx="230" cy="140" r="70" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<circle cx="230" cy="70" r="13" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="230" y="51" class="t t-xs t-mono t-m" text-anchor="middle">1</text>
+<circle cx="290.622" cy="105" r="13" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="310.54" y="97.5" class="t t-xs t-mono t-m" text-anchor="middle">2</text>
+<circle cx="290.622" cy="175" r="13" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="310.54" y="190.5" class="t t-xs t-mono t-m" text-anchor="middle">3</text>
+<circle cx="230" cy="210" r="13" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="230" y="237" class="t t-xs t-mono t-m" text-anchor="middle">4</text>
+<circle cx="169.378" cy="175" r="13" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="149.46" y="190.5" class="t t-xs t-mono t-m" text-anchor="middle">5</text>
+<circle cx="169.378" cy="105" r="13" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="149.46" y="97.5" class="t t-xs t-mono t-m" text-anchor="middle">6</text>
+<circle cx="530" cy="140" r="70" style="fill:var(--card);stroke:var(--line);stroke-width:1.4;"/>
+<circle cx="530" cy="70" r="13" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="530" y="51" class="t t-xs t-mono t-m" text-anchor="middle">1</text>
+<circle cx="590.622" cy="105" r="13" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="610.54" y="97.5" class="t t-xs t-mono t-m" text-anchor="middle">2</text>
+<circle cx="590.622" cy="175" r="13" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="610.54" y="190.5" class="t t-xs t-mono t-m" text-anchor="middle">3</text>
+<circle cx="530" cy="210" r="13" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="530" y="237" class="t t-xs t-mono t-m" text-anchor="middle">4</text>
+<circle cx="469.378" cy="175" r="13" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="449.46" y="190.5" class="t t-xs t-mono t-m" text-anchor="middle">5</text>
+<circle cx="469.378" cy="105" r="13" style="fill:var(--ink);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="449.46" y="97.5" class="t t-xs t-mono t-m" text-anchor="middle">6</text>
+<path d="M380 50 L380 232" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:6 5;"/>
+<text x="380" y="248" class="t t-s k-red" text-anchor="middle">espejo</text>
+<text x="230" y="268" class="t t-b t-mono" text-anchor="middle">0 0 1 0 1 1</text>
+<text x="530" y="268" class="t t-b t-mono" text-anchor="middle">0 0 1 1 0 1</text>
+<text x="380" y="304" class="t t-s t-b" text-anchor="middle">coeficiente de x³y³:  4 con los giros C₆,  3 con D₆ (giros y vueltas)</text>
+</svg></div><figcaption><b>Un par quiral.</b> Los collares <span class="math">\mathsf{001011}</span> y <span class="math">\mathsf{001101}</span> de seis cuentas, uno junto al otro con el eje del espejo en medio. Ningún giro lleva uno en el otro, pero el reflejo sí: son dos collares y una sola pulsera. Abajo, el término <span class="math">x^3y^3</span> del inventario de <span class="math">C_6</span> (<span class="math">4</span>) y el de <span class="math">D_6</span> (<span class="math">3</span>).</figcaption></figure><div class="prose"><p>El índice de ciclos de <span class="math">C_n</span> también da una fórmula para los collares con un número fijo de cuentas negras, sin desarrollar ningún polinomio.</p></div><div class="enunciado enunciado-corolario" id="c06-collares-contenido"><p class="enunciado-t"><b>Corolario 6.11</b> <span class="nombre">(collares con k cuentas negras)</span></p><p>El número de collares de <span class="math">n</span> cuentas con <span class="math">k</span> negras y <span class="math">n-k</span> blancas es</p><div class="math-display">\frac1n\sum_{d\mid\operatorname{mcd}(n,k)}\varphi(d)\binom{n/d}{k/d}.</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-collares-contenido">Corolario 6.11</a></summary><p>Con blanco <span class="math">x</span> y negro <span class="math">y</span>, por <a class="ref" href="#c06-polya">Teorema 6.6</a> y <a class="ref" href="#eq:c06-ciclico">(6.3)</a> es el coeficiente de <span class="math">x^{n-k}y^k</span> en <span class="math">\frac1n\sum_{d\mid n}\varphi(d)(x^d+y^d)^{n/d}</span>. Al desarrollar <span class="math">(x^d+y^d)^{n/d}</span> solo aparecen potencias de <span class="math">y</span> múltiplos de <span class="math">d</span>; el término <span class="math">x^{n-k}y^k</span> aparece si <span class="math">d\mid k</span>, con coeficiente <span class="math">\binom{n/d}{k/d}</span>, y <span class="math">d\mid k</span> junto con <span class="math">d\mid n</span> es <span class="math">d\mid\operatorname{mcd}(n,k)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El collar: elige el número de cuentas y de colores y mira las coloraciones agrupadas en órbitas por los giros</h3></div><p class="hint">Elige <span class="math">n</span> y el número de colores, y si se permiten también las vueltas (pulseras). Cada tarjeta es una órbita: un representante, su tamaño y su contenido. Las tarjetas se agrupan por contenido, y la lectura compara cada grupo con el coeficiente que da Pólya. Toca una órbita para ver todas sus pinturas.</p><style>
+[id="06-lab-1"] .pl1-grupos{display:grid;gap:8px;max-height:420px;overflow:auto;padding:2px}
+[id="06-lab-1"] .pl1-g{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--card)}
+[id="06-lab-1"] .pl1-g h4{margin:0 0 4px;font:700 .8rem var(--f-display);color:var(--muted)}
+[id="06-lab-1"] .pl1-g h4 b{color:var(--accent)}
+[id="06-lab-1"] .pl1-cs{display:flex;flex-wrap:wrap;gap:4px}
+[id="06-lab-1"] .pl1-cs button{display:grid;justify-items:center;padding:2px 3px;border:1px solid transparent;border-radius:6px;background:none;cursor:pointer;font:600 .7rem var(--f-mono);color:var(--muted)}
+[id="06-lab-1"] .pl1-cs button[aria-pressed="true"]{border-color:var(--warm);background:var(--warm-soft)}
+[id="06-lab-1"] .pl1-orb{display:flex;flex-wrap:wrap;gap:4px;min-height:52px}
+[id="06-lab-1"] .pl1-t{font:700 .82rem var(--f-display);color:var(--muted);margin:8px 0 3px}
+</style>
+<div class="opciones">
+  <label>Número de cuentas n
+    <select id="pl1-n"><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></label>
+  <label>Número de colores
+    <select id="pl1-k"><option selected>2</option><option>3</option></select></label>
+  <label>Simetrías
+    <select id="pl1-g"><option value="c" selected>solo giros (collares)</option><option value="d">giros y vueltas (pulseras)</option></select></label>
+</div>
+<div class="pl1-t">Las órbitas, una tarjeta por órbita, agrupadas por contenido (toca una)</div>
+<div class="pl1-grupos" id="pl1-grupos" role="group" aria-label="Órbitas agrupadas por contenido"></div>
+<div class="pl1-t" id="pl1-tt"></div>
+<div class="pl1-orb" id="pl1-orb" aria-label="Todas las pinturas de la órbita elegida"></div>
+<div class="readout texto" id="pl1-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El índice de ciclos de los grupos cíclico y diédrico con SymPy</h3></div><p>Vas a construir <span class="math">Z_{C_6}</span> y <span class="math">Z_{D_6}</span> recorriendo los elementos de cada grupo, sustituir <span class="math">t_i\mapsto x_1^i+x_2^i+x_3^i</span> y leer los coeficientes. Usa la carpeta <code>combinatoria-algebraica</code> y su entorno; si no la tienes, créala como en el <a href="01-series-formales.html">capítulo 1</a>. Para entrar:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/combinatoria-algebraica</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>polya.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Pólya para collares y pulseras: el índice de ciclos y la sustitución t_i -&gt; x1^i + x2^i + x3^i."""</span>
+<span class="ln">from sympy import symbols, Rational, expand</span>
+<span class="ln">from sympy.combinatorics.named_groups import DihedralGroup, CyclicGroup</span>
+<span class="ln"></span>
+<span class="ln">x1, x2, x3 = symbols("x1 x2 x3")</span>
+<span class="ln">t = symbols("t1:13")                      # t1, t2, ..., t12</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def indice_de_ciclos(G):</span>
+<span class="ln">    """Z_G: el promedio, sobre los elementos, del monomio t_1^c1 t_2^c2 ... de su tipo de ciclos."""</span>
+<span class="ln">    total = 0</span>
+<span class="ln">    for g in G.elements:</span>
+<span class="ln">        monomio = 1</span>
+<span class="ln">        for largo, cuantos in g.cycle_structure.items():</span>
+<span class="ln">            monomio *= t[largo - 1] ** cuantos</span>
+<span class="ln">        total += monomio</span>
+<span class="ln">    return expand(Rational(1, G.order()) * total)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def polya(Z, n, colores):</span>
+<span class="ln">    """Sustituye t_i por la suma de potencias p_i de los colores."""</span>
+<span class="ln">    sust = {t[i - 1]: sum(c**i for c in colores) for i in range(1, n + 1)}</span>
+<span class="ln">    return expand(Z.subs(sust))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">n = 6</span>
+<span class="ln">for nombre, G in [("C6 (collares)", CyclicGroup(n)), ("D6 (pulseras)", DihedralGroup(n))]:</span>
+<span class="ln">    Z = indice_de_ciclos(G)</span>
+<span class="ln">    P = polya(Z, n, (x1, x2, x3))</span>
+<span class="ln">    print(nombre)</span>
+<span class="ln">    print("  Z =", Z)</span>
+<span class="ln">    print("  con 2, 2 y 2 cuentas de cada color:", P.coeff(x1, 2).coeff(x2, 2).coeff(x3, 2))</span>
+<span class="ln">    print("  con 3 cuentas x1 y 3 cuentas x2:", P.coeff(x1, 3).coeff(x2, 3).coeff(x3, 0))</span>
+<span class="ln">    print("  total (todos los colores = 1):", P.subs({x1: 1, x2: 1, x3: 1}))</span>
+<span class="ln">    burnside = sum(3 ** len(g.full_cyclic_form) for g in G.elements) // G.order()</span>
+<span class="ln">    print("  Burnside con 3 colores:", burnside)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 36 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python polya.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 polya.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">C6 (collares)</span>
+<span class="ln">  Z = t1**6/6 + t2**3/6 + t3**2/3 + t6/3</span>
+<span class="ln">  con 2, 2 y 2 cuentas de cada color: 16</span>
+<span class="ln">  con 3 cuentas x1 y 3 cuentas x2: 4</span>
+<span class="ln">  total (todos los colores = 1): 130</span>
+<span class="ln">  Burnside con 3 colores: 130</span>
+<span class="ln">D6 (pulseras)</span>
+<span class="ln">  Z = t1**6/12 + t1**2*t2**2/4 + t2**3/3 + t3**2/6 + t6/6</span>
+<span class="ln">  con 2, 2 y 2 cuentas de cada color: 11</span>
+<span class="ln">  con 3 cuentas x1 y 3 cuentas x2: 3</span>
+<span class="ln">  total (todos los colores = 1): 92</span>
+<span class="ln">  Burnside con 3 colores: 92</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> los coeficientes del polinomio cuentan pulseras o collares con un contenido dado, y la suma de todos, que se obtiene poniendo cada color en <span class="math">1</span>, coincide con Burnside. El término de <span class="math">D_6</span> con <span class="math">t_2^3</span> vale <span class="math">\frac4{12}=\frac13</span>: el giro de media vuelta más los tres reflejos por lados opuestos. Entre <span class="math">C_6</span> y <span class="math">D_6</span> el conteo con tres y tres baja de <span class="math">4</span> a <span class="math">3</span>: es el par quiral de la figura.</p></div></section>
+<section><h2>Colorear las caras del cubo: el grupo de rotaciones</h2><div class="prose"><p>Los <span class="math">24</span> giros del cubo y su reparto por ejes están en <a href="https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html" target="_blank" rel="noopener">Álgebra abstracta</a>: la identidad, <span class="math">6</span> giros de <span class="math">\pm90^\circ</span> y <span class="math">3</span> de <span class="math">180^\circ</span> por ejes de caras opuestas, <span class="math">8</span> de <span class="math">\pm120^\circ</span> por ejes de vértices opuestos y <span class="math">6</span> de <span class="math">180^\circ</span> por ejes de aristas opuestas. Allí se usaron solo los números de ciclos. Para Pólya hacen falta los largos.</p><p>Sobre las seis caras: la identidad da <span class="math">t_1^6</span>. Un giro de <span class="math">90^\circ</span> deja fijas las dos caras del eje y mueve las otras cuatro en un ciclo: <span class="math">t_1^2t_4</span>. Uno de <span class="math">180^\circ</span> por el mismo eje cambia las cuatro caras laterales de a pares: <span class="math">t_1^2t_2^2</span>. Uno de <span class="math">120^\circ</span> por una diagonal mueve las tres caras que tocan cada vértice del eje: <span class="math">t_3^2</span>. Y uno de <span class="math">180^\circ</span> por el eje de dos aristas opuestas cambia las caras de a pares: <span class="math">t_2^3</span>. Así</p><div class="math-display" id="eq:c06-cubo">Z_{\text{cubo, caras}}=\frac1{24}\left(t_1^6+6t_1^2t_4+3t_1^2t_2^2+8t_3^2+6t_2^3\right).\tag{6.7}</div></div><div class="enunciado enunciado-ejemplo" id="c06-ej-cubo"><p class="enunciado-t"><b>Ejemplo 6.12</b> <span class="nombre">(el inventario del cubo con dos colores)</span></p><p>Con rojo (<span class="math">r</span>) y azul (<span class="math">a</span>),</p><div class="math-display">Z_{\text{cubo}}(p_1,\dots,p_4)=r^6+r^5a+2r^4a^2+2r^3a^3+2r^2a^4+ra^5+a^6.</div><p>Los coeficientes suman <span class="math">10</span>, los cubos de dos colores. Con tres caras rojas y tres azules hay <span class="math">2</span> cubos: las tres rojas comparten un vértice, o dos rojas son opuestas y la tercera las une como una banda. Con tres colores y dos caras de cada uno hay <span class="math">6</span>.</p></div><figure class="fig fig-comparacion" id="06-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 470" style="min-width:600px" role="img" aria-label="Arriba, una tabla con las cinco clases de giros del cubo: la identidad, un giro, monomio t uno a la sexta; giros de noventa grados por caras, seis, t uno al cuadrado por t cuatro; giros de ciento ochenta grados por caras, tres, t uno al cuadrado por t dos al cuadrado; giros de ciento veinte grados por vértices, ocho, t tres al cuadrado; giros de ciento ochenta grados por aristas, seis, t dos al cubo. Abajo, dos desarrollos planos del cubo en cruz con tres caras rojas y tres azules: en el primero las tres rojas, arriba, frente y derecha, comparten un vértice; en el segundo las rojas son arriba, frente y abajo, una banda.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL CUBO: CLASES DE GIROS SOBRE LAS CARAS</text>
+<text x="40" y="58" class="t t-s t-b" text-anchor="start">giro</text>
+<text x="420" y="58" class="t t-s t-b" text-anchor="middle">cuántos</text>
+<text x="600" y="58" class="t t-s t-b" text-anchor="middle">monomio</text>
+<rect x="20" y="68" width="720" height="28" rx="6" class="caja"/>
+<text x="40" y="87" class="t t-s" text-anchor="start">identidad</text>
+<text x="420" y="87" class="t t-s t-mono t-b" text-anchor="middle">1</text>
+<text x="600" y="87" class="t t-s t-mono t-b k-red" text-anchor="middle">t₁⁶</text>
+<rect x="20" y="102" width="720" height="28" rx="6" class="caja"/>
+<text x="40" y="121" class="t t-s" text-anchor="start">±90° por caras opuestas</text>
+<text x="420" y="121" class="t t-s t-mono t-b" text-anchor="middle">6</text>
+<text x="600" y="121" class="t t-s t-mono t-b k-red" text-anchor="middle">t₁² t₄</text>
+<rect x="20" y="136" width="720" height="28" rx="6" class="caja"/>
+<text x="40" y="155" class="t t-s" text-anchor="start">180° por caras opuestas</text>
+<text x="420" y="155" class="t t-s t-mono t-b" text-anchor="middle">3</text>
+<text x="600" y="155" class="t t-s t-mono t-b k-red" text-anchor="middle">t₁² t₂²</text>
+<rect x="20" y="170" width="720" height="28" rx="6" class="caja"/>
+<text x="40" y="189" class="t t-s" text-anchor="start">±120° por vértices opuestos</text>
+<text x="420" y="189" class="t t-s t-mono t-b" text-anchor="middle">8</text>
+<text x="600" y="189" class="t t-s t-mono t-b k-red" text-anchor="middle">t₃²</text>
+<rect x="20" y="204" width="720" height="28" rx="6" class="caja"/>
+<text x="40" y="223" class="t t-s" text-anchor="start">180° por aristas opuestas</text>
+<text x="420" y="223" class="t t-s t-mono t-b" text-anchor="middle">6</text>
+<text x="600" y="223" class="t t-s t-mono t-b k-red" text-anchor="middle">t₂³</text>
+<text x="380" y="260" class="t t-s t-b t-mono" text-anchor="middle">Z = (t₁⁶ + 6 t₁²t₄ + 3 t₁²t₂² + 8 t₃² + 6 t₂³) / 24</text>
+<text x="180" y="296" class="t t-s t-b" text-anchor="middle">3 rojas alrededor de un vértice</text>
+<rect x="132" y="310" width="42" height="42" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="153" y="335" class="t t-xs" text-anchor="middle">arriba</text>
+<rect x="90" y="352" width="42" height="42" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;"/>
+<text x="111" y="377" class="t t-xs" text-anchor="middle">izq.</text>
+<rect x="132" y="352" width="42" height="42" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="153" y="377" class="t t-xs" text-anchor="middle">frente</text>
+<rect x="174" y="352" width="42" height="42" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="195" y="377" class="t t-xs" text-anchor="middle">der.</text>
+<rect x="216" y="352" width="42" height="42" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;"/>
+<text x="237" y="377" class="t t-xs" text-anchor="middle">atrás</text>
+<rect x="132" y="394" width="42" height="42" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;"/>
+<text x="153" y="419" class="t t-xs" text-anchor="middle">abajo</text>
+<text x="540" y="296" class="t t-s t-b" text-anchor="middle">3 rojas en banda</text>
+<rect x="492" y="310" width="42" height="42" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="513" y="335" class="t t-xs" text-anchor="middle">arriba</text>
+<rect x="450" y="352" width="42" height="42" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;"/>
+<text x="471" y="377" class="t t-xs" text-anchor="middle">izq.</text>
+<rect x="492" y="352" width="42" height="42" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="513" y="377" class="t t-xs" text-anchor="middle">frente</text>
+<rect x="534" y="352" width="42" height="42" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;"/>
+<text x="555" y="377" class="t t-xs" text-anchor="middle">der.</text>
+<rect x="576" y="352" width="42" height="42" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4;"/>
+<text x="597" y="377" class="t t-xs" text-anchor="middle">atrás</text>
+<rect x="492" y="394" width="42" height="42" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4;"/>
+<text x="513" y="419" class="t t-xs" text-anchor="middle">abajo</text>
+</svg></div><figcaption><b>El cubo por tipos de giro.</b> Arriba, una fila por cada clase de giros con su eje, cuántos giros tiene y el monomio que aportan sobre las caras: <span class="math">t_1^6</span>, <span class="math">6\,t_1^2t_4</span>, <span class="math">3\,t_1^2t_2^2</span>, <span class="math">8\,t_3^2</span> y <span class="math">6\,t_2^3</span>. Abajo, los dos cubos con tres caras rojas y tres azules, dibujados como desarrollos planos: las tres rojas alrededor de un vértice y las tres rojas en banda.</figcaption></figure><div class="lab" id="06-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El cubo que gira: colorea las caras y gíralo para ver qué coloraciones son la misma</h3></div><p class="hint">Toca una cara del desarrollo para cambiar su color (hay tres colores) y gira el cubo con los botones por cada eje. La vista en perspectiva muestra tres caras; la lectura dice el tamaño de la órbita de tu pintura, cuántos giros la dejan igual y cuántos cubos distintos hay con su mismo contenido según Pólya.</p><style>
+[id="06-lab-3"] .pl3-vistas{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:center}
+[id="06-lab-3"] .pl3-vistas svg{width:min(100%,250px);height:auto;display:block}
+[id="06-lab-3"] .pl3-vistas rect.cara{cursor:pointer}
+[id="06-lab-3"] .pl3-vistas rect.cara:focus-visible{outline:2px solid var(--accent)}
+[id="06-lab-3"] .pl3-t{font:700 .82rem var(--f-display);color:var(--muted);margin:8px 0 3px}
+</style>
+<div class="btns" role="group" aria-label="Girar el cubo">
+  <button type="button" id="pl3-z">Girar 90° sobre el eje vertical</button>
+  <button type="button" id="pl3-x">Volcar 90° hacia adelante</button>
+  <button type="button" id="pl3-y">Rodar 90° a la derecha</button>
+</div>
+<div class="btns" role="group" aria-label="Pinturas de ejemplo" style="margin-top:6px">
+  <button type="button" id="pl3-pv">3 rojas en un vértice</button>
+  <button type="button" id="pl3-pb">3 rojas en banda</button>
+  <button type="button" id="pl3-pa">Al azar</button>
+</div>
+<div class="pl3-t">Toca una cara del desarrollo (izquierda) para cambiar su color; a la derecha, el cubo en perspectiva</div>
+<div class="pl3-vistas">
+  <svg id="pl3-net" viewBox="0 0 250 190" role="group" aria-label="Desarrollo plano del cubo; cada cara es un botón que cambia de color"></svg>
+  <svg id="pl3-3d" viewBox="0 0 220 200" role="img" aria-label="El cubo en perspectiva con las caras de arriba, de frente y de la derecha"></svg>
+</div>
+<div class="readout texto" id="pl3-out" aria-live="polite"></div></div></section>
+<section><h2>Grafos no etiquetados: contar salvo isomorfismo</h2><div class="prose"><p>Un grafo simple con vértices <span class="math">\{1,\dots,n\}</span> es una coloración de los <span class="math">\binom n2</span> pares de vértices con dos colores: arista o no arista (<a href="https://aaramirez.github.io/matematicas-discretas/08-grafos.html" target="_blank" rel="noopener">Matemáticas discretas</a>). Hay <span class="math">2^{\binom n2}</span> grafos <b>etiquetados</b>. Dos grafos son <b>isomorfos</b> (<i>isomorphic</i>) si una permutación de los vértices lleva uno en el otro, y un grafo <b>no etiquetado</b> (<i>unlabeled graph</i>) es una clase de isomorfismo: una órbita de <span class="math">S_n</span> actuando sobre los pares. Con Pólya, basta el índice de ciclos de esa acción.</p></div><div class="enunciado enunciado-proposicion" id="c06-pares"><p class="enunciado-t"><b>Proposición 6.13</b> <span class="nombre">(el tipo de ciclos sobre los pares)</span></p><p>Sea <span class="math">\sigma\in S_n</span> y <span class="math">\sigma^{(2)}</span> la permutación que induce sobre los pares <span class="math">\{u,v\}</span>. Entonces:</p><ul><li>un ciclo de <span class="math">\sigma</span> de largo <span class="math">i</span> impar aporta <span class="math">(i-1)/2</span> ciclos de largo <span class="math">i</span> de <span class="math">\sigma^{(2)}</span>; uno de largo <span class="math">i</span> par aporta <span class="math">(i-2)/2</span> ciclos de largo <span class="math">i</span> y uno de largo <span class="math">i/2</span>;</li><li>dos ciclos de <span class="math">\sigma</span> de largos <span class="math">i</span> y <span class="math">j</span> aportan <span class="math">\operatorname{mcd}(i,j)</span> ciclos de largo <span class="math">\operatorname{mcm}(i,j)</span>, formados por los pares con un extremo en cada uno.</li></ul></div><div class="prose"><p>La idea: se sigue el par <span class="math">\{u,v\}</span> bajo las potencias de <span class="math">\sigma</span> y se cuenta cuándo vuelve.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-pares">Proposición 6.13</a></summary><p>Si <span class="math">u,v</span> están en un mismo ciclo de largo <span class="math">i</span>, se identifican con <span class="math">0</span> y <span class="math">s</span> en <span class="math">\mathbb Z/i\mathbb Z</span> (<span class="math">0&lt;s&lt;i</span>) y <span class="math">\sigma</span> suma <span class="math">1</span>. El par <span class="math">\{0,s\}</span> vuelve a sí mismo tras <span class="math">k</span> pasos si <span class="math">\{k,s+k\}=\{0,s\}</span>, es decir, si <span class="math">k\equiv0</span>, o si <span class="math">k\equiv s</span> y <span class="math">s+k\equiv0</span>, lo que pide <span class="math">2s\equiv0</span>, o sea <span class="math">s=i/2</span>. Así el par de «diámetro» <span class="math">\{0,i/2\}</span> (solo si <span class="math">i</span> es par) tiene órbita de largo <span class="math">i/2</span> y los demás pares, de largo <span class="math">i</span>. Hay <span class="math">\binom i2</span> pares: si <span class="math">i</span> es impar forman <span class="math">\binom i2/i=(i-1)/2</span> ciclos; si <span class="math">i</span> es par, los <span class="math">i/2</span> diámetros forman un ciclo y los <span class="math">\binom i2-i/2=i(i-2)/2</span> restantes, <span class="math">(i-2)/2</span> ciclos de largo <span class="math">i</span>. Si <span class="math">u</span> está en un ciclo de largo <span class="math">i</span> y <span class="math">v</span> en otro de largo <span class="math">j</span>, el par vuelve tras <span class="math">k</span> pasos si y solo si <span class="math">i\mid k</span> y <span class="math">j\mid k</span>: el largo es <span class="math">\operatorname{mcm}(i,j)</span>, y los <span class="math">ij</span> pares se reparten en <span class="math">ij/\operatorname{mcm}(i,j)=\operatorname{mcd}(i,j)</span> ciclos. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c06-ej-grafos4"><p class="enunciado-t"><b>Ejemplo 6.14</b> <span class="nombre">(los once grafos de cuatro vértices)</span></p><p>En <span class="math">S_4</span>, la identidad induce <span class="math">t_1^6</span>. Una transposición <span class="math">(1\,2)</span> fija los pares <span class="math">\{1,2\}</span> y <span class="math">\{3,4\}</span> y cambia <span class="math">\{1,3\}\leftrightarrow\{2,3\}</span> y <span class="math">\{1,4\}\leftrightarrow\{2,4\}</span>: <span class="math">t_1^2t_2^2</span>. Un producto <span class="math">(1\,2)(3\,4)</span> también da <span class="math">t_1^2t_2^2</span>. Un <span class="math">3</span>-ciclo da <span class="math">t_3^2</span> y un <span class="math">4</span>-ciclo, <span class="math">t_2t_4</span>. Con las cantidades <span class="math">1,6,3,8,6</span>:</p><div class="math-display">Z_{S_4^{(2)}}=\tfrac1{24}\left(t_1^6+9t_1^2t_2^2+8t_3^2+6t_2t_4\right).</div><p>Con <span class="math">p_i=1+y^i</span> (no arista, arista) sale <span class="math">1+y+2y^2+3y^3+2y^4+y^5+y^6</span>: once grafos, con <span class="math">0,1,\dots,6</span> aristas.</p></div><figure class="fig fig-esquema" id="06-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:600px" role="img" aria-label="A la izquierda, el grafo completo de cuatro vértices con los vértices uno, dos y tres en triángulo y el cuatro en el centro, y la permutación sigma igual al ciclo uno dos tres. Las aristas del triángulo están en un color y las tres aristas que van al vértice cuatro en otro. A la derecha, la permutación inducida sobre las seis aristas: el ciclo de las aristas uno dos, dos tres y uno tres, y el ciclo de las aristas uno cuatro, dos cuatro y tres cuatro. Su monomio es t tres al cuadrado.">
+<defs><marker id="m06-d8-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">σ = (1 2 3) MUEVE LAS ARISTAS DE K₄</text>
+<rect x="20" y="44" width="330" height="270" rx="10" class="caja"/>
+<path d="M185 80 L290 260" style="stroke:var(--accent);stroke-width:3;fill:none;"/>
+<path d="M290 260 L80 260" style="stroke:var(--accent);stroke-width:3;fill:none;"/>
+<path d="M185 80 L80 260" style="stroke:var(--accent);stroke-width:3;fill:none;"/>
+<path d="M185 80 L185 200" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<path d="M290 260 L185 200" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<path d="M80 260 L185 200" style="stroke:var(--warm);stroke-width:3;fill:none;"/>
+<circle cx="185" cy="80" r="14" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<text x="185" y="85" class="t t-b t-mono" text-anchor="middle">1</text>
+<circle cx="290" cy="260" r="14" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<text x="290" y="265" class="t t-b t-mono" text-anchor="middle">2</text>
+<circle cx="80" cy="260" r="14" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<text x="80" y="265" class="t t-b t-mono" text-anchor="middle">3</text>
+<circle cx="185" cy="200" r="14" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8;"/>
+<text x="185" y="205" class="t t-b t-mono" text-anchor="middle">4</text>
+<path d="M215 70 Q300 110 300 220" style="stroke:var(--muted);stroke-width:1.4;fill:none;stroke-dasharray:4 4;" marker-end="url(#m06-d8-muted)"/>
+<text x="312" y="140" class="t t-b k-red" text-anchor="start">σ</text>
+<rect x="380" y="44" width="360" height="270" rx="10" class="caja"/>
+<text x="560" y="72" class="t t-s t-b" text-anchor="middle">la permutación inducida en las 6 aristas</text>
+<text x="400" y="120" class="t t-mono k-red" text-anchor="start">{1,2} → {2,3} → {1,3} → {1,2}</text>
+<text x="400" y="140" class="t t-s t-m" text-anchor="start">un ciclo de largo 3 (el triángulo)</text>
+<text x="400" y="190" class="t t-mono k-red" text-anchor="start">{1,4} → {2,4} → {3,4} → {1,4}</text>
+<text x="400" y="210" class="t t-s t-m" text-anchor="start">un ciclo de largo 3 (hacia el 4)</text>
+<text x="560" y="262" class="t t-b t-mono" text-anchor="middle">monomio: t₃²</text>
+<text x="560" y="288" class="t t-s" text-anchor="middle">grafos fijos: 2² = 4</text>
+</svg></div><figcaption><b>Una permutación de vértices mueve las aristas.</b> A la izquierda, <span class="math">K_4</span> con la permutación <span class="math">\sigma=(1\,2\,3)</span> de sus vértices. A la derecha, la permutación que induce sobre las seis aristas: dos ciclos de largo <span class="math">3</span>, uno con las aristas del triángulo <span class="math">123</span> y otro con las que van al vértice <span class="math">4</span>. Un grafo queda fijo por <span class="math">\sigma</span> si toma o deja enteras cada una de esas dos familias.</figcaption></figure><figure class="fig fig-comparacion" id="06-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 420" style="min-width:640px" role="img" aria-label="Los once grafos no etiquetados de cuatro vértices, agrupados por número de aristas de cero a seis. Cero aristas: el grafo vacío, que representa un grafo etiquetado. Una arista: seis etiquetados. Dos aristas: dos aristas disjuntas, tres etiquetados, y un camino de dos aristas con un vértice aislado, doce. Tres aristas: triángulo con vértice aislado, cuatro; camino de cuatro vértices, doce; estrella, cuatro. Cuatro aristas: el ciclo de cuatro, tres, y el triángulo con una arista colgante, doce. Cinco aristas: el completo menos una arista, seis. Seis aristas: el completo, uno. Los etiquetados suman sesenta y cuatro.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LOS 11 GRAFOS NO ETIQUETADOS DE 4 VÉRTICES (Y CUÁNTOS ETIQUETADOS REPRESENTA CADA UNO)</text>
+<rect x="42" y="44" width="100" height="156" rx="10" class="caja"/>
+<text x="92" y="66" class="t t-xs t-b" text-anchor="middle">0 aristas: 1 clase</text>
+<circle cx="74" cy="94" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="110" cy="94" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="110" cy="130" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="74" cy="130" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="92" y="174" class="t t-s t-mono k-red" text-anchor="middle">× 1</text>
+<rect x="154" y="44" width="100" height="156" rx="10" class="caja"/>
+<text x="204" y="66" class="t t-xs t-b" text-anchor="middle">1 arista: 1 clase</text>
+<path d="M186 94 L222 94" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<circle cx="186" cy="94" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="222" cy="94" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="222" cy="130" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="186" cy="130" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="204" y="174" class="t t-s t-mono k-red" text-anchor="middle">× 6</text>
+<rect x="266" y="44" width="180" height="156" rx="10" class="caja"/>
+<text x="356" y="66" class="t t-xs t-b" text-anchor="middle">2 aristas: 2 clases</text>
+<path d="M298 94 L334 94" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M334 130 L298 130" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<circle cx="298" cy="94" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="334" cy="94" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="334" cy="130" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="298" cy="130" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="316" y="174" class="t t-s t-mono k-red" text-anchor="middle">× 3</text>
+<path d="M378 94 L414 94" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M414 94 L414 130" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<circle cx="378" cy="94" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="414" cy="94" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="414" cy="130" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="378" cy="130" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="396" y="174" class="t t-s t-mono k-red" text-anchor="middle">× 12</text>
+<rect x="458" y="44" width="260" height="156" rx="10" class="caja"/>
+<text x="588" y="66" class="t t-xs t-b" text-anchor="middle">3 aristas: 3 clases</text>
+<path d="M490 94 L526 94" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M526 94 L526 130" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M490 94 L526 130" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<circle cx="490" cy="94" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="526" cy="94" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="526" cy="130" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="490" cy="130" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="508" y="174" class="t t-s t-mono k-red" text-anchor="middle">× 4</text>
+<path d="M570 94 L606 94" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M606 94 L606 130" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M606 130 L570 130" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<circle cx="570" cy="94" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="606" cy="94" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="606" cy="130" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="570" cy="130" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="588" y="174" class="t t-s t-mono k-red" text-anchor="middle">× 12</text>
+<path d="M650 94 L686 94" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M650 94 L686 130" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M650 94 L650 130" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<circle cx="650" cy="94" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="686" cy="94" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="686" cy="130" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="650" cy="130" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="668" y="174" class="t t-s t-mono k-red" text-anchor="middle">× 4</text>
+<rect x="178" y="214" width="180" height="156" rx="10" class="caja"/>
+<text x="268" y="236" class="t t-xs t-b" text-anchor="middle">4 aristas: 2 clases</text>
+<path d="M210 264 L246 264" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M246 264 L246 300" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M246 300 L210 300" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M210 300 L210 264" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<circle cx="210" cy="264" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="246" cy="264" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="246" cy="300" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="210" cy="300" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="228" y="344" class="t t-s t-mono k-red" text-anchor="middle">× 3</text>
+<path d="M290 264 L326 264" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M326 264 L326 300" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M290 264 L326 300" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M326 300 L290 300" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<circle cx="290" cy="264" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="326" cy="264" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="326" cy="300" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="290" cy="300" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="308" y="344" class="t t-s t-mono k-red" text-anchor="middle">× 12</text>
+<rect x="370" y="214" width="100" height="156" rx="10" class="caja"/>
+<text x="420" y="236" class="t t-xs t-b" text-anchor="middle">5 aristas: 1 clase</text>
+<path d="M402 264 L438 264" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M438 264 L438 300" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M438 300 L402 300" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M402 300 L402 264" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M402 264 L438 300" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<circle cx="402" cy="264" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="438" cy="264" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="438" cy="300" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="402" cy="300" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="420" y="344" class="t t-s t-mono k-red" text-anchor="middle">× 6</text>
+<rect x="482" y="214" width="100" height="156" rx="10" class="caja"/>
+<text x="532" y="236" class="t t-xs t-b" text-anchor="middle">6 aristas: 1 clase</text>
+<path d="M514 264 L550 264" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M550 264 L550 300" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M550 300 L514 300" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M514 300 L514 264" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M514 264 L550 300" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<path d="M550 264 L514 300" style="stroke:var(--accent);stroke-width:2.4;fill:none;"/>
+<circle cx="514" cy="264" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="550" cy="264" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="550" cy="300" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="514" cy="300" r="5" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="532" y="344" class="t t-s t-mono k-red" text-anchor="middle">× 1</text>
+<text x="380" y="400" class="t t-s t-b" text-anchor="middle">clases por aristas: 1, 1, 2, 3, 2, 1, 1 = 11;   etiquetados: 1 + 6 + 15 + 20 + 15 + 6 + 1 = 64</text>
+</svg></div><figcaption><b>Los once grafos no etiquetados de cuatro vértices.</b> Agrupados por número de aristas, de <span class="math">0</span> a <span class="math">6</span>: <span class="math">1,1,2,3,2,1,1</span>. Debajo de cada uno, cuántos grafos etiquetados representa, que es <span class="math">4!/|\operatorname{Aut}|</span>; la suma de todos es <span class="math">2^6=64</span>.</figcaption></figure><div class="prose"><p>Los números de grafos no etiquetados con <span class="math">n=1,\dots,8</span> vértices son <span class="math">1,2,4,11,34,156,1044,12346</span> (OEIS A000088). Crecen como <span class="math">2^{\binom n2}/n!</span>: casi todos los grafos grandes no tienen simetrías, y cada clase tiene casi <span class="math">n!</span> etiquetados. Pólya cuenta las clases; encontrarlas una por una, o decidir si dos grafos dados son isomorfos, es otro problema, el que resuelven nauty y sus parientes.</p></div><div class="lab" id="06-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Grafos no etiquetados: para n hasta 5, mira todos los grafos etiquetados agrupados en clases de isomorfismo</h3></div><p class="hint">Elige <span class="math">n</span>. El laboratorio genera los <span class="math">2^{\binom n2}</span> grafos etiquetados, los agrupa por clase de isomorfismo y dibuja un representante de cada clase con su tamaño. Toca una clase para ver todos sus grafos etiquetados. La lectura compara el número de clases con Pólya y cada tamaño con <span class="math">n!/|\operatorname{Aut}|</span>.</p><style>
+[id="06-lab-5"] .pl5-clases{display:flex;flex-wrap:wrap;gap:6px;max-height:360px;overflow:auto;padding:2px}
+[id="06-lab-5"] .pl5-clases button{display:grid;justify-items:center;gap:1px;padding:3px 4px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font:600 .72rem var(--f-mono);color:var(--muted)}
+[id="06-lab-5"] .pl5-clases button[aria-pressed="true"]{border-color:var(--warm);background:var(--warm-soft);color:var(--ink)}
+[id="06-lab-5"] .pl5-et{display:flex;flex-wrap:wrap;gap:4px;max-height:260px;overflow:auto}
+[id="06-lab-5"] .pl5-et svg{border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+[id="06-lab-5"] .pl5-t{font:700 .82rem var(--f-display);color:var(--muted);margin:8px 0 3px}
+</style>
+<div class="opciones">
+  <label>Número de vértices n
+    <select id="pl5-n"><option>2</option><option>3</option><option selected>4</option><option>5</option></select></label>
+</div>
+<div class="pl5-t" id="pl5-tc"></div>
+<div class="pl5-clases" id="pl5-clases" role="group" aria-label="Clases de isomorfismo"></div>
+<div class="pl5-t" id="pl5-te"></div>
+<div class="pl5-et" id="pl5-et" aria-label="Grafos etiquetados de la clase elegida"></div>
+<div class="readout texto" id="pl5-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El atlas de grafos de NetworkX contra Pólya</h3></div><p>NetworkX trae un atlas con todos los grafos no etiquetados de hasta <span class="math">7</span> vértices. Vas a contarlos y compararlos con el índice de ciclos sobre los pares. Usa la carpeta y el entorno de la práctica anterior.</p><ol class="steps"><li><span>Guarda este programa como <code>atlas.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Grafos no etiquetados: el atlas de NetworkX contra el conteo de Pólya."""</span>
+<span class="ln">from collections import Counter</span>
+<span class="ln">from math import factorial, gcd</span>
+<span class="ln"></span>
+<span class="ln">import networkx as nx</span>
+<span class="ln">from sympy.utilities.iterables import partitions</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def polya_grafos(n):</span>
+<span class="ln">    """Cuenta los grafos de n vértices salvo isomorfismo con el índice de ciclos sobre los pares."""</span>
+<span class="ln">    total = 0</span>
+<span class="ln">    for tipo in partitions(n):</span>
+<span class="ln">        z = 1</span>
+<span class="ln">        for i, m in tipo.items():</span>
+<span class="ln">            z *= i**m * factorial(m)</span>
+<span class="ln">        ciclos = [i for i, m in tipo.items() for _ in range(m)]</span>
+<span class="ln">        c = 0                                    # ciclos de la permutación inducida sobre los pares</span>
+<span class="ln">        for a, i in enumerate(ciclos):</span>
+<span class="ln">            c += i // 2                          # pares dentro de un ciclo de largo i</span>
+<span class="ln">            c += sum(gcd(i, j) for j in ciclos[a + 1:])   # pares entre dos ciclos</span>
+<span class="ln">        total += factorial(n) // z * 2**c</span>
+<span class="ln">    return total // factorial(n)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">atlas = nx.graph_atlas_g()                       # todos los grafos de 0 a 7 vértices</span>
+<span class="ln">por_n = Counter(G.number_of_nodes() for G in atlas)</span>
+<span class="ln">for n in range(1, 8):</span>
+<span class="ln">    print(n, "atlas:", por_n[n], " Pólya:", polya_grafos(n))</span>
+<span class="ln"></span>
+<span class="ln">aristas = Counter(G.number_of_edges() for G in atlas if G.number_of_nodes() == 4)</span>
+<span class="ln">print("n = 4 por número de aristas:", dict(sorted(aristas.items())))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 31 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python atlas.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 atlas.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">1 atlas: 1  Pólya: 1</span>
+<span class="ln">2 atlas: 2  Pólya: 2</span>
+<span class="ln">3 atlas: 4  Pólya: 4</span>
+<span class="ln">4 atlas: 11  Pólya: 11</span>
+<span class="ln">5 atlas: 34  Pólya: 34</span>
+<span class="ln">6 atlas: 156  Pólya: 156</span>
+<span class="ln">7 atlas: 1044  Pólya: 1044</span>
+<span class="ln">n = 4 por número de aristas: {0: 1, 1: 1, 2: 2, 3: 3, 4: 2, 5: 1, 6: 1}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el atlas tiene los grafos uno por uno (son <span class="math">1253</span> contando el de cero vértices) y Pólya los cuenta sin construir ninguno, sumando sobre las <span class="math">15</span> particiones de <span class="math">7</span> en lugar de recorrer <span class="math">2^{21}</span> grafos etiquetados. La función usa <span class="math">i/\!/2</span> ciclos dentro de un ciclo de largo <span class="math">i</span>, que es <span class="math">(i-1)/2</span> o <span class="math">(i-2)/2+1</span> según la paridad, y <span class="math">\operatorname{mcd}(i,j)</span> entre dos ciclos: la <a class="ref" href="#c06-pares">Proposición 6.13</a>. La última línea es el inventario por aristas del ejemplo de los once grafos.</p></div></section>
+<section><h2>Isómeros químicos: la aplicación con la que Pólya lo publicó</h2><div class="prose"><p>George Pólya publicó el teorema en 1937, en un artículo largo de <i>Acta Mathematica</i> cuyo título habla de grupos, grafos y compuestos químicos. John Howard Redfield había llegado a una idea equivalente en 1927, pero su trabajo pasó inadvertido durante décadas. Y Arthur Cayley ya había contado en la década de 1870 los <b>isómeros</b> (<i>isomers</i>) de los alcanos, moléculas con la misma fórmula y distinta estructura, contando árboles.</p><p>El ejemplo más simple es el benceno, un anillo de seis carbonos con un hidrógeno en cada uno. Sustituir algunos hidrógenos por cloro es colorear los seis vértices de un hexágono con dos colores, salvo las simetrías del anillo, que son las de <span class="math">D_6</span>. Con <span class="math">p_i=h^i+c^i</span> en <span class="math">Z_{D_6}</span> sale</p><div class="math-display">h^6+h^5c+3h^4c^2+3h^3c^3+3h^2c^4+hc^5+c^6.</div><p>El <span class="math">3</span> de <span class="math">h^4c^2</span> son los tres diclorobencenos que los químicos llaman <i>orto</i>, <i>meta</i> y <i>para</i>: los dos cloros en carbonos vecinos, separados por uno o enfrentados. Con dos sustituyentes distintos <span class="math">X</span> e <span class="math">Y</span> (contenido <span class="math">h^4xy</span>) también hay <span class="math">3</span>.</p></div><figure class="fig fig-comparacion" id="06-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 430" style="min-width:600px" role="img" aria-label="Arriba, tres hexágonos de benceno con dos vértices marcados como cloro: orto, en carbonos vecinos; meta, separados por un carbono; para, enfrentados. Abajo, dos dibujos de un carbono tetraédrico con cuatro sustituyentes distintos, hidrógeno, flúor, cloro y bromo, imágenes especulares uno del otro a ambos lados de una línea punteada que representa un espejo. Con los doce giros del tetraedro son dos moléculas distintas; con los reflejos, una sola.">
+
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">ISÓMEROS CONTADOS CON PÓLYA</text>
+<rect x="20" y="40" width="720" height="170" rx="10" class="caja"/>
+<path d="M140 86 L176.373 107" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M176.373 107 L176.373 149" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M176.373 149 L140 170" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M140 170 L103.627 149" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M103.627 149 L103.627 107" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M103.627 107 L140 86" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<circle cx="140" cy="86" r="11" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6;"/>
+<text x="140" y="90" class="t t-xs t-b" text-anchor="middle">Cl</text>
+<circle cx="176.373" cy="107" r="11" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6;"/>
+<text x="176.373" y="111" class="t t-xs t-b" text-anchor="middle">Cl</text>
+<circle cx="176.373" cy="149" r="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="140" cy="170" r="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="103.627" cy="149" r="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="103.627" cy="107" r="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="140" y="200" class="t t-b" text-anchor="middle">orto</text>
+<path d="M380 86 L416.373 107" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M416.373 107 L416.373 149" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M416.373 149 L380 170" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M380 170 L343.627 149" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M343.627 149 L343.627 107" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M343.627 107 L380 86" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<circle cx="380" cy="86" r="11" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6;"/>
+<text x="380" y="90" class="t t-xs t-b" text-anchor="middle">Cl</text>
+<circle cx="416.373" cy="107" r="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="416.373" cy="149" r="11" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6;"/>
+<text x="416.373" y="153" class="t t-xs t-b" text-anchor="middle">Cl</text>
+<circle cx="380" cy="170" r="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="343.627" cy="149" r="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="343.627" cy="107" r="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="380" y="200" class="t t-b" text-anchor="middle">meta</text>
+<path d="M620 86 L656.373 107" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M656.373 107 L656.373 149" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M656.373 149 L620 170" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M620 170 L583.627 149" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M583.627 149 L583.627 107" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<path d="M583.627 107 L620 86" style="stroke:var(--ink);stroke-width:1.6;fill:none;"/>
+<circle cx="620" cy="86" r="11" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6;"/>
+<text x="620" y="90" class="t t-xs t-b" text-anchor="middle">Cl</text>
+<circle cx="656.373" cy="107" r="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="656.373" cy="149" r="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="620" cy="170" r="11" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.6;"/>
+<text x="620" y="174" class="t t-xs t-b" text-anchor="middle">Cl</text>
+<circle cx="583.627" cy="149" r="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<circle cx="583.627" cy="107" r="6" style="fill:var(--card);stroke:var(--ink);stroke-width:1.6;"/>
+<text x="620" y="200" class="t t-b" text-anchor="middle">para</text>
+<text x="380" y="62" class="t t-s t-b k-red" text-anchor="middle">C₆H₄Cl₂: el coeficiente de h⁴c² en Z<tspan dy="4" style="font-size:10px">D₆</tspan><tspan dy="-4">​</tspan>(p₁, …, p₆) es 3</text>
+<rect x="20" y="224" width="720" height="196" rx="10" class="caja"/>
+<text x="380" y="246" class="t t-s t-b k-red" text-anchor="middle">CHFClBr: el coeficiente de y₁y₂y₃y₄ es 24 / 12 = 2 con los giros (A₄) y 1 con S₄</text>
+<path d="M250 335 L316 301" style="stroke:var(--ink);stroke-width:1.6;fill:none;stroke-dasharray:4 3;"/>
+<path d="M250 335 L250 273" style="stroke:var(--ink);stroke-width:2.2;fill:none;"/>
+<path d="M250 335 L188 375" style="stroke:var(--ink);stroke-width:2.2;fill:none;"/>
+<path d="M250 335 L312 375" style="stroke:var(--ink);stroke-width:2.2;fill:none;"/>
+<circle cx="250" cy="335" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="250" y="339" class="t t-b" text-anchor="middle">C</text>
+<circle cx="250" cy="273" r="15" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="250" y="277" class="t t-xs t-b" text-anchor="middle">H</text>
+<circle cx="188" cy="375" r="15" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="188" y="379" class="t t-xs t-b" text-anchor="middle">F</text>
+<circle cx="312" cy="375" r="15" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="312" y="379" class="t t-xs t-b" text-anchor="middle">Cl</text>
+<circle cx="316" cy="301" r="15" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="316" y="305" class="t t-xs t-b" text-anchor="middle">Br</text>
+<path d="M510 335 L444 301" style="stroke:var(--ink);stroke-width:1.6;fill:none;stroke-dasharray:4 3;"/>
+<path d="M510 335 L510 273" style="stroke:var(--ink);stroke-width:2.2;fill:none;"/>
+<path d="M510 335 L572 375" style="stroke:var(--ink);stroke-width:2.2;fill:none;"/>
+<path d="M510 335 L448 375" style="stroke:var(--ink);stroke-width:2.2;fill:none;"/>
+<circle cx="510" cy="335" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;"/>
+<text x="510" y="339" class="t t-b" text-anchor="middle">C</text>
+<circle cx="510" cy="273" r="15" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="510" y="277" class="t t-xs t-b" text-anchor="middle">H</text>
+<circle cx="572" cy="375" r="15" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="572" y="379" class="t t-xs t-b" text-anchor="middle">F</text>
+<circle cx="448" cy="375" r="15" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="448" y="379" class="t t-xs t-b" text-anchor="middle">Cl</text>
+<circle cx="444" cy="301" r="15" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4;"/>
+<text x="444" y="305" class="t t-xs t-b" text-anchor="middle">Br</text>
+<path d="M380 262 L380 410" style="stroke:var(--warm);stroke-width:1.6;fill:none;stroke-dasharray:6 5;"/>
+<text x="388" y="404" class="t t-s k-red" text-anchor="start">espejo</text>
+</svg></div><figcaption><b>Isómeros contados por Pólya.</b> Arriba, los tres diclorobencenos (orto, meta y para) como hexágonos con dos vértices marcados. Abajo, un carbono con cuatro sustituyentes distintos en los vértices de un tetraedro: con los <span class="math">12</span> giros hay <span class="math">2</span> moléculas, una imagen especular de la otra; si se permiten también los reflejos (<span class="math">S_4</span>), hay <span class="math">1</span>.</figcaption></figure><div class="prose"><p>En el espacio, el metano <span class="math">\mathrm{CH_4}</span> tiene el carbono en el centro de un tetraedro y los cuatro hidrógenos en los vértices. Los giros del tetraedro forman el grupo <span class="math">A_4</span> de orden <span class="math">12</span>: la identidad, <span class="math">8</span> giros de <span class="math">120^\circ</span> por un vértice (un punto fijo y un <span class="math">3</span>-ciclo) y <span class="math">3</span> medias vueltas por ejes de aristas opuestas (dos <span class="math">2</span>-ciclos). Entonces <span class="math">Z=\frac1{12}(t_1^4+8t_1t_3+3t_2^2)</span>. Con cuatro sustituyentes distintos, como en <span class="math">\mathrm{CHFClBr}</span>, el coeficiente de <span class="math">y_1y_2y_3y_4</span> en <span class="math">Z(p_1,p_2,p_3)</span> es <span class="math">\frac{4!}{12}=2</span>: hay dos moléculas, imágenes especulares una de otra que ningún giro superpone. Es la <b>quiralidad</b> (<i>chirality</i>) de los químicos, y el par de moléculas son <b>enantiómeros</b> (<i>enantiomers</i>). Con el grupo <span class="math">S_4</span>, que agrega los reflejos, el mismo coeficiente vale <span class="math">1</span>.</p><p>El conteo de los alcanos usa Pólya de forma recursiva. Un <b>radical alquilo</b> <span class="math">\mathrm{C}_n\mathrm{H}_{2n+1}</span> es un carbono unido a la raíz y a otros tres lugares, cada uno vacío (un hidrógeno) o con un radical más chico, y esos tres lugares se pueden permutar. Si <span class="math">A(x)=\sum a_nx^n</span> cuenta los radicales por número de carbonos, Pólya con el grupo <span class="math">S_3</span> de los tres lugares da</p><div class="math-display" id="eq:c06-radicales">A(x)=1+x\,Z_{S_3}\bigl(A(x),A(x^2),A(x^3)\bigr)=1+\frac x6\Bigl(A(x)^3+3A(x)A(x^2)+2A(x^3)\Bigr).\tag{6.8}</div><p>La sustitución <span class="math">t_i\mapsto A(x^i)</span> es la versión de Pólya en la que los «colores» son los propios radicales, pesados por su número de carbonos. Iterando en el anillo de series del <a href="01-series-formales.html">capítulo 1</a>, los coeficientes son <span class="math">1,1,1,2,4,8,17,39,89,211,\dots</span> (OEIS A000598): un metilo, un etilo, dos propilos, cuatro butilos. Con una ecuación parecida para los árboles sin raíz salen los alcanos: <span class="math">1,1,1,2,3,5,9,18,35,75</span> para <span class="math">n=1,\dots,10</span> (OEIS A000602), con los dos butanos y los tres pentanos de los libros de química.</p></div><div class="ml"><b>En la práctica</b><p><b>Dónde se cuenta con Pólya hoy.</b> En <b>química computacional</b>, los generadores de estructuras moleculares, que listan todos los isómeros compatibles con una fórmula o con un espectro, usan acciones de grupos para no repetir moléculas, y el conteo de Pólya les dice cuántas deberían salir. En <b>teoría de grafos y redes</b>, el índice de ciclos sobre los pares cuenta las clases de isomorfismo, y programas como nauty (con su envoltorio de Python <code>pynauty</code>) o la función <code>is_isomorphic</code> de NetworkX las distinguen una por una. En <b>diseño de circuitos</b>, las herramientas de síntesis lógica agrupan las funciones booleanas salvo permutar y negar entradas, y el número de esas clases sale de un índice de ciclos. Para calcular, SageMath trae <code>cycle_index()</code> en todo grupo de permutaciones (por ejemplo, <code>DihedralGroup(6).cycle_index()</code>), que devuelve el índice escrito en la base de sumas de potencias del <a href="07-funciones-simetricas.html">capítulo 7</a>; se prueba sin instalar nada en <a href="https://sagecell.sagemath.org/" target="_blank" rel="noopener">SageMathCell</a>. La OEIS guarda las sucesiones de collares, pulseras, grafos e isómeros con sus fórmulas.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c06-ejr-1"><p class="enunciado-t"><b>Ejercicio 6.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe <span class="math">Z_{C_5}</span> con <a class="ref" href="#eq:c06-ciclico">(6.3)</a> y calcula cuántos collares de <span class="math">5</span> cuentas tienen exactamente <span class="math">2</span> negras y <span class="math">3</span> blancas.</p></div><details class="pista"><summary>Pista</summary><p>Los divisores de <span class="math">5</span> son <span class="math">1</span> y <span class="math">5</span>, con <span class="math">\varphi(1)=1</span> y <span class="math">\varphi(5)=4</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">Z_{C_5}=\frac15(t_1^5+4t_5)</span>. Con <span class="math">p_1=x+y</span> y <span class="math">p_5=x^5+y^5</span>, el coeficiente de <span class="math">x^3y^2</span> es <span class="math">\frac15\binom52=2</span> (el término <span class="math">4p_5</span> no tiene <span class="math">x^3y^2</span>). Son las dos negras juntas o separadas por una blanca.</p></details><div class="ejercicio" id="c06-ejr-2"><p class="enunciado-t"><b>Ejercicio 6.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Comprueba con <a class="ref" href="#c06-simetrico">Proposición 6.5</a> que los tipos de ciclos de <span class="math">S_4</span> tienen <span class="math">1,6,3,8,6</span> elementos y que suman <span class="math">24</span>.</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">z_\lambda=\prod_ii^{m_i}m_i!</span> para <span class="math">(1^4)</span>, <span class="math">(2,1^2)</span>, <span class="math">(2^2)</span>, <span class="math">(3,1)</span> y <span class="math">(4)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">z_{(1^4)}=1^4\cdot4!=24</span>, <span class="math">z_{(2,1,1)}=2\cdot1\cdot1^2\cdot2!=4</span>, <span class="math">z_{(2,2)}=2^2\cdot2!=8</span>, <span class="math">z_{(3,1)}=3\cdot1=3</span>, <span class="math">z_{(4)}=4</span>. Los cocientes <span class="math">24/z_\lambda</span> son <span class="math">1,6,3,8,6</span>, y <span class="math">1+6+3+8+6=24</span>.</p></details><div class="ejercicio" id="c06-ejr-3"><p class="enunciado-t"><b>Ejercicio 6.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">Z_{D_5}</span> y el número de pulseras de <span class="math">5</span> cuentas con <span class="math">3</span> colores. Compáralo con los <span class="math">51</span> collares.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">n=5</span> es impar: los cinco reflejos tienen tipo <span class="math">t_1t_2^2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">Z_{D_5}=\frac1{10}(t_1^5+4t_5+5t_1t_2^2)</span>. Con <span class="math">3</span> colores: <span class="math">\frac1{10}(243+12+135)=\frac{390}{10}=39</span> pulseras, contra <span class="math">\frac15(243+12)=51</span> collares. Hay <span class="math">12</span> pares quirales: <span class="math">51-39=12</span>.</p></details><div class="ejercicio" id="c06-ejr-4"><p class="enunciado-t"><b>Ejercicio 6.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla el índice de ciclos de los giros del cubo actuando sobre sus <span class="math">8</span> vértices y cuenta los cubos con los vértices pintados de <span class="math">2</span> colores.</p></div><details class="pista"><summary>Pista</summary><p>Un giro de <span class="math">90^\circ</span> por un eje de caras mueve los cuatro vértices de cada cara del eje en un ciclo. Uno de <span class="math">120^\circ</span> deja fijos los dos vértices del eje.</p></details><details class="solucion"><summary>Solución</summary><p>Identidad <span class="math">t_1^8</span>; giros de <span class="math">\pm90^\circ</span> (6), <span class="math">t_4^2</span>; de <span class="math">180^\circ</span> por caras (3), <span class="math">t_2^4</span>; de <span class="math">\pm120^\circ</span> (8), <span class="math">t_1^2t_3^2</span>; de <span class="math">180^\circ</span> por aristas (6), <span class="math">t_2^4</span>. Así <span class="math">Z=\frac1{24}(t_1^8+6t_4^2+9t_2^4+8t_1^2t_3^2)</span> y con <span class="math">2</span> colores, <span class="math">\frac1{24}(256+24+144+128)=\frac{552}{24}=23</span>.</p></details><div class="ejercicio" id="c06-ejr-5"><p class="enunciado-t"><b>Ejercicio 6.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Lista los grafos no etiquetados de <span class="math">4</span> vértices con <span class="math">3</span> aristas y comprueba que son <span class="math">3</span>, como dice el coeficiente de <span class="math">y^3</span> del ejemplo de los once grafos.</p></div><details class="pista"><summary>Pista</summary><p>Tres aristas pueden cerrar un triángulo o no. Si no lo cierran, mira el grado máximo.</p></details><details class="solucion"><summary>Solución</summary><p>El triángulo con un vértice aislado (<span class="math">K_3\cup K_1</span>), el camino de cuatro vértices <span class="math">P_4</span> y la estrella <span class="math">K_{1,3}</span>. Cubren todos los casos: si no hay triángulo, el grafo es un árbol de <span class="math">4</span> vértices, y los árboles de <span class="math">4</span> vértices son el camino y la estrella.</p></details><div class="ejercicio" id="c06-ejr-6"><p class="enunciado-t"><b>Ejercicio 6.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usa <span class="math">Z_{D_6}</span> para contar los derivados del benceno con dos cloros y un bromo (<span class="math">\mathrm{C_6H_3Cl_2Br}</span>).</p></div><details class="pista"><summary>Pista</summary><p>Es el coeficiente de <span class="math">h^3c^2b</span> en <span class="math">Z_{D_6}(p_1,\dots,p_6)</span> con <span class="math">p_i=h^i+c^i+b^i</span>. Solo los términos <span class="math">t_1^6</span> y <span class="math">t_1^2t_2^2</span> pueden aportar, porque el contenido tiene un <span class="math">1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>De <span class="math">t_1^6</span>: el multinomial <span class="math">\frac{6!}{3!\,2!\,1!}=60</span>. De <span class="math">3t_1^2t_2^2</span>: <span class="math">p_1^2p_2^2</span> con <span class="math">b</span> en un <span class="math">p_1</span> (que aporta <span class="math">b</span>), el otro <span class="math">p_1</span> y los dos <span class="math">p_2</span> deben dar <span class="math">h^3c^2</span>: el otro <span class="math">p_1</span> es <span class="math">h</span> y los <span class="math">p_2</span> son <span class="math">h^2</span> y <span class="math">c^2</span> en algún orden; son <span class="math">2\cdot2=4</span> maneras, por <span class="math">3</span>: <span class="math">12</span>. Total <span class="math">\frac1{12}(60+12)=6</span> isómeros.</p></details><div class="ejercicio" id="c06-ejr-7"><p class="enunciado-t"><b>Ejercicio 6.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que el número de collares de <span class="math">n</span> cuentas con <span class="math">2</span> colores es <span class="math">\frac1n\sum_{d\mid n}\varphi(d)2^{n/d}</span> y deduce que <span class="math">n</span> divide a <span class="math">\sum_{d\mid n}\varphi(d)2^{n/d}</span>. Compruébalo para <span class="math">n=6</span>.</p></div><details class="pista"><summary>Pista</summary><p>Es el <a class="ref" href="#c06-polya-total">Corolario 6.7</a> con <a class="ref" href="#eq:c06-ciclico">(6.3)</a>. Un número de órbitas es entero.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">m=2</span>, cada <span class="math">t_d</span> vale <span class="math">2</span> y <span class="math">Z_{C_n}(2,\dots,2)=\frac1n\sum_{d\mid n}\varphi(d)2^{n/d}</span>. Como cuenta órbitas, es entero, así que <span class="math">n</span> divide a la suma. Para <span class="math">n=6</span>: <span class="math">\varphi(1)2^6+\varphi(2)2^3+\varphi(3)2^2+\varphi(6)2=64+8+8+4=84=6\cdot14</span>: <span class="math">14</span> collares.</p></details><div class="ejercicio" id="c06-ejr-8"><p class="enunciado-t"><b>Ejercicio 6.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Calcula con <a class="ref" href="#eq:c06-radicales">(6.8)</a> los coeficientes <span class="math">a_0,\dots,a_4</span> y dibuja los cuatro radicales butilo (<span class="math">n=4</span>).</p></div><details class="pista"><summary>Pista</summary><p>Con <span class="math">a_0=1</span>, el coeficiente <span class="math">a_n</span> es el de <span class="math">x^{n-1}</span> en <span class="math">\frac16(A^3+3A(x)A(x^2)+2A(x^3))</span>, que solo usa <span class="math">a_0,\dots,a_{n-1}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a_1=\frac16(1+3+2)=1</span>. Para <span class="math">a_2</span>, el coeficiente de <span class="math">x</span>: <span class="math">A^3</span> da <span class="math">3a_1=3</span>, <span class="math">A(x)A(x^2)</span> da <span class="math">a_1=1</span> y <span class="math">A(x^3)</span> da <span class="math">0</span>: <span class="math">\frac16(3+3)=1</span>. Para <span class="math">a_3</span>, el de <span class="math">x^2</span>: <span class="math">A^3</span> da <span class="math">3a_2+3a_1^2=6</span>, <span class="math">A(x)A(x^2)</span> da <span class="math">a_2+a_1=2</span>, <span class="math">A(x^3)</span> da <span class="math">0</span>: <span class="math">\frac16(6+6)=2</span>. Para <span class="math">a_4</span>, el de <span class="math">x^3</span>: <span class="math">A^3</span> da <span class="math">3a_3+6a_1a_2+a_1^3=13</span>, <span class="math">A(x)A(x^2)</span> da <span class="math">a_3+a_1a_1=3</span>, <span class="math">A(x^3)</span> da <span class="math">a_1=1</span>: <span class="math">\frac16(13+9+2)=4</span>. Los butilos: la cadena recta (n-butilo), la que se une por el segundo carbono (sec-butilo), la ramificada por el extremo (isobutilo) y la que tiene el carbono de la raíz unido a otros tres (terc-butilo).</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Pólya con un objeto mío</h3></div><div class="code-copia"><pre><code>Quiero contar las maneras de pintar las aristas de un tetraedro con dos colores, salvo giros, separadas por el número de aristas de cada color. No me des el resultado: pídeme primero el índice de ciclos de los 12 giros del tetraedro actuando sobre sus 6 aristas, revisa los tipos de ciclos que proponga para cada clase de giro y después guíame en la sustitución de cada t_i por la suma de potencias p_i. Al final compara mi polinomio con el tuyo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración</h3></div><div class="code-copia"><pre><code>Voy a escribir la demostración del teorema de Pólya a partir del lema de Burnside con pesos. Revisa si justifiqué que una coloración fija por g es constante en cada ciclo, si el producto de las sumas de potencias está bien explicado y si usé en algún lugar que el peso es constante en las órbitas. Señala los huecos sin reescribirla.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Para contar salvo simetría, se promedia sobre el grupo: el índice de ciclos guarda todo lo que hace falta.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es el índice de ciclos de una acción?</summary><p>El promedio, sobre los elementos del grupo, del monomio <span class="math">t_1^{c_1}t_2^{c_2}\cdots</span> que registra cuántos ciclos de cada largo tiene cada uno.</p></details><details><summary>¿Qué se sustituye en el índice de ciclos para obtener el inventario?</summary><p>Cada <span class="math">t_i</span> por la suma de potencias <span class="math">p_i=y_1^i+\cdots+y_m^i</span> de los colores.</p></details><details><summary>¿Por qué una coloración fija por <span class="math">g</span> es constante en los ciclos de <span class="math">g</span>?</summary><p>Porque <span class="math">f(g^{-1}x)=f(x)</span> para todo <span class="math">x</span>, así que <span class="math">f</span> no cambia al recorrer un ciclo.</p></details><details><summary>¿Cuántos collares y cuántas pulseras hay con <span class="math">6</span> cuentas y <span class="math">3</span> colores?</summary><p><span class="math">130</span> collares y <span class="math">92</span> pulseras.</p></details><details><summary>¿Qué monomio aporta un giro de <span class="math">90^\circ</span> del cubo sobre sus caras?</summary><p><span class="math">t_1^2t_4</span>: dos caras fijas y un ciclo de cuatro.</p></details><details><summary>¿Cuántos grafos no etiquetados de <span class="math">4</span> vértices hay?</summary><p><span class="math">11</span>, con <span class="math">1,1,2,3,2,1,1</span> de <span class="math">0</span> a <span class="math">6</span> aristas.</p></details><details><summary>¿Por qué hay dos moléculas <span class="math">\mathrm{CHFClBr}</span>?</summary><p>Con los <span class="math">12</span> giros del tetraedro, las <span class="math">24</span> colocaciones forman <span class="math">2</span> órbitas, imágenes especulares una de otra.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una palabra de Lyndon y por qué los collares aperiódicos de <span class="math">n</span> cuentas con <span class="math">k</span> colores se cuentan con la función de Möbius de la teoría de números?<small>Pista: busca «Lyndon words aperiodic necklaces Möbius function».</small></li><li>¿Qué son las especies combinatorias de Joyal y cómo generalizan el índice de ciclos a clases de objetos con etiquetas?<small>Pista: busca «combinatorial species cycle index series Joyal».</small></li><li>¿Qué cuenta el teorema de De Bruijn cuando el grupo también actúa sobre los colores?<small>Pista: busca «De Bruijn's generalization of Pólya's theorem color permutations».</small></li><li>¿Por qué decidir si dos grafos son isomorfos no se sabe resolver en tiempo polinomial, y qué probó László Babai en 2015?<small>Pista: busca «graph isomorphism problem quasipolynomial Babai».</small></li><li>¿Qué son las clases NPN de funciones booleanas y cuántas hay para funciones de cuatro entradas?<small>Pista: busca «NPN equivalence classes Boolean functions logic synthesis».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/P%C3%B3lya_enumeration_theorem" target="_blank" rel="noopener">Pólya enumeration theorem <small>enunciado, demostración y ejemplos con collares, cubos y grafos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Cycle_index" target="_blank" rel="noopener">Cycle index <small>índices de ciclos de los grupos cíclico, diédrico, simétrico y de acciones inducidas, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Necklace_(combinatorics)" target="_blank" rel="noopener">Necklace (combinatorics) <small>collares, pulseras y sus fórmulas, en inglés</small></a><a class="vid" href="https://oeis.org/A000088" target="_blank" rel="noopener">OEIS A000088 <small>número de grafos no etiquetados de <span class="math">n</span> vértices, con referencias, en inglés</small></a><a class="vid" href="https://oeis.org/A000602" target="_blank" rel="noopener">OEIS A000602 <small>número de alcanos con <span class="math">n</span> carbonos, desde Cayley, en inglés</small></a><a class="vid" href="https://doc.sagemath.org/html/en/reference/categories/sage/categories/finite_permutation_groups.html" target="_blank" rel="noopener">Grupos de permutaciones finitos en SageMath <small><code>cycle_index</code> y sus ejemplos, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const sub=n=>String(n).split('').map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join(''),sup=n=>String(n).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
+  let G=[],tipos=[],sel=0,etq=null;
+  function permsTodas(n){const r=[];const a=[];const u=new Array(n).fill(false);(function rec(){if(a.length===n){r.push(a.slice());return;}for(let i=0;i<n;i++)if(!u[i]){u[i]=true;a.push(i);rec();a.pop();u[i]=false;}})();return r;}
+  function matrices(){ // las 24 matrices de permutación con signo y determinante 1
+    const R=[];permsTodas(3).forEach(p=>{for(let s=0;s<8;s++){const sg=[s&1?-1:1,s&2?-1:1,s&4?-1:1];const M=[[0,0,0],[0,0,0],[0,0,0]];for(let i=0;i<3;i++)M[i][p[i]]=sg[i];
+      const det=M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);if(det===1)R.push(M);}});return R;
+  }
+  const ap=(M,v)=>[0,1,2].map(i=>M[i][0]*v[0]+M[i][1]*v[1]+M[i][2]*v[2]);
+  function cubo(puntos){const key=v=>v.join(',');const idx={};puntos.forEach((v,i)=>idx[key(v)]=i);return matrices().map(M=>puntos.map(v=>idx[key(ap(M,v))]));}
+  const CARAS=[[0,0,1],[0,0,-1],[0,1,0],[0,-1,0],[1,0,0],[-1,0,0]];
+  const VERT=[];for(const a of [1,-1])for(const b of [1,-1])for(const c of [1,-1])VERT.push([a,b,c]);
+  const ARIS=[];for(let i=0;i<3;i++)for(const a of [1,-1])for(const b of [1,-1]){const v=[0,0,0];v[(i+1)%3]=a;v[(i+2)%3]=b;ARIS.push(v);}
+  function ciclos(p){const v=new Array(p.length).fill(false),C=[];for(let i=0;i<p.length;i++)if(!v[i]){const c=[];let j=i;while(!v[j]){v[j]=true;c.push(j);j=p[j];}C.push(c);}return C;}
+  function notacion(p){const C=ciclos(p).filter(c=>c.length>1);if(!C.length)return 'identidad';return C.map(c=>'('+c.map(i=>etq?etq[i]:i+1).join(' ')+')').join('');}
+  function monomio(p){const m={};ciclos(p).forEach(c=>m[c.length]=(m[c.length]||0)+1);return Object.keys(m).map(Number).sort((a,b)=>a-b).map(l=>'t'+sub(l)+(m[l]>1?sup(m[l]):'')).join(' ');}
+  function construir(){
+    const g=el('pl2-g').value,n=+el('pl2-n').value;etq=null;
+    if(g==='c')G=Array.from({length:n},(_,j)=>Array.from({length:n},(_,i)=>(i+j)%n));
+    else if(g==='d')G=Array.from({length:n},(_,j)=>Array.from({length:n},(_,i)=>(i+j)%n)).concat(Array.from({length:n},(_,j)=>Array.from({length:n},(_,i)=>((j-i)%n+n)%n)));
+    else if(g==='s')G=permsTodas(n);
+    else if(g==='cf'){G=cubo(CARAS);etq=['A','B','T','F','D','I'];}
+    else if(g==='cv')G=cubo(VERT);
+    else G=cubo(ARIS);
+    const mapa={};G.forEach(p=>{const m=monomio(p);(mapa[m]=mapa[m]||[]).push(p);});
+    tipos=Object.keys(mapa).map(m=>({m,els:mapa[m]})).sort((a,b)=>b.els[0].length-a.els[0].length||ciclos(b.els[0]).length-ciclos(a.els[0]).length);
+    sel=0;pintar();
+  }
+  function pintar(){
+    const deg=G[0].length;
+    let h='<tr><th>tipo de ciclos</th><th>cuántos</th><th>un ejemplo</th><th></th></tr>';
+    tipos.forEach((t,i)=>{h+='<tr aria-selected="'+(i===sel)+'"><td class="m">'+t.m+'</td><td>'+t.els.length+'</td><td>'+notacion(t.els[0])+'</td><td><button type="button" data-i="'+i+'">ver</button></td></tr>';});
+    el('pl2-tabla').innerHTML=h;
+    el('pl2-tabla').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{sel=+b.dataset.i;pintar();}));
+    const t=tipos[sel];
+    el('pl2-tt').textContent=(t.els.length===1?'El único elemento':'Los '+t.els.length+' elementos')+' de tipo '+t.m+(t.els.length>60?' (se muestran 60)':'');
+    el('pl2-lista').innerHTML=t.els.slice(0,60).map(p=>'<span>'+notacion(p)+'</span>').join('');
+    const Z=tipos.map(t=>(t.els.length>1?t.els.length+' ':'')+t.m).join(' + ');
+    const L=[];
+    L.push('<span class="big">Z<sub>G</sub> = (1/'+G.length+') ( '+Z+' )</span>');
+    L.push('<span>|G| = '+G.length+' elementos que permutan '+deg+' posiciones. Los coeficientes suman '+tipos.reduce((a,t)=>a+t.els.length,0)+'.</span>');
+    let s2=0,s3=0;G.forEach(p=>{const c=ciclos(p).length;s2+=Math.pow(2,c);s3+=Math.pow(3,c);});
+    L.push('<span>Con todos los tᵢ = 2: '+(s2/G.length)+' coloraciones con 2 colores salvo simetría; con tᵢ = 3: '+(s3/G.length)+'.</span>');
+    if(etq)L.push('<span>Caras: A arriba, B abajo, T atrás, F frente, D derecha, I izquierda.</span>');
+    el('pl2-out').innerHTML=L.join('');
+  }
+  el('pl2-g').addEventListener('change',construir);el('pl2-n').addEventListener('change',construir);
+  construir();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const sub=n=>String(n).split('').map(d=>'₀₁₂₃₄₅₆₇₈₉'[d]).join(''),sup=n=>String(n).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
+  const VAR=['a','r','v'];
+  let G=[],k=3,P={},sel=null;
+  function permsTodas(n){const r=[];const a=[];const u=new Array(n).fill(false);(function rec(){if(a.length===n){r.push(a.slice());return;}for(let i=0;i<n;i++)if(!u[i]){u[i]=true;a.push(i);rec();a.pop();u[i]=false;}})();return r;}
+  function mats(){const R=[];permsTodas(3).forEach(p=>{for(let s=0;s<8;s++){const sg=[s&1?-1:1,s&2?-1:1,s&4?-1:1];const M=[[0,0,0],[0,0,0],[0,0,0]];for(let i=0;i<3;i++)M[i][p[i]]=sg[i];
+    const d=M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);if(d===1)R.push(M);}});return R;}
+  const ap=(M,v)=>[0,1,2].map(i=>M[i][0]*v[0]+M[i][1]*v[1]+M[i][2]*v[2]);
+  function sobre(puntos,M){const key=v=>v.join(',');const idx={};puntos.forEach((v,i)=>idx[key(v)]=i);return M.map(m=>puntos.map(v=>idx[key(ap(m,v))]));}
+  function pares(n){const pr=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)pr.push([i,j]);const idx={};pr.forEach((p,i)=>idx[p.join(',')]=i);
+    return permsTodas(n).map(s=>pr.map(([a,b])=>{const x=Math.min(s[a],s[b]),y=Math.max(s[a],s[b]);return idx[x+','+y];}));}
+  function ciclos(p){const v=new Array(p.length).fill(false),L=[];for(let i=0;i<p.length;i++)if(!v[i]){let l=0,j=i;while(!v[j]){v[j]=true;j=p[j];l++;}L.push(l);}return L;}
+  function mult(A,B){const R={};for(const a in A)for(const b in B){const ea=a.split(',').map(Number),eb=b.split(',').map(Number);const key=ea.map((x,i)=>x+eb[i]).join(',');R[key]=(R[key]||0)+A[a]*B[b];}return R;}
+  function construir(){
+    const g=el('pl4-g').value,n=+el('pl4-n').value;k=+el('pl4-k').value;
+    if(g==='g5'&&k===3){k=2;el('pl4-k').value='2';}
+    if(g==='c')G=Array.from({length:n},(_,j)=>Array.from({length:n},(_,i)=>(i+j)%n));
+    else if(g==='d')G=Array.from({length:n},(_,j)=>Array.from({length:n},(_,i)=>(i+j)%n)).concat(Array.from({length:n},(_,j)=>Array.from({length:n},(_,i)=>((j-i)%n+n)%n)));
+    else if(g==='cf')G=sobre([[0,0,1],[0,0,-1],[0,1,0],[0,-1,0],[1,0,0],[-1,0,0]],mats());
+    else if(g==='cv'){const V=[];for(const a of [1,-1])for(const b of [1,-1])for(const c of [1,-1])V.push([a,b,c]);G=sobre(V,mats());}
+    else if(g==='t'){const T=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];G=sobre(T,mats().filter(M=>{const key=v=>v.join(',');const S=new Set(T.map(key));return T.every(v=>S.has(key(ap(M,v))));}));}
+    else if(g==='g4')G=pares(4);else G=pares(5);
+    // índice de ciclos
+    const Zm={};G.forEach(p=>{const m={};ciclos(p).forEach(l=>m[l]=(m[l]||0)+1);const s=Object.keys(m).map(Number).sort((a,b)=>a-b).map(l=>'t'+sub(l)+(m[l]>1?sup(m[l]):'')).join('');Zm[s]=(Zm[s]||0)+1;});
+    el('pl4-z').textContent='Z = (1/'+G.length+') ( '+Object.keys(Zm).sort((a,b)=>Zm[a]-Zm[b]).map(s=>(Zm[s]>1?Zm[s]+' ':'')+s).join(' + ')+' )';
+    el('pl4-p').textContent='p'+sub(1)+' = '+VAR.slice(0,k).join(' + ')+',   p'+sub(2)+' = '+VAR.slice(0,k).map(v=>v+'²').join(' + ')+',   …,   pᵢ = '+VAR.slice(0,k).map(v=>v+'ⁱ').join(' + ')+'   (a = azul, r = rojo'+(k===3?', v = verde':'')+')';
+    // Pólya
+    const T={};G.forEach(p=>{let Q={};Q[new Array(k).fill(0).join(',')]=1;ciclos(p).forEach(l=>{const S={};for(let q=0;q<k;q++){const e=new Array(k).fill(0);e[q]=l;S[e.join(',')]=1;}Q=mult(Q,S);});for(const m in Q)T[m]=(T[m]||0)+Q[m];});
+    P={};for(const m in T)P[m]=T[m]/G.length;
+    const claves=Object.keys(P).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
+    if(!claves.includes(sel))sel=claves.find(c=>{const e=c.split(',').map(Number);return Math.max(...e)-Math.min(...e)<=1;})||claves[0];
+    const box=el('pl4-tabla');box.innerHTML='';
+    claves.forEach(c=>{const b=document.createElement('button');b.type='button';b.dataset.c=c;const e=c.split(',').map(Number);
+      b.innerHTML='<span>'+e.map((x,i)=>x?VAR[i]+(x>1?sup(x):''):'').join('')+'</span><b>'+P[c]+'</b>';
+      b.setAttribute('aria-label','Contenido '+c+': '+P[c]+' órbitas');
+      b.addEventListener('click',()=>{sel=c;pintar();});box.appendChild(b);});
+    pintar();
+  }
+  function fuerzaBruta(c){
+    const e=c.split(',').map(Number),m=G[0].length,vistos=new Set();let orb=0,pint=0;
+    const a=new Array(m).fill(0);
+    (function rec(i,rest){
+      if(i===m){if(rest.some(x=>x))return;pint++;const key=a.join('');if(vistos.has(key))return;orb++;G.forEach(p=>{const b=new Array(m);for(let f=0;f<m;f++)b[p[f]]=a[f];vistos.add(b.join(''));});return;}
+      for(let q=0;q<k;q++)if(rest[q]>0){rest[q]--;a[i]=q;rec(i+1,rest);rest[q]++;}
+    })(0,e.slice());
+    return {orb,pint};
+  }
+  function pintar(){
+    el('pl4-tabla').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===sel?'true':'false'));
+    const fb=fuerzaBruta(sel),e=sel.split(',').map(Number);
+    const tot=Object.values(P).reduce((x,y)=>x+y,0);
+    const L=[];
+    L.push('<span class="big">Contenido '+e.map((x,i)=>x+' '+(x===1?['azul','roja','verde']:['azules','rojas','verdes'])[i]).join(', ')+': Pólya da '+P[sel]+', la fuerza bruta '+fb.orb+(P[sel]===fb.orb?'. Coinciden.':'. ¡No coinciden!')+'</span>');
+    L.push('<span>Las '+fb.pint+' coloraciones con ese contenido se reparten en '+fb.orb+' órbitas del grupo de '+G.length+' elementos.</span>');
+    L.push('<span>Suma de todos los coeficientes: '+tot+' órbitas, que es Z con cada tᵢ = '+k+' (Burnside). Hay '+Object.keys(P).length+' contenidos posibles.</span>');
+    el('pl4-out').innerHTML=L.join('');
+  }
+  ['pl4-g','pl4-n','pl4-k'].forEach(id=>el(id).addEventListener('change',construir));
+  construir();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  const COL=['--card','--ink','--warm'];
+  let n=6,k=2,tipo='c',grupo=[],orbitas=[],sel=0;
+  function hacerGrupo(){
+    const G=[];for(let j=0;j<n;j++)G.push(Array.from({length:n},(_,i)=>(i+j)%n));
+    if(tipo==='d')for(let j=0;j<n;j++)G.push(Array.from({length:n},(_,i)=>((j-i)%n+n)%n));
+    return G;
+  }
+  const clave=a=>a.join('');
+  function anillo(c,tam){
+    const r0=tam*0.36,cx=tam/2,rb=Math.max(2.5,Math.min(tam*0.12,r0*Math.sin(Math.PI/c.length)*0.9));
+    let s='<svg width="'+tam+'" height="'+tam+'" viewBox="0 0 '+tam+' '+tam+'" aria-hidden="true"><circle cx="'+cx+'" cy="'+cx+'" r="'+r0+'" style="fill:none;stroke:var(--line);stroke-width:1.2"/>';
+    c.forEach((v,i)=>{const t=-Math.PI/2+2*Math.PI*i/c.length;s+='<circle cx="'+(cx+r0*Math.cos(t)).toFixed(1)+'" cy="'+(cx+r0*Math.sin(t)).toFixed(1)+'" r="'+rb.toFixed(1)+'" style="fill:var('+COL[v]+');stroke:var(--ink);stroke-width:1"/>';});
+    return s+'</svg>';
+  }
+  function ciclos(p){const v=new Array(p.length).fill(false),L=[];for(let i=0;i<p.length;i++)if(!v[i]){let l=0,j=i;while(!v[j]){v[j]=true;j=p[j];l++;}L.push(l);}return L;}
+  // polinomios en k variables: mapa "a,b,c" -> coeficiente
+  function mult(A,B){const R={};for(const a in A)for(const b in B){const ea=a.split(',').map(Number),eb=b.split(',').map(Number);const key=ea.map((x,i)=>x+eb[i]).join(',');R[key]=(R[key]||0)+A[a]*B[b];}return R;}
+  function pSuma(l){const R={};for(let c=0;c<k;c++){const e=new Array(k).fill(0);e[c]=l;R[e.join(',')]=1;}return R;}
+  function polya(){
+    const T={};
+    grupo.forEach(g=>{let P={};P[new Array(k).fill(0).join(',')]=1;ciclos(g).forEach(l=>{P=mult(P,pSuma(l));});for(const m in P)T[m]=(T[m]||0)+P[m];});
+    for(const m in T)T[m]/=grupo.length;return T;
+  }
+  function calcular(){
+    const vistos=new Set();orbitas=[];const a=new Array(n).fill(0);const total=Math.pow(k,n);
+    for(let idx=0;idx<total;idx++){
+      let x=idx;for(let i=n-1;i>=0;i--){a[i]=x%k;x=Math.floor(x/k);}
+      const ka=clave(a);if(vistos.has(ka))continue;
+      const orb=new Map();grupo.forEach(g=>{const b=g.map(i=>a[i]);orb.set(clave(b),b);});
+      orb.forEach((_,key)=>vistos.add(key));
+      const cont=new Array(k).fill(0);a.forEach(v=>cont[v]++);
+      orbitas.push({rep:a.slice(),orb:Array.from(orb.values()),cont});
+    }
+  }
+  function nuevo(){
+    n=+el('pl1-n').value;k=+el('pl1-k').value;tipo=el('pl1-g').value;
+    if(k===3&&n>6){n=6;el('pl1-n').value='6';}
+    grupo=hacerGrupo();calcular();sel=0;
+    const P=polya(),grupos={};
+    orbitas.forEach((o,i)=>{const key=o.cont.join(',');(grupos[key]=grupos[key]||[]).push(i);});
+    const claves=Object.keys(grupos).sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
+    const box=el('pl1-grupos');box.innerHTML='';
+    const nom=[['blanca','blancas'],['negra','negras'],['roja','rojas']];
+    claves.forEach(key=>{
+      const d=document.createElement('div');d.className='pl1-g';
+      const c=key.split(',').map(Number);
+      const no=grupos[key].length;
+      d.innerHTML='<h4>'+c.map((x,i)=>x+' '+nom[i][x===1?0:1]).join(', ')+': <b>'+no+'</b> '+(no===1?'órbita':'órbitas')+' · Pólya: <b>'+(P[key]||0)+'</b></h4>';
+      const cs=document.createElement('div');cs.className='pl1-cs';
+      grupos[key].forEach(i=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;
+        b.setAttribute('aria-label','Órbita de tamaño '+orbitas[i].orb.length+', representante '+orbitas[i].rep.join(''));
+        b.innerHTML=anillo(orbitas[i].rep,40)+'<span>×'+orbitas[i].orb.length+'</span>';
+        b.addEventListener('click',()=>{sel=i;pintar();});cs.appendChild(b);});
+      d.appendChild(cs);box.appendChild(d);
+    });
+    pintar();
+  }
+  function pintar(){
+    el('pl1-grupos').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===sel?'true':'false'));
+    const o=orbitas[sel];
+    el('pl1-tt').textContent='La órbita elegida: sus '+o.orb.length+' pinturas (el grupo tiene '+grupo.length+' elementos, así que su estabilizador tiene '+(grupo.length/o.orb.length)+')';
+    el('pl1-orb').innerHTML=o.orb.map(c=>anillo(c,48)).join('');
+    let fix=0;grupo.forEach(g=>{fix+=Math.pow(k,ciclos(g).length);});
+    const L=[];
+    L.push('<span class="big">'+(tipo==='c'?'Collares':'Pulseras')+' de '+n+' cuentas con '+k+' colores: '+orbitas.length+'</span>');
+    L.push('<span>Fuerza bruta: '+Math.pow(k,n)+' pinturas en '+orbitas.length+' órbitas. Burnside: '+fix+' / '+grupo.length+' = '+(fix/grupo.length)+'.</span>');
+    L.push('<span>Cada grupo de tarjetas es un contenido, y su número de órbitas coincide con el coeficiente que da Pólya al sustituir tᵢ por pᵢ en el índice de ciclos.</span>');
+    if(tipo==='d')L.push('<span>Prueba a cambiar a «solo giros»: algunos grupos ganan órbitas. Esas son las pulseras que se parten en dos collares quirales.</span>');
+    if(k===3&&+el('pl1-n').value===6)L.push('<span>Con 3 colores el laboratorio llega hasta n = 6 para no dibujar cientos de tarjetas.</span>');
+    el('pl1-out').innerHTML=L.join('');
+  }
+  ['pl1-n','pl1-k','pl1-g'].forEach(id=>el(id).addEventListener('change',nuevo));
+  nuevo();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  // caras por su normal: arriba, abajo, frente, atrás, derecha, izquierda
+  const N=[[0,0,1],[0,0,-1],[0,-1,0],[0,1,0],[1,0,0],[-1,0,0]],NOM=['arriba','abajo','frente','atrás','derecha','izquierda'];
+  const COL=['--accent-soft','--warm','--good'],CN=['azul','rojo','verde'];
+  const key=v=>v.join(','),IDX={};N.forEach((v,i)=>IDX[key(v)]=i);
+  let c=[1,0,1,0,1,0],semilla=3;
+  const rnd=()=>{semilla=(semilla*1103515245+12345)%2147483648;return semilla/2147483648;};
+  function perms3(){const r=[];const a=[],u=[0,0,0];(function rec(){if(a.length===3){r.push(a.slice());return;}for(let i=0;i<3;i++)if(!u[i]){u[i]=1;a.push(i);rec();a.pop();u[i]=0;}})();return r;}
+  const MATS=[];perms3().forEach(p=>{for(let s=0;s<8;s++){const sg=[s&1?-1:1,s&2?-1:1,s&4?-1:1];const M=[[0,0,0],[0,0,0],[0,0,0]];for(let i=0;i<3;i++)M[i][p[i]]=sg[i];
+    const d=M[0][0]*(M[1][1]*M[2][2]-M[1][2]*M[2][1])-M[0][1]*(M[1][0]*M[2][2]-M[1][2]*M[2][0])+M[0][2]*(M[1][0]*M[2][1]-M[1][1]*M[2][0]);if(d===1)MATS.push(M);}});
+  const ap=(M,v)=>[0,1,2].map(i=>M[i][0]*v[0]+M[i][1]*v[1]+M[i][2]*v[2]);
+  const permDe=M=>N.map(v=>IDX[key(ap(M,v))]); // la cara f va a la cara permDe[f]
+  const PERMS=MATS.map(permDe);
+  const aplicar=(p,col)=>{const r=new Array(6);for(let f=0;f<6;f++)r[p[f]]=col[f];return r;};
+  const RZ=[[0,-1,0],[1,0,0],[0,0,1]],RX=[[1,0,0],[0,0,1],[0,-1,0]],RY=[[0,0,1],[0,1,0],[-1,0,0]];
+  // polinomio de Pólya con 3 colores
+  function ciclos(p){const v=new Array(6).fill(false),L=[];for(let i=0;i<6;i++)if(!v[i]){let l=0,j=i;while(!v[j]){v[j]=true;j=p[j];l++;}L.push(l);}return L;}
+  function mult(A,B){const R={};for(const a in A)for(const b in B){const ea=a.split(',').map(Number),eb=b.split(',').map(Number);const k2=ea.map((x,i)=>x+eb[i]).join(',');R[k2]=(R[k2]||0)+A[a]*B[b];}return R;}
+  const POL=(()=>{const T={};PERMS.forEach(p=>{let P={'0,0,0':1};ciclos(p).forEach(l=>{const S={};for(let q=0;q<3;q++){const e=[0,0,0];e[q]=l;S[e.join(',')]=1;}P=mult(P,S);});for(const m in P)T[m]=(T[m]||0)+P[m];});for(const m in T)T[m]/=24;return T;})();
+  const NET=[[1,0],[1,2],[1,1],[3,1],[2,1],[0,1]]; // posición en la cruz de cada cara
+  function dibNet(){
+    const s=56,ox=13,oy=11;let h='';
+    N.forEach((_,f)=>{const [cx,cy]=NET[f];
+      h+='<rect class="cara" tabindex="0" role="button" data-f="'+f+'" aria-label="Cara '+NOM[f]+', '+CN[c[f]]+'; tocar para cambiar" x="'+(ox+cx*s)+'" y="'+(oy+cy*s)+'" width="'+s+'" height="'+s+'" style="fill:var('+COL[c[f]]+');stroke:var(--ink);stroke-width:1.5"/>';
+      h+='<text x="'+(ox+cx*s+s/2)+'" y="'+(oy+cy*s+s/2+4)+'" text-anchor="middle" style="font:600 10px var(--f-display);fill:var(--ink);pointer-events:none">'+NOM[f]+'</text>';});
+    el('pl3-net').innerHTML=h;
+    el('pl3-net').querySelectorAll('rect.cara').forEach(r=>{const f=+r.dataset.f;const go=()=>{c[f]=(c[f]+1)%3;leer();};r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
+  }
+  function dib3d(){
+    const s=90,x0=30,y0=80,dx=50,dy=-40;
+    const pt=(x,y)=>x.toFixed(1)+','+y.toFixed(1);
+    const poly=(ps,f)=>'<polygon points="'+ps.map(p=>pt(p[0],p[1])).join(' ')+'" style="fill:var('+COL[c[f]]+');stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round"/>';
+    let h='';
+    h+=poly([[x0,y0],[x0+s,y0],[x0+s+dx,y0+dy],[x0+dx,y0+dy]],0); // arriba
+    h+=poly([[x0,y0],[x0+s,y0],[x0+s,y0+s],[x0,y0+s]],2); // frente
+    h+=poly([[x0+s,y0],[x0+s+dx,y0+dy],[x0+s+dx,y0+s+dy],[x0+s,y0+s]],4); // derecha
+    el('pl3-3d').innerHTML=h;
+  }
+  function leer(){
+    dibNet();dib3d();
+    const orb=new Set(PERMS.map(p=>aplicar(p,c).join('')));
+    const cont=[0,0,0];c.forEach(v=>cont[v]++);
+    const k=cont.join(',');
+    const L=[];
+    L.push('<span class="big">Órbita de tu pintura: '+orb.size+' pinturas;  estabilizador: '+(24/orb.size)+' giros</span>');
+    L.push('<span>Contenido: '+cont[0]+(cont[0]===1?' azul, ':' azules, ')+cont[1]+(cont[1]===1?' roja, ':' rojas, ')+cont[2]+(cont[2]===1?' verde. ':' verdes. ')+'Cubos distintos con ese contenido, según Pólya: '+POL[k]+'.</span>');
+    L.push('<span>Órbita × estabilizador = '+orb.size+' × '+(24/orb.size)+' = 24 giros. Con 3 colores hay 57 cubos en total y con 2, 10.</span>');
+    L.push('<span>Gira el cubo: la pintura cambia de lugar pero el cubo es el mismo; el desarrollo muestra la pintura girada.</span>');
+    el('pl3-out').innerHTML=L.join('');
+  }
+  const girar=M=>{c=aplicar(permDe(M),c);leer();};
+  el('pl3-z').addEventListener('click',()=>girar(RZ));el('pl3-x').addEventListener('click',()=>girar(RX));el('pl3-y').addEventListener('click',()=>girar(RY));
+  el('pl3-pv').addEventListener('click',()=>{c=[1,0,1,0,1,0];leer();});
+  el('pl3-pb').addEventListener('click',()=>{c=[1,1,1,0,0,0];leer();});
+  el('pl3-pa').addEventListener('click',()=>{c=c.map(()=>Math.floor(rnd()*3));leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const el=id=>document.getElementById(id);
+  let n=4,pares=[],clases=[],sel=0;
+  function perms(n){const r=[];const a=[];const u=new Array(n).fill(false);(function rec(){if(a.length===n){r.push(a.slice());return;}for(let i=0;i<n;i++)if(!u[i]){u[i]=true;a.push(i);rec();a.pop();u[i]=false;}})();return r;}
+  function dibujo(mask,tam,etiquetas){
+    const r=tam*0.36,c=tam/2,P=[];for(let i=0;i<n;i++){const t=-Math.PI/2+2*Math.PI*i/n;P.push([c+r*Math.cos(t),c+r*Math.sin(t)]);}
+    let s='<svg width="'+tam+'" height="'+tam+'" viewBox="0 0 '+tam+' '+tam+'" aria-hidden="true">';
+    pares.forEach(([u,v],e)=>{if(mask>>e&1)s+='<line x1="'+P[u][0].toFixed(1)+'" y1="'+P[u][1].toFixed(1)+'" x2="'+P[v][0].toFixed(1)+'" y2="'+P[v][1].toFixed(1)+'" style="stroke:var(--accent);stroke-width:2"/>';});
+    P.forEach(([x,y],i)=>{s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(etiquetas?6.5:3.5)+'" style="fill:var(--card);stroke:var(--ink);stroke-width:1.2"/>';
+      if(etiquetas)s+='<text x="'+x.toFixed(1)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="middle" style="font:700 10px var(--f-mono);fill:var(--ink)">'+(i+1)+'</text>';});
+    return s+'</svg>';
+  }
+  function calcular(){
+    n=+el('pl5-n').value;pares=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)pares.push([i,j]);
+    const idx={};pares.forEach(([a,b],e)=>idx[a*8+b]=e);
+    const S=perms(n),m=pares.length;
+    const mapas=S.map(s=>pares.map(([a,b])=>{const x=Math.min(s[a],s[b]),y=Math.max(s[a],s[b]);return idx[x*8+y];}));
+    const can=new Map(),total=1<<m;
+    for(let g=0;g<total;g++){
+      let best=Infinity;
+      for(const mp of mapas){let h=0;for(let e=0;e<m;e++)if(g>>e&1)h|=1<<mp[e];if(h<best)best=h;}
+      if(!can.has(best))can.set(best,[]);can.get(best).push(g);
+    }
+    const pc=x=>{let c=0;while(x){c+=x&1;x>>=1;}return c;};
+    clases=Array.from(can.entries()).map(([rep,els])=>({rep,els,e:pc(rep)})).sort((a,b)=>a.e-b.e||b.els.length-a.els.length);
+    sel=Math.min(sel,clases.length-1);
+    const box=el('pl5-clases');box.innerHTML='';
+    clases.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;
+      b.setAttribute('aria-label','Clase con '+c.e+' aristas y '+c.els.length+' grafos etiquetados');
+      b.innerHTML=dibujo(c.rep,n===5?50:54,false)+'<span>'+c.e+'a · ×'+c.els.length+'</span>';
+      b.addEventListener('click',()=>{sel=i;pintar();});box.appendChild(b);});
+    el('pl5-tc').textContent='Las '+clases.length+' clases de isomorfismo (un representante por clase; «3a · ×12» quiere decir 3 aristas y 12 grafos etiquetados). Toca una.';
+    pintar();
+  }
+  function fact(k){let f=1;for(let i=2;i<=k;i++)f*=i;return f;}
+  function pintar(){
+    el('pl5-clases').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===sel?'true':'false'));
+    const c=clases[sel],m=pares.length;
+    el('pl5-te').textContent=(c.els.length===1?'El único grafo etiquetado':'Los '+c.els.length+' grafos etiquetados')+' de la clase elegida'+(c.els.length>60?' (se muestran 60)':'');
+    el('pl5-et').innerHTML=c.els.slice(0,60).map(g=>dibujo(g,62,true)).join('');
+    const porE=new Array(m+1).fill(0);clases.forEach(k=>porE[k.e]++);
+    const L=[];
+    L.push('<span class="big">'+(1<<m)+' grafos etiquetados de '+n+' vértices en '+clases.length+' clases de isomorfismo</span>');
+    L.push('<span>Clases por número de aristas, de 0 a '+m+': '+porE.join(', ')+'. Son los coeficientes del inventario de Pólya con S'+'₀₁₂₃₄₅'[n]+' actuando sobre los '+m+' pares.</span>');
+    L.push('<span>La clase elegida: '+c.els.length+(c.els.length===1?' etiquetado':' etiquetados')+' = '+n+'! / |Aut| = '+fact(n)+' / '+(fact(n)/c.els.length)+'; su grafo tiene '+(fact(n)/c.els.length)+' automorfismos.</span>');
+    el('pl5-out').innerHTML=L.join('');
+  }
+  el('pl5-n').addEventListener('change',()=>{sel=0;calcular();});
+  calcular();
+})();
+</script>
+</body>
+</html>
