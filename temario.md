@@ -8,7 +8,7 @@ licencia: "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es)
 
 # Tabla de contenido
 
-*Los 13 capítulos con sus secciones, sus laboratorios y sus prácticas.*
+*Los 12 capítulos con sus secciones, sus laboratorios y sus prácticas.*
 
 > Versión en Markdown de la página, para leerla con un asistente de IA. Los laboratorios y diagramas interactivos están en https://aaramirez.github.io/mate-combinatoria-algebraica/temario.html.
 

@@ -9,3 +9,27 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/mate-combinatoria-algebraica/temario.md)
+
+## Parte 1 · Series formales y el método simbólico
+
+- [01. Series formales](https://aaramirez.github.io/mate-combinatoria-algebraica/01-series-formales.md)
+- [02. El método simbólico](https://aaramirez.github.io/mate-combinatoria-algebraica/02-metodo-simbolico.md)
+- [03. Racionales, algebraicas y D-finitas](https://aaramirez.github.io/mate-combinatoria-algebraica/03-generatrices-racionales-y-algebraicas.md)
+
+## Parte 2 · Particiones
+
+- [04. Particiones](https://aaramirez.github.io/mate-combinatoria-algebraica/04-particiones.md)
+- [05. q-análogos](https://aaramirez.github.io/mate-combinatoria-algebraica/05-q-analogos.md)
+
+## Parte 3 · Simetría
+
+- [06. Enumeración de Pólya](https://aaramirez.github.io/mate-combinatoria-algebraica/06-enumeracion-de-polya.md)
+- [07. Funciones simétricas](https://aaramirez.github.io/mate-combinatoria-algebraica/07-funciones-simetricas.md)
+- [08. Funciones de Schur](https://aaramirez.github.io/mate-combinatoria-algebraica/08-funciones-de-schur.md)
+- [09. RSK y la fórmula del gancho](https://aaramirez.github.io/mate-combinatoria-algebraica/09-rsk.md)
+
+## Parte 4 · Órdenes, matroides y grafos
+
+- [10. Órdenes y Möbius](https://aaramirez.github.io/mate-combinatoria-algebraica/10-posets-y-moebius.md)
+- [11. Matroides](https://aaramirez.github.io/mate-combinatoria-algebraica/11-matroides.md)
+- [12. Polinomios de grafos](https://aaramirez.github.io/mate-combinatoria-algebraica/12-polinomios-de-grafos.md)
